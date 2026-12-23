@@ -159,7 +159,9 @@ const NormalizationManager = {
             // Normalize To input — free-text with datalist autocomplete
             html += '<td>';
             const inputValue = item.needs_change ? item.suggested : item.value;
-            html += `<input type="text" class="form-input norm-target-input" data-idx="${idx}" list="normCanonicalList" value="${escapeHtml(inputValue)}" style="min-width: 180px;" data-on-change="NormalizationManager.updateApplyButton" data-on-input="NormalizationManager.updateApplyButton">`;
+            // No suggestion: a scrape would drop or move this word.
+            const hint = inputValue ? '' : ` placeholder="${escapeHtml(t('A scrape would not keep this'))}"`;
+            html += `<input type="text"${hint} class="form-input norm-target-input" data-idx="${idx}" list="normCanonicalList" value="${escapeHtml(inputValue)}" style="min-width: 180px;" data-on-change="NormalizationManager.updateApplyButton" data-on-input="NormalizationManager.updateApplyButton">`;
             html += '</td>';
             html += '</tr>';
         });

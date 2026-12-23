@@ -171,10 +171,13 @@ def get_system_type(system_folder):
 
 # The country names every region-tag pattern in the app accepts. Each pattern
 # adds its own extras, because each answers a different question: what is not a
-# publisher (below), what to cut from a title (strip_rom_tags), and what the
+# publisher and what to cut from a title (REGION_WORDS below), and what the
 # reports accept (routes/reports.py). docs/ROM_NAMING_STANDARD.md lists the
 # names to use.
 CORE_REGION_WORDS = r'USA|Europe|Japan|World|Germany|France|Spain|Italy|Australia|Brazil|Korea'
+
+# A version tag: "v1.1", "v1.0.1", "v1.02a".
+VERSION_TAG = r'v\d+(?:\.\d+)*[a-z]?'
 
 # A disc number as a filename tag carries it: "Disc 1", "Disk 2 of 3".
 DISC_TAG = r'Dis[ck]\s*\d+(?:\s*of\s*\d+)?'
@@ -188,17 +191,17 @@ DISC_SYSTEM_FOLDERS = ('psx', 'ps2', 'ps3', 'saturn', 'segacd', 'dreamcast',
 IMPORT_SOURCES = {'clz_import/': 'clz', 'steam_import/': 'steam',
                   'xbox_import/': 'xbox', 'psn_import/': 'psn'}
 
-_REGION_WORDS = CORE_REGION_WORDS + r'|China|Taiwan|Asia|UK|Netherlands|Sweden|Canada'
+REGION_WORDS = CORE_REGION_WORDS + r'|China|Taiwan|Asia|UK|Netherlands|Sweden|Canada'
 
 # Tags that are NOT publisher names (used by extract_filename_hints)
 _KNOWN_NON_PUBLISHER_TAGS = re.compile(
     r'^('
     # Regions, alone or comma-joined as No-Intro writes them: "USA, Europe"
-    r'(?:' + _REGION_WORDS + r')(?:,\s*(?:' + _REGION_WORDS + r'))*'
+    r'(?:' + REGION_WORDS + r')(?:,\s*(?:' + REGION_WORDS + r'))*'
     r'|U|E|J|W|En|Fr|De|Es|It|Ja'
     r'|En,\s*Fr|En,\s*De|En,\s*Es|En,\s*Fr,\s*De|En,\s*Fr,\s*De,\s*Es,\s*It'
     # Versions/revisions
-    r'|Rev\s*\d*[A-Z]?|v\d+\.?\d*|Version\s*\d+\.?\d*'
+    r'|Rev\s*\d*[A-Z]?|' + VERSION_TAG + r'|Version\s*\d+\.?\d*'
     r'|Beta|Proto|Demo|Sample|Unl|Hack|PD|Pirate'
     # Editions
     r'|Greatest Hits|Player\'s Choice|Platinum'
@@ -1297,7 +1300,7 @@ def parse_dump_tags(rom_path):
     tags = {'revision': None, 'languages': [], 'disc': None}
     for tag in re.findall(r'\(([^()]*)\)', name):
         tag = tag.strip()
-        if re.fullmatch(r'Rev\s*[\w.]+|v\d+(\.\d+)*[a-z]?', tag, re.IGNORECASE):
+        if re.fullmatch(r'Rev\s*[\w.]+|' + VERSION_TAG, tag, re.IGNORECASE):
             tags['revision'] = tag
         elif re.fullmatch(DISC_TAG, tag, re.IGNORECASE):
             tags['disc'] = tag
@@ -1341,14 +1344,13 @@ def strip_rom_tags(name):
     name = re.sub(r'(?<=\))\.+$', '', name)
 
     # Region and language tags, alone or comma-joined: (USA), (USA, Europe), (En,Fr,De)
-    region = (r'(?:' + CORE_REGION_WORDS
-              + r'|UK|China|Taiwan|Asia|U|E|J|W|En|Fr|De|Es|It|Ja)')
+    region = r'(?:' + REGION_WORDS + r'|U|E|J|W|En|Fr|De|Es|It|Ja)'
     name = re.sub(r'\s*\(' + region + r'(?:,\s*' + region + r')*\)', '', name,
                   flags=re.IGNORECASE)
     
     # Version/Revision tags to remove
     version_tags = [
-        r'\(Rev\s*\d*[A-Z]?\)', r'\(v\d+\.?\d*\)', r'\(Version\s*\d+\.?\d*\)',
+        r'\(Rev\s*\d*[A-Z]?\)', r'\(' + VERSION_TAG + r'\)', r'\(Version\s*\d+\.?\d*\)',
         r'\(Beta\)', r'\(Proto\)', r'\(Demo\)', r'\(Sample\)', r'\(Unl\)',
         r'\(Hack\)', r'\(PD\)', r'\(Pirate\)',
     ]
