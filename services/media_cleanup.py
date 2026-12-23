@@ -49,12 +49,23 @@ def _container_base(container_prefix):
     return config.STATIC_PATH
 
 
-def _resolve_media_path(value, root_dir, container_prefix):
-    """Resolve a DB media value to an absolute path, or None if unsafe.
+def _locate(value, root_dir, container_prefix):
+    """The path a DB media value names, and the directory it was joined to."""
+    if value.startswith('/') or value.startswith(container_prefix):
+        base = _container_base(container_prefix)
+        return os.path.join(base, value.lstrip('/')), base
+    return os.path.join(root_dir, value), root_dir
 
-    Containment is checked against the root the value was actually joined to,
-    which is not always STATIC_PATH. In a PyInstaller build config.py splits
-    the two: STATIC_PATH is the read-only bundle (sys._MEIPASS) and IMAGE_PATH
+
+def _resolve_media_path(value, root_dir, container_prefix):
+    """The file a delete may remove for a DB media value, or None.
+
+    PASS-59-789 — it must lie in the field's own folder as well as under the
+    directory the value was joined to, and must not be a symlink: removing
+    what a link points at is not removing what the row names.
+
+    The joined-to directory is not always STATIC_PATH. In a PyInstaller build
+    config.py splits the two: STATIC_PATH is the read-only bundle (sys._MEIPASS) and IMAGE_PATH
     is the writable dir beside the launcher. Every image field's root_dir is
     under IMAGE_PATH, so validating those against STATIC_PATH asked whether a
     path in one tree sat inside an unrelated one -- always False. That made
@@ -65,13 +76,37 @@ def _resolve_media_path(value, root_dir, container_prefix):
     correctly reports it healthy. Invisible from a source checkout, where the
     two roots coincide.
     """
-    if value.startswith('/') or value.startswith(container_prefix):
-        base = _container_base(container_prefix)
-        path = os.path.join(base, value.lstrip('/'))
-    else:
-        base = root_dir
-        path = os.path.join(base, value)
-    return safe_path(path, base)
+    path, base = _locate(value, root_dir, container_prefix)
+    if os.path.islink(path):
+        return None
+    resolved = safe_path(path, base)
+    return resolved and safe_path(resolved, root_dir)
+
+
+def _referenced_path(value, root_dir, container_prefix):
+    """Where to look for the file a stored reference names, or None if unsafe.
+
+    Wider than _resolve_media_path, because here a wrong "missing" costs the
+    reference: either the field's folder (which may itself be a symlink to
+    another drive) or the directory the value was joined to will do.
+    """
+    path, base = _locate(value, root_dir, container_prefix)
+    return safe_path(path, root_dir) or safe_path(path, base)
+
+
+def _cannot_check(value, root_dir, container_prefix):
+    """True if the disk will not say whether the file is there (PASS-59-789),
+    as with a folder the app may not read."""
+    path = _referenced_path(value, root_dir, container_prefix)
+    if not path:
+        return False
+    try:
+        os.stat(path)
+    except (FileNotFoundError, NotADirectoryError):
+        return False
+    except OSError:
+        return True
+    return False
 
 
 def _try_remove(path, label):
@@ -103,17 +138,23 @@ def media_dir_is_healthy(directory):
     try:
         with os.scandir(directory) as it:
             for entry in it:
-                if _is_media_original(entry.name):
+                if _is_media_original(entry.name) and entry.is_file():
                     return True
         return False
     except OSError:
         return False
 
 
+# What file managers leave behind in a folder. Hidden ones are covered by the
+# dot rule below.
+_LEFTOVER_NAMES = frozenset({'thumbs.db', 'ehthumbs.db', 'desktop.ini'})
+
+
 def _is_media_original(name):
-    """A file a game could name: not a hidden or temp file (`.save_*`), and
-    not a `-sm` / `-md` card variant, which outlive their original."""
-    if name.startswith('.'):
+    """A file a game could name: not a hidden or temp file (`.save_*`), not a
+    file manager's leftover, and not a `-sm` / `-md` card variant, which
+    outlive their original."""
+    if name.startswith('.') or name.lower() in _LEFTOVER_NAMES:
         return False
     stem = os.path.splitext(name)[0]
     return not stem.endswith(('-sm', '-md'))
@@ -189,14 +230,18 @@ def delete_unshared_media(row, box_faces=True):
     """
     keys = row.keys()
     named = []
-    for field, _root, _prefix, _is_list in _media_layout():
+    for field, _root, _prefix, is_list in _media_layout():
         if field in keys and row[field]:
             named += row[field].split(',')
+            if not is_list:  # one name, which may itself hold a comma
+                named.append(row[field])
     still_named = names_still_used(named)
 
     own = {}
-    for field, _root, _prefix, _is_list in _media_layout():
+    for field, _root, _prefix, is_list in _media_layout():
         if field in keys and row[field]:
+            if not is_list and os.path.basename(row[field].strip()) in still_named:
+                continue
             entries = [e.strip() for e in row[field].split(',') if e.strip()]
             own[field] = ','.join(e for e in entries if os.path.basename(e) not in still_named)
     if box_faces and 'box_faces' in keys:
@@ -258,7 +303,15 @@ def _collect_referenced_files(rows):
     return referenced
 
 
-def find_orphaned_media(games, wishlist=()):
+def _original_of(filename):
+    """`x.png` for the card copy `x-sm.png` or `x-md.png`, else None."""
+    stem, ext = os.path.splitext(filename)
+    if stem.endswith(('-sm', '-md')):
+        return stem[:-3] + ext
+    return None
+
+
+def find_orphaned_media(games, wishlist=(), scan_started_at=None):
     """Walk media directories and return (orphan_list, total_bytes).
 
     A file is considered orphaned if its "<game_id>_" filename prefix does not
@@ -267,6 +320,10 @@ def find_orphaned_media(games, wishlist=()):
     PASS-59-238 — wishlist pictures are named "w<item_id>_..."
     (wishlist_scraper's fake_db_id). Pass the wishlist rows as ``wishlist``,
     or every one of them is an orphan; a file a wishlist row names is kept too.
+
+    A caller that reads the rows just before this call passes the time it
+    started reading as ``scan_started_at``, so a file written after that read
+    is spared (PASS-59-789).
 
     Pass 45.7 — each orphan dict carries the mtime observed at scan time AND
     the scan-start timestamp. ``clean_orphaned_files`` later checks both:
@@ -278,9 +335,10 @@ def find_orphaned_media(games, wishlist=()):
     """
     import time as _time
 
+    games, wishlist = list(games), list(wishlist)  # each is read twice
     game_ids = {g['id'] for g in games}
     wishlist_ids = {w['id'] for w in wishlist}
-    referenced_files = _collect_referenced_files(list(games) + list(wishlist))
+    referenced_files = _collect_referenced_files(games + wishlist)
     # Pass 48.2 matches orphans on basename; a set keeps that one lookup per
     # file instead of a walk over every reference (orphans x references).
     referenced_basenames = {os.path.basename(ref) for ref in referenced_files}
@@ -310,7 +368,8 @@ def find_orphaned_media(games, wishlist=()):
 
     orphaned = []
     total_size = 0
-    scan_started_at = _time.time()
+    if scan_started_at is None:
+        scan_started_at = _time.time()
 
     for dir_path, media_type, rel_base in media_dirs:
         if not os.path.exists(dir_path):
@@ -354,6 +413,9 @@ def find_orphaned_media(games, wishlist=()):
                 # merely contain the name as a substring (e.g. ``42.png``
                 # inside ``442.png`` or ``42.png.bak``).
                 elif filename in referenced_basenames:
+                    is_orphaned = False
+                # PASS-59-789 — the card copies of a kept original stay too.
+                elif _original_of(filename) in referenced_basenames:
                     is_orphaned = False
 
             if is_orphaned:
@@ -464,8 +526,8 @@ def clean_orphaned_files(files, scan_started_override=None):
                 )
                 skipped += 1
                 continue
-            freed_size += stat.st_size
             os.remove(filepath)
+            freed_size += stat.st_size
             deleted += 1
             logger.info(f"Deleted orphaned file: {filepath}")
         except Exception as e:
@@ -479,7 +541,7 @@ def clean_orphaned_files(files, scan_started_override=None):
 
 def _media_ref_exists(value, root_dir, container_prefix):
     """True if a DB media value resolves to a real file on disk."""
-    path = _resolve_media_path(value, root_dir, container_prefix)
+    path = _referenced_path(value, root_dir, container_prefix)
     return bool(path) and os.path.exists(path)
 
 
@@ -494,7 +556,9 @@ class _FolderIndex:
     """
 
     def __init__(self):
-        self._folders = {}  # (folder, base) -> (names, links), or None when outside base
+        # (folder, base) -> (names, links), or None when the folder is outside
+        # base or cannot be listed
+        self._folders = {}
 
     def _listing(self, folder, base):
         key = (folder, base)
@@ -505,22 +569,19 @@ class _FolderIndex:
                 self._folders[key] = None
             else:
                 names, links = set(), set()
+                self._folders[key] = (names, links)
                 try:
                     with os.scandir(folder) as entries:
                         for entry in entries:
                             (links if entry.is_symlink() else names).add(entry.name)
-                except OSError:
+                except (FileNotFoundError, NotADirectoryError):
                     pass
-                self._folders[key] = (names, links)
+                except OSError:  # unlistable: ask after each file instead
+                    self._folders[key] = None
         return self._folders[key]
 
     def exists(self, value, root_dir, container_prefix):
-        if value.startswith('/') or value.startswith(container_prefix):
-            base = _container_base(container_prefix)
-            path = os.path.join(base, value.lstrip('/'))
-        else:
-            base = root_dir
-            path = os.path.join(base, value)
+        path, base = _locate(value, root_dir, container_prefix)
         path = os.path.normpath(path)
         folder, name = os.path.split(path)
         listing = self._listing(folder, base) if name else None
@@ -548,9 +609,9 @@ def find_missing_media_refs(games):
         fill-path handles partial screenshot pruning on the next re-scrape).
 
       * ``guarded`` — ``[{field, count}]`` for references skipped by the
-        Pass 54.1 mass-missing guard: their on-disk directory is missing or
-        empty, so treating the files as stale is unsafe (an unmounted drive /
-        bulk deletion). The caller surfaces these as a warning instead of
+        Pass 54.1 mass-missing guard: their on-disk directory is missing,
+        empty or unreadable, so treating the files as stale is unsafe (an
+        unmounted drive / bulk deletion). The caller surfaces these as a warning instead of
         clearing them.
     """
     layout = _media_layout()
@@ -577,7 +638,9 @@ def find_missing_media_refs(games):
             elif ref_exists(value, root_dir, container_prefix):
                 continue
             # This reference points at a file that is not on disk.
-            if not dir_health[root_dir]:
+            names = items if is_list else [value]
+            if not dir_health[root_dir] or any(
+                    _cannot_check(n, root_dir, container_prefix) for n in names):
                 guarded_counts[field] = guarded_counts.get(field, 0) + 1
                 continue
             game_fields.append({'field': field, 'value': value})
