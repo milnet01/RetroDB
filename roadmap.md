@@ -5139,6 +5139,34 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   User, 2026-12-23: as many models as possible. The user expects Opus
   5.6 to be better at 3D shapes, so new models are built with it. This
   answers "Next model: ask the user": pick the next ones without asking.
+  User, 2026-12-23: "For the museum, I would like all models built and shown
+  off so as to be a proper museum for consoles / computers." So the goal is
+  every real machine, not only the first 20. Of the museum's 191 systems, 53
+  have a model. Sorted by Claude from data/museum_seed.json, still to build
+  (* = in work or finished in Scratchpad/RetroDB/models351):
+  - Handhelds (17): gba*, gamegear*, psvita*, nds, switch, ngp, ngpc,
+    wonderswan, wonderswancolor, pokemini, ngage, gp32, supervision, gamate,
+    megaduck, gmaster, arduboy.
+  - Consoles (22): pcengine*, tg16, supergrafx, pcfx, 3do, colecovision,
+    intellivision, atari5200, odyssey2, videopac, mark3, neogeocd, amigacd32,
+    cdtv, cdimono1, gx4000, crvision, pv1000, scv, multivision, supracan,
+    uzebox.
+  - Add-ons shown on or beside their console (10): segacd/megacd, sega32x,
+    pcenginecd, tg-cd, fds, n64dd, satellaview, atarijaguarcd, sgb, sufami.
+  - Computers, machine and keyboard only (26): vic20, plus4, zx81, zxnext,
+    electron, archimedes, atari800, atarixe, atarist, amiga600, amiga1200,
+    adam, apple2gs, macintosh, dragon32 (also tanodragon), oric, samcoupe,
+    spectravideo, moto, to8, msx2, msxturbor, fm7, fmtowns, pc88, pc98.
+  - Arcade boards and cabinets (13): arcade, cps1, cps2, cps3, naomi,
+    naomi2, naomigd, atomiswave, model2, model3, stv, triforce, type-x.
+  Can share a model with a sister system once checked: megadrivejp,
+  saturnjp, snesna, megacdjp, neogeocdjp, sega32xjp, sega32xna. The rest are
+  software or services (scummvm, steam, pico8 and the like) with no machine
+  to show.
+  2026-12-23 state: PC Engine and Game Boy Advance finished and reviewed,
+  not yet in the app; Game Gear awaits its last review; PS Vita failed its
+  first review, fixes measured but not applied. Per-model state, shipping
+  steps and next action: Scratchpad/RetroDB/models351/STATUS.md.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
@@ -12587,33 +12615,40 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: feature.
   Source: ROM Tools feature review 2026-12-21 (user approved).
 
-- 📋 [PASS-59-828] **PCSX2 may not open a .cue file that a PS2 playlist points to (investigate, LOW).**
+- ✅ [PASS-59-828] **PCSX2 may not open a .cue file that a PS2 playlist points to (investigate, LOW).**
   PASS-59-827 starts the first disc of a playlist when the emulator cannot
   read playlists. For a PS2 CD game that disc can be a .cue. Check on a real
   game whether PCSX2 opens a .cue, or needs its .bin.
+  Done 2026-12-23 in ed5833e1: PCSX2 gets the .bin; proven on a real PS2
+  CD game.
   **Layman:** A PS2 game on several CDs may not start in PCSX2 when its playlist points to .cue files.
   Kind: investigate.
   Source: Batches 72 and 73, noted 2026-12-23.
 
-- 📋 [PASS-59-829] **Two ScreenScraper account checks in routes/scraper.py take no connection slot (bug, LOW).**
+- ✅ [PASS-59-829] **Two ScreenScraper account checks in routes/scraper.py take no connection slot (bug, LOW).**
   PASS-59-696 made picture downloads and API calls share the account's
   thread limit. The two account-information requests in routes/scraper.py do
   not take a slot.
+  Done 2026-12-23 in 6ef5fe7f: the account checks hold one of the
+  account's connections while they ask.
   **Layman:** Checking your ScreenScraper account during a scrape can go one over the number of connections the account allows.
   Kind: fix.
   Source: Batches 72 and 73, noted 2026-12-23.
 
-- 📋 [PASS-59-830] **Multi-Disc Organizer undoes its moves when the disk fails partway (bug, LOW).**
+- ✅ [PASS-59-830] **Multi-Disc Organizer undoes its moves when the disk fails partway (bug, LOW).**
   After PASS-59-826 the Organizer moves a disc sheet with its tracks, but
   a disk error partway leaves the files already moved where they are. Move
   them back, and say so in the message.
+  Done 2026-12-23 in 09f50a6d: Organize puts the files back when it
+  fails partway, and says so.
   **Layman:** If the disk fails while discs are being organized, some files stay moved and others do not.
   Kind: fix.
   Source: Batches 72 and 73, noted 2026-12-23.
 
-- 📋 [PASS-59-831] **PSN pages: the user name, level and sync time styles have one copy (readability, LOW).**
+- ✅ [PASS-59-831] **PSN pages: the user name, level and sync time styles have one copy (readability, LOW).**
   PASS-59-752 merged the profile bar and trophy badges. The user name,
   level and sync time styles still have two copies.
+  Done 2026-12-23 in f711bcef: the styles live only in trophies.css.
   **Layman:** Three small styles on the PlayStation pages are written twice, so a change to one can miss the other.
   Kind: refactor.
   Source: Batches 72 and 73, noted 2026-12-23.
