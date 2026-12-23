@@ -284,41 +284,6 @@
 
 {% block styles %}
 <style>
-/* ============================================================
-   PSN Profile Bar
-   ============================================================ */
-.psn-profile-bar {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-md);
-    padding: var(--spacing-md) var(--spacing-lg);
-    background: color-mix(in srgb, var(--card-bg) 80%, transparent);
-    backdrop-filter: blur(10px);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-lg);
-    margin-bottom: var(--spacing-lg);
-}
-
-.psn-avatar {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent-psn), var(--brand-psn-deep));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.4rem;
-    border: 2px solid var(--accent-psn);
-    box-shadow: 0 0 12px color-mix(in srgb, var(--accent-psn) 40%, transparent);
-    overflow: hidden;
-}
-
-.psn-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
 .psn-profile-info {
     flex: 1;
 }
@@ -705,54 +670,12 @@
     color: var(--neon-green);
 }
 
-/* Trophy Mini Badges */
+/* Trophy counts */
 .trophy-counts {
     display: flex;
     gap: 6px;
     margin-top: 4px;
     flex-wrap: wrap;
-}
-
-.trophy-mini-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    font-size: 0.65rem;
-    font-weight: 600;
-    padding: 1px 5px;
-    border-radius: 3px;
-    white-space: nowrap;
-}
-
-.trophy-mini-badge .t-icon {
-    width: 14px;
-    height: 14px;
-    object-fit: contain;
-    vertical-align: middle;
-}
-
-.tmb-platinum {
-    background: color-mix(in srgb, var(--trophy-platinum) 15%, transparent);
-    color: var(--trophy-platinum);
-    border: 1px solid color-mix(in srgb, var(--trophy-platinum) 25%, transparent);
-}
-
-.tmb-gold {
-    background: color-mix(in srgb, var(--trophy-gold) 15%, transparent);
-    color: var(--trophy-gold);
-    border: 1px solid color-mix(in srgb, var(--trophy-gold) 25%, transparent);
-}
-
-.tmb-silver {
-    background: color-mix(in srgb, var(--trophy-silver) 15%, transparent);
-    color: var(--trophy-silver);
-    border: 1px solid color-mix(in srgb, var(--trophy-silver) 25%, transparent);
-}
-
-.tmb-bronze {
-    background: color-mix(in srgb, var(--trophy-bronze) 15%, transparent);
-    color: var(--trophy-bronze);
-    border: 1px solid color-mix(in srgb, var(--trophy-bronze) 25%, transparent);
 }
 
 /* ============================================================
