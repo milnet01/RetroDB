@@ -212,7 +212,9 @@ def rom_tools_defaults():
 
 
 def _rom_tools_config_path():
-    return os.path.join(os.path.dirname(os.path.dirname(__file__)), 'data', 'rom_tools_config.json')
+    """In the writable data folder. In a standalone this file's own folder is
+    in the bundle, which an update replaces (PASS-59-843)."""
+    return os.path.join(config.BASE_DIR, 'data', 'rom_tools_config.json')
 
 
 def rom_tools_config_unreadable():

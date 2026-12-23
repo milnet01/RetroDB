@@ -166,9 +166,9 @@ database.
      and every file under `static/images/` and `static/videos/` that the
      new tree does not itself ship.
    - **The user's files inside the bundle** (`updater_apply.MISPLACED`):
-     older standalones saved videos in `_internal/static/videos/`. Before the
-     swap, the helper hard-links them into `static/videos/` beside the
-     program, from the installed `_internal/` and from every earlier rollback
+     older standalones saved videos in `_internal/static/videos/` and ROM
+     Tools settings in `_internal/data/rom_tools_config.json`. Before the
+     swap, the helper hard-links them to the same path beside the program, from the installed `_internal/` and from every earlier rollback
      folder, newest first, never over a file already there (moved or copied
      where the drive has no hard links). Step 7 undoes it. A standalone start
      does the same for a version unpacked by hand

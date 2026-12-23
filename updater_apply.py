@@ -52,7 +52,7 @@ MANIFEST = os.path.join('.update', 'manifest.json')
 # which an update replaces whole. Each is a file or a folder, at the same
 # relative path in the bundle and beside the program, where it belongs.
 BUNDLE_NAME = '_internal'
-MISPLACED = (os.path.join('static', 'videos'),)
+MISPLACED = (os.path.join('static', 'videos'), os.path.join('data', 'rom_tools_config.json'))
 # Written once a start has looked in the rollback folders, so a file the user
 # deletes later does not come back from one.
 RECOVERED = os.path.join('.update', 'misplaced-recovered')
