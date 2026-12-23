@@ -17,7 +17,8 @@
         <p class="page-subtitle">{{ _('PlayStation Network') }}{% if psn_profile %} · {{ psn_profile.online_id }}{% endif %}</p>
     </div>
     <div class="header-actions">
-        {% if psn_configured %}
+        {# Every sync needs the editor role (PASS-59-750) #}
+        {% if psn_configured and has_permission('edit') %}
         <button type="button" data-on-click="syncTrophies" class="btn btn-primary" id="syncTrophiesBtn">
             <span class="btn-icon">🔄</span>
             {{ _('Sync Trophies') }}
@@ -48,6 +49,7 @@
     <div class="card-body" style="text-align: center; padding: 60px 20px;">
         <div style="font-size: 4rem; margin-bottom: 20px;">🏆</div>
         <h2 style="margin-bottom: 10px;">{{ _('No PSN Trophies Found') }}</h2>
+        {% if has_permission('edit') %}
         <p class="text-muted" style="margin-bottom: 20px;">
             {{ _('Click "Sync Trophies" to fetch your trophy data from PlayStation Network.') }}
         </p>
@@ -55,6 +57,7 @@
             <span class="btn-icon">🔄</span>
             {{ _('Sync Trophies') }}
         </button>
+        {% endif %}
     </div>
 </section>
 
@@ -155,6 +158,8 @@
         </select>
     </div>
 
+    {# Selecting games is only for syncing them. #}
+    {% if has_permission('edit') %}
     <!-- Bulk Controls -->
     <div class="bulk-controls">
         <button type="button" class="filter-btn bulk-btn" data-on-click="PSNTrophyController.toggleBulkMode" id="psnBulkModeBtn">
@@ -173,6 +178,7 @@
             <span class="filter-icon">🔄</span> {% trans %}Sync Selected{% endtrans %} (<span id="psnSelectedCount">0</span>)
         </button>
     </div>
+    {% endif %}
 </div>
 
 <!-- Alphabet Jump Navigation -->
