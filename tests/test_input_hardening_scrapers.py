@@ -70,7 +70,7 @@ class TestScraperDownloadCaps:
             headers={'Content-Length': str(100 * 1024 * 1024)},
         )
 
-        with patch.object(base_scraper._http_session, 'get', return_value=fake_resp) as get, \
+        with patch.object(base_scraper._download_session, 'get', return_value=fake_resp) as get, \
                 caplog.at_level(logging.WARNING, logger=base_scraper.logger.name):
             ok = base_scraper.download_image(url, str(tmp_path / 'out.jpg'), timeout=1)
         assert get.called, 'the request never reached the size cap'

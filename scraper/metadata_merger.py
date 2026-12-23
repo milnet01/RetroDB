@@ -103,7 +103,7 @@ def _fetch_atomic(url, dest_path, *, timeout, accept=None):
     """
     import tempfile
     from services.ssrf import BlockedURL, pinned_get
-    from scraper.base_scraper import _http_session
+    from scraper.base_scraper import _download_session
 
     if not url or not dest_path:
         return False
@@ -125,11 +125,11 @@ def _fetch_atomic(url, dest_path, *, timeout, accept=None):
         logger.warning(f"Download error for {url}: cannot write to {dirname}: {e}")
         return False
     try:
-        # Pass 51.3: reuse the pooled base_scraper session so a game's images
+        # Pass 51.3: reuse base_scraper's download pool so a game's images
         # don't each pay a fresh TCP+TLS handshake. pinned_get checks every
         # redirect hop and pins it to the address checked (Pass 45.2), in one
         # request per hop.
-        with pinned_get(_http_session, url, max_redirects=3, timeout=timeout) as r:
+        with pinned_get(_download_session, url, max_redirects=3, timeout=timeout) as r:
             if r.status_code != 200:
                 logger.warning(f"Download failed: HTTP {r.status_code} — {url}")
                 return False
@@ -469,7 +469,7 @@ def _download_screenshots_parallel(download_jobs, existing_hashes, source_label,
         existing_hashes = existing_hashes()
 
     # Phase 1 — download all candidates at once (bounded pool over the shared
-    # base_scraper session). results[i] is the filename jobs[i] produced, or None.
+    # base_scraper download session). results[i] is the filename jobs[i] produced, or None.
     results = [None] * len(download_jobs)
 
     def _run(idx):

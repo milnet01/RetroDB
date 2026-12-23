@@ -163,7 +163,7 @@ def _fake_network(monkeypatch, response):
     monkeypatch.setattr(ssrf, 'validate_and_pin_url',
                         lambda session, url, **kw: (url, '127.0.0.1', None))
     monkeypatch.setattr(ssrf, 'pin_host_ip', lambda host, ip: contextlib.nullcontext())
-    monkeypatch.setattr(base_scraper._http_session, 'get', lambda *a, **kw: response)
+    monkeypatch.setattr(base_scraper._download_session, 'get', lambda *a, **kw: response)
 
 
 class TestDownloadLeavesNoTempFile:

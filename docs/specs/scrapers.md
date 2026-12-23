@@ -320,7 +320,7 @@ The Settings allowance check calls TheGamesDB's `/v1/API/Limit`, which its docum
 
 `http_get(url, params=None, headers=None, timeout=30, retries=2, max_bytes=None)` and `http_post(url, data=None, json_data=None, headers=None, timeout=30, retries=2, max_bytes=None)`:
 
-- Shared `requests.Session` for connection pooling.
+- Shared `requests.Session` for connection pooling. Downloads of addresses a scraper was handed use a second one (`base_scraper._download_session`), only inside `pin_host_ip`, so a kept-alive connection opened without the pin is never reused for them (PASS-59-695).
 - Exponential backoff with jitter on transient failures: `(2 ** attempt) + random.random()` seconds, max 2 retries (Pass 26.4). 429 respects `Retry-After` header (capped at 60 s). 500/502/503/504 retried; other 4xx returned to caller.
 - `max_bytes` cap on response body (Pass 32.14) — checks `Content-Length` first, then `len(response.content)`. Applied on AI + RA paths where the body is otherwise unbounded.
 

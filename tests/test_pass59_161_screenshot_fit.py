@@ -109,7 +109,7 @@ def served_picture(tmp_path, monkeypatch):
     monkeypatch.setattr(ssrf, 'validate_outbound_url', lambda url: (True, url, ['1.1.1.1']))
     monkeypatch.setattr(ssrf, 'validate_and_pin_url', lambda s, url, **kw: (url, '1.1.1.1', None))
     monkeypatch.setattr(ssrf, 'pin_host_ip', lambda *a: contextlib.nullcontext())
-    monkeypatch.setattr(base_scraper._http_session, 'get', lambda *a, **kw: _FakeResponse(body))
+    monkeypatch.setattr(base_scraper._download_session, 'get', lambda *a, **kw: _FakeResponse(body))
     monkeypatch.setattr(base_scraper, 'get_scraper_conn', lambda: _FakeConn('gb'))
     # Finalizing can start the upscaler; these tests are about what comes before.
     import services.image_utils as image_utils

@@ -130,8 +130,8 @@ def merger_network(tmp_path, monkeypatch):
         monkeypatch.setattr(m, 'IMAGE_PATH', str(tmp_path))
     monkeypatch.setattr(mod, 'finalize_downloaded_image', lambda *a: None)
     session = _Session({})
-    monkeypatch.setattr(base_scraper._http_session, 'get', session.get)
-    monkeypatch.setattr(base_scraper._http_session, 'head', session.head)
+    monkeypatch.setattr(base_scraper._download_session, 'get', session.get)
+    monkeypatch.setattr(base_scraper._download_session, 'head', session.head)
     os.makedirs(tmp_path / 'screenshots', exist_ok=True)
     return session, tmp_path
 
