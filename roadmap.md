@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=827 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=831 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -689,6 +689,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   B09#29, B10a#4, B10a#5. Details in
   .review-reports/2026-12-07/close-findings-review-code-bugs-perf.json
   (local only).
+  Also still English on 2026-12-23: some text in
+  templates/psn_trophies.html, templates/game_detail.html and
+  templates/local_trophies.html.
   **Layman:** The Lists, Settings, achievements, trophies, reports and dashboard pages show in your language.
   Kind: implement.
 
@@ -12583,6 +12586,37 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** Keeps your preferred region's copy of each game and sets the others aside.
   Kind: feature.
   Source: ROM Tools feature review 2026-12-21 (user approved).
+
+- 📋 [PASS-59-828] **PCSX2 may not open a .cue file that a PS2 playlist points to (investigate, LOW).**
+  PASS-59-827 starts the first disc of a playlist when the emulator cannot
+  read playlists. For a PS2 CD game that disc can be a .cue. Check on a real
+  game whether PCSX2 opens a .cue, or needs its .bin.
+  **Layman:** A PS2 game on several CDs may not start in PCSX2 when its playlist points to .cue files.
+  Kind: investigate.
+  Source: Batches 72 and 73, noted 2026-12-23.
+
+- 📋 [PASS-59-829] **Two ScreenScraper account checks in routes/scraper.py take no connection slot (bug, LOW).**
+  PASS-59-696 made picture downloads and API calls share the account's
+  thread limit. The two account-information requests in routes/scraper.py do
+  not take a slot.
+  **Layman:** Checking your ScreenScraper account during a scrape can go one over the number of connections the account allows.
+  Kind: fix.
+  Source: Batches 72 and 73, noted 2026-12-23.
+
+- 📋 [PASS-59-830] **Multi-Disc Organizer undoes its moves when the disk fails partway (bug, LOW).**
+  After PASS-59-826 the Organizer moves a disc sheet with its tracks, but
+  a disk error partway leaves the files already moved where they are. Move
+  them back, and say so in the message.
+  **Layman:** If the disk fails while discs are being organized, some files stay moved and others do not.
+  Kind: fix.
+  Source: Batches 72 and 73, noted 2026-12-23.
+
+- 📋 [PASS-59-831] **PSN pages: the user name, level and sync time styles have one copy (readability, LOW).**
+  PASS-59-752 merged the profile bar and trophy badges. The user name,
+  level and sync time styles still have two copies.
+  **Layman:** Three small styles on the PlayStation pages are written twice, so a change to one can miss the other.
+  Kind: refactor.
+  Source: Batches 72 and 73, noted 2026-12-23.
 
 ## Desktop milestone 1 — browse and play
 
