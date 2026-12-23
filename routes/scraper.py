@@ -28,7 +28,7 @@ from flask_babel import gettext as _
 
 import config
 from services.api_helpers import handle_api_errors, success, error
-from services.atomic_io import atomic_write_json
+from services.atomic_io import atomic_write_json, holding
 from services.auth import admin_required
 from services.scraper_settings_validators import (
     validate_scraper_settings,
@@ -57,6 +57,10 @@ logger = logging.getLogger(__name__)
 # a config.py copied before it existed falls back to the anchor.
 SCRAPER_SETTINGS_FILE = getattr(config, 'SCRAPER_SETTINGS_FILE', None) or os.path.join(
     config.BASE_DIR, 'data', 'scraper_settings.json')
+
+
+# Held by each save from its read of the settings file to its write.
+_settings_file_lock = threading.Lock()
 
 
 # =============================================================================
@@ -237,6 +241,7 @@ def api_get_scraper_settings():
 @scraper_bp.route('/api/scraper-settings', methods=['POST'])
 @admin_required
 @handle_api_errors
+@holding(_settings_file_lock)
 def api_save_scraper_settings():
     """Save scraper priority and settings"""
     data = request.get_json()
@@ -280,6 +285,7 @@ def api_save_scraper_settings():
 @scraper_bp.route('/api/scraper-api-keys', methods=['POST'])
 @admin_required
 @handle_api_errors
+@holding(_settings_file_lock)
 def api_save_api_keys():
     """Save scraper API keys"""
     data = request.get_json()

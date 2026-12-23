@@ -8,6 +8,7 @@
 # =============================================================================
 
 import errno
+import functools
 import json
 import os
 import tempfile
@@ -21,6 +22,7 @@ __all__ = [
     'atomic_write_json',
     'atomic_write_bytes',
     'atomic_write_text',
+    'holding',
     'fsync_path',
     'flush_to_disk',
 ]
@@ -129,6 +131,18 @@ def atomic_write_text(path, text, *, encoding='utf-8', mode=0o644, fsync_dir=Tru
     atomic_write_bytes(
         path, text.encode(encoding), mode=mode, fsync_dir=fsync_dir,
     )
+
+
+def holding(lock):
+    """Decorator: run the function under `lock`. An atomic write does not stop
+    two read-change-write saves of one file losing each other's change."""
+    def decorate(func):
+        @functools.wraps(func)
+        def held(*args, **kwargs):
+            with lock:
+                return func(*args, **kwargs)
+        return held
+    return decorate
 
 
 def atomic_write_json(path, data, indent=2, *, mode=0o600):

@@ -23,7 +23,7 @@ from pathlib import Path
 
 import config
 import settings_manager
-from services.atomic_io import atomic_write_json
+from services.atomic_io import atomic_write_json, holding
 from services.database import execute, query
 from services.disc_files import (SHEETS, complete_tracks, playlists_naming, sheet_tracks,
                                  sheets_naming, tracks_in)
@@ -376,9 +376,14 @@ def rom_tools_settings():
 # ROM TOOLS API - SETTINGS AND STATUS
 # =============================================================================
 
+# Held by a save from its read of the ROM Tools settings to its write.
+_rom_tools_settings_lock = threading.Lock()
+
+
 @tools_bp.route('/api/rom-tools/settings', methods=['GET', 'POST'])
 @login_required
 @handle_api_errors
+@holding(_rom_tools_settings_lock)
 def api_rom_tools_settings():
     """Get or update ROM Tools settings.
 
