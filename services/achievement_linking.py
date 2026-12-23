@@ -254,6 +254,9 @@ def normalize_for_ra_match(title):
     t = title
     for ch in _TRADEMARK_CHARS:
         t = t.replace(ch, '')
+    # Before NFKD, which splits the acute accent used as an apostrophe into a
+    # space and a combining mark.
+    t = _RA_APOSTROPHES.sub("'", t)
     t = ''.join(c for c in unicodedata.normalize('NFKD', t)
                 if not unicodedata.combining(c)).lower()
     t = _RA_BRACKETED_SUFFIX.sub('', t)
