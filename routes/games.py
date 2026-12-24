@@ -72,6 +72,7 @@ _SOURCE_NAMES = {
 from services.achievement_linking import (
     build_rpcs3_trophy_map, lookup_rpcs3_info,
 )
+from services import game_media_service
 from services.game_media_service import (
     ALLOWED_IMAGE_EXT, ALLOWED_VIDEO_EXT, image_dir,
     remove_media_file, save_upload, save_screenshots,
@@ -83,6 +84,15 @@ from services.media_paths import video_dir
 logger = logging.getLogger(__name__)
 
 bp = Blueprint('games', __name__)
+
+def _flash_picture_refused(files):
+    """Say why a chosen picture was not saved: too large, or no picture."""
+    limit = game_media_service.MAX_IMAGE_SIZE
+    if any(f.stream.seek(0, 2) > limit for f in files):
+        flash(_('File too large (> %(max)s MB).', max=limit // (1024 * 1024)), "error")
+    else:
+        flash(_('Invalid image file'), "error")
+
 
 # The game fields the edit window changes as text: the form POST on the game
 # page and the JSON edit route both take exactly these.
@@ -578,6 +588,9 @@ def game_detail(game_id):
                             uploaded = save_upload(request.files.get(field), image_dir(media_folder(media_type)),
                                                    game_id, prefix, ALLOWED_IMAGE_EXT, image_type=media_type)
                         if not uploaded:
+                            chosen = request.files.get(field)
+                            if chosen and chosen.filename:
+                                _flash_picture_refused([chosen])
                             return current
                         upscale_after_save |= deferred
                         if current and current != uploaded:
@@ -600,12 +613,18 @@ def game_detail(game_id):
                                 mb=config.MAX_VIDEO_SIZE // (1024 * 1024)), "error")
 
                     shots_before = screenshots
+                    chosen_shots = [f for f in request.files.getlist('custom_screenshots')
+                                    if f and f.filename]
                     with upscale_queue.defer_for('screenshots') as deferred:
                         screenshots, duplicate_shots = save_screenshots(
-                            request.files.getlist('custom_screenshots'),
+                            chosen_shots,
                             game_id,
                             screenshots,
                         )
+                    added = (len([s for s in screenshots.split(',') if s.strip()])
+                             - len([s for s in (shots_before or '').split(',') if s.strip()]))
+                    if len(chosen_shots) > added + duplicate_shots:
+                        _flash_picture_refused(chosen_shots)
                     upscale_after_save |= deferred and screenshots != shots_before
                     if duplicate_shots:
                         flash(_("Screenshots not added because they match ones the game "

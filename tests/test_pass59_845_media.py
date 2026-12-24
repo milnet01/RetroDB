@@ -242,3 +242,35 @@ def test_region_repair_keeps_a_file_another_game_names(game, monkeypatch):
         for name in ('pass845_shared.webp', f"{game['id']}_new.webp"):
             if os.path.exists(os.path.join(folder, name)):
                 os.remove(os.path.join(folder, name))
+
+
+# --- The edit window and screenshots -----------------------------------------
+
+def _save_form(client, csrf, game_id, **fields):
+    return client.post(f'/game/{game_id}', data={
+        'action': 'edit_metadata', 'edit_title': 'Pass845 Game', **fields,
+    }, headers={'X-CSRF-Token': csrf}, content_type='multipart/form-data')
+
+
+@pytest.mark.parametrize('field', ['custom_boxart', 'custom_screenshots'])
+def test_a_refused_picture_is_reported(game, admin_test_client, field):
+    client, csrf = admin_test_client()
+
+    rv = _save_form(client, csrf, game['id'],
+                    **{field: (io.BytesIO(b'not a picture'), 'x.png')})
+
+    assert 'Invalid image file' in rv.get_data(as_text=True)
+
+
+@pytest.mark.parametrize('field', ['custom_boxart', 'custom_screenshots'])
+def test_an_oversize_picture_is_reported(game, admin_test_client, monkeypatch, field):
+    import routes.games
+    import services.game_media_service as media
+    monkeypatch.setattr(media, 'MAX_IMAGE_SIZE', 4)
+    monkeypatch.setattr(routes.games, 'MAX_IMAGE_SIZE', 4, raising=False)
+    client, csrf = admin_test_client()
+
+    rv = _save_form(client, csrf, game['id'],
+                    **{field: (io.BytesIO(b'too many bytes'), 'x.png')})
+
+    assert 'File too large' in rv.get_data(as_text=True)
