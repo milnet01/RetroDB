@@ -83,3 +83,17 @@ def test_the_psn_import_uses_the_trophy_syncs_link(vdb, monkeypatch,  # noqa: F8
     assert (reply['imported'], reply['linked']) == (0, 1)
     row = vdb.conn.execute("SELECT psn_npwr_id FROM games WHERE id = ?", (mine,)).fetchone()
     assert row['psn_npwr_id'] == npwr
+
+
+def test_marking_keeps_bonus_discs_one_level_deep(vdb, admin_test_client):  # noqa: F811
+    main = vdb.game('Main Game')
+    vdb.game('Main Game Bonus Disc', is_bonus_disc=1, parent_game_id=main)
+    client, csrf = admin_test_client()
+
+    def mark(game_id):
+        return client.post('/api/bonus-discs/mark', json={'game_id': game_id},
+                           headers={'X-CSRF-Token': csrf}).status_code
+
+    assert (mark(main), mark(999999999)) == (400, 404)
+    assert vdb.conn.execute("SELECT is_bonus_disc FROM games WHERE id = ?",
+                            (main,)).fetchone()[0] in (0, None)

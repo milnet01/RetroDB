@@ -196,6 +196,12 @@ def auto_detect_bonus_discs(system_id=None):
     }
 
 
+def _has_bonus_discs(game_id):
+    """A game with bonus discs of its own stays a main game (PASS-59-249)."""
+    return query("SELECT 1 FROM games WHERE parent_game_id = ? AND is_bonus_disc = 1 LIMIT 1",
+                 (game_id,), one=True) is not None
+
+
 def link_bonus_disc_to_parent(bonus_game_id, parent_game_id):
     """
     Link a bonus disc to its parent game.
@@ -218,9 +224,8 @@ def link_bonus_disc_to_parent(bonus_game_id, parent_game_id):
                     'code': 400}
         # One level only, so no link can loop (PASS-59-249): the parent is a
         # main game, and a game with bonus discs of its own stays a main game.
-        has_discs = query("SELECT 1 FROM games WHERE parent_game_id = ? AND is_bonus_disc = 1 LIMIT 1",
-                          (bonus['id'],), one=True)
-        if bonus['id'] == parent['id'] or parent['is_bonus_disc'] == 1 or has_discs:
+        if (bonus['id'] == parent['id'] or parent['is_bonus_disc'] == 1
+                or _has_bonus_discs(bonus['id'])):
             return {'success': False, 'error': _('A bonus disc links to a main game, one level only'),
                     'code': 400}
 
@@ -341,7 +346,12 @@ def api_mark_bonus_disc():
     if not game_id:
         return error(_('Missing game_id'), 400)
 
+    if not query("SELECT 1 FROM games WHERE id = ?", (game_id,), one=True):
+        return error(_('Game not found'), 404)
+
     if is_bonus:
+        if _has_bonus_discs(game_id):
+            return error(_('A bonus disc links to a main game, one level only'), 400)
         execute("UPDATE games SET is_bonus_disc = 1, not_bonus_disc = 0 WHERE id = ?", (game_id,))
     else:
         # Unmarking also detaches it: a kept parent_game_id still counts toward
