@@ -202,3 +202,10 @@ def test_emulator_file_is_left_alone_when_its_record_cannot_be_saved(
         assert path.read_text() == 'mine=1\n'
     else:
         assert not path.exists()
+
+
+def test_an_absent_rom_is_not_recorded_as_read(game):
+    from services.standalone_settings import disc_ids
+    row = dict(game['row'](), system_folder='ps2')
+    assert disc_ids(row) == ('', None)
+    assert game['row']()['disc_serial'] is None

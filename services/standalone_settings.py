@@ -303,6 +303,9 @@ def disc_ids(game) -> tuple:
     if game.get('disc_serial') is not None:
         return game['disc_serial'], game.get('disc_crc')
     serial, crc = read_disc_ids(game['rom_path'], game['system_folder'])
+    # '' means "read, none found". A file that is not there was not read.
+    if not serial and not os.path.exists(game['rom_path'] or ''):
+        return serial, crc
     with get_db_with_context() as conn:
         conn.execute("UPDATE games SET disc_serial = ?, disc_crc = ? WHERE id = ?",
                      (serial, crc, game['id']))
