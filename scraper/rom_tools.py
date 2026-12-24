@@ -56,6 +56,12 @@ def _folder_bytes(folder):
     return total, on_disk
 
 
+def _tool_succeeded(cmd, returncode):
+    """True when an unpacker finished its work. unzip and 7z exit 1 for a
+    warning after doing all of it."""
+    return returncode == 0 or (returncode == 1 and cmd[0] in ('unzip', '7z'))
+
+
 def _run_extract(cmd, folder, max_bytes=None, timeout=300):
     """Run an extraction command, stopping it when it writes too much.
 
@@ -1188,7 +1194,7 @@ class ArchiveScanner:
             logger.info(f"Extracting archive to {extract_folder}")
             result = _run_extract(cmd, extract_folder)
             
-            if result.returncode != 0:
+            if not _tool_succeeded(cmd, result.returncode):
                 error_msg = result.stderr or result.stdout or _("Unknown extraction error")
                 logger.error(f"Extraction failed: {error_msg}")
                 return {"success": False, "error": _("Extraction failed: %(reason)s", reason=error_msg[:200])}
@@ -1402,7 +1408,7 @@ class ArchiveScanner:
         try:
             cmd = self.ARCHIVE_TEST_COMMANDS[ext] + [str(archive_path)]
             result = subprocess.run(cmd, capture_output=True, timeout=300)
-            return result.returncode == 0
+            return _tool_succeeded(cmd, result.returncode)
         except FileNotFoundError as e:
             if ext == ".zip":
                 return self._test_zip(archive_path)

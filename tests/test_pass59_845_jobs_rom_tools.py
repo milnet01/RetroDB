@@ -1,0 +1,71 @@
+"""PASS-59-845, ROM tools and the ROM scan: medium findings of the December review."""
+import os
+import sqlite3
+import subprocess
+import sys
+import time
+import zipfile
+from types import SimpleNamespace
+
+import pytest
+
+import config
+from scraper import rom_tools, scan_roms
+from services.rom_scanner import RomPathNotConfigured
+
+
+def _scanner():
+    return rom_tools.ArchiveScanner(rom_tools.ROMToolsConfig())
+
+
+@pytest.fixture
+def rom_root(tmp_path, monkeypatch):
+    """A ROM folder the scan reads; its games and new systems are removed after."""
+    root = tmp_path / 'roms'
+    root.mkdir()
+    monkeypatch.setattr(scan_roms.settings_manager, 'get_effective_path',
+                        lambda *_a: str(root))
+    conn = sqlite3.connect(config.DB_PATH)
+    had = {row[0] for row in conn.execute("SELECT id FROM systems")}
+    yield root
+    conn.execute("DELETE FROM games WHERE rom_path LIKE ?", (f'{root}%',))
+    conn.executemany("DELETE FROM systems WHERE id = ?",
+                     [row for row in conn.execute("SELECT id FROM systems")
+                      if row[0] not in had])
+    conn.commit()
+    conn.close()
+
+
+def _system(root, folder, *files):
+    path = root / folder
+    path.mkdir()
+    (path / 'systeminfo.txt').write_text('Supported file extensions:\n.rom\n')
+    for name in files:
+        (path / name).write_bytes(b'x')
+    return path
+
+
+@pytest.mark.parametrize('name', ['Game.zip', 'Game.7z'])
+def test_a_warning_from_unzip_or_7z_is_not_a_damaged_archive(tmp_path, monkeypatch, name):
+    archive = tmp_path / name
+    archive.write_bytes(b'x')
+    monkeypatch.setattr(rom_tools.subprocess, 'run',
+                        lambda cmd, **_k: SimpleNamespace(returncode=1))
+    assert _scanner()._verify_archive(archive) is True
+
+
+def test_a_playlist_is_made_when_unzip_only_warned(tmp_path, monkeypatch):
+    archive = tmp_path / 'Warned.zip'
+    with zipfile.ZipFile(archive, 'w') as zf:
+        zf.writestr('Warned (Disc 1).iso', 'a')
+        zf.writestr('Warned (Disc 2).iso', 'b')
+
+    def unpack(cmd, folder, **_k):
+        with zipfile.ZipFile(archive) as zf:
+            zf.extractall(folder)
+        return SimpleNamespace(returncode=1, stdout='', stderr='warning: stripped path')
+
+    monkeypatch.setattr(rom_tools, '_run_extract', unpack)
+    result = _scanner().create_m3u_playlist(str(archive), move_to_staging=False)
+    assert result['success'], result
+    assert (tmp_path / 'Warned.m3u').exists()
