@@ -16,3 +16,39 @@ def _rows(*rows):
 def test_a_split_row_with_no_second_title_cell_keeps_its_platform():
     games = _rows(('PlayStation', 'Ridge Racer'), ('4', None), (None, None))
     assert [(g['clz_platform'], g['title']) for g in games] == [('PlayStation 4', 'Ridge Racer')]
+
+
+def _pdf_games(monkeypatch, *pages):
+    """What the parser makes of a PDF with these pages of rows."""
+    from types import SimpleNamespace
+
+    import pdfplumber
+
+    from routes.clz_import import _merge_split_rows, _read_clz_pdf
+
+    class Pdf(SimpleNamespace):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_a):
+            return False
+
+    tables = [[list(row) for row in page] for page in pages]
+    tables[0].insert(0, ['Platform', 'Title'])
+    monkeypatch.setattr(pdfplumber, 'open', lambda _path: Pdf(
+        pages=[SimpleNamespace(extract_tables=lambda table=table: [table])
+               for table in tables]))
+    games = _merge_split_rows(_read_clz_pdf('x.pdf', 100, 200))
+    return [(g['clz_platform'], g['title']) for g in games]
+
+
+def test_a_split_platform_whose_second_half_is_a_platform_is_joined(monkeypatch):
+    games = _pdf_games(monkeypatch, [('Nintendo', 'Zelda')],
+                       [('Switch', 'Remastered'), ('Sega', 'Sonic')],
+                       [('Genesis', None)])
+    assert games == [('Nintendo Switch', 'Zelda Remastered'), ('Sega Genesis', 'Sonic')]
+
+
+def test_two_whole_rows_are_not_joined(monkeypatch):
+    games = _pdf_games(monkeypatch, [('Nintendo', 'Mario'), ('Switch', 'Zelda')])
+    assert games == [('Nintendo', 'Mario'), ('Switch', 'Zelda')]

@@ -348,7 +348,8 @@ def _read_clz_pdf(tmp_path, max_games, max_len):
                 400)
         # The column mapping of the last header seen (later pages have none).
         col_map = None
-        for page in pdf.pages:
+        for page_number, page in enumerate(pdf.pages):
+            page_top = page_number > 0
             if time.monotonic() > deadline:
                 raise _PdfRefused(_('This PDF takes too long to read. Export a smaller one from CLZ.'),
                                   422, field='file')
@@ -363,6 +364,9 @@ def _read_clz_pdf(tmp_path, max_games, max_len):
                     game = _clz_game(row, col_map, max_len)
                     if game is None:
                         continue
+                    if page_top:
+                        game['page_top'] = True
+                        page_top = False
                     games.append(game)
                     if len(games) >= max_games:
                         logger.warning(
@@ -381,16 +385,22 @@ def _merge_split_rows(games):
       Page N+1: "4"           | "Remastered"              | "2018"
     A row is a continuation when its platform is unrecognized but, appended
     to the previous row's platform, forms a known CLZ platform (or is a pure
-    number like "2", "4", "360").
+    number like "2", "4", "360"). The first row of a later page is one too
+    when the two platforms together are one ("Nintendo" / "Switch").
     """
     merged_games = []
     merge_count = 0
     for game in games:
         plat = game['clz_platform'].lower().strip()
-        if plat and plat not in CLZ_PLATFORM_MAP and merged_games:
+        if plat and merged_games:
             prev = merged_games[-1]
-            combined = f"{prev['clz_platform'].lower().strip()} {plat}"
-            if combined in CLZ_PLATFORM_MAP or plat.isdigit():
+            prev_plat = prev['clz_platform'].lower().strip()
+            combined = f"{prev_plat} {plat}"
+            unknown = plat not in CLZ_PLATFORM_MAP
+            # "Nintendo" and "Switch" are each a platform too, so that pair
+            # is joined only where a page break can have cut it.
+            if ((unknown and (combined in CLZ_PLATFORM_MAP or plat.isdigit()))
+                    or (game.get('page_top') and combined in CLZ_PLATFORM_MAP)):
                 prev['clz_platform'] = f"{prev['clz_platform']} {game['clz_platform']}".strip()
                 for field in ('title', 'release_date', 'publisher', 'developer', 'genre'):
                     cont_val = game.get(field, '').strip()
@@ -400,6 +410,7 @@ def _merge_split_rows(games):
                 merge_count += 1
                 continue
 
+        game.pop('page_top', None)
         if game['title']:
             merged_games.append(game)
 
