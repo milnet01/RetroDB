@@ -61,7 +61,13 @@ if [[ "$(gh release view "$TAG" --json isDraft -q .isDraft 2>/dev/null || true)"
 fi
 
 # ── Tag (triggers the source-ZIP job; we cancel that to avoid racing) ─────────
-if git ls-remote --tags --exit-code "$REMOTE" "refs/tags/$TAG" >/dev/null 2>&1; then
+remote_tag="$(git ls-remote --tags "$REMOTE" "refs/tags/$TAG" "refs/tags/$TAG^{}")"
+if [[ -n "$remote_tag" ]]; then
+  # An annotated tag's commit is on its ^{} line, which sorts last. A tag left
+  # by an earlier attempt would build and sign that older commit.
+  remote_commit="$(tail -n1 <<<"$remote_tag" | cut -f1)"
+  [[ "$remote_commit" == "$(git rev-parse HEAD)" ]] \
+    || die "Tag $TAG on $REMOTE points at $remote_commit, not HEAD. Delete it there or check out the right commit."
   say "• Tag $TAG already on $REMOTE — reusing it."
 else
   say "• Creating + pushing tag $TAG"
