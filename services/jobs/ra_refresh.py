@@ -180,12 +180,13 @@ class RARefreshJob:
         return result.get('success', False)
 
     def _wait_out_ra_stop(self):
-        """Wait while RetroAchievements is stopped, unless the job is
-        cancelled or the app is closing."""
+        """Wait while RetroAchievements is stopped. False when the job was
+        cancelled or the app is closing, so the run should end."""
         while (service_limits.stopped(service_limits.RETROACHIEVEMENTS)
                and not self.cancelled):
             if shutdown_requested.wait(1):
-                return
+                return False
+        return not self.cancelled
 
     def _run_refresh(self):
         """Background refresh thread"""
@@ -320,8 +321,7 @@ class RARefreshJob:
                         if console_id not in ra_console_cache:
                             # A stop left by an earlier failure would fail
                             # this console without asking: wait it out.
-                            self._wait_out_ra_stop()
-                            if self.cancelled or shutdown_requested.is_set():
+                            if not self._wait_out_ra_stop():
                                 break
                             # PASS-59-117 — a failed fetch is cached as None,
                             # "unknown": reading it as an empty list unlinked
