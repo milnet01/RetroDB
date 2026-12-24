@@ -193,13 +193,13 @@ def ctl_db():
     conn = sqlite3.connect(os.environ['RETRODB_DB_PATH'])
     conn.row_factory = sqlite3.Row
     sids = {}
-    for folder in ('b27-32x', 'b27tg16', 'b27snes'):
+    for folder in ('sega-32x', 'tg-16', 'snes-na'):
         sids[folder] = conn.execute("INSERT INTO systems (name, folder) VALUES (?, ?)",
                                     (folder, folder)).lastrowid
     cids = [conn.execute("INSERT INTO controllers (name) VALUES (?)", (n,)).lastrowid
-            for n in ('Mega Drive B27 Pad', 'PC Engine B27 Pad', 'SNES Controller B27 Hand')]
+            for n in ('3-Button Control Pad B27', 'PC Engine Pad B27', 'SNES Controller B27 Hand')]
     conn.execute("INSERT INTO system_controllers (system_id, controller_id, is_default) "
-                 "VALUES (?, ?, 1)", (sids['b27snes'], cids[2]))
+                 "VALUES (?, ?, 1)", (sids['snes-na'], cids[2]))
     conn.commit()
     yield conn, sids
     marks = ','.join('?' * 3)
@@ -218,9 +218,9 @@ def test_l08_c02_c03_auto_assign(ctl_db, admin_test_client):
     assert resp.status_code == 200
     got = {f: conn.execute("SELECT default_controller_id FROM systems WHERE id = ?",
                            (sid,)).fetchone()[0] for f, sid in sids.items()}
-    assert got['b27-32x'] is not None      # L08-C03
-    assert got['b27tg16'] is not None      # L08-C03
-    assert got['b27snes'] is None          # L08-C02: its hand-set default stands
+    assert got['sega-32x'] is not None      # L08-C03
+    assert got['tg-16'] is not None      # L08-C03
+    assert got['snes-na'] is None          # L08-C02: its hand-set default stands
 
 
 # --- PASS-59-584 --------------------------------------------------------------

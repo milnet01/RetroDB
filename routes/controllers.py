@@ -403,7 +403,7 @@ def api_set_system_default_controllers(system_id):
 def api_assign_default_controllers():
     """Give each system with no default controller one, matched by name.
 
-    Pieces of the folder name pick controller names; the result is stored in
+    The whole folder name picks the controller names; the result is stored in
     systems.default_controller_id.
     """
     assigned = 0
@@ -417,88 +417,92 @@ def api_assign_default_controllers():
                           WHERE sc.system_id = s.id AND sc.is_default = 1)
     """)
 
-    # Controller name patterns to match to system folders
+    # Each known folder (lower case, no separators) and how the name of its
+    # console's own pad begins, best first. A folder not listed gets none.
     controller_mappings = {
         # Nintendo
         'nes': ['NES Controller', 'Nintendo NES'],
-        'snes': ['SNES Controller', 'Nintendo SNES'],
-        'n64': ['N64 Controller', 'Nintendo 64'],
+        'snes': ['SNES Control Pad', 'SNES / Super Famicom Control Pad', 'SNES Controller', 'Nintendo SNES'],
+        'snesna': ['SNES Control Pad', 'SNES / Super Famicom Control Pad', 'SNES Controller'],
+        'n64': ['Nintendo 64 Controller', 'N64 Controller'],
+        'n64dd': ['Nintendo 64 Controller', 'N64 Controller'],
         'gc': ['GameCube Controller'],
         'gamecube': ['GameCube Controller'],
-        'wii': ['Wii Remote', 'Wiimote'],
+        'wii': ['Wii Remote (', 'Wiimote'],
         'wiiu': ['Wii U GamePad'],
-        'switch': ['Nintendo Switch Pro', 'Joy-Con'],
-        'gb': ['Game Boy'],
+        'switch': ['Nintendo Switch Pro Controller', 'Joy-Con ('],
+        'gb': ['Game Boy Built-In'],
         'gba': ['Game Boy Advance'],
-        'gbc': ['Game Boy Color', 'Game Boy'],
-        'nds': ['Nintendo DS'],
+        'gbc': ['Game Boy Color'],
+        'nds': ['Nintendo DS Built-In'],
         '3ds': ['Nintendo 3DS'],
         'virtualboy': ['Virtual Boy Controller'],
         # Sega
-        'genesis': ['Sega Genesis', 'Mega Drive', '6-Button'],
-        'megadrive': ['Sega Genesis', 'Mega Drive', '6-Button'],
-        'mastersystem': ['Sega Master System'],
-        'sms': ['Sega Master System'],
-        'saturn': ['Sega Saturn'],
+        'genesis': ['3-Button Control Pad', 'Sega Genesis Controller'],
+        'megadrive': ['3-Button Control Pad', 'Mega Drive Controller'],
+        'megadrivejp': ['3-Button Control Pad', 'Mega Drive Controller'],
+        'mastersystem': ['Sega Control Pad (3020', 'Sega Master System'],
+        'sms': ['Sega Control Pad (3020', 'Sega Master System'],
+        'saturn': ['Control Pad (HSS-0101', 'Sega Saturn Control'],
+        'saturnjp': ['Control Pad (HSS-0101', 'Sega Saturn Control'],
         'dreamcast': ['Dreamcast Controller'],
         'dc': ['Dreamcast Controller'],
         'gamegear': ['Game Gear'],
-        'segacd': ['Sega Genesis', 'Mega Drive'],
-        'sega32x': ['Sega Genesis', 'Mega Drive'],
-        '32x': ['Sega Genesis', 'Mega Drive'],
+        'segacd': ['3-Button Control Pad'],
+        'sega32x': ['3-Button Control Pad'],
+        'sega32xjp': ['3-Button Control Pad'],
+        'sega32xna': ['3-Button Control Pad'],
+        '32x': ['3-Button Control Pad'],
         # Sony
-        'psx': ['PlayStation', 'DualShock', 'PS1'],
-        'ps1': ['PlayStation', 'DualShock', 'PS1'],
-        'ps2': ['DualShock 2', 'PlayStation 2'],
-        'ps3': ['DualShock 3', 'SIXAXIS', 'PlayStation 3'],
-        'psp': ['PSP'],
-        'psvita': ['PS Vita'],
+        'psx': ['DualShock (', 'PlayStation Controller'],
+        'ps1': ['DualShock (', 'PlayStation Controller'],
+        'ps2': ['DualShock 2'],
+        'ps3': ['DualShock 3', 'Sixaxis'],
+        'ps4': ['DualShock 4'],
+        'ps5': ['DualSense Wireless Controller'],
+        'psp': ['PlayStation Portable Built-In', 'PSP Built-In'],
+        'psvita': ['PlayStation Vita Built-In', 'PS Vita Built-In'],
         # Atari
-        'atari2600': ['Atari Joystick', 'Atari 2600'],
-        'atari5200': ['Atari 5200'],
-        'atari7800': ['Atari 7800', 'Atari Joystick'],
-        'atarijaguar': ['Atari Jaguar'],
-        'atarilynx': ['Atari Lynx'],
+        'atari2600': ['Joystick (CX10', 'Atari Joystick'],
+        'atari5200': ['Joystick (CX52', 'Atari 5200'],
+        'atari7800': ['ProLine Joystick', 'Atari 7800'],
+        'atarijaguar': ['Jaguar Controller', 'Atari Jaguar'],
+        'atarijaguarcd': ['Jaguar Controller', 'Atari Jaguar'],
+        'atarilynx': ['Atari Lynx Built-In'],
         # Other
-        'turbografx16': ['TurboGrafx-16', 'PC Engine'],
-        'tg16': ['TurboGrafx-16', 'PC Engine'],
-        'pcengine': ['TurboGrafx-16', 'PC Engine'],
-        'neogeo': ['Neo Geo', 'AES'],
+        'turbografx16': ['PC Engine Pad', 'TurboGrafx-16'],
+        'tg16': ['PC Engine Pad', 'TurboGrafx-16'],
+        'tgcd': ['PC Engine Pad', 'TurboGrafx-16'],
+        'pcengine': ['PC Engine Pad', 'TurboGrafx-16'],
+        'pcenginecd': ['PC Engine Pad', 'TurboGrafx-16'],
+        'neogeo': ['Neo Geo AES'],
+        'neogeocd': ['Neo Geo CD Control Pad'],
+        'neogeocdjp': ['Neo Geo CD Control Pad'],
         'neogeopocket': ['Neo Geo Pocket'],
-        '3do': ['3DO Controller'],
-        'colecovision': ['ColecoVision'],
-        'intellivision': ['Intellivision'],
-        'vectrex': ['Vectrex'],
-        'wonderswan': ['WonderSwan'],
-        'msx': ['MSX'],
-        'xbox': ['Xbox Controller', 'Duke'],
-        'xbox360': ['Xbox 360'],
+        '3do': ['Panasonic 3DO Controller', '3DO Controller'],
+        'colecovision': ['ColecoVision Hand Controller', 'Hand Controller (2400'],
+        'intellivision': ['Intellivision Hand Controller'],
+        'vectrex': ['Vectrex Controller'],
+        'wonderswan': ['WonderSwan Built-In'],
+        'msx': ['MSX Joystick'],
+        'xbox': ['The Duke', 'Xbox Controller'],
+        'xbox360': ['Xbox 360 Controller'],
+        'xboxone': ['Xbox One Wireless Controller'],
     }
 
-    patterns_longest_first = sorted(controller_mappings, key=len, reverse=True)
-
     for system in systems:
-        folder_lower = system['folder'].lower().replace('-', '').replace('_', '').replace(' ', '')
+        folder_key = system['folder'].lower().replace('-', '').replace('_', '').replace(' ', '')
 
-        # Try to find a matching controller. Longest pattern first: a bare
-        # substring scan in dict order would read 'snes' as 'nes', 'gba' as
-        # 'gb', 'wiiu' as 'wii' and 'xbox360' as 'xbox'.
         matched_controller = None
-        for folder_pattern in patterns_longest_first:
-            controller_names = controller_mappings[folder_pattern]
-            if folder_pattern in folder_lower:
-                # Search for any matching controller
-                for ctrl_name in controller_names:
-                    ctrl = query("""
-                        SELECT id FROM controllers
-                        WHERE name LIKE ?
-                        ORDER BY id LIMIT 1
-                    """, (f'%{ctrl_name}%',), one=True)
-                    if ctrl:
-                        matched_controller = ctrl['id']
-                        break
-                if matched_controller:
-                    break
+        for name_start in controller_mappings.get(folder_key, []):
+            ctrl = query("""
+                SELECT id FROM controllers
+                WHERE name LIKE ? AND kind = 'controller'
+                ORDER BY id LIMIT 1
+            """, (f'{name_start}%',), one=True)
+            if ctrl:
+                matched_controller = ctrl['id']
+                break
 
         if matched_controller:
             execute("UPDATE systems SET default_controller_id = ? WHERE id = ?",
