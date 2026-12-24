@@ -97,3 +97,27 @@ def test_marking_keeps_bonus_discs_one_level_deep(vdb, admin_test_client):  # no
     assert (mark(main), mark(999999999)) == (400, 404)
     assert vdb.conn.execute("SELECT is_bonus_disc FROM games WHERE id = ?",
                             (main,)).fetchone()[0] in (0, None)
+
+
+def _auto_link(vdb, admin_test_client):  # noqa: F811
+    client, csrf = admin_test_client()
+    client.post(f'/api/bonus-discs/auto-link?system_id={vdb.sid}', headers={'X-CSRF-Token': csrf})
+
+
+def _parent_of(vdb, game_id):  # noqa: F811
+    return vdb.conn.execute("SELECT parent_game_id FROM games WHERE id = ?",
+                            (game_id,)).fetchone()[0]
+
+
+def test_auto_link_does_not_take_a_sequel(vdb, admin_test_client):  # noqa: F811
+    vdb.game('God of War II')
+    disc = vdb.game('God of War (Bonus Disc)')
+    _auto_link(vdb, admin_test_client)
+    assert _parent_of(vdb, disc) is None
+
+
+def test_auto_link_still_takes_the_same_title_written_another_way(vdb, admin_test_client):  # noqa: F811
+    main = vdb.game('Persona 2: Eternal Punishment')
+    disc = vdb.game('Persona 2 Eternal Punishment (Bonus Disc)')
+    _auto_link(vdb, admin_test_client)
+    assert _parent_of(vdb, disc) == main

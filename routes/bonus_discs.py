@@ -13,6 +13,7 @@ import logging
 from services.database import query, execute, get_db_with_context
 from services.game_utils import is_bonus_disc_title, extract_base_game_title
 from services.game_query import escape_like
+from services.achievement_linking import normalize_title_for_dedup as normalize_title
 from services.auth import login_required, editor_required
 from services.api_helpers import handle_api_errors, success, error
 
@@ -48,6 +49,24 @@ def find_potential_parent_games(bonus_game_id, system_id):
     return parent_candidates(base_title, system_id, bonus_game_id)
 
 
+_EDITION_SUFFIX_RE = re.compile(
+    r"\s*(Special|Collector'?s?|Kollector'?s?|Limited|Game of the Year|GOTY|Premium|Deluxe|Ultimate|Gold|Platinum)\s*(Edition)?$",
+    re.IGNORECASE)
+
+
+def _core_title(title):
+    """The title without its edition suffix: "Call of Duty 3 Special Edition"
+    is "Call of Duty 3"."""
+    return _EDITION_SUFFIX_RE.sub('', title).strip()
+
+
+def _same_game(base_title, candidate_title):
+    """True when two titles name one game, however they are punctuated or
+    whichever edition they name. A shared start is not enough for the
+    auto-link: "God of War" is not "God of War II"."""
+    return normalize_title(_core_title(base_title)) == normalize_title(_core_title(candidate_title))
+
+
 def parent_candidates(base_title, system_id, exclude_id, limit=10, run=query):
     """The main games in a system that a bonus disc with this base title may
     belong to, best match first. The manual link list and the auto-link sweep
@@ -58,10 +77,7 @@ def parent_candidates(base_title, system_id, exclude_id, limit=10, run=query):
     # Strip edition suffixes to get core title for broader matching
     # "Call of Duty 3 Special Edition" -> "Call of Duty 3"
     # "Mortal Kombat - Armageddon Kollectors Edition" -> "Mortal Kombat - Armageddon"
-    core_title = re.sub(
-        r"\s*(Special|Collector'?s?|Kollector'?s?|Limited|Game of the Year|GOTY|Premium|Deluxe|Ultimate|Gold|Platinum)\s*(Edition)?$",
-        '', base_title, flags=re.IGNORECASE
-    ).strip()
+    core_title = _core_title(base_title)
 
     # Create a normalized version for comparison (remove colons, dashes, extra spaces)
     # This handles cases like "Persona 2 Eternal Punishment" matching "Persona 2: Eternal Punishment"
@@ -431,8 +447,9 @@ def api_auto_link_bonus_discs():
                 # The same matching the manual link list uses, run on this
                 # transaction so the discs flagged above are not parents.
                 parents = parent_candidates(
-                    game['base_title'], game['system_id'], game['id'], limit=1,
+                    game['base_title'], game['system_id'], game['id'],
                     run=lambda sql, params: conn.execute(sql, params).fetchall())
+                parents = [p for p in parents if _same_game(game['base_title'], p['title'])]
                 if parents:
                     conn.execute("UPDATE games SET parent_game_id = ? WHERE id = ?",
                                  (parents[0]['id'], game['id']))
