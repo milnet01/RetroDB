@@ -158,3 +158,17 @@ def test_clearing_scraped_data_lets_play_time_be_looked_up_again(game):
     execute("UPDATE games SET hltb_match_reviewed = 1 WHERE id = ?", (game['id'],))
     execute(f"UPDATE games SET {scraped_fields_null_clause()} WHERE id = ?", (game['id'],))
     assert game['row']()['hltb_match_reviewed'] == 0
+
+
+def test_an_emulator_a_game_chose_can_be_deleted(game, admin_test_client):
+    from services.database import execute, query
+    emu_id = execute("INSERT INTO emulators (name, binary_name, args_template) "
+                     "VALUES (?, ?, '')", ('Pass845 Emulator', 'pass845-emu'))
+    execute("UPDATE games SET emulator_override_id = ? WHERE id = ?", (emu_id, game['id']))
+    client, csrf = admin_test_client()
+
+    rv = client.delete(f'/api/emulators/{emu_id}', headers={'X-CSRF-Token': csrf})
+
+    assert rv.status_code == 200, rv.get_json()
+    assert game['row']()['emulator_override_id'] is None
+    assert query("SELECT 1 FROM emulators WHERE id = ?", (emu_id,)) == []

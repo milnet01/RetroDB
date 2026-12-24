@@ -16,7 +16,7 @@ from flask_babel import gettext as _
 
 from services.api_helpers import handle_api_errors, success, error
 from services.auth import login_required, admin_required, permission_required, has_permission
-from services.database import query, execute, get_request_db
+from services.database import query, execute, get_request_db, get_db_with_context
 from services.emulator_adapters import bios_status
 from services.launch_resolver import _mapping_resolves, _resolve_binary
 from services.launcher.base import LaunchResolutionError
@@ -172,9 +172,13 @@ def api_update_emulator(emulator_id):
 @admin_required
 @handle_api_errors
 def api_delete_emulator(emulator_id):
-    # FK CASCADE on system_emulators handles the mapping; emulator_override_id
-    # on games becomes orphaned (intentional — admin should reassign first).
-    execute("DELETE FROM emulators WHERE id = ?", (emulator_id,))
+    # FK CASCADE handles the system mappings. A game that chose this emulator
+    # goes back to its system's choice; its override refers here with no
+    # delete action, so it is cleared first, in the same transaction.
+    with get_db_with_context() as conn:
+        conn.execute("UPDATE games SET emulator_override_id = NULL "
+                     "WHERE emulator_override_id = ?", (emulator_id,))
+        conn.execute("DELETE FROM emulators WHERE id = ?", (emulator_id,))
     return success()
 
 
