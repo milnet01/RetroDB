@@ -114,3 +114,21 @@ def test_a_drive_that_refuses_chmod_still_saves(tmp_path, monkeypatch):
     path = tmp_path / 'x.png'
     assert image_utils._save_image(Image.new('RGB', (4, 4)), str(path)) is True
     assert path.is_file()
+
+
+@pytest.mark.parametrize('see_through', [False, True])
+def test_a_palette_picture_is_resized_smoothly(see_through):
+    from services.image_utils import _resize_to_target
+    img = Image.new('P', (64, 64))
+    img.putpalette([0, 0, 0, 255, 255, 255])
+    for x in range(64):
+        for y in range(64):
+            img.putpixel((x, y), (x + y) % 2)
+    if see_through:
+        img.info['transparency'] = 0
+
+    out = _resize_to_target(img, 'boxart', 32)
+
+    assert out.mode == ('RGBA' if see_through else 'RGB')
+    if not see_through:
+        assert 60 < out.getpixel((16, 16))[0] < 200  # a blend, not one of the two

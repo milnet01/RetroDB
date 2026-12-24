@@ -1101,6 +1101,11 @@ def _resize_to_target(img, image_type, target):
     if new_h < 1:
         new_h = 1
 
+    # Pillow resizes a palette or 1-bit picture by nearest pixel, whatever
+    # filter is asked for.
+    if img.mode in ('P', '1'):
+        img = img.convert('RGBA' if 'transparency' in img.info else 'RGB')
+
     return img.resize((new_w, new_h), Image.LANCZOS)
 
 
