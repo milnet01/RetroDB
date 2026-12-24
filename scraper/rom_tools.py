@@ -62,6 +62,25 @@ def _tool_succeeded(cmd, returncode):
     return returncode == 0 or (returncode == 1 and cmd[0] in ('unzip', '7z'))
 
 
+def _read_small_output(cmd, limit, timeout=60):
+    """What `cmd` prints, or None when it fails, runs too long or prints more
+    than `limit` bytes. No more than that is ever held in memory."""
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    timer = threading.Timer(timeout, proc.kill)
+    timer.start()
+    try:
+        data = proc.stdout.read(limit + 1)
+        if len(data) > limit or proc.wait(timeout=timeout) != 0:
+            return None
+        return data
+    finally:
+        timer.cancel()
+        if proc.poll() is None:
+            proc.kill()
+        proc.stdout.close()
+        proc.wait()
+
+
 def _run_extract(cmd, folder, max_bytes=None, timeout=300):
     """Run an extraction command, stopping it when it writes too much.
 
@@ -1454,10 +1473,9 @@ class ArchiveScanner:
                 # "--" ends the switches, so a name starting "-" is a name.
                 cmd = (["7z", "e", "-so", "--", str(archive_path), member] if ext == ".7z"
                        else ["unrar", "p", "-inul", "--", str(archive_path), member])
-                proc = subprocess.run(cmd, capture_output=True, timeout=60)
-                if proc.returncode != 0 or len(proc.stdout) > _SHEET_MAX_BYTES:
+                data = _read_small_output(cmd, _SHEET_MAX_BYTES)
+                if data is None:
                     return None
-                data = proc.stdout
             else:
                 return None
         except Exception as e:

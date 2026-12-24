@@ -81,3 +81,28 @@ def test_an_oversized_archive_is_stopped_where_killpg_is_missing(tmp_path, monke
         [sys.executable, '-c', script, str(tmp_path / 'big')], tmp_path, max_bytes=10)
     assert result.returncode == -9
     assert time.monotonic() - started < 10
+
+
+def test_a_huge_cue_in_a_7z_is_not_read_whole(tmp_path, monkeypatch):
+    tool = tmp_path / '7z'
+    tool.write_text(f'#!{sys.executable}\n'
+                    'import sys, time\n'
+                    'sys.stdout.buffer.write(bytes(2 * 1024 * 1024))\n'
+                    'sys.stdout.flush()\n'
+                    'time.sleep(20)\n')
+    tool.chmod(0o755)
+    monkeypatch.setenv('PATH', f'{tmp_path}{os.pathsep}{os.environ["PATH"]}')
+    started = time.monotonic()
+    assert _scanner()._read_member_text(tmp_path / 'Game.7z', 'x.cue') is None
+    assert time.monotonic() - started < 10
+
+
+def test_a_small_cue_in_a_7z_is_still_read(tmp_path, monkeypatch):
+    tool = tmp_path / '7z'
+    tool.write_text(f'#!{sys.executable}\n'
+                    'import sys\n'
+                    'sys.stdout.write("FILE disc.bin BINARY")\n')
+    tool.chmod(0o755)
+    monkeypatch.setenv('PATH', f'{tmp_path}{os.pathsep}{os.environ["PATH"]}')
+    text = _scanner()._read_member_text(tmp_path / 'Game.7z', 'x.cue')
+    assert text == 'FILE disc.bin BINARY'
