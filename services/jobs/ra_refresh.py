@@ -8,6 +8,7 @@ import threading
 import time
 import logging
 
+from scraper import service_limits
 from services.achievement_linking import (
     match_ra_game_for_file, ra_answer, save_ra_link,
 )
@@ -178,6 +179,14 @@ class RARefreshJob:
             logger.info(f"Auto-resumed RA refresh (system_id={system_id}, from start)")
         return result.get('success', False)
 
+    def _wait_out_ra_stop(self):
+        """Wait while RetroAchievements is stopped, unless the job is
+        cancelled or the app is closing."""
+        while (service_limits.stopped(service_limits.RETROACHIEVEMENTS)
+               and not self.cancelled):
+            if shutdown_requested.wait(1):
+                return
+
     def _run_refresh(self):
         """Background refresh thread"""
         _last_persist_time = time.time()
@@ -309,6 +318,11 @@ class RARefreshJob:
 
                         # Fetch console game list if not cached
                         if console_id not in ra_console_cache:
+                            # A stop left by an earlier failure would fail
+                            # this console without asking: wait it out.
+                            self._wait_out_ra_stop()
+                            if self.cancelled or shutdown_requested.is_set():
+                                break
                             # PASS-59-117 — a failed fetch is cached as None,
                             # "unknown": reading it as an empty list unlinked
                             # every game on the console.

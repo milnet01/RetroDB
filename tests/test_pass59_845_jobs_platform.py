@@ -141,3 +141,38 @@ def test_a_refused_xbox_answer_is_a_failure_and_is_said(sync_quiet, library, mon
     job._run_sync()
     assert (job.failed_count, job.skipped_count) == (1, 0)
     assert 'Could not get achievements from Xbox' in (job.error_message or '')
+
+
+def test_one_failed_ra_console_list_does_not_fail_the_next(library, monkeypatch):
+    from scraper import retroachievements, service_limits
+    from services.jobs import ra_refresh
+    snes = library('snes', 'RA Timeout')
+    nes = library('nes', 'RA Next')
+    asked = []
+
+    def fetch(console_id):
+        if service_limits.stopped(service_limits.RETROACHIEVEMENTS):
+            return None
+        asked.append(console_id)
+        if len(asked) == 1:
+            service_limits.stop(service_limits.RETROACHIEVEMENTS, 3,
+                                service_limits.UNAVAILABLE)
+            return None
+        return [{'ID': 1}]
+
+    service_limits.clear_stops()
+    monkeypatch.setattr(retroachievements, 'fetch_ra_game_list', fetch)
+    monkeypatch.setattr(ra_refresh, '_get_ra_credentials', lambda: ('user', 'key'))
+    monkeypatch.setattr(ra_refresh, 'match_ra_game_for_file', lambda *a: (None, False))
+    monkeypatch.setattr(ra_refresh, 'save_ra_link', lambda *a: 'none')
+    for name in ('persist_job_start', 'persist_job_progress', 'persist_job_complete'):
+        monkeypatch.setattr(ra_refresh, name, lambda *a, **k: None)
+    job = ra_refresh.RARefreshJob()
+    job.running = True
+    job._resume_game_ids = [snes, nes]
+    try:
+        job._run_refresh()
+    finally:
+        service_limits.clear_stops()
+    assert len(asked) == 2
+    assert (job.failed_count, job.skipped_count) == (1, 1)
