@@ -79,6 +79,7 @@ CATEGORY_LOGGERS = {
         'scraper.retroachievements',
         'scraper.hltb_lookup',
         'services.jobs',
+        'services.ai_fill',
     ],
     'image_resize': [
         'services.jobs.image_resize',
@@ -90,12 +91,11 @@ CATEGORY_LOGGERS = {
         'rom_tools',
         'scraper.rom_tools',
         'scraper.scan_roms',
-        'chd_tools',
-        'archive_scanner',
+        'routes.tools',
+        'services.rom_rename',
     ],
     'rom_reports': [
         'rom_reports',
-        'reports',
     ]
 }
 
@@ -166,17 +166,17 @@ class CategoryFileHandler(logging.Handler):
         today = datetime.now(timezone.utc).strftime('%Y-%m-%d')
 
         if self.current_date != today:
-            # Close existing handler if any
-            if self.file_handler:
-                self.file_handler.close()
-
             ensure_logs_dir()
             log_file = get_log_filename(self.category)
 
             # Check if appending to existing file (same-day server restart)
             appending = os.path.exists(log_file) and os.path.getsize(log_file) > 0
 
-            self.file_handler = logging.FileHandler(log_file, encoding='utf-8')
+            # The old file is closed only once the new one is open.
+            new_handler = logging.FileHandler(log_file, encoding='utf-8')
+            if self.file_handler:
+                self.file_handler.close()
+            self.file_handler = new_handler
             self.file_handler.setFormatter(logging.Formatter(
                 '%(asctime)s | %(levelname)-8s | %(request_id)s | %(name)s | %(message)s',
                 datefmt='%Y-%m-%d %H:%M:%S'
@@ -205,7 +205,12 @@ class CategoryFileHandler(logging.Handler):
         # left to that category's file (PASS-59-249).
         if category_of(record.name) not in (self.category, None):
             return
-        self._setup_handler()  # Check for date rollover
+        try:
+            self._setup_handler()  # Check for date rollover
+        except OSError:
+            # An unwritable or full disk must not raise into whatever logged;
+            # the line goes to the old file (PASS-59-845).
+            self.handleError(record)
 
         # If data/settings.json is malformed (e.g. `logging` got overwritten
         # with a non-dict via test pollution or hand-edit), fall back to

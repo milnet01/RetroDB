@@ -972,6 +972,7 @@ def api_chd_converter_convert():
                 skip_existing=skip_existing,
             )
             status = file_result['status']
+            logger.info(f"CHD conversion {status}: {file_path}")
 
             if status == 'success':
                 if not os.path.exists(file_path):
