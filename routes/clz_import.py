@@ -436,12 +436,15 @@ def _attach_systems(games, systems_dict, may_create):
         id_list = sorted(target_system_ids)
         placeholders = ','.join('?' * len(id_list))
         rows = query(
-            f"SELECT id, title, system_id FROM games WHERE system_id IN ({placeholders})",
+            f"SELECT id, title, clz_title, system_id FROM games "
+            f"WHERE system_id IN ({placeholders})",
             tuple(id_list),
         )
         for game in rows:
-            key = (normalize_title(game['title']), game['system_id'])
-            existing_games[key] = game['id']
+            # The title CLZ gave is kept too: a renamed game is still known.
+            for title in (game['title'], game['clz_title']):
+                if title:
+                    existing_games[(normalize_title(title), game['system_id'])] = game['id']
 
     unmatched_platforms = set()
     for game in games:
@@ -610,17 +613,21 @@ def api_clz_import():
         if target_system_ids:
             placeholders = ','.join('?' * len(target_system_ids))
             for row in c.execute(
-                f"SELECT title, system_id FROM games WHERE system_id IN ({placeholders})",
+                f"SELECT title, clz_title, system_id FROM games "
+                f"WHERE system_id IN ({placeholders})",
                 target_system_ids,
             ).fetchall():
-                existing_norm.add((normalize_title(row['title']), row['system_id']))
+                for title in (row['title'], row['clz_title']):
+                    if title:
+                        existing_norm.add((normalize_title(title), row['system_id']))
 
         for game in games:
             try:
                 # The same title and sort title the Steam, Xbox and PSN imports give.
                 title, sort_title = new_game_title(game['title'])
                 # Check if game already exists (normalized matching)
-                if (normalize_title(title), game['system_id']) in existing_norm:
+                if any((normalize_title(name), game['system_id']) in existing_norm
+                       for name in (title, game['title'])):
                     skipped += 1
                     continue
 

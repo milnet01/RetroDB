@@ -52,3 +52,16 @@ def test_a_split_platform_whose_second_half_is_a_platform_is_joined(monkeypatch)
 def test_two_whole_rows_are_not_joined(monkeypatch):
     games = _pdf_games(monkeypatch, [('Nintendo', 'Mario'), ('Switch', 'Zelda')])
     assert games == [('Nintendo', 'Mario'), ('Switch', 'Zelda')]
+
+
+def test_a_renamed_clz_game_is_known_when_imported_again(vdb, admin_test_client):  # noqa: F811
+    from routes.clz_import import _attach_systems
+    vdb.game('New Name', clz_title='Old Name')
+    previewed = [{'title': 'Old Name', 'clz_platform': 'PlayStation 4'}]
+    _attach_systems(previewed, {'ps4': {'id': vdb.sid, 'name': 'PS4'}}, False)
+    assert previewed[0]['existing'] is True
+
+    client, csrf = admin_test_client()
+    reply = client.post('/api/clz-import/import', headers={'X-CSRF-Token': csrf}, json={
+        'games': [{'title': 'Old Name', 'system_id': vdb.sid, 'system_folder': 'ps4'}]}).get_json()
+    assert (reply['imported'], reply['skipped']) == (0, 1)
