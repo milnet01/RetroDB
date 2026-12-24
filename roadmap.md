@@ -12870,6 +12870,13 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Every medium finding is now closed (2026-12-24, six batches): fixed, or
   dropped with its reason in the batch reports. Left: the low findings.
   Not tried on a real system: the Windows and systemd parts.
+  Review carried on 2026-12-24, 04:02 to about 04:30, then paused to save
+  the weekly allowance. Lanes 11 to 17 ran: ten more high findings (reset
+  title, screenshot list, video check, rating filter, own platform, wishlist
+  match, library path, BIOS folder, crash message, OpenAI search), being
+  fixed now. Their medium and low ones are still open. Not reviewed: lanes
+  18 to 34 (trophies, reports, CI, 3D box, JS, templates, CSS). Results and
+  resume script: scratch folder review-code-2026-12-23-GwA6.
   **Layman:** The review also listed smaller problems, which need checking and fixing in batches.
   Kind: review-fix.
   Source: review-code 2026-12-23, checked against the code 2026-12-24.
