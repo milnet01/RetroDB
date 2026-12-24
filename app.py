@@ -1875,6 +1875,63 @@ def setup_browse_folders():
     return api_success(**view)
 
 
+def _save_setup_settings(data, setup_paths):
+    """Save the wizard's folders and API keys. False when the folders, or keys
+    the user typed, could not be saved."""
+    user_settings = settings_manager.load_settings()
+    user_settings.update(setup_paths)
+
+    scraper_path = config.SCRAPER_SETTINGS_FILE
+    scraper_settings = {}
+    if os.path.exists(scraper_path):
+        try:
+            with open(scraper_path, 'r', encoding='utf-8') as f:
+                scraper_settings = json.load(f)
+        except (json.JSONDecodeError, OSError):
+            pass
+
+    api_keys = scraper_settings.get('api_keys', {})
+    key_mapping = {
+        'tgdb_key': 'tgdb',
+        'tgdb_public_key': 'tgdb_public',
+        'igdb_client_id': 'igdb_client_id',
+        'igdb_client_secret': 'igdb_client_secret',
+        'rawg_key': 'rawg',
+        'mobygames_key': 'mobygames_apikey',
+        'ss_username': 'screenscraper_username',
+        'ss_password': 'screenscraper_password',
+        'ss_devid': 'screenscraper_devid',
+        'ss_devpassword': 'screenscraper_devpassword',
+        'ra_username': 'ra_username',
+        'ra_apikey': 'ra_apikey',
+    }
+    keys_typed = False
+    for form_key, settings_key in key_mapping.items():
+        val = text_field(data, form_key).strip()
+        if val:
+            api_keys[settings_key] = val
+            keys_typed = True
+
+    scraper_settings['api_keys'] = api_keys
+    if 'priority' not in scraper_settings:
+        from scraper.scraper_manager import DEFAULT_SCRAPER_PRIORITY
+        scraper_settings['priority'] = list(DEFAULT_SCRAPER_PRIORITY)
+    if 'enabled' not in scraper_settings:
+        from scraper.scraper_manager import default_enabled_scrapers
+        scraper_settings['enabled'] = default_enabled_scrapers()
+
+    try:
+        atomic_write_json(scraper_path, scraper_settings)
+    except Exception as e:
+        logger.error(f"Error saving scraper settings during setup: {e}")
+        if keys_typed:
+            return False
+
+    user_settings['setup_completed'] = True
+    # Pass 59.85: a failed (or, since 59.42, refused) save is not "complete".
+    return settings_manager.save_settings(user_settings)
+
+
 @app.route('/api/setup', methods=['POST'])
 @handle_api_errors
 def setup_api():
@@ -1929,10 +1986,11 @@ def setup_api():
         admin = cursor.fetchone()
         new_hash = hash_password(admin_password)
         if admin:
+            admin_id = admin[0]
             cursor.execute("""
                 UPDATE users SET username = ?, password_hash = ?, force_password_change = 0
                 WHERE id = ?
-            """, (admin_username, new_hash, admin[0]))
+            """, (admin_username, new_hash, admin_id))
         else:
             cursor.execute("""
                 INSERT INTO users (username, display_name, password_hash, role, force_password_change)
@@ -1940,69 +1998,15 @@ def setup_api():
             """, (admin_username, admin_username, new_hash))
             admin_id = cursor.lastrowid
             cursor.execute("INSERT INTO user_settings (user_id) VALUES (?)", (admin_id,))
+        if timezone_name:
+            cursor.execute("UPDATE user_settings SET timezone = ? WHERE user_id = ?",
+                           (timezone_name, admin_id))
+        # The account is committed only once the settings are saved. A chosen
+        # password marks setup as done, so committing it first would refuse
+        # the retry after a failed save (PASS-59-845).
+        if not _save_setup_settings(data, setup_paths):
+            return api_error(_('Could not save your settings. Check that the data folder is writable, then try again.'), 500)
         conn.commit()
-
-    # 2. Save paths to settings
-    user_settings = settings_manager.load_settings()
-    user_settings.update(setup_paths)
-
-    # 3. Save API keys to scraper_settings.json
-    scraper_path = config.SCRAPER_SETTINGS_FILE
-    scraper_settings = {}
-    if os.path.exists(scraper_path):
-        try:
-            with open(scraper_path, 'r', encoding='utf-8') as f:
-                scraper_settings = json.load(f)
-        except (json.JSONDecodeError, OSError):
-            pass
-
-    api_keys = scraper_settings.get('api_keys', {})
-    key_mapping = {
-        'tgdb_key': 'tgdb',
-        'tgdb_public_key': 'tgdb_public',
-        'igdb_client_id': 'igdb_client_id',
-        'igdb_client_secret': 'igdb_client_secret',
-        'rawg_key': 'rawg',
-        'mobygames_key': 'mobygames_apikey',
-        'ss_username': 'screenscraper_username',
-        'ss_password': 'screenscraper_password',
-        'ss_devid': 'screenscraper_devid',
-        'ss_devpassword': 'screenscraper_devpassword',
-        'ra_username': 'ra_username',
-        'ra_apikey': 'ra_apikey',
-    }
-    for form_key, settings_key in key_mapping.items():
-        val = text_field(data, form_key).strip()
-        if val:
-            api_keys[settings_key] = val
-
-    scraper_settings['api_keys'] = api_keys
-    if 'priority' not in scraper_settings:
-        from scraper.scraper_manager import DEFAULT_SCRAPER_PRIORITY
-        scraper_settings['priority'] = list(DEFAULT_SCRAPER_PRIORITY)
-    if 'enabled' not in scraper_settings:
-        from scraper.scraper_manager import default_enabled_scrapers
-        scraper_settings['enabled'] = default_enabled_scrapers()
-
-    try:
-        atomic_write_json(scraper_path, scraper_settings)
-    except Exception as e:
-        logger.error(f"Error saving scraper settings during setup: {e}")
-
-    # 4. Save timezone to admin's user_settings if provided
-    if timezone_name:
-        with closing(_sqlite3.connect(config.DB_PATH)) as tz_conn:
-            tz_admin = tz_conn.execute("SELECT id FROM users WHERE role = 'admin' LIMIT 1").fetchone()
-            if tz_admin:
-                tz_conn.execute("UPDATE user_settings SET timezone = ? WHERE user_id = ?",
-                                (timezone_name, tz_admin[0]))
-            tz_conn.commit()
-
-    # 5. Mark setup as completed
-    user_settings['setup_completed'] = True
-    # Pass 59.85: a failed (or, since 59.42, refused) save is not "complete".
-    if not settings_manager.save_settings(user_settings):
-        return api_error(_('Could not save your settings. Check that the data folder is writable, then try again.'), 500)
 
     # Update runtime config paths
     app.config['ROM_PATH'] = get_rom_path()
