@@ -1181,6 +1181,18 @@
   - type: fix
     label: "Ostrzeżenie programu unzip lub 7z nie oznacza już sprawnego archiwum jako uszkodzonego, a limit rozmiaru po rozpakowaniu działa w systemie Windows"
     en: "An unzip or 7z warning no longer marks a good archive as damaged, and the limit on unpacked size works on Windows"
+  - type: fix
+    label: "Pierwszą konfigurację można ponowić po nieudanym zapisie i nie zgłasza już ona powodzenia, gdy Twoje klucze API nie zostały zapisane. Gdy jako folder ROM-ów wybrano cały dysk, wszystkie jego pliki nie są już odrzucane"
+    en: "First-run setup can be tried again after a failed save, and no longer reports success when your API keys were not saved. A whole drive chosen as the ROM folder no longer has all its files refused"
+  - type: fix
+    label: "Osoba niezalogowana nie może już wysłać do serwera ogromnego żądania, a ustawienia wiersza poleceń emulatorów są wysyłane tylko do administratorów"
+    en: "Someone who is not signed in can no longer send the server a huge request, and emulator command-line settings are sent only to administrators"
+  - type: fix
+    label: "Konwersje CHD, zmiany nazw plików i Uzupełnianie AI pojawiają się teraz w swoich plikach dziennika, a pełny dysk nie zakłóca już zadania, które zapisywało do dziennika"
+    en: "CHD conversions, file renames and AI Fill now appear in their log files, and a full disk no longer disrupts the task that was writing to a log"
+  - type: fix
+    label: "Aktualizacja jednym kliknięciem nie jest już oferowana, gdy RetroDB działa jako usługa systemowa, ponieważ zatrzymałoby to aktualizację w połowie"
+    en: "One-click update is no longer offered when RetroDB runs as a system service, which would stop the update halfway"
   body: "<ul>\n  <li><strong>4.0 to ostatnia duża wersja internetowa RetroDB.</strong> Nowe wersje będą aplikacją na komputery z systemem Windows, Linux i macOS oraz aplikacją na Androida i otworzą Twoją dotychczasową bibliotekę. Wersja internetowa pozostaje dostępna i nadal otrzymuje poprawki błędów, a od czasu do czasu także nowe funkcje. Gdy aplikacja na komputery będzie gotowa, link do niej znajdziesz w Ustawienia → Aktualizacje.</li>\n  <li><strong>Instrukcja pomocy jest aktualna we wszystkich językach.</strong>\n    Sekcje, które były tylko w angielskiej instrukcji, zostały przetłumaczone.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

@@ -1181,6 +1181,18 @@
   - type: fix
     label: "En advarsel fra unzip eller 7z merker ikke lenger et helt arkiv som skadet, og grensen for utpakket størrelse virker på Windows"
     en: "An unzip or 7z warning no longer marks a good archive as damaged, and the limit on unpacked size works on Windows"
+  - type: fix
+    label: "Førstegangsoppsettet kan prøves på nytt etter en mislykket lagring, og melder ikke lenger at det lyktes når API-nøklene dine ikke ble lagret. Når en hel stasjon velges som ROM-mappe, blir ikke lenger alle filene på den avvist"
+    en: "First-run setup can be tried again after a failed save, and no longer reports success when your API keys were not saved. A whole drive chosen as the ROM folder no longer has all its files refused"
+  - type: fix
+    label: "Noen som ikke er logget inn, kan ikke lenger sende en enorm forespørsel til serveren, og emulatorenes kommandolinjeinnstillinger sendes bare til administratorer"
+    en: "Someone who is not signed in can no longer send the server a huge request, and emulator command-line settings are sent only to administrators"
+  - type: fix
+    label: "CHD-konverteringer, navneendringer på filer og AI-utfylling vises nå i loggfilene sine, og en full disk forstyrrer ikke lenger jobben som skrev til en logg"
+    en: "CHD conversions, file renames and AI Fill now appear in their log files, and a full disk no longer disrupts the task that was writing to a log"
+  - type: fix
+    label: "Oppdatering med ett klikk tilbys ikke lenger når RetroDB kjører som en systemtjeneste, siden det ville stoppet oppdateringen halvveis"
+    en: "One-click update is no longer offered when RetroDB runs as a system service, which would stop the update halfway"
   body: "<ul>\n  <li><strong>4.0 er den siste store nettversjonen av RetroDB.</strong> Nye versjoner kommer som skrivebordsapp for Windows, Linux og macOS, og som Android-app, og vil åpne det eksisterende biblioteket ditt. Nettversjonen er fortsatt tilgjengelig og får fortsatt feilrettinger, og innimellom en ny funksjon. Innstillinger → Oppdateringer lenker til skrivebordsappen når den er klar.</li>\n  <li><strong>Hjelpemanualen er oppdatert på alle språk.</strong>\n    Deler som bare fantes i den engelske manualen, er nå oversatt.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

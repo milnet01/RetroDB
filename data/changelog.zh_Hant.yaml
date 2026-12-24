@@ -1181,6 +1181,18 @@
   - type: fix
     label: "unzip 或 7z 的警告不再把完好的壓縮檔標記為已損毀，解壓縮後大小限制在 Windows 上生效"
     en: "An unzip or 7z warning no longer marks a good archive as damaged, and the limit on unpacked size works on Windows"
+  - type: fix
+    label: "儲存失敗後可以重新嘗試初始設定，並且在 API 金鑰未儲存時不再回報成功。將整個磁碟機選作 ROM 資料夾時，其中的所有檔案不再被拒絕"
+    en: "First-run setup can be tried again after a failed save, and no longer reports success when your API keys were not saved. A whole drive chosen as the ROM folder no longer has all its files refused"
+  - type: fix
+    label: "未登入的人不再能向伺服器傳送超大請求，模擬器的命令列設定只傳送給管理員"
+    en: "Someone who is not signed in can no longer send the server a huge request, and emulator command-line settings are sent only to administrators"
+  - type: fix
+    label: "CHD 轉換、檔案重新命名和 AI 填充現在會出現在各自的日誌檔案中，磁碟已滿也不再干擾正在寫入日誌的工作"
+    en: "CHD conversions, file renames and AI Fill now appear in their log files, and a full disk no longer disrupts the task that was writing to a log"
+  - type: fix
+    label: "當 RetroDB 以系統服務執行時，不再提供一鍵更新，因為那樣會使更新中途停止"
+    en: "One-click update is no longer offered when RetroDB runs as a system service, which would stop the update halfway"
   body: "<ul>\n  <li><strong>4.0 是 RetroDB 網頁版的最後一個大版本。</strong>新版本將是適用於 Windows、Linux 和 macOS 的桌面應用程式，以及 Android 應用程式，並可直接開啟你現有的遊戲庫。網頁版仍可使用，並會繼續提供錯誤修正，偶爾也會加入新功能。桌面應用程式推出後，設定 → 更新 會提供連結。</li>\n  <li><strong>各語言的說明書都已更新至最新內容。</strong>\n    原本只有英文說明書才有的章節,現在都已翻譯。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

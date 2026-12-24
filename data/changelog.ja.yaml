@@ -1181,6 +1181,18 @@
   - type: fix
     label: "unzipや7zの警告で正常なアーカイブが破損扱いされなくなり、展開後サイズの上限がWindowsで機能するようになりました"
     en: "An unzip or 7z warning no longer marks a good archive as damaged, and the limit on unpacked size works on Windows"
+  - type: fix
+    label: "初回セットアップは保存に失敗しても再試行できるようになり、API キーが保存されなかった場合に成功と表示しなくなりました。ドライブ全体をROMフォルダーに選んでも、その中のすべてのファイルが拒否されることはなくなりました"
+    en: "First-run setup can be tried again after a failed save, and no longer reports success when your API keys were not saved. A whole drive chosen as the ROM folder no longer has all its files refused"
+  - type: fix
+    label: "サインインしていない人がサーバーに巨大なリクエストを送れなくなり、エミュレーターのコマンドライン設定は管理者にのみ送信されます"
+    en: "Someone who is not signed in can no longer send the server a huge request, and emulator command-line settings are sent only to administrators"
+  - type: fix
+    label: "CHD変換、ファイル名の変更、AI補完がそれぞれのログファイルに記録されるようになり、ディスクがいっぱいになっても、ログに書き込んでいたジョブに支障が出なくなりました"
+    en: "CHD conversions, file renames and AI Fill now appear in their log files, and a full disk no longer disrupts the task that was writing to a log"
+  - type: fix
+    label: "RetroDBがシステムサービスとして動作している場合は、ワンクリック更新が表示されなくなりました。この状態では更新が途中で止まってしまうためです"
+    en: "One-click update is no longer offered when RetroDB runs as a system service, which would stop the update halfway"
   body: "<ul>\n  <li><strong>4.0はRetroDBのWeb版として最後の大きなバージョンです。</strong>今後の新バージョンは、Windows、Linux、macOS向けのデスクトップアプリと、Androidアプリになり、既存のライブラリをそのまま開けます。Web版は引き続き利用でき、バグ修正と、ときどき新機能も提供されます。デスクトップアプリが公開されたら、設定 → アップデート からリンクを確認できます。</li>\n  <li><strong>ヘルプのマニュアルがすべての言語で最新になりました。</strong>\n    英語のマニュアルにしかなかった項目も翻訳されました。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

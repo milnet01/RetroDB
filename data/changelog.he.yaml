@@ -1181,6 +1181,18 @@
   - type: fix
     label: "אזהרה של unzip או 7z כבר לא מסמנת ארכיון תקין כפגום, והמגבלה על הגודל לאחר החילוץ פועלת ב-Windows"
     en: "An unzip or 7z warning no longer marks a good archive as damaged, and the limit on unpacked size works on Windows"
+  - type: fix
+    label: "אפשר לנסות שוב את ההגדרה הראשונית אחרי שמירה שנכשלה, והיא כבר לא מדווחת על הצלחה כשמפתחות ה-API שלך לא נשמרו. כשבוחרים כונן שלם כתיקיית ה-ROM, כל הקבצים שבו כבר לא נדחים"
+    en: "First-run setup can be tried again after a failed save, and no longer reports success when your API keys were not saved. A whole drive chosen as the ROM folder no longer has all its files refused"
+  - type: fix
+    label: "מי שאינו מחובר כבר לא יכול לשלוח לשרת בקשה ענקית, והגדרות שורת הפקודה של האמולטורים נשלחות רק למנהלים"
+    en: "Someone who is not signed in can no longer send the server a huge request, and emulator command-line settings are sent only to administrators"
+  - type: fix
+    label: "המרות CHD, שינויי שמות קבצים ומילוי AI מופיעים כעת בקובצי היומן שלהם, ודיסק מלא כבר לא משבש את המשימה שכתבה ליומן"
+    en: "CHD conversions, file renames and AI Fill now appear in their log files, and a full disk no longer disrupts the task that was writing to a log"
+  - type: fix
+    label: "עדכון בלחיצה אחת כבר לא מוצע כש-RetroDB פועל כשירות מערכת, מצב שהיה עוצר את העדכון באמצע"
+    en: "One-click update is no longer offered when RetroDB runs as a system service, which would stop the update halfway"
   body: "<ul>\n  <li><strong>4.0 היא גרסת הווב הגדולה האחרונה של RetroDB.</strong> הגרסאות החדשות יהיו אפליקציית שולחן עבודה ל-Windows, ל-Linux ול-macOS, ואפליקציה ל-Android, והן יפתחו את הספרייה הקיימת שלכם. גרסת הווב נשארת זמינה וממשיכה לקבל תיקוני באגים, ומדי פעם גם תכונה חדשה. הגדרות ← עדכונים יקשר לאפליקציית שולחן העבודה כשהיא תהיה זמינה.</li>\n  <li><strong>מדריך העזרה מעודכן בכל השפות.</strong>\n    קטעים שהיו רק במדריך באנגלית תורגמו.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

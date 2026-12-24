@@ -1181,6 +1181,18 @@
   - type: fix
     label: "Bir unzip veya 7z uyarısı artık sağlam bir arşivi hasarlı olarak işaretlemiyor ve açılmış boyut sınırı Windows'ta çalışıyor"
     en: "An unzip or 7z warning no longer marks a good archive as damaged, and the limit on unpacked size works on Windows"
+  - type: fix
+    label: "İlk kurulum, başarısız bir kayıttan sonra yeniden denenebiliyor ve API anahtarlarınız kaydedilmediğinde artık başarılı olduğunu bildirmiyor. ROM klasörü olarak bütün bir sürücü seçildiğinde artık içindeki tüm dosyalar reddedilmiyor"
+    en: "First-run setup can be tried again after a failed save, and no longer reports success when your API keys were not saved. A whole drive chosen as the ROM folder no longer has all its files refused"
+  - type: fix
+    label: "Oturum açmamış biri artık sunucuya devasa bir istek gönderemiyor ve emülatörlerin komut satırı ayarları yalnızca yöneticilere gönderiliyor"
+    en: "Someone who is not signed in can no longer send the server a huge request, and emulator command-line settings are sent only to administrators"
+  - type: fix
+    label: "CHD dönüştürmeleri, dosya yeniden adlandırmaları ve Yapay Zeka Doldur artık kendi günlük dosyalarında görünüyor; dolu bir disk de günlüğe yazmakta olan işi artık aksatmıyor"
+    en: "CHD conversions, file renames and AI Fill now appear in their log files, and a full disk no longer disrupts the task that was writing to a log"
+  - type: fix
+    label: "RetroDB bir sistem hizmeti olarak çalışırken tek tıkla güncelleme artık sunulmuyor, çünkü bu durum güncellemeyi yarıda bırakırdı"
+    en: "One-click update is no longer offered when RetroDB runs as a system service, which would stop the update halfway"
   body: "<ul>\n  <li><strong>4.0, RetroDB'nin son büyük web sürümüdür.</strong> Yeni sürümler Windows, Linux ve macOS için bir masaüstü uygulaması ve bir Android uygulaması olacak ve mevcut Kütüphanenizi açacak. Web sürümü indirilebilir kalır, hata düzeltmeleri almaya devam eder ve ara sıra yeni bir özellik de gelir. Masaüstü uygulaması çıktığında Ayarlar → Güncellemeler bölümünde bağlantısı yer alacak.</li>\n  <li><strong>Yardım kılavuzu her dilde güncel.</strong>\n    Yalnızca İngilizce kılavuzda bulunan bölümler artık çevrildi.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

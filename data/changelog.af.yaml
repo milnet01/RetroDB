@@ -1181,6 +1181,18 @@
   - type: fix
     label: "’n Unzip- of 7z-waarskuwing merk nie meer ’n goeie argief as beskadig nie, en die perk op uitgepakte grootte werk op Windows"
     en: "An unzip or 7z warning no longer marks a good archive as damaged, and the limit on unpacked size works on Windows"
+  - type: fix
+    label: "Die eerste opstelling kan weer probeer word nadat stoor misluk het, en meld nie meer sukses wanneer jou API-sleutels nie gestoor is nie. Wanneer ’n hele aandrywer as die ROM-vouer gekies word, word al sy lêers nie meer geweier nie"
+    en: "First-run setup can be tried again after a failed save, and no longer reports success when your API keys were not saved. A whole drive chosen as the ROM folder no longer has all its files refused"
+  - type: fix
+    label: "Iemand wat nie aangemeld is nie, kan nie meer ’n yslike versoek na die bediener stuur nie, en emulators se opdragreëlinstellings word net aan administrateurs gestuur"
+    en: "Someone who is not signed in can no longer send the server a huge request, and emulator command-line settings are sent only to administrators"
+  - type: fix
+    label: "CHD-omskakelings, lêerhernoemings en AI-vul verskyn nou in hul loglêers, en ’n vol skyf ontwrig nie meer die taak wat na ’n log geskryf het nie"
+    en: "CHD conversions, file renames and AI Fill now appear in their log files, and a full disk no longer disrupts the task that was writing to a log"
+  - type: fix
+    label: "Een-klik-opdatering word nie meer aangebied wanneer RetroDB as ’n stelseldiens loop nie, omdat dit die opdatering halfpad sou stop"
+    en: "One-click update is no longer offered when RetroDB runs as a system service, which would stop the update halfway"
   body: "<ul>\n  <li><strong>4.0 is die laaste groot webweergawe van RetroDB.</strong> Nuwe weergawes sal 'n lessenaartoepassing vir Windows, Linux en macOS wees, en 'n Android-toepassing, en sal jou bestaande biblioteek oopmaak. Die webweergawe bly beskikbaar en kry steeds foutregstellings, en so nou en dan 'n nuwe funksie. Instellings → Updates bevat 'n skakel na die lessenaartoepassing as dit uit is.</li>\n  <li><strong>Die hulphandleiding is in elke taal op datum.</strong>\n    Afdelings wat net in die Engelse handleiding was, is nou vertaal.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

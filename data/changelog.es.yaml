@@ -1181,6 +1181,18 @@
   - type: fix
     label: "Una advertencia de unzip o 7z ya no marca como dañado un archivo comprimido correcto, y el límite de tamaño descomprimido funciona en Windows"
     en: "An unzip or 7z warning no longer marks a good archive as damaged, and the limit on unpacked size works on Windows"
+  - type: fix
+    label: "La configuración inicial se puede volver a intentar tras un guardado fallido, y ya no informa de éxito cuando tus claves de API no se han guardado. Al elegir una unidad entera como carpeta de ROM ya no se rechazan todos sus archivos"
+    en: "First-run setup can be tried again after a failed save, and no longer reports success when your API keys were not saved. A whole drive chosen as the ROM folder no longer has all its files refused"
+  - type: fix
+    label: "Alguien que no ha iniciado sesión ya no puede enviar una solicitud enorme al servidor, y los ajustes de línea de comandos de los emuladores solo se envían a los administradores"
+    en: "Someone who is not signed in can no longer send the server a huge request, and emulator command-line settings are sent only to administrators"
+  - type: fix
+    label: "Las conversiones a CHD, los cambios de nombre de archivos y Rellenar con AI aparecen ahora en sus archivos de registro, y un disco lleno ya no interrumpe la tarea que estaba escribiendo en un registro"
+    en: "CHD conversions, file renames and AI Fill now appear in their log files, and a full disk no longer disrupts the task that was writing to a log"
+  - type: fix
+    label: "La actualización con un clic ya no se ofrece cuando RetroDB se ejecuta como servicio del sistema, ya que eso detendría la actualización a medias"
+    en: "One-click update is no longer offered when RetroDB runs as a system service, which would stop the update halfway"
   body: "<ul>\n  <li><strong>La 4.0 es la última gran versión web de RetroDB.</strong> Las nuevas versiones serán una aplicación de escritorio para Windows, Linux y macOS, y una aplicación para Android, y abrirán tu biblioteca actual. La versión web sigue disponible y sigue recibiendo correcciones de errores y, de vez en cuando, alguna función nueva. En Ajustes → Actualizaciones habrá un enlace a la aplicación de escritorio cuando salga.</li>\n  <li><strong>El manual de ayuda está al día en todos los idiomas.</strong>\n    Las secciones que solo estaban en el manual en inglés ya están traducidas.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4
