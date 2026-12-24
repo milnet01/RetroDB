@@ -673,7 +673,11 @@ def call_gemini(prompt, api_key, model, project_id=''):
 
 
 def call_openai(prompt, api_key, model, **_kwargs):
-    """Call OpenAI Responses API with web search and JSON mode.
+    """Call OpenAI Responses API with web search.
+
+    No JSON mode: it may be refused together with web search (not checked
+    live), and every reply here is read by json_object(), which takes loose
+    text, so leaving it out is safe either way.
 
     Uses the Responses API (/v1/responses) with web_search_preview tool
     so the model can search online for review scores and other data.
@@ -690,7 +694,6 @@ def call_openai(prompt, api_key, model, **_kwargs):
             {'role': 'user', 'content': prompt}
         ],
         'temperature': 0.2,
-        'text': {'format': {'type': 'json_object'}},
     }
     headers = {
         'Content-Type': 'application/json',
