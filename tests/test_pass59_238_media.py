@@ -228,9 +228,9 @@ class TestVideoManualDownloadKeepsOldFile:
     def test_success_replaces(self, tmp_path, monkeypatch):
         from scraper.metadata_merger import download_ss_media
         target = self._existing(tmp_path)
-        _fake_network(monkeypatch, _FakeResponse(200, chunks=[b'new manual']))
+        _fake_network(monkeypatch, _FakeResponse(200, chunks=[b'%PDF-new manual']))
         assert download_ss_media('https://example.invalid/m.pdf', str(target), timeout=1) is True
-        assert target.read_bytes() == b'new manual'
+        assert target.read_bytes() == b'%PDF-new manual'
         assert sorted(p.name for p in target.parent.iterdir()) == [target.name]
 
 

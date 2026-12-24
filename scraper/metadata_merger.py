@@ -1480,15 +1480,22 @@ def download_ss_media(url, dest_path, timeout=15, image_type=None, screenshot_of
 
     Pass 32.15: routes through the hardened _download_and_finalize
     helper (SSRF gate, streamed size cap, atomic write, rollback on
-    finalize failure) when `image_type` is provided. For manual/video
-    downloads (image_type=None) we keep the legacy behaviour but still
-    apply the SSRF gate and streaming size cap.
+    finalize failure) when `image_type` is provided. Manual and video
+    downloads (image_type=None) get the SSRF gate, the streaming size cap and
+    the same signature check, without the image finalize step.
     """
     if image_type:
         return _download_and_finalize(url, dest_path, image_type, timeout=timeout, screenshot_of=screenshot_of)
 
-    # Non-image media (manuals, videos): the same fetch, with no image check.
-    return _fetch_atomic(url, dest_path, timeout=timeout)
+    # Manuals and videos: the same fetch, checked by signature, so a 200 error
+    # reply is neither kept as media nor put over a good file.
+    def accept(tmp_path):
+        if downloaded_media_ok(tmp_path, dest_path):
+            return True
+        logger.warning(f"Download rejected: not a usable file — {url}")
+        return False
+
+    return _fetch_atomic(url, dest_path, timeout=timeout, accept=accept)
 
 
 def _pick_media(medias, types, default_ext, own_region):
