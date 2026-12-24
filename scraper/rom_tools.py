@@ -104,7 +104,7 @@ def _run_extract(cmd, folder, max_bytes=None, timeout=300):
         if reason:
             try:
                 os.killpg(proc.pid, signal.SIGKILL)
-            except OSError:
+            except (AttributeError, OSError):  # Windows has neither name
                 proc.kill()
             reader.join(10)
             break

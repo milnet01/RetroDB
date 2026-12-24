@@ -69,3 +69,15 @@ def test_a_playlist_is_made_when_unzip_only_warned(tmp_path, monkeypatch):
     result = _scanner().create_m3u_playlist(str(archive), move_to_staging=False)
     assert result['success'], result
     assert (tmp_path / 'Warned.m3u').exists()
+
+
+def test_an_oversized_archive_is_stopped_where_killpg_is_missing(tmp_path, monkeypatch):
+    """Windows has neither os.killpg nor signal.SIGKILL."""
+    monkeypatch.delattr(rom_tools.os, 'killpg', raising=False)
+    script = ('import time, sys; open(sys.argv[1], "wb").write(bytes(100000)); '
+              'time.sleep(20)')
+    started = time.monotonic()
+    result = rom_tools._run_extract(
+        [sys.executable, '-c', script, str(tmp_path / 'big')], tmp_path, max_bytes=10)
+    assert result.returncode == -9
+    assert time.monotonic() - started < 10
