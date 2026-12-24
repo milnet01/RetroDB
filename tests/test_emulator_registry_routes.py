@@ -180,19 +180,13 @@ class TestEmulatorCRUD:
         rv = admin_client.put('/api/emulators/5', json={'name': '  '}, headers=self._csrf())
         assert rv.status_code == 400
 
-    def test_admin_can_delete(self, admin_client, monkeypatch):
-        captured = {}
-
-        def _execute(sql, args=()):
-            captured['sql'] = sql
-            captured['args'] = args
-            return 1
-
-        monkeypatch.setattr('routes.emulators.execute', _execute)
-        rv = admin_client.delete('/api/emulators/7', headers=self._csrf())
+    def test_admin_can_delete(self, admin_client):
+        from services.database import execute, query
+        emu_id = execute("INSERT INTO emulators (name, binary_name, args_template) "
+                         "VALUES ('Delete Me', 'delete-me', '')")
+        rv = admin_client.delete(f'/api/emulators/{emu_id}', headers=self._csrf())
         assert rv.status_code == 200
-        assert 'DELETE FROM emulators' in captured['sql']
-        assert 7 in captured['args']
+        assert query("SELECT 1 FROM emulators WHERE id = ?", (emu_id,)) == []
 
     def test_viewer_cannot_create(self, viewer_client):
         rv = viewer_client.post('/api/emulators',

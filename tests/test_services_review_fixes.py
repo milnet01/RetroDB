@@ -28,7 +28,8 @@ def test_clear_scraped_data_commits_title_reset(db_path):
         conn.execute("CREATE TABLE systems (id INTEGER PRIMARY KEY, folder TEXT, system_type TEXT)")
         conn.execute(f"""CREATE TABLE games (id INTEGER PRIMARY KEY, title TEXT,
             sort_title TEXT, rom_path TEXT, system_id INTEGER,
-            scraped INTEGER DEFAULT 0, title_locked INTEGER DEFAULT 0, {cols})""")
+            scraped INTEGER DEFAULT 0, title_locked INTEGER DEFAULT 0,
+            hltb_match_reviewed INTEGER NOT NULL DEFAULT 0, {cols})""")
         conn.execute("INSERT INTO systems (id, folder) VALUES (1, 'snes')")
         conn.execute("INSERT INTO games (id, title, rom_path, system_id, scraped) "
                      "VALUES (1, 'Scraped Name', '/roms/snes/Real Name (USA).sfc', 1, 1)")
