@@ -889,6 +889,18 @@ def remember_achievements_tab():
         session['last_achievements_tab'] = request.path
 
 
+# A signed-out visitor sends only sign-in and first-run setup, both small. A
+# JSON body is read into memory whole, and the upload limit allows hundreds of
+# megabytes (PASS-59-845).
+_GUEST_JSON_LIMIT = 1024 * 1024
+
+
+@app.before_request
+def cap_guest_json_body():
+    if request.is_json and not session.get('user_id'):
+        request.max_content_length = _GUEST_JSON_LIMIT
+
+
 @app.before_request
 def validate_csrf():
     """Validate CSRF token on state-changing requests.
