@@ -877,7 +877,7 @@ const AllGamesController = (function() {
                 const label = sysNames[sysKey] || sysKey.toUpperCase();
                 html += `<div class="filter-subheading">${esc(label)}</div>`;
                 items.forEach(([val, cnt]) => {
-                    html += `<button type="button" class="filter-option" data-on-click="AllGamesController.handleFilterOptionClick" data-args="${actionArgs('rating', val)}">${esc(val)} <span class="filter-option-count">(${formatNumber(cnt)})</span></button>`;
+                    html += `<button type="button" class="filter-option" data-on-click="AllGamesController.handleFilterOptionClick" data-args="${actionArgs('rating', `${sysKey}:${val}`)}">${esc(val)} <span class="filter-option-count">(${formatNumber(cnt)})</span></button>`;
                 });
             }
             optionsEl.innerHTML = html || `<div class="filter-empty">${esc(t('No ratings available'))}</div>`;
@@ -1174,6 +1174,12 @@ const AllGamesController = (function() {
                     if (opt) return opt.textContent.replace(/^[^\p{L}\p{N}]+/u, '').trim();
                     if (k === 'source' && sourceLabels[v]) return sourceLabels[v];
                     if (k === 'no_boxart') return t('Missing box art');
+                    if (k === 'rating') {
+                        // "board:rating"; an older saved filter has no board.
+                        const [board, ...rest] = String(v).split(':');
+                        const names = window.RATING_SYSTEM_NAMES || {};
+                        if (rest.length && names[board]) return `${names[board]}: ${rest.join(':')}`;
+                    }
                     return String(v);
                 };
 

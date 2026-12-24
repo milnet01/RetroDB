@@ -80,6 +80,16 @@ def whole_value_param(value):
     return f"%,{escape_like(tidy)},%"
 
 
+def _rating_columns(value):
+    """(columns, rating) for a rating filter value. "board:rating" keeps to
+    that board; a bare rating, from an old link or saved filter, matches every
+    board."""
+    board, sep, rating = value.partition(':')
+    if sep and board in RATING_SYSTEMS:
+        return [RATING_SYSTEMS[board]['db_column']], rating
+    return [RATING_SYSTEMS[k]['db_column'] for k in RATING_SYSTEM_KEYS], value
+
+
 def _as_list(value):
     """A filter value as a list: None/'' → [], 'x' → ['x'], a list as-is."""
     if not value:
@@ -387,15 +397,15 @@ def _build_games_query(params, count_only=False, ids_only=False, user_id=None,
             values.extend(whole_value_param(v) for v in unwanted)
 
     if params.get('rating'):
-        rating_clauses = ' OR '.join(f"g.{RATING_SYSTEMS[k]['db_column']} = ?" for k in RATING_SYSTEM_KEYS)
-        conditions.append(f"({rating_clauses})")
-        values.extend([params['rating']] * len(RATING_SYSTEM_KEYS))
+        columns, wanted = _rating_columns(params['rating'])
+        conditions.append('(' + ' OR '.join(f"g.{col} = ?" for col in columns) + ')')
+        values.extend([wanted] * len(columns))
 
     if params.get('not_rating'):
-        for k in RATING_SYSTEM_KEYS:
-            col = RATING_SYSTEMS[k]['db_column']
+        columns, unwanted = _rating_columns(params['not_rating'])
+        for col in columns:
             conditions.append(f"(g.{col} != ? OR g.{col} IS NULL)")
-            values.append(params['not_rating'])
+            values.append(unwanted)
 
     source = params.get('source')
     prefixes = {name: prefix for prefix, name in IMPORT_SOURCES.items()}
