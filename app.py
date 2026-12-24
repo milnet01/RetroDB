@@ -21,6 +21,7 @@ if __name__ == '__main__' and not getattr(sys, 'frozen', False):
     if os.path.isdir(os.path.join(_here, '.update')):
         import updater_apply
         if updater_apply.recover_at_start(_here):
+            os.environ[updater_apply.UNDONE_ENV] = '1'
             if sys.platform == 'win32':     # os.execv there leaves the console behind
                 import subprocess
                 sys.exit(subprocess.call([sys.executable] + sys.argv))

@@ -215,7 +215,7 @@ database.
 files back, the journal's phase is `undoing`. A source start whose
 `.update/rollback-*` holds a journal, with its helper gone, undoes the swap
 the way step 7 does, the database too if the new version had started, writes
-`rolled_back`, and starts again from the old files (`recover_at_start`,
+`rolled_back`, and starts again from the old files, once per launch (`recover_at_start`,
 called at the top of `app.py`). Files replaced by hand since are left alone.
 A standalone cannot run this from its own bundle: its next update undoes it.
 An undo that could not put every file back leaves its journal as

@@ -196,6 +196,8 @@ JOURNAL = 'swap-journal.json'
 NEW_SUFFIX = '.update-new'
 # A journal younger than this whose process is alive belongs to a running helper.
 JOURNAL_LIVE = 3600
+# Set by app.py when it starts again after an undo: one undo per launch.
+UNDONE_ENV = 'RETRODB_UPDATE_UNDONE'
 
 
 def _delete(path):
@@ -443,7 +445,7 @@ def recover_at_start(base_dir):
     log = Log(os.path.join(base_dir, 'logs', 'update.log'))
     try:
         update_dir = os.path.join(base_dir, '.update')
-        if not os.path.isdir(update_dir):
+        if not os.path.isdir(update_dir) or os.environ.get(UNDONE_ENV):
             return False
         for name in sorted(os.listdir(update_dir)):
             folder = os.path.join(update_dir, name)

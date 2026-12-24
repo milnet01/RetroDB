@@ -199,6 +199,17 @@ def test_an_interrupted_swap_is_undone_at_the_next_start(update, monkeypatch):
     assert updater_apply.recover_at_start(str(install)) is False     # once only
 
 
+def test_a_start_undoes_a_swap_once_per_launch(update, monkeypatch):
+    """Where the journal cannot be deleted, app.py would restart for ever."""
+    install, _tree, plan, _db = update
+    _cut_mid_swap(monkeypatch, plan)
+    monkeypatch.setattr(updater_apply.Swap, 'close', lambda self: None)
+    assert updater_apply.recover_at_start(str(install)) is True
+    monkeypatch.setenv(updater_apply.UNDONE_ENV, '1')      # as app.py restarts
+    assert updater_apply.recover_at_start(str(install)) is False
+    assert 'UNDONE_ENV' in (ROOT / 'app.py').read_text(encoding='utf-8')
+
+
 def test_a_start_leaves_a_swap_that_is_still_running(update, monkeypatch):
     install, _tree, plan, _db = update
     _cut_mid_swap(monkeypatch, plan)
