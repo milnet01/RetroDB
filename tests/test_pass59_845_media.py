@@ -47,3 +47,56 @@ def test_conversion_leaves_links_and_their_targets(webp_env):  # noqa: F811
     for game_id in (linked, target):
         name = webp_env['read_game'](game_id)['fanart']
         assert (folder / name).is_file(), f'game {game_id} names a missing file: {name}'
+
+
+# --- Decoder allow-list -------------------------------------------------------
+
+def _tiff_bytes():
+    """A format the allow-list refuses: a dark square on white."""
+    img = Image.new('RGB', (100, 100), 'white')
+    img.paste((20, 20, 20), (25, 25, 75, 75))
+    buf = io.BytesIO()
+    img.save(buf, 'TIFF')
+    return buf.getvalue()
+
+
+def test_a_box_scan_of_another_format_is_not_decoded(tmp_path):
+    from services.box_scans import cut_out
+    path = tmp_path / 'x.png'
+    path.write_bytes(_tiff_bytes())
+    assert cut_out(str(path)) is False
+    assert path.read_bytes() == _tiff_bytes()
+
+
+def test_background_removal_refuses_another_format():
+    from services.rembg_worker import _check_picture
+    with pytest.raises(ValueError):
+        _check_picture(_tiff_bytes())
+
+
+def test_a_download_of_another_format_is_refused(tmp_path):
+    from scraper.base_scraper import downloaded_media_ok
+    path = tmp_path / 'part'
+    path.write_bytes(_tiff_bytes())
+    assert downloaded_media_ok(str(path), str(tmp_path / 'x.png')) is False
+
+
+def test_conversion_refuses_another_format(webp_env):  # noqa: F811
+    path = webp_env['tmp'] / 'images' / 'fanart' / '1.jpg'
+    path.write_bytes(_tiff_bytes())
+    webp_env['insert_game'](fanart='1.jpg')
+    assert _convert() == ['failed']
+    assert path.is_file()
+
+
+@pytest.mark.parametrize('module', [
+    'services/box_scans.py', 'services/rembg_worker.py', 'routes/museum.py',
+    'routes/auth.py', 'services/jobs/webp_migrate.py', 'scraper/base_scraper.py',
+])
+def test_every_open_of_untrusted_pictures_names_the_formats(module):
+    tree = ast.parse((ROOT / module).read_text(encoding='utf-8'))
+    bare = [node.lineno for node in ast.walk(tree)
+            if isinstance(node, ast.Call)
+            and ast.unparse(node.func) == 'Image.open'
+            and not any(k.arg == 'formats' for k in node.keywords)]
+    assert bare == []

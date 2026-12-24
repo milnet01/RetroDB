@@ -704,12 +704,13 @@ def api_upload_avatar():
             code=500,
         )
     import io
+    from services.image_utils import ALLOWED_IMAGE_FORMATS
     try:
         # verify() consumes the stream, so open a fresh BytesIO for the
         # actual processing step afterwards.
-        with Image.open(io.BytesIO(file_data)) as _probe:
+        with Image.open(io.BytesIO(file_data), formats=ALLOWED_IMAGE_FORMATS) as _probe:
             _probe.verify()
-        img = Image.open(io.BytesIO(file_data))
+        img = Image.open(io.BytesIO(file_data), formats=ALLOWED_IMAGE_FORMATS)
         img = img.convert('RGB') if ext in ('jpg', 'jpeg') else img.convert('RGBA')
         img.thumbnail((200, 200), Image.LANCZOS)
         # Saved whole or not at all, so a failed save keeps the current one

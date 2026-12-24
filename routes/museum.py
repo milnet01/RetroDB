@@ -18,6 +18,7 @@ from urllib.parse import urlparse
 
 import config
 from services.database import get_request_db
+from services.image_utils import ALLOWED_IMAGE_FORMATS
 from services.auth import login_required, editor_required
 from services.jobs.base import _commit_with_retry
 from services.system_catalog import SYSTEM_SPECS
@@ -660,7 +661,7 @@ def _persist_controller_image(controller_id, image_data, filename=None, cut_out=
     from PIL import Image
     import io
     try:
-        img = Image.open(io.BytesIO(bytes(image_data)))
+        img = Image.open(io.BytesIO(bytes(image_data)), formats=ALLOWED_IMAGE_FORMATS)
         from services.image_utils import _upright
         img = _upright(img).convert('RGBA')
         img = _crop_to_content(img)
@@ -866,7 +867,7 @@ def upload_controller_image(controller_id):
 
     # Validate it's actually an image
     try:
-        img_check = Image.open(io.BytesIO(image_data))
+        img_check = Image.open(io.BytesIO(image_data), formats=ALLOWED_IMAGE_FORMATS)
         img_check.verify()
     except Exception:
         return jsonify({'success': False, 'error': _('Invalid image file')}), 422
@@ -1049,7 +1050,7 @@ def _remove_background(image_data, removebg_key=None):
         # a 2048px image just wastes VRAM and can cause GPU hangs on AMD/ROCm.
         MAX_REMBG_DIM = 1024
         try:
-            img = Image.open(io.BytesIO(image_data))
+            img = Image.open(io.BytesIO(image_data), formats=ALLOWED_IMAGE_FORMATS)
             w, h = img.size
             if max(w, h) > MAX_REMBG_DIM:
                 scale = MAX_REMBG_DIM / max(w, h)
@@ -1190,7 +1191,7 @@ def _download_first_usable_image(image_urls, controller_name):
                 continue
             # Check actual image dimensions
             try:
-                w, h = Image.open(io.BytesIO(data_bytes)).size
+                w, h = Image.open(io.BytesIO(data_bytes), formats=ALLOWED_IMAGE_FORMATS).size
             except Exception:
                 continue
             if w < 200 or h < 200:

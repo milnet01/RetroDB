@@ -375,7 +375,8 @@ def _migrate_one(item):
     import config
     from PIL import Image
     from services.image_utils import (_RESPONSIVE_VARIANTS, _save_image,
-                                       _make_responsive_variants, _upright)
+                                       _make_responsive_variants, _upright,
+                                       ALLOWED_IMAGE_FORMATS)
 
     full_path = item['full_path']
     stem, ext = os.path.splitext(item['filename'])
@@ -404,7 +405,7 @@ def _migrate_one(item):
     original_size = os.path.getsize(full_path)
 
     try:
-        with Image.open(full_path) as src:
+        with Image.open(full_path, formats=ALLOWED_IMAGE_FORMATS) as src:
             src.load()
             # The new file carries no EXIF, so the picture is turned here.
             img = _upright(src).copy()
@@ -426,7 +427,7 @@ def _migrate_one(item):
         logger.error(f"WebP migration: save reported no error but {new_full_path} is missing")
         return ('failed', 0)
     try:
-        with Image.open(new_full_path) as verify:
+        with Image.open(new_full_path, formats=ALLOWED_IMAGE_FORMATS) as verify:
             verify.verify()
     except Exception as e:
         logger.error(f"WebP migration: verification failed for {new_full_path}: {e}")
@@ -511,8 +512,9 @@ def _same_picture(first, second):
 def _opens(path):
     """True when the file passes PIL's integrity check."""
     from PIL import Image
+    from services.image_utils import ALLOWED_IMAGE_FORMATS
     try:
-        with Image.open(path) as img:
+        with Image.open(path, formats=ALLOWED_IMAGE_FORMATS) as img:
             img.verify()
         return True
     except Exception as e:

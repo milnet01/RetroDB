@@ -241,7 +241,8 @@ def downloaded_media_ok(tmp_path, dest_path):
     if ext in _IMAGE_EXTS:
         try:
             from PIL import Image
-            with Image.open(tmp_path) as img:
+            from services.image_utils import ALLOWED_IMAGE_FORMATS
+            with Image.open(tmp_path, formats=ALLOWED_IMAGE_FORMATS) as img:
                 img.verify()
             return True
         except Exception:

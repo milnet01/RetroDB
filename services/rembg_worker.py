@@ -91,8 +91,9 @@ def _model_missing():
 def _check_picture(data):
     """Raise ValueError unless `data` is a picture Pillow can read."""
     from PIL import Image
+    from services.image_utils import ALLOWED_IMAGE_FORMATS
     try:
-        with Image.open(io.BytesIO(data)) as img:
+        with Image.open(io.BytesIO(data), formats=ALLOWED_IMAGE_FORMATS) as img:
             img.verify()
     except Exception as e:
         raise ValueError(f"not a picture: {e}") from e

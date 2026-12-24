@@ -19,6 +19,7 @@ import os
 
 import config
 from services.atomic_io import atomic_write_bytes
+from services.image_utils import ALLOWED_IMAGE_FORMATS
 from services.security import safe_file_path
 
 logger = logging.getLogger(__name__)
@@ -175,7 +176,7 @@ def media_entry(name):
     if path is None:
         return None
     try:
-        with Image.open(path) as image:
+        with Image.open(path, formats=ALLOWED_IMAGE_FORMATS) as image:
             width, height = image.size
     except Exception as e:  # noqa: BLE001 - any unreadable picture is skipped
         logger.warning(f'Box scan {name!r} unreadable: {e}')
@@ -257,7 +258,7 @@ def cut_out(path):
     import numpy as np
     from PIL import Image
     try:
-        with Image.open(path) as image:
+        with Image.open(path, formats=ALLOWED_IMAGE_FORMATS) as image:
             rgba = np.array(image.convert('RGBA'))
     except Exception as e:  # noqa: BLE001 - an unreadable picture is left as it is
         logger.warning(f'Box scan {path!r} unreadable: {e}')
@@ -342,7 +343,7 @@ def cut_out_stored(value):
             continue
         readable = True
         try:
-            with Image.open(path) as image:
+            with Image.open(path, formats=ALLOWED_IMAGE_FORMATS) as image:
                 if image.mode == 'RGBA' and image.getpixel((0, 0))[3] == 0:
                     continue
         except Exception:  # noqa: BLE001 - cut_out logs an unreadable picture
@@ -455,7 +456,7 @@ def scans_for(game_row):
             # Cutting it out trimmed the file, so the record's size is stale.
             from PIL import Image
             try:
-                with Image.open(path) as image:
+                with Image.open(path, formats=ALLOWED_IMAGE_FORMATS) as image:
                     width, height = image.size
             except Exception:  # noqa: BLE001 - keep the recorded size
                 pass
