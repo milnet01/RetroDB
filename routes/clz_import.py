@@ -294,11 +294,17 @@ def _clz_cell(row, col_map, name, max_len):
 
 
 def _clz_game(row, col_map, max_len):
-    """The game a table row describes, or None when it has no usable title."""
+    """The game a table row describes, or None when it has no usable title.
+
+    A row with a platform and an empty title cell is kept: it may be the
+    second half of a row a page break cut, and _merge_split_rows drops it
+    when it is not."""
     if not row or len(row) <= max(col_map.values()):
         return None
     title = str(row[col_map['title']]).strip() if row[col_map['title']] else ''
-    if not title or title.lower() in ('title', '', 'none'):
+    if title.lower() == 'none':
+        title = ''
+    if title.lower() == 'title':
         return None
 
     def cell(name):
@@ -309,8 +315,10 @@ def _clz_game(row, col_map, max_len):
         text = cell(name)
         return '' if text == 'None' else text
 
+    if not title and not optional('platform'):
+        return None
     return {
-        'title': re.sub(r'\s+', ' ', cell('title')),
+        'title': re.sub(r'\s+', ' ', cell('title')) if title else '',
         'clz_platform': re.sub(r'\s+', ' ', cell('platform')),
         'release_date': optional('release'),
         'publisher': optional('publisher'),
@@ -392,7 +400,8 @@ def _merge_split_rows(games):
                 merge_count += 1
                 continue
 
-        merged_games.append(game)
+        if game['title']:
+            merged_games.append(game)
 
     if merge_count:
         logger.info(f"CLZ Import: Merged {merge_count} page-boundary split rows")
