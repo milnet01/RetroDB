@@ -1171,20 +1171,28 @@ def _single_media_dirs():
 
 
 def _clear_stale_media(conn, c, db_game_id, stale, own_clears, message):
-    """NULL the games columns whose file is gone; `stale` is [(field,
-    filename seen missing)]. The WHERE keeps the filename seen so a concurrent
+    """Drop the file names that are gone from the games row; `stale` is
+    [(field, value seen)] to NULL the column, or [(field, value seen, value
+    left)] to keep the names still on disk. The WHERE keeps the filename seen so a concurrent
     upload that replaced the value is not wiped and its file orphaned
     (Pass 40.15). Fields cleared here go into `own_clears`. `message` is the
     log line, with {n} and {fields}."""
-    for field, stale_filename in stale:
-        c.execute(
-            f"UPDATE games SET {field} = NULL WHERE id = ? AND {field} = ?",
-            (db_game_id, stale_filename),
-        )
+    for field, stale_filename, *left in stale:
+        kept = left[0] if left else None
+        if kept:
+            c.execute(
+                f"UPDATE games SET {field} = ? WHERE id = ? AND {field} = ?",
+                (kept, db_game_id, stale_filename),
+            )
+        else:
+            c.execute(
+                f"UPDATE games SET {field} = NULL WHERE id = ? AND {field} = ?",
+                (db_game_id, stale_filename),
+            )
         if c.rowcount:
-            own_clears[field] = None
+            own_clears[field] = kept
     conn.commit()
-    logger.info(message.format(n=len(stale), fields=[f for f, _ in stale]))
+    logger.info(message.format(n=len(stale), fields=[entry[0] for entry in stale]))
 
 
 def _search_title_from_filename(name_without_ext):
@@ -1515,7 +1523,7 @@ def _clear_stale_media_refs(c, conn, db_game_id, metadata, own_clears):
             missing = [s for s in ss_list if s not in valid_ss]
             logger.warning(f"Screenshot files missing from disk, removing: {missing}")
             metadata['screenshots'] = ','.join(valid_ss) if valid_ss else None
-            stale_media.append(('screenshots', screenshots_value))
+            stale_media.append(('screenshots', screenshots_value, metadata['screenshots']))
 
     # Clear stale references from DB so COALESCE doesn't restore them.
     # Pass 40.15 — the conditional `AND <field> = ?` WHERE protects
