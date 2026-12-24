@@ -12867,6 +12867,9 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Left: the other medium findings (sign-in size limit, setup retry, log
   categories, Windows job locks, CLZ and bonus-disc matching, box scans and
   image checks) and the low ones.
+  Every medium finding is now closed (2026-12-24, six batches): fixed, or
+  dropped with its reason in the batch reports. Left: the low findings.
+  Not tried on a real system: the Windows and systemd parts.
   **Layman:** The review also listed smaller problems, which need checking and fixing in batches.
   Kind: review-fix.
   Source: review-code 2026-12-23, checked against the code 2026-12-24.
