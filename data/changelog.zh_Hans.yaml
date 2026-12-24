@@ -1163,6 +1163,24 @@
   - type: fix
     label: "合并重复项会保留游戏自身的模拟器设置及其成就标记；当设置文件无法读取或保存时，播放器会保留您的游戏内设置；耗时较长的 PlayStation 奖杯刷新不再丢失您续期后的登录状态"
     en: "Merging duplicates keeps a game's own emulator settings and its achievement marks, the player keeps your in-game settings when a settings file cannot be read or saved, and a long PlayStation trophy refresh no longer loses your renewed sign-in"
+  - type: fix
+    label: "保存编辑窗口时，会保留窗口打开期间抓取填入的内容，并在某张图片被拒绝时给出提示。删除截图不再连带丢掉同一时刻添加的截图"
+    en: "Saving the edit window keeps what a scrape filled in while it was open, and says so when a picture was refused. Deleting a screenshot no longer drops ones added at the same moment"
+  - type: fix
+    label: "图片处理更加谨慎。转换为 WebP 不再把手机照片横过来，也不再删除链接图片所指向的文件；调整 8 位图片大小不再留下锯齿边缘；在拒绝更改权限的驱动器上也能保存图片"
+    en: "Pictures are handled with more care. Converting to WebP no longer turns phone photos on their side or deletes a file a linked picture points at, resizing 8-bit pictures no longer leaves jagged edges, and pictures save on drives that refuse permission changes"
+  - type: fix
+    label: "游戏所选用的模拟器现在可以删除，该游戏会改回使用系统的选择。RetroDB 查找序列号时缺失的光盘会在稍后重新读取，转换为 DVD 镜像的 PS2 游戏现在也能提供序列号"
+    en: "An emulator chosen by a game can be deleted, and that game goes back to the system's choice. A disc that was missing when RetroDB looked for its serial is read again later, and PS2 games converted as DVD images now give theirs"
+  - type: fix
+    label: "导入能识别更多游戏。CLZ 列表会保留被分页拆成两半的平台名称，并认得您改过名的游戏；PSN 导入会关联您的奖杯已经指向的游戏；附赠光盘不再自行关联到续作"
+    en: "Imports recognise more games. A CLZ list keeps platform names that a page break cut in two and knows a game you renamed, the PSN import links the game your trophies already point at, and a bonus disc is no longer linked to a sequel by itself"
+  - type: fix
+    label: "同步和扫描会告诉您更多信息。被拒绝的 Steam 或 Xbox 请求计为失败并说明原因，一个 RetroAchievements 主机列表失败不再导致其余列表失败，无法读取的 ROM 文件夹会被报告。长时间扫描运行期间，您也可以保存更改"
+    en: "Sync and scan tell you more. A Steam or Xbox request that was refused counts as failed and says why, one failed RetroAchievements console list no longer fails the rest, and a ROM folder that cannot be read is reported. You can also save changes while a long scan runs"
+  - type: fix
+    label: "unzip 或 7z 的警告不再把完好的压缩包标记为已损坏，解压后大小限制在 Windows 上生效"
+    en: "An unzip or 7z warning no longer marks a good archive as damaged, and the limit on unpacked size works on Windows"
   body: "<ul>\n  <li><strong>4.0 是 RetroDB 网页版的最后一个大版本。</strong>新版本将推出适用于 Windows、Linux 和 macOS 的桌面应用，以及 Android 应用，并且可以直接打开你现有的游戏库。网页版仍可使用，并会继续获得错误修复，偶尔还会加入新功能。桌面应用发布后，会在 设置 → 更新 中提供链接。</li>\n  <li><strong>各语言的帮助说明书均已更新至最新。</strong>以前只有英文说明书才有的部分,现在都已翻译。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

@@ -1163,6 +1163,24 @@
   - type: fix
     label: "Kopyaları birleştirmek bir oyunun kendi emülatör ayarlarını ve başarım işaretlerini koruyor, bir ayar dosyası okunamadığında veya kaydedilemediğinde oynatıcı oyun içi ayarlarınızı koruyor ve uzun süren bir PlayStation kupa yenilemesi artık yenilenen oturumunuzu kaybettirmiyor"
     en: "Merging duplicates keeps a game's own emulator settings and its achievement marks, the player keeps your in-game settings when a settings file cannot be read or saved, and a long PlayStation trophy refresh no longer loses your renewed sign-in"
+  - type: fix
+    label: "Düzenleme penceresini kaydetmek, pencere açıkken bir kazımanın doldurduklarını korur ve bir resim reddedildiğinde bunu söyler. Bir ekran görüntüsünü silmek artık aynı anda eklenenleri yok etmiyor"
+    en: "Saving the edit window keeps what a scrape filled in while it was open, and says so when a picture was refused. Deleting a screenshot no longer drops ones added at the same moment"
+  - type: fix
+    label: "Resimler daha özenli işleniyor. WebP'ye dönüştürme artık telefon fotoğraflarını yana yatırmıyor ve bağlantılı bir resmin gösterdiği dosyayı silmiyor, 8 bitlik resimleri yeniden boyutlandırmak artık tırtıklı kenarlar bırakmıyor ve resimler izin değişikliğini reddeden sürücülere de kaydediliyor"
+    en: "Pictures are handled with more care. Converting to WebP no longer turns phone photos on their side or deletes a file a linked picture points at, resizing 8-bit pictures no longer leaves jagged edges, and pictures save on drives that refuse permission changes"
+  - type: fix
+    label: "Bir oyunun seçtiği emülatör silinebiliyor ve o oyun sistemin seçimine dönüyor. RetroDB seri numarasını ararken eksik olan bir disk daha sonra yeniden okunuyor, DVD imajı olarak dönüştürülen PS2 oyunları da artık seri numarasını veriyor"
+    en: "An emulator chosen by a game can be deleted, and that game goes back to the system's choice. A disc that was missing when RetroDB looked for its serial is read again later, and PS2 games converted as DVD images now give theirs"
+  - type: fix
+    label: "İçe aktarmalar daha fazla oyunu tanıyor. Bir CLZ listesi, sayfa sonunun ikiye böldüğü platform adlarını koruyor ve adını değiştirdiğiniz bir oyunu tanıyor, PSN içe aktarma kupalarınızın zaten gösterdiği oyunu bağlıyor ve bonus disk artık kendiliğinden bir devam oyununa bağlanmıyor"
+    en: "Imports recognise more games. A CLZ list keeps platform names that a page break cut in two and knows a game you renamed, the PSN import links the game your trophies already point at, and a bonus disc is no longer linked to a sequel by itself"
+  - type: fix
+    label: "Senkronizasyon ve tarama daha çok bilgi veriyor. Reddedilen bir Steam veya Xbox isteği başarısız sayılıyor ve nedenini söylüyor, başarısız olan tek bir RetroAchievements konsol listesi artık diğerlerini de başarısız kılmıyor, okunamayan bir ROM klasörü de bildiriliyor. Uzun bir tarama sürerken değişiklikleri de kaydedebilirsiniz"
+    en: "Sync and scan tell you more. A Steam or Xbox request that was refused counts as failed and says why, one failed RetroAchievements console list no longer fails the rest, and a ROM folder that cannot be read is reported. You can also save changes while a long scan runs"
+  - type: fix
+    label: "Bir unzip veya 7z uyarısı artık sağlam bir arşivi hasarlı olarak işaretlemiyor ve açılmış boyut sınırı Windows'ta çalışıyor"
+    en: "An unzip or 7z warning no longer marks a good archive as damaged, and the limit on unpacked size works on Windows"
   body: "<ul>\n  <li><strong>4.0, RetroDB'nin son büyük web sürümüdür.</strong> Yeni sürümler Windows, Linux ve macOS için bir masaüstü uygulaması ve bir Android uygulaması olacak ve mevcut Kütüphanenizi açacak. Web sürümü indirilebilir kalır, hata düzeltmeleri almaya devam eder ve ara sıra yeni bir özellik de gelir. Masaüstü uygulaması çıktığında Ayarlar → Güncellemeler bölümünde bağlantısı yer alacak.</li>\n  <li><strong>Yardım kılavuzu her dilde güncel.</strong>\n    Yalnızca İngilizce kılavuzda bulunan bölümler artık çevrildi.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

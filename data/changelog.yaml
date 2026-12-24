@@ -777,6 +777,18 @@
     label: "Jobs no longer overwrite newer data. A RetroAchievements sync keeps your progress when the reply is incomplete, a new play time is not undone by an older match, and titles and alternate names you add while a job runs are kept. Two settings saves at once no longer lose API keys"
   - type: fix
     label: "Merging duplicates keeps a game's own emulator settings and its achievement marks, the player keeps your in-game settings when a settings file cannot be read or saved, and a long PlayStation trophy refresh no longer loses your renewed sign-in"
+  - type: fix
+    label: "Saving the edit window keeps what a scrape filled in while it was open, and says so when a picture was refused. Deleting a screenshot no longer drops ones added at the same moment"
+  - type: fix
+    label: "Pictures are handled with more care. Converting to WebP no longer turns phone photos on their side or deletes a file a linked picture points at, resizing 8-bit pictures no longer leaves jagged edges, and pictures save on drives that refuse permission changes"
+  - type: fix
+    label: "An emulator chosen by a game can be deleted, and that game goes back to the system's choice. A disc that was missing when RetroDB looked for its serial is read again later, and PS2 games converted as DVD images now give theirs"
+  - type: fix
+    label: "Imports recognise more games. A CLZ list keeps platform names that a page break cut in two and knows a game you renamed, the PSN import links the game your trophies already point at, and a bonus disc is no longer linked to a sequel by itself"
+  - type: fix
+    label: "Sync and scan tell you more. A Steam or Xbox request that was refused counts as failed and says why, one failed RetroAchievements console list no longer fails the rest, and a ROM folder that cannot be read is reported. You can also save changes while a long scan runs"
+  - type: fix
+    label: "An unzip or 7z warning no longer marks a good archive as damaged, and the limit on unpacked size works on Windows"
   body: |
     <ul>
       <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions

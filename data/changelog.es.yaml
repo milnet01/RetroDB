@@ -1163,6 +1163,24 @@
   - type: fix
     label: "Al fusionar duplicados se conservan los ajustes de emulador propios de un juego y sus marcas de logros, el reproductor conserva tus ajustes dentro del juego cuando un archivo de configuración no se puede leer o guardar, y una actualización larga de trofeos de PlayStation ya no pierde tu inicio de sesión renovado"
     en: "Merging duplicates keeps a game's own emulator settings and its achievement marks, the player keeps your in-game settings when a settings file cannot be read or saved, and a long PlayStation trophy refresh no longer loses your renewed sign-in"
+  - type: fix
+    label: "Guardar la ventana de edición conserva lo que un scrapeo rellenó mientras estaba abierta, y avisa cuando se ha rechazado una imagen. Eliminar una captura de pantalla ya no descarta las añadidas en ese mismo momento"
+    en: "Saving the edit window keeps what a scrape filled in while it was open, and says so when a picture was refused. Deleting a screenshot no longer drops ones added at the same moment"
+  - type: fix
+    label: "Las imágenes se tratan con más cuidado. Convertir a WebP ya no pone de lado las fotos del móvil ni borra un archivo al que apunta una imagen enlazada, redimensionar imágenes de 8 bits ya no deja bordes dentados, y las imágenes se guardan en unidades que rechazan cambios de permisos"
+    en: "Pictures are handled with more care. Converting to WebP no longer turns phone photos on their side or deletes a file a linked picture points at, resizing 8-bit pictures no longer leaves jagged edges, and pictures save on drives that refuse permission changes"
+  - type: fix
+    label: "Un emulador elegido por un juego se puede eliminar, y ese juego vuelve a la elección del sistema. Un disco que faltaba cuando RetroDB buscó su número de serie se vuelve a leer más tarde, y los juegos de PS2 convertidos como imágenes DVD ahora dan el suyo"
+    en: "An emulator chosen by a game can be deleted, and that game goes back to the system's choice. A disc that was missing when RetroDB looked for its serial is read again later, and PS2 games converted as DVD images now give theirs"
+  - type: fix
+    label: "Las importaciones reconocen más juegos. Una lista de CLZ conserva los nombres de plataforma que un salto de página partió en dos y reconoce un juego que has renombrado, la importación de PSN vincula el juego al que ya apuntan tus trofeos, y un disco extra ya no se vincula por sí solo a una secuela"
+    en: "Imports recognise more games. A CLZ list keeps platform names that a page break cut in two and knows a game you renamed, the PSN import links the game your trophies already point at, and a bonus disc is no longer linked to a sequel by itself"
+  - type: fix
+    label: "La sincronización y el escaneo te cuentan más. Una solicitud de Steam o Xbox rechazada cuenta como fallida e indica por qué, una lista de consolas de RetroAchievements que falle ya no hace fallar las demás, y se informa de una carpeta de ROM que no se puede leer. Además, puedes guardar cambios mientras se ejecuta un escaneo largo"
+    en: "Sync and scan tell you more. A Steam or Xbox request that was refused counts as failed and says why, one failed RetroAchievements console list no longer fails the rest, and a ROM folder that cannot be read is reported. You can also save changes while a long scan runs"
+  - type: fix
+    label: "Una advertencia de unzip o 7z ya no marca como dañado un archivo comprimido correcto, y el límite de tamaño descomprimido funciona en Windows"
+    en: "An unzip or 7z warning no longer marks a good archive as damaged, and the limit on unpacked size works on Windows"
   body: "<ul>\n  <li><strong>La 4.0 es la última gran versión web de RetroDB.</strong> Las nuevas versiones serán una aplicación de escritorio para Windows, Linux y macOS, y una aplicación para Android, y abrirán tu biblioteca actual. La versión web sigue disponible y sigue recibiendo correcciones de errores y, de vez en cuando, alguna función nueva. En Ajustes → Actualizaciones habrá un enlace a la aplicación de escritorio cuando salga.</li>\n  <li><strong>El manual de ayuda está al día en todos los idiomas.</strong>\n    Las secciones que solo estaban en el manual en inglés ya están traducidas.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

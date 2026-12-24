@@ -1163,6 +1163,24 @@
   - type: fix
     label: "מיזוג כפילויות שומר על הגדרות האמולטור של המשחק ועל סימוני ההישגים שלו, הנגן שומר על ההגדרות שלכם בתוך המשחק כשלא ניתן לקרוא או לשמור קובץ הגדרות, ורענון ארוך של גביעי PlayStation כבר לא מאבד את ההתחברות המחודשת שלכם"
     en: "Merging duplicates keeps a game's own emulator settings and its achievement marks, the player keeps your in-game settings when a settings file cannot be read or saved, and a long PlayStation trophy refresh no longer loses your renewed sign-in"
+  - type: fix
+    label: "שמירה בחלון העריכה משאירה את מה שגירוד מילא בזמן שהחלון היה פתוח, ומודיעה כשתמונה נדחתה. מחיקת צילום מסך כבר לא משמיטה צילומים שנוספו באותו רגע"
+    en: "Saving the edit window keeps what a scrape filled in while it was open, and says so when a picture was refused. Deleting a screenshot no longer drops ones added at the same moment"
+  - type: fix
+    label: "התמונות מטופלות בזהירות רבה יותר. המרה ל-WebP כבר לא מסובבת תמונות מהטלפון על צידן ולא מוחקת קובץ שתמונה מקושרת מצביעה עליו, שינוי גודל של תמונות 8 סיביות כבר לא משאיר קצוות משוננים, ותמונות נשמרות גם בכוננים שמסרבים לשינויי הרשאות"
+    en: "Pictures are handled with more care. Converting to WebP no longer turns phone photos on their side or deletes a file a linked picture points at, resizing 8-bit pictures no longer leaves jagged edges, and pictures save on drives that refuse permission changes"
+  - type: fix
+    label: "אפשר למחוק אמולטור שמשחק בחר, והמשחק חוזר לבחירה של המערכת. דיסק שהיה חסר כש-RetroDB חיפש את המספר הסידורי שלו נקרא שוב מאוחר יותר, ומשחקי PS2 שהומרו כתמונות DVD מספקים כעת את שלהם"
+    en: "An emulator chosen by a game can be deleted, and that game goes back to the system's choice. A disc that was missing when RetroDB looked for its serial is read again later, and PS2 games converted as DVD images now give theirs"
+  - type: fix
+    label: "הייבוא מזהה יותר משחקים. רשימת CLZ שומרת שמות פלטפורמות שמעבר עמוד חתך לשניים ומכירה משחק ששינית את שמו, ייבוא PSN מקשר את המשחק שהגביעים שלך כבר מצביעים עליו, ודיסק בונוס כבר לא מקושר מעצמו למשחק המשך"
+    en: "Imports recognise more games. A CLZ list keeps platform names that a page break cut in two and knows a game you renamed, the PSN import links the game your trophies already point at, and a bonus disc is no longer linked to a sequel by itself"
+  - type: fix
+    label: "הסנכרון והסריקה מספרים לך יותר. בקשת Steam או Xbox שנדחתה נספרת ככישלון ומסבירה למה, כישלון של רשימת קונסולות אחת ב-RetroAchievements כבר לא מכשיל את השאר, ותיקיית ROM שאי אפשר לקרוא מדווחת. אפשר גם לשמור שינויים בזמן שסריקה ארוכה רצה"
+    en: "Sync and scan tell you more. A Steam or Xbox request that was refused counts as failed and says why, one failed RetroAchievements console list no longer fails the rest, and a ROM folder that cannot be read is reported. You can also save changes while a long scan runs"
+  - type: fix
+    label: "אזהרה של unzip או 7z כבר לא מסמנת ארכיון תקין כפגום, והמגבלה על הגודל לאחר החילוץ פועלת ב-Windows"
+    en: "An unzip or 7z warning no longer marks a good archive as damaged, and the limit on unpacked size works on Windows"
   body: "<ul>\n  <li><strong>4.0 היא גרסת הווב הגדולה האחרונה של RetroDB.</strong> הגרסאות החדשות יהיו אפליקציית שולחן עבודה ל-Windows, ל-Linux ול-macOS, ואפליקציה ל-Android, והן יפתחו את הספרייה הקיימת שלכם. גרסת הווב נשארת זמינה וממשיכה לקבל תיקוני באגים, ומדי פעם גם תכונה חדשה. הגדרות ← עדכונים יקשר לאפליקציית שולחן העבודה כשהיא תהיה זמינה.</li>\n  <li><strong>מדריך העזרה מעודכן בכל השפות.</strong>\n    קטעים שהיו רק במדריך באנגלית תורגמו.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

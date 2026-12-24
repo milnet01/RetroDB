@@ -1163,6 +1163,24 @@
   - type: fix
     label: "중복을 병합해도 게임 고유의 에뮬레이터 설정과 업적 표시가 유지되고, 설정 파일을 읽거나 저장할 수 없을 때도 플레이어가 게임 내 설정을 유지하며, 오래 걸리는 PlayStation 트로피 새로 고침 중에 갱신된 로그인이 더 이상 사라지지 않습니다"
     en: "Merging duplicates keeps a game's own emulator settings and its achievement marks, the player keeps your in-game settings when a settings file cannot be read or saved, and a long PlayStation trophy refresh no longer loses your renewed sign-in"
+  - type: fix
+    label: "편집 창을 저장해도 창이 열려 있는 동안 스크래핑이 채운 내용은 유지되며, 이미지가 거부되면 알려 줍니다. 스크린샷을 삭제해도 같은 순간에 추가된 스크린샷은 더 이상 사라지지 않습니다"
+    en: "Saving the edit window keeps what a scrape filled in while it was open, and says so when a picture was refused. Deleting a screenshot no longer drops ones added at the same moment"
+  - type: fix
+    label: "이미지를 더 세심하게 처리합니다. WebP 변환 시 휴대폰 사진이 옆으로 눕거나 연결된 이미지가 가리키는 파일이 삭제되지 않고, 8비트 이미지 크기를 조정해도 가장자리가 톱니처럼 깨지지 않으며, 권한 변경을 거부하는 드라이브에도 이미지가 저장됩니다"
+    en: "Pictures are handled with more care. Converting to WebP no longer turns phone photos on their side or deletes a file a linked picture points at, resizing 8-bit pictures no longer leaves jagged edges, and pictures save on drives that refuse permission changes"
+  - type: fix
+    label: "게임에서 선택한 에뮬레이터를 삭제할 수 있으며, 해당 게임은 시스템의 선택으로 돌아갑니다. RetroDB가 일련번호를 찾을 때 없었던 디스크는 나중에 다시 읽고, DVD 이미지로 변환한 PS2 게임도 이제 일련번호를 제공합니다"
+    en: "An emulator chosen by a game can be deleted, and that game goes back to the system's choice. A disc that was missing when RetroDB looked for its serial is read again later, and PS2 games converted as DVD images now give theirs"
+  - type: fix
+    label: "가져오기가 더 많은 게임을 인식합니다. CLZ 목록은 페이지 나눔으로 둘로 잘린 플랫폼 이름을 유지하고 이름을 바꾼 게임도 알아봅니다. PSN 가져오기는 트로피가 이미 가리키는 게임을 연결하며, 보너스 디스크는 더 이상 후속작에 저절로 연결되지 않습니다"
+    en: "Imports recognise more games. A CLZ list keeps platform names that a page break cut in two and knows a game you renamed, the PSN import links the game your trophies already point at, and a bonus disc is no longer linked to a sequel by itself"
+  - type: fix
+    label: "동기화와 스캔이 더 많은 정보를 알려 줍니다. 거부된 Steam 또는 Xbox 요청은 실패로 집계되고 이유가 표시되며, RetroAchievements 콘솔 목록 하나가 실패해도 나머지는 실패하지 않고, 읽을 수 없는 ROM 폴더는 보고됩니다. 긴 스캔이 실행되는 동안에도 변경 사항을 저장할 수 있습니다"
+    en: "Sync and scan tell you more. A Steam or Xbox request that was refused counts as failed and says why, one failed RetroAchievements console list no longer fails the rest, and a ROM folder that cannot be read is reported. You can also save changes while a long scan runs"
+  - type: fix
+    label: "unzip 또는 7z 경고 때문에 정상 압축 파일이 손상됨으로 표시되지 않으며, 압축 해제 크기 제한이 Windows에서도 작동합니다"
+    en: "An unzip or 7z warning no longer marks a good archive as damaged, and the limit on unpacked size works on Windows"
   body: "<ul>\n  <li><strong>4.0은 RetroDB의 마지막 대규모 웹 버전입니다.</strong> 새 버전은 Windows, Linux, macOS용 데스크톱 앱과 Android 앱으로 나오며, 기존 라이브러리를 그대로 열 수 있습니다. 웹 버전은 계속 사용할 수 있으며, 버그 수정과 가끔 새로운 기능도 제공됩니다. 데스크톱 앱이 출시되면 설정 → 업데이트에서 링크를 확인할 수 있습니다.</li>\n  <li><strong>도움말 설명서가 모든 언어에서 최신 상태입니다.</strong>\n    영어 설명서에만 있던 부분도 이제 번역되었습니다.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

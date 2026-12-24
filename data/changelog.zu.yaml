@@ -1163,6 +1163,24 @@
   - type: fix
     label: "Ukuhlanganisa okuphindiwe kugcina izilungiselelo ze-emulator zomdlalo ngokwawo nezimpawu zawo zezimpumelelo, isidlali sigcina izilungiselelo zakho zangaphakathi komdlalo lapho ifayela lezilungiselelo lingakwazi ukufundwa noma ukulondolozwa, futhi ukuvuselelwa okude kwezindondo ze-PlayStation akusakulahlekiseli ukungena kwakho okuvuselelwe"
     en: "Merging duplicates keeps a game's own emulator settings and its achievement marks, the player keeps your in-game settings when a settings file cannot be read or saved, and a long PlayStation trophy refresh no longer loses your renewed sign-in"
+  - type: fix
+    label: "Ukulondoloza iwindi lokuhlela kugcina lokho okugcwaliswe ukuscrapha ngenkathi livuliwe, futhi kuyasho lapho isithombe senqatshiwe. Ukususa umfanekiso-skrini akusawulahli leyo engezwe ngaso leso sikhathi"
+    en: "Saving the edit window keeps what a scrape filled in while it was open, and says so when a picture was refused. Deleting a screenshot no longer drops ones added at the same moment"
+  - type: fix
+    label: "Izithombe ziphathwa ngokucophelela okwengeziwe. Ukuguqulela ku-WebP akusazibeki ngohlangothi izithombe zefoni noma kususe ifayela elikhonjwa isithombe esixhunyiwe, ukushintsha usayizi wezithombe ze-8-bit akusashiyi imiphetho emaholoholo, futhi izithombe ziyalondolozwa kumadrayivu enqaba izinguquko zezimvume"
+    en: "Pictures are handled with more care. Converting to WebP no longer turns phone photos on their side or deletes a file a linked picture points at, resizing 8-bit pictures no longer leaves jagged edges, and pictures save on drives that refuse permission changes"
+  - type: fix
+    label: "I-emulator ekhethwe umdlalo ingasuswa, futhi lowo mdlalo ubuyela ekukhetheni kwesistimu. Idiski ebingekho ngenkathi i-RetroDB ifuna inombolo yayo yochungechunge iphinde ifundwe kamuva, futhi imidlalo ye-PS2 eguqulwe yaba yizithombe ze-DVD manje inikeza eyayo"
+    en: "An emulator chosen by a game can be deleted, and that game goes back to the system's choice. A disc that was missing when RetroDB looked for its serial is read again later, and PS2 games converted as DVD images now give theirs"
+  - type: fix
+    label: "Ukungenisa kubona imidlalo eminingi. Uhlu lwe-CLZ lugcina amagama ama-platform abehlukaniswe phakathi ukuphela kwekhasi futhi luyawazi umdlalo owuqambe kabusha, ukungenisa kwe-PSN kuxhuma umdlalo izindondo zakho esezivele ziwukhomba, futhi idiski yebhonasi ayisaxhunywa ngokwayo nomdlalo olandelayo"
+    en: "Imports recognise more games. A CLZ list keeps platform names that a page break cut in two and knows a game you renamed, the PSN import links the game your trophies already point at, and a bonus disc is no longer linked to a sequel by itself"
+  - type: fix
+    label: "Ukuvumelanisa nokuskena kukutshela okwengeziwe. Isicelo se-Steam noma se-Xbox esenqatshiwe sibalwa njengesehlulekile futhi sisho ukuthi kungani, uhlu olulodwa lwama-console lwe-RetroAchievements olwehlulekile alusabangeli ukuthi olunye lwehluleke, futhi ifolda ye-ROM engakwazi ukufundwa iyabikwa. Ungalondoloza nezinguquko ngenkathi ukuskena okude kuqhubeka"
+    en: "Sync and scan tell you more. A Steam or Xbox request that was refused counts as failed and says why, one failed RetroAchievements console list no longer fails the rest, and a ROM folder that cannot be read is reported. You can also save changes while a long scan runs"
+  - type: fix
+    label: "Isexwayiso se-unzip noma se-7z asisaphawuli ingobo enhle njengelimele, futhi umkhawulo kasayizi okhishiwe uyasebenza ku-Windows"
+    en: "An unzip or 7z warning no longer marks a good archive as damaged, and the limit on unpacked size works on Windows"
   body: "<ul>\n  <li><strong>4.0 iyinguqulo enkulu yokugcina ye-RetroDB esebenza kuwebhu.</strong> Izinguqulo ezintsha zizoba uhlelo lwasekhompyutheni lwe-Windows, Linux ne-macOS, kanye nohlelo lwe-Android, futhi zizovula umtapo wakho okhona. Inguqulo yewebhu ihlala itholakala futhi isathola izixazululo zeziphazamisi, kanti ngezinye izikhathi nesici esisha. Izilungiselelo → Izibuyekezo zixhumanisa nohlelo lwasekhompyutheni uma selufikile.</li>\n  <li><strong>Incwadi Yokusebenzisa yosizo isesikhathini ngezilimi zonke.</strong>\n    Izingxenye ebezikhona kuphela encwadini yesiNgisi manje sezihunyushiwe.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

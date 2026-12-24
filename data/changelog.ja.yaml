@@ -1163,6 +1163,24 @@
   - type: fix
     label: "重複を統合しても、ゲーム固有のエミュレーター設定と実績のマークが保持されます。設定ファイルを読み込みまたは保存できない場合も、プレイヤーはゲーム内の設定を保持します。時間のかかるPlayStationトロフィーの更新で、更新されたサインインが失われることもなくなりました"
     en: "Merging duplicates keeps a game's own emulator settings and its achievement marks, the player keeps your in-game settings when a settings file cannot be read or saved, and a long PlayStation trophy refresh no longer loses your renewed sign-in"
+  - type: fix
+    label: "編集ウィンドウを保存しても、開いている間に取得で入力された内容は保持され、画像が拒否された場合はその旨が表示されます。スクリーンショットを削除しても、同じ瞬間に追加されたものは消えなくなりました"
+    en: "Saving the edit window keeps what a scrape filled in while it was open, and says so when a picture was refused. Deleting a screenshot no longer drops ones added at the same moment"
+  - type: fix
+    label: "画像をより慎重に扱うようになりました。WebPへの変換でスマートフォンの写真が横倒しになったり、リンクされた画像の参照先ファイルが削除されたりしなくなり、8ビット画像のサイズ変更でギザギザの縁が残らなくなり、権限の変更を拒否するドライブでも画像が保存されます"
+    en: "Pictures are handled with more care. Converting to WebP no longer turns phone photos on their side or deletes a file a linked picture points at, resizing 8-bit pictures no longer leaves jagged edges, and pictures save on drives that refuse permission changes"
+  - type: fix
+    label: "ゲームで選択されているエミュレーターを削除できるようになり、そのゲームはシステムの選択に戻ります。RetroDBがシリアル番号を調べた時に存在しなかったディスクは後で再度読み取られ、DVDイメージとして変換されたPS2ゲームもシリアル番号を取得できるようになりました"
+    en: "An emulator chosen by a game can be deleted, and that game goes back to the system's choice. A disc that was missing when RetroDB looked for its serial is read again later, and PS2 games converted as DVD images now give theirs"
+  - type: fix
+    label: "インポートで認識できるゲームが増えました。CLZのリストは改ページで分断されたプラットフォーム名を保持し、名前を変更したゲームも認識します。PSNインポートはトロフィーがすでに指しているゲームをリンクし、ボーナスディスクが続編に自動でリンクされることはなくなりました"
+    en: "Imports recognise more games. A CLZ list keeps platform names that a page break cut in two and knows a game you renamed, the PSN import links the game your trophies already point at, and a bonus disc is no longer linked to a sequel by itself"
+  - type: fix
+    label: "同期とスキャンの情報が詳しくなりました。拒否されたSteamやXboxのリクエストは失敗として数えられ、理由が表示されます。RetroAchievementsのコンソール一覧が1つ失敗しても残りは失敗しなくなり、読み取れないROMフォルダーは報告されます。長いスキャンの実行中でも変更を保存できます"
+    en: "Sync and scan tell you more. A Steam or Xbox request that was refused counts as failed and says why, one failed RetroAchievements console list no longer fails the rest, and a ROM folder that cannot be read is reported. You can also save changes while a long scan runs"
+  - type: fix
+    label: "unzipや7zの警告で正常なアーカイブが破損扱いされなくなり、展開後サイズの上限がWindowsで機能するようになりました"
+    en: "An unzip or 7z warning no longer marks a good archive as damaged, and the limit on unpacked size works on Windows"
   body: "<ul>\n  <li><strong>4.0はRetroDBのWeb版として最後の大きなバージョンです。</strong>今後の新バージョンは、Windows、Linux、macOS向けのデスクトップアプリと、Androidアプリになり、既存のライブラリをそのまま開けます。Web版は引き続き利用でき、バグ修正と、ときどき新機能も提供されます。デスクトップアプリが公開されたら、設定 → アップデート からリンクを確認できます。</li>\n  <li><strong>ヘルプのマニュアルがすべての言語で最新になりました。</strong>\n    英語のマニュアルにしかなかった項目も翻訳されました。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4
