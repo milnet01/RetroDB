@@ -1133,7 +1133,10 @@ def _atomic_save(img, path, fmt, still_wanted=None, **save_kwargs):
         flush_to_disk(tmp_path)
         # PASS-59-238 — mkstemp makes the file 0600; an image must stay
         # readable by a web server or another account, as a plain save is.
-        os.chmod(tmp_path, 0o644)
+        try:
+            os.chmod(tmp_path, 0o644)
+        except OSError:
+            pass  # a drive that refuses chmod still takes the picture
         if still_wanted is not None and not still_wanted():
             os.remove(tmp_path)
             return

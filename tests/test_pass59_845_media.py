@@ -100,3 +100,17 @@ def test_every_open_of_untrusted_pictures_names_the_formats(module):
             and ast.unparse(node.func) == 'Image.open'
             and not any(k.arg == 'formats' for k in node.keywords)]
     assert bare == []
+
+
+# --- Saving and resizing ------------------------------------------------------
+
+def test_a_drive_that_refuses_chmod_still_saves(tmp_path, monkeypatch):
+    from services import image_utils
+
+    def refuse(*_a, **_k):
+        raise PermissionError(1, 'Operation not permitted')
+
+    monkeypatch.setattr(image_utils.os, 'chmod', refuse)
+    path = tmp_path / 'x.png'
+    assert image_utils._save_image(Image.new('RGB', (4, 4)), str(path)) is True
+    assert path.is_file()
