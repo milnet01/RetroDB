@@ -39,7 +39,7 @@ from scraper.metadata_merger import (
 from scraper.scrape_screenscraper import get_game_by_id, get_system_id
 from scraper.ss_regions import by_region, own_region, rank_order, readable_regions
 from services.database import query
-from services.game_media_service import remove_media_file
+from services.media_cleanup import delete_unshared_media
 from services.image_utils import preferred_image_extension
 from services.jobs.base import (
     _get_conn, _commit_with_retry,
@@ -361,7 +361,8 @@ class SsRegionRepairJob:
             (name, game['id'], old),
         ).rowcount
         _commit_with_retry(conn)
-        remove_media_file(old if changed else name, folder)
+        # A file another game or wishlist item also names stays.
+        delete_unshared_media({column: old if changed else name}, box_faces=False)
         return bool(changed)
 
     def _repair_game(self, conn, game, keys):

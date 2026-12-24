@@ -209,3 +209,36 @@ def test_an_absent_rom_is_not_recorded_as_read(game):
     row = dict(game['row'](), system_folder='ps2')
     assert disc_ids(row) == ('', None)
     assert game['row']()['disc_serial'] is None
+
+
+def test_region_repair_keeps_a_file_another_game_names(game, monkeypatch):
+    import config
+    from services.database import execute, get_db_with_context
+    from services.jobs import ss_region_repair as repair
+    folder = os.path.join(config.IMAGE_PATH, 'boxart')
+    os.makedirs(folder, exist_ok=True)
+    old = os.path.join(folder, 'pass845_shared.webp')
+    Image.new('RGB', (10, 10)).save(old, 'WEBP')
+    execute("UPDATE games SET boxart = 'pass845_shared.webp' WHERE id = ?", (game['id'],))
+    other = execute("INSERT INTO games (system_id, title, rom_path, boxart) VALUES (?, ?, ?, ?)",
+                    (game['system_id'], 'Pass845 Twin', '/nonexistent/pass845/twin.iso',
+                     'pass845_shared.webp'))
+    monkeypatch.setattr(repair, '_swapped_region', lambda *_a: None)
+    monkeypatch.setattr(repair, '_is_old_name', lambda *_a: True)
+    monkeypatch.setattr(repair, 'own_region', lambda _g: 'eu')
+    monkeypatch.setattr(repair, 'by_region', lambda listed, _r: listed[::-1])
+    monkeypatch.setattr(repair, '_new_name', lambda *_a: f"{game['id']}_new.webp")
+    monkeypatch.setattr(repair, '_fetch', lambda _m, path, _c: Path(path).write_bytes(b'x') > 0)
+    record = {'medias': [{'type': 'box', 'url': 'a'}, {'type': 'box', 'url': 'b'}]}
+    try:
+        with get_db_with_context() as conn:
+            job = next(c for n, c in vars(repair).items()
+                       if isinstance(c, type) and hasattr(c, '_repair_kind'))
+            assert job._repair_kind(None, conn, game['row'](), record,
+                                    ('boxart', ('box',), 'boxart', 'boxart', '.webp'))
+        assert os.path.isfile(old), 'the other game lost its cover'
+    finally:
+        execute("DELETE FROM games WHERE id = ?", (other,))
+        for name in ('pass845_shared.webp', f"{game['id']}_new.webp"):
+            if os.path.exists(os.path.join(folder, name)):
+                os.remove(os.path.join(folder, name))
