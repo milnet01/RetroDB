@@ -52,6 +52,7 @@ def cleanup_db(tmp_path, monkeypatch):
                     rom_path TEXT,
                     system_id INTEGER,
                     scraped INTEGER DEFAULT 0,
+                    hltb_match_reviewed INTEGER NOT NULL DEFAULT 0,
                     {cols}
                 )
             """)
