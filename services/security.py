@@ -129,7 +129,9 @@ def safe_path(user_path, allowed_base):
         canonical = os.path.realpath(user_path)
         base = os.path.realpath(allowed_base)
 
-        if not canonical.startswith(base + os.sep) and canonical != base:
+        # A drive root already ends with the separator (PASS-59-845).
+        prefix = base if base.endswith(os.sep) else base + os.sep
+        if not canonical.startswith(prefix) and canonical != base:
             logger.warning(f"Rejected path traversal attempt: {user_path} (resolved to {canonical}, outside {base})")
             return None
 
