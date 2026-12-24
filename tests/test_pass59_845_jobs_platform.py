@@ -76,3 +76,27 @@ def test_image_jobs_stay_apart_without_file_locks(monkeypatch, module_name, clas
     with app.test_request_context('/'):
         assert job.start()['success'] is False
     assert job.running is False
+
+
+@pytest.mark.parametrize('module_name,class_name,other', [
+    ('ra_sync', 'RASyncJob', 'ra_refresh'),
+    ('ra_refresh', 'RARefreshJob', 'ra_sync'),
+])
+def test_an_ra_job_on_another_worker_makes_this_one_wait(module_name, class_name, other):
+    import importlib
+    from services.jobs.base import acquire_job_singleton_lock, release_job_singleton_lock
+    module = importlib.import_module(f'services.jobs.{module_name}')
+    job = getattr(module, class_name)()
+    job._run_sync = job._run_refresh = lambda: None
+    held = acquire_job_singleton_lock(other)  # the other worker process
+    try:
+        reply = job.start(1, system_name='SNES')
+        assert (reply['success'], reply.get('code')) == (False, 'busy')
+        params = {'system_id': 1, 'system_name': 'SNES', 'game_ids': [1, 2], 'user_id': 1}
+        assert job.resume_from_params(params, progress={'current': 1}) is False
+        assert job.running is False
+    finally:
+        release_job_singleton_lock(held)
+    assert job.start(1, system_name='SNES')['success'] is True
+    from services.jobs.base import release_singleton_fd
+    release_singleton_fd(job)

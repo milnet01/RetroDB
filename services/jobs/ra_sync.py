@@ -15,6 +15,7 @@ from services.jobs.base import (
     persist_job_start, persist_job_progress, persist_job_complete,
     resolve_terminal_status, shutdown_requested,
     acquire_job_singleton_lock, release_singleton_fd,
+    job_lock_held, release_job_singleton_lock,
     pad_resume_game_ids, restore_progress_counts,
     try_acquire_singleton_or_warn,
 )
@@ -94,6 +95,14 @@ class RASyncJob:
                     'error': 'RA sync is already running on another worker process.',
                 }
 
+            # One RetroAchievements job at a time across workers too. Own lock
+            # first, then the other's: two starts at once can both wait, never
+            # both run.
+            if job_lock_held('ra_refresh'):
+                release_job_singleton_lock(singleton_fd)
+                return {'success': False, 'code': RA_BUSY_CODE,
+                        'error': 'Another RetroAchievements job is running.'}
+
             self.reset()
             self._singleton_fd = singleton_fd
             self.job_id = f"ra_sync_{int(time.time())}"
@@ -170,6 +179,9 @@ class RASyncJob:
                     return False
                 singleton_fd = try_acquire_singleton_or_warn('ra_sync')
                 if singleton_fd is None:
+                    return False
+                if job_lock_held('ra_refresh'):
+                    release_job_singleton_lock(singleton_fd)
                     return False
                 self.reset()
                 self._singleton_fd = singleton_fd
