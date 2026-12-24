@@ -62,6 +62,11 @@ guarded routes — never just one.
 | `manage_settings`  | Mutate global settings, scraper settings, rom-tools config              | yes   | no     | no     | no     |
 | `system_functions` | Log management, maintenance, restart, log rotation                      | yes   | no     | no     | no     |
 
+No check asks for `delete_metadata`, `delete_rom` or `manage_users`: their
+routes are gated by role (§4), which gives the answers above
+(`editor_required` for deleting a game row, `admin_required` for deleting
+files and managing users). Changing who holds them changes nothing.
+
 **Tricky cells:**
 - `track_progress` belongs to every signed-in role (Pass 45.1) — marking
   your own copy as played and recording last-viewed are self-tracking,
