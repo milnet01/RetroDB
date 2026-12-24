@@ -35,18 +35,10 @@ def _rom_entries(system_path, is_ps3, extensions):
 
     PS3 keeps .PS3 game folders and .iso files, whatever systeminfo.txt
     lists; every other system keeps the regular files whose extension it
-    lists. Hidden entries and systeminfo.txt itself are never ROMs. A PS3
-    folder that cannot be listed is logged and gives none; any other listing
+    lists. Hidden entries and systeminfo.txt itself are never ROMs. A listing
     error reaches the caller, which records the system as failed.
     """
-    if is_ps3:
-        try:
-            names = os.listdir(system_path)
-        except OSError as e:
-            logger.error(f"Cannot read PS3 directory: {e}")
-            return
-    else:
-        names = os.listdir(system_path)
+    names = os.listdir(system_path)
 
     for name in names:
         path = os.path.join(system_path, name)
@@ -186,6 +178,9 @@ def scan_roms(failed=None):
         except OSError as e:
             logger.error(f"Error parsing systeminfo.txt: {e}")
             extensions = set()
+            # PS3 needs no extension list, so it is still scanned.
+            if failed is not None and folder.lower() != 'ps3':
+                failed.append({'folder': folder, 'error': str(e)})
         
         # Special handling for PS3 - scan for .PS3 folders AND .iso files
         is_ps3 = folder.lower() == 'ps3'

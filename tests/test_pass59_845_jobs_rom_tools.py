@@ -119,3 +119,26 @@ def test_an_unreadable_rom_folder_is_an_error_not_no_new_games(rom_root, monkeyp
     monkeypatch.setattr(scan_roms.os, 'listdir', listdir)
     with pytest.raises(RomPathNotConfigured):
         scan_roms.scan_roms()
+
+
+def test_a_system_the_scan_could_not_read_is_reported(rom_root, monkeypatch):
+    _system(rom_root, 'zz845info', 'A.rom')
+    ps3 = rom_root / 'ps3'
+    ps3.mkdir()
+    real_listdir, real_info = os.listdir, scan_roms.parse_systeminfo
+
+    def listdir(path):
+        if str(path) == str(ps3):
+            raise PermissionError('denied')
+        return real_listdir(path)
+
+    def info(path):
+        if str(path).endswith('zz845info'):
+            raise PermissionError('denied')
+        return real_info(path)
+
+    monkeypatch.setattr(scan_roms.os, 'listdir', listdir)
+    monkeypatch.setattr(scan_roms, 'parse_systeminfo', info)
+    failed = []
+    scan_roms.scan_roms(failed=failed)
+    assert sorted(entry['folder'] for entry in failed) == ['ps3', 'zz845info']
