@@ -100,3 +100,44 @@ def test_an_ra_job_on_another_worker_makes_this_one_wait(module_name, class_name
     assert job.start(1, system_name='SNES')['success'] is True
     from services.jobs.base import release_singleton_fd
     release_singleton_fd(job)
+
+
+@pytest.fixture
+def sync_quiet(monkeypatch):
+    """A sync job's run with no saved job rows and no pacing."""
+    from services.jobs import platform_sync
+    for name in ('persist_job_start', 'persist_job_progress', 'persist_job_complete'):
+        monkeypatch.setattr(platform_sync, name, lambda *a, **k: None)
+    monkeypatch.setattr(platform_sync, 'shutdown_requested',
+                        SimpleNamespace(wait=lambda *_a: None, is_set=lambda: False))
+    return platform_sync
+
+
+def test_a_refused_steam_answer_is_a_failure_and_is_said(sync_quiet, library, monkeypatch):
+    from scraper import scrape_steam
+    game_id = library('steam', 'Refused Steam', steam_app_id='845001')
+    monkeypatch.setattr(sync_quiet, '_get_steam_credentials', lambda **_k: ('key', 'id'))
+    monkeypatch.setattr(sync_quiet, '_fill_from_steam_store', lambda game: None)
+    monkeypatch.setattr(scrape_steam, 'get_owned_games', lambda *a: [])
+    monkeypatch.setattr(scrape_steam, 'get_player_achievements', lambda *a, **k: None)
+    job = sync_quiet.SteamSyncJob()
+    job._user_id, job.running = 1, True
+    job._resume_game_ids = [game_id]
+    job._run_sync()
+    assert (job.failed_count, job.skipped_count) == (1, 0)
+    assert 'Could not get achievements from Steam' in (job.error_message or '')
+
+
+def test_a_refused_xbox_answer_is_a_failure_and_is_said(sync_quiet, library, monkeypatch):
+    from scraper import scrape_xbox
+    game_id = library('xbox360', 'Refused Xbox', xbox_title_id='845002')
+    monkeypatch.setattr(scrape_xbox, 'load_tokens',
+                        lambda _user: {'api_key': 'key', 'xuid': '1'})
+    monkeypatch.setattr(scrape_xbox, 'get_achievements', lambda *a, **k: None)
+    monkeypatch.setattr(scrape_xbox, 'minutes_until_allowed', lambda _key: 0)
+    job = sync_quiet.XboxSyncJob()
+    job._user_id, job.running = 1, True
+    job._resume_game_ids = [game_id]
+    job._run_sync()
+    assert (job.failed_count, job.skipped_count) == (1, 0)
+    assert 'Could not get achievements from Xbox' in (job.error_message or '')

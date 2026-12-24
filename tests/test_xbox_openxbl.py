@@ -324,7 +324,7 @@ def test_a_game_openxbl_answers_nothing_for_still_waits_its_turn(tmp_path, monke
     job.running = True
     job._run_sync()
 
-    assert job.get_status()['skipped'] == 4
+    assert job.get_status()['failed'] == 4  # no answer is a failure (PASS-59-845)
     assert len(waits) == 4
 
 

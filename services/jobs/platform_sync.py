@@ -659,6 +659,7 @@ class SteamSyncJob:
                 owned_games = {str(owned.get('appid')): owned
                                for owned in get_owned_games(steam_api_key, steam_id)}
 
+            answered = refused = 0
             sync_conn = _get_conn()
             try:
                 sync_cursor = sync_conn.cursor()
@@ -692,8 +693,15 @@ class SteamSyncJob:
                             result = get_player_achievements(
                                 steam_api_key, steam_id, game['steam_app_id'], lang=language)
                         if result is None or result.get('no_stats'):
+                            # No answer to an asked question is a failure; a
+                            # game with no achievements is only skipped.
                             with self._lock:
-                                self.skipped_count += 1
+                                if has_account and result is None:
+                                    refused += 1
+                                    self.failed_count += 1
+                                else:
+                                    answered += 1
+                                    self.skipped_count += 1
                             if has_account:
                                 # A request was made: keep the 1 s pace (PASS-49-7).
                                 shutdown_requested.wait(1.0)
@@ -740,6 +748,10 @@ class SteamSyncJob:
                 self.completed = True
                 self.running = False
                 _final_status = resolve_terminal_status(self.cancelled)
+                if refused and not answered and not self.success_count:
+                    self.error_message = N_(
+                        "Could not get achievements from Steam. Try again later, "
+                        "and check that your game details are public.")
                 if not has_account:
                     # The store filled what it could; say why nothing else was.
                     self.note_message = steam_account_problem(
@@ -1004,6 +1016,7 @@ class XboxSyncJob:
                 persist_job_complete(persist_id, status='completed', error="No Xbox games found")
                 return
 
+            refused = 0
             sync_conn = _get_conn()
             try:
                 sync_cursor = sync_conn.cursor()
@@ -1036,8 +1049,9 @@ class XboxSyncJob:
                                         "OpenXBL's hourly limit was reached. Sync again "
                                         "in an hour: it starts with the games not synced yet.")
                                 break
+                            refused += 1
                             with self._lock:
-                                self.skipped_count += 1
+                                self.failed_count += 1
                             shutdown_requested.wait(0.5)  # keep the pace (PASS-49-7)
                             continue
 
@@ -1077,6 +1091,9 @@ class XboxSyncJob:
                 self.completed = True
                 self.running = False
                 _final_status = resolve_terminal_status(self.cancelled)
+                if refused and not self.success_count and not self.error_message:
+                    self.error_message = N_(
+                        "Could not get achievements from Xbox. Try again later.")
             release_singleton_fd(self)
 
             if persist_id:
