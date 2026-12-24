@@ -28,6 +28,10 @@ from services.jobs.ra_queue import RA_BUSY_CODE
 logger = logging.getLogger(__name__)
 
 
+# This many console lists failing in a row is an outage: no more waiting.
+OUTAGE_LISTS = 3
+
+
 class RARefreshJob:
     """Background job for scanning games to check if they have RetroAchievements"""
 
@@ -293,6 +297,7 @@ class RARefreshJob:
 
             # Cache for RA game lists by console
             ra_console_cache = {}
+            lists_failed = 0  # in a row
 
             # Open a single write connection for all updates (reduces lock contention)
             write_conn = _get_conn()
@@ -321,13 +326,16 @@ class RARefreshJob:
                         if console_id not in ra_console_cache:
                             # A stop left by an earlier failure would fail
                             # this console without asking: wait it out.
-                            if not self._wait_out_ra_stop():
+                            if lists_failed < OUTAGE_LISTS and not self._wait_out_ra_stop():
                                 break
                             # PASS-59-117 — a failed fetch is cached as None,
                             # "unknown": reading it as an empty list unlinked
                             # every game on the console.
                             ra_console_cache[console_id] = fetch_ra_game_list(console_id)
-                            if ra_console_cache[console_id] is None:
+                            if ra_console_cache[console_id] is not None:
+                                lists_failed = 0
+                            else:
+                                lists_failed += 1
                                 logger.warning(f"RA Refresh: game list for console {console_id} failed")
 
                             # Rate limit after fetching console list —

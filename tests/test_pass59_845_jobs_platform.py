@@ -176,3 +176,24 @@ def test_one_failed_ra_console_list_does_not_fail_the_next(library, monkeypatch)
         service_limits.clear_stops()
     assert len(asked) == 2
     assert (job.failed_count, job.skipped_count) == (1, 1)
+
+
+def test_a_ra_outage_is_not_waited_out_for_every_console(library, monkeypatch):
+    """Two minutes for each of dozens of consoles would hold the queue for hours."""
+    from scraper import retroachievements, service_limits
+    from services.jobs import ra_refresh
+    ids = [library(folder, f'RA Out {folder}') for folder in ('snes', 'nes', 'gba', 'n64', 'gb')]
+    waits = []
+    monkeypatch.setattr(ra_refresh.RARefreshJob, '_wait_out_ra_stop',
+                        lambda self: waits.append(1) or True)
+    monkeypatch.setattr(retroachievements, 'fetch_ra_game_list', lambda console_id: None)
+    monkeypatch.setattr(ra_refresh, '_get_ra_credentials', lambda: ('user', 'key'))
+    for name in ('persist_job_start', 'persist_job_progress', 'persist_job_complete'):
+        monkeypatch.setattr(ra_refresh, name, lambda *a, **k: None)
+    service_limits.clear_stops()
+    job = ra_refresh.RARefreshJob()
+    job.running = True
+    job._resume_game_ids = ids
+    job._run_refresh()
+    assert job.failed_count == 5
+    assert len(waits) == ra_refresh.OUTAGE_LISTS == 3
