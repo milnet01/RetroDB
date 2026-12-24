@@ -142,3 +142,25 @@ def test_a_system_the_scan_could_not_read_is_reported(rom_root, monkeypatch):
     failed = []
     scan_roms.scan_roms(failed=failed)
     assert sorted(entry['folder'] for entry in failed) == ['ps3', 'zz845info']
+
+
+def test_the_scan_does_not_hold_the_write_lock_while_it_walks(rom_root, monkeypatch):
+    path = _system(rom_root, 'zz845lock', 'A.rom', 'B.rom')
+    free = []
+
+    def entries(*_a):
+        yield str(path / 'A.rom'), 'A.rom'
+        other = sqlite3.connect(config.DB_PATH, timeout=0)
+        try:
+            other.execute('BEGIN IMMEDIATE')
+            other.rollback()
+            free.append(True)
+        except sqlite3.OperationalError:
+            free.append(False)
+        finally:
+            other.close()
+        yield str(path / 'B.rom'), 'B.rom'
+
+    monkeypatch.setattr(scan_roms, '_rom_entries', entries)
+    assert scan_roms.scan_roms() == 2
+    assert free == [True]

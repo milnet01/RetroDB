@@ -195,7 +195,10 @@ def scan_roms(failed=None):
         # Scan for ROM files (and PS3 folders)
         try:
             is_computer = get_system_type(folder) == 'computer'
-            for path, name in _rom_entries(system_path, is_ps3, extensions):
+            # Listed in full first: the first insert locks the database until
+            # the commit, and checking a slow drive's files takes a while.
+            entries = list(_rom_entries(system_path, is_ps3, extensions))
+            for path, name in entries:
                 if _add_game(c, system_id, path, name, is_computer):
                     rom_count += 1
                     new_games += 1
