@@ -34,7 +34,10 @@ def api_bulk_scrape_job_start():
     return_url = data.get('return_url')
     scrape_mode = data.get('scrape_mode', 'fill_missing')
 
-    if not game_ids:
+    # A list of numbers only: anything else would fail inside the job after it
+    # had marked itself running (PASS-59-845).
+    if (not game_ids or not isinstance(game_ids, list)
+            or not all(type(game_id) is int for game_id in game_ids)):
         return error(_('No game IDs provided'), code=400)
     if scrape_mode not in VALID_SCRAPE_MODES:
         return error(_('Unknown scrape mode'), code=400)
