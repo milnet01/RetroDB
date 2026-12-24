@@ -274,3 +274,27 @@ def test_an_oversize_picture_is_reported(game, admin_test_client, monkeypatch, f
                     **{field: (io.BytesIO(b'too many bytes'), 'x.png')})
 
     assert 'File too large' in rv.get_data(as_text=True)
+
+
+def test_deleting_a_screenshot_keeps_one_added_meanwhile(game, admin_test_client, monkeypatch):
+    import routes.games_media as media_routes
+    from services.database import execute
+    execute("UPDATE games SET screenshots = 'a.webp,b.webp' WHERE id = ?", (game['id'],))
+    real_query = media_routes.query
+
+    def scrape_after_the_read(sql, *args, **kwargs):
+        found = real_query(sql, *args, **kwargs)
+        monkeypatch.setattr(media_routes, 'query', real_query)
+        execute("UPDATE games SET screenshots = 'a.webp,b.webp,c.webp' WHERE id = ?",
+                (game['id'],))
+        return found
+
+    monkeypatch.setattr(media_routes, 'query', scrape_after_the_read)
+    client, csrf = admin_test_client()
+
+    rv = client.post(f"/api/delete-screenshot/{game['id']}", json={'screenshot': 'a.webp'},
+                     headers={'X-CSRF-Token': csrf})
+
+    assert rv.status_code == 200, rv.get_json()
+    assert game['row']()['screenshots'] == 'b.webp,c.webp'
+    assert rv.get_json()['screenshots'] == ['b.webp', 'c.webp']

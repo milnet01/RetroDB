@@ -155,21 +155,26 @@ def api_delete_screenshot(game_id):
     if not safe_filename(screenshot_to_delete):
         return error(_('Invalid screenshot filename'), 400)
 
-    game = query("SELECT screenshots FROM games WHERE id = ?", (game_id,), one=True)
-    if not game:
-        return error(_('Game not found'), 404)
+    # Written only over the list that was read, so a scrape or another delete
+    # in between is not undone; then the list is read again.
+    while True:
+        game = query("SELECT screenshots FROM games WHERE id = ?", (game_id,), one=True)
+        if not game:
+            return error(_('Game not found'), 404)
 
-    current = game['screenshots'] or ''
-    screenshots = [s.strip() for s in current.split(',') if s.strip()]
+        current = game['screenshots'] or ''
+        screenshots = [s.strip() for s in current.split(',') if s.strip()]
 
-    if screenshot_to_delete not in screenshots:
-        return error(_('Screenshot not found'), code=404)
+        if screenshot_to_delete not in screenshots:
+            return error(_('Screenshot not found'), code=404)
 
-    screenshots.remove(screenshot_to_delete)
-    new_screenshots = ','.join(screenshots)
-
-    execute("UPDATE games SET screenshots = NULLIF(?, '') WHERE id = ?",
-            (new_screenshots, game_id))
+        screenshots.remove(screenshot_to_delete)
+        with get_db_with_context() as conn:
+            written = conn.execute(
+                "UPDATE games SET screenshots = NULLIF(?, '') WHERE id = ? AND screenshots IS ?",
+                (','.join(screenshots), game_id, game['screenshots'])).rowcount
+        if written:
+            break
     upscale_queue.forget_cleared()
 
     screenshot_path = os.path.join(config.IMAGE_PATH, 'screenshots', screenshot_to_delete)
