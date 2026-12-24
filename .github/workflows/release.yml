@@ -105,14 +105,14 @@ jobs:
 
       - name: Install build + SBOM tooling
         run: |
-          python -m pip install --upgrade pip
+          # Everything this job installs is hash-checked: it holds the
+          # permissions that sign the release (PASS-59-845).
           # Install from the hash-pinned lockfile (not the unpinned
           # requirements.txt): the SBOM below is generated from
           # requirements.lock, so the release build environment must match
           # the exact dependency set the SBOM describes.
-          pip install --require-hashes -r requirements.lock
-          # Pinned in requirements-ci.txt, where Dependabot bumps it.
-          pip install -c requirements-ci.txt cyclonedx-bom  # the `cyclonedx-py` CLI
+          # requirements-build.lock holds cyclonedx-bom, the `cyclonedx-py` CLI.
+          pip install --require-hashes -r requirements.lock -r requirements-build.lock
 
       # Pass 45.19 — the Python body is passed via an env-var with the YAML
       # block-literal scalar, then run with `python -c "$VAR"`. The YAML
