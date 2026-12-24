@@ -12877,6 +12877,17 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   fixed now. Their medium and low ones are still open. Not reviewed: lanes
   18 to 34 (trophies, reports, CI, 3D box, JS, templates, CSS). Results and
   resume script: scratch folder review-code-2026-12-23-GwA6.
+  The serious findings of lanes 11 to 17 are fixed and merged on
+  2026-12-24, eleven in all. The rating filter was clicked through in a
+  browser at two widths. Not tried on real systems: the BIOS folder on
+  Windows, macOS and Flatpak, and the library path in a standalone Linux
+  build. Default controllers already stored are not corrected: a library
+  where the button was used may still hold wrong ones.
+  Waiting-on: user (clear the default controllers the old button set wrongly,
+  such as a GameCube pad on TurboGrafx-CD?, 2026-12-24). Recommendation: yes,
+  once, only where the stored pad belongs to another console.
+  Checked 2026-12-24: the library holds no wrong default controller, so the
+  question about clearing them is withdrawn. Nothing waits on the user here.
   **Layman:** The review also listed smaller problems, which need checking and fixing in batches.
   Kind: review-fix.
   Source: review-code 2026-12-23, checked against the code 2026-12-24.
