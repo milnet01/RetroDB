@@ -106,3 +106,16 @@ def test_a_small_cue_in_a_7z_is_still_read(tmp_path, monkeypatch):
     monkeypatch.setenv('PATH', f'{tmp_path}{os.pathsep}{os.environ["PATH"]}')
     text = _scanner()._read_member_text(tmp_path / 'Game.7z', 'x.cue')
     assert text == 'FILE disc.bin BINARY'
+
+
+def test_an_unreadable_rom_folder_is_an_error_not_no_new_games(rom_root, monkeypatch):
+    real = os.listdir
+
+    def listdir(path):
+        if str(path) == str(rom_root):
+            raise PermissionError('denied')
+        return real(path)
+
+    monkeypatch.setattr(scan_roms.os, 'listdir', listdir)
+    with pytest.raises(RomPathNotConfigured):
+        scan_roms.scan_roms()

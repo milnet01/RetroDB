@@ -133,7 +133,9 @@ def scan_roms(failed=None):
     except Exception as e:
         logger.error(f"Error listing ROM directory: {e}")
         conn.close()
-        return 0
+        raise RomPathNotConfigured(
+            f"ROM folder could not be read: {rom_path}. Check the drive is "
+            "connected and may be read.") from e
 
     for folder in folders:
         system_path = os.path.join(rom_path, folder)
