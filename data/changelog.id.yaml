@@ -1148,6 +1148,21 @@
   - type: enhancement
     label: "Achievement Steam ditampilkan dalam bahasa Anda jika Steam memiliki terjemahannya, dan achievement tersembunyi tetap tertutup sampai Anda menekan Tampilkan"
     en: "Steam achievements show in your language where Steam has a translation, and a hidden achievement stays covered until you press Show"
+  - type: fix
+    label: "Pembaruan kini lebih aman. Pembaruan yang terputus karena listrik padam dibatalkan saat dijalankan berikutnya, tugas yang sedang berjalan menyimpan progresnya lebih dulu, juga di Windows, dan jika kembali ke versi lama gagal sebagian, RetroDB memberi tahu apa yang tidak dikembalikan dan mempertahankan perubahan terbaru Anda"
+    en: "Updates are safer. An update cut off by a power failure is undone at the next start, running jobs save their progress first on Windows too, and if going back to the old version fails in part, RetroDB says what was not put back and keeps your latest changes"
+  - type: fix
+    label: "RetroDB bisa dijalankan lagi dalam dua kasus langka yang dulu menghentikannya: pustaka yang sangat lama dengan trofi PSN, dan tag sisa yang namanya sama dengan salah satu tag milik admin"
+    en: "RetroDB starts again in two rare cases that stopped it: a very old library with PSN trophies, and a leftover tag with the same name as one of the admin's"
+  - type: fix
+    label: "Disc dan playlist tetap bersama. Playlist yang ditulis oleh Windows atau alat lain dibaca dengan benar, game dengan sepuluh disc atau lebih mencantumkannya secara berurutan, playlist yang gagal disimpan bisa dicoba lagi, dan Pencari Duplikat menolak menghapus file yang berubah sejak pemindaian"
+    en: "Discs and playlists stay together. Playlists written by Windows or other tools are read correctly, games with ten or more disks list them in order, a playlist that fails to save can be tried again, and Duplicate Finder refuses to delete a file that changed since the scan"
+  - type: fix
+    label: "Tugas tidak lagi menimpa data yang lebih baru. Sinkronisasi RetroAchievements mempertahankan progres Anda saat balasannya tidak lengkap, waktu bermain baru tidak dibatalkan oleh kecocokan yang lebih lama, dan judul serta nama alternatif yang Anda tambahkan saat tugas berjalan tetap tersimpan. Dua penyimpanan pengaturan sekaligus tidak lagi menghilangkan kunci API"
+    en: "Jobs no longer overwrite newer data. A RetroAchievements sync keeps your progress when the reply is incomplete, a new play time is not undone by an older match, and titles and alternate names you add while a job runs are kept. Two settings saves at once no longer lose API keys"
+  - type: fix
+    label: "Menggabungkan duplikat mempertahankan pengaturan emulator milik game dan tanda achievement-nya, pemutar mempertahankan pengaturan dalam game Anda ketika file pengaturan tidak dapat dibaca atau disimpan, dan penyegaran trofi PlayStation yang lama tidak lagi menghilangkan proses masuk Anda yang sudah diperbarui"
+    en: "Merging duplicates keeps a game's own emulator settings and its achievement marks, the player keeps your in-game settings when a settings file cannot be read or saved, and a long PlayStation trophy refresh no longer loses your renewed sign-in"
   body: "<ul>\n  <li><strong>4.0 adalah versi web besar terakhir RetroDB.</strong> Versi baru akan berupa aplikasi desktop untuk Windows, Linux, dan macOS, serta aplikasi Android, dan akan membuka Pustaka Anda yang sudah ada. Versi web tetap tersedia dan masih mendapat perbaikan bug, serta sesekali fitur baru. Pengaturan → Pembaruan akan menautkan ke aplikasi desktop saat sudah dirilis.</li>\n  <li><strong>Manual bantuan sudah diperbarui di semua bahasa.</strong>\n    Bagian yang sebelumnya hanya ada di manual bahasa Inggris kini sudah diterjemahkan.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

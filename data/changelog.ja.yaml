@@ -1148,6 +1148,21 @@
   - type: enhancement
     label: "Steamに翻訳がある場合、Steamの実績はお使いの言語で表示されます。隠し実績は「表示」を押すまで伏せられたままです"
     en: "Steam achievements show in your language where Steam has a translation, and a hidden achievement stays covered until you press Show"
+  - type: fix
+    label: "更新がより安全になりました。停電で中断した更新は次回の起動時に元に戻され、実行中のジョブはWindowsでも先に進行状況を保存します。また、古いバージョンへの復帰が一部失敗した場合、RetroDBは何が戻されなかったかを知らせ、最新の変更を保持します"
+    en: "Updates are safer. An update cut off by a power failure is undone at the next start, running jobs save their progress first on Windows too, and if going back to the old version fails in part, RetroDB says what was not put back and keeps your latest changes"
+  - type: fix
+    label: "起動を妨げていた二つのまれなケースで、RetroDBが再び起動するようになりました。PSNトロフィーのある非常に古いライブラリと、管理者のタグと同じ名前の残ったタグがある場合です"
+    en: "RetroDB starts again in two rare cases that stopped it: a very old library with PSN trophies, and a leftover tag with the same name as one of the admin's"
+  - type: fix
+    label: "ディスクとプレイリストがまとまったまま保たれます。Windowsやほかのツールが書き出したプレイリストは正しく読み込まれ、ディスクが10枚以上あるゲームは順番どおりに並びます。保存に失敗したプレイリストは再試行でき、重複ファインダーはスキャン後に変更されたファイルの削除を拒否します"
+    en: "Discs and playlists stay together. Playlists written by Windows or other tools are read correctly, games with ten or more disks list them in order, a playlist that fails to save can be tried again, and Duplicate Finder refuses to delete a file that changed since the scan"
+  - type: fix
+    label: "ジョブが新しいデータを上書きしなくなりました。RetroAchievementsの同期は、応答が不完全な場合も進行状況を保持します。新しいプレイ時間が古い照合結果で取り消されることはなく、ジョブの実行中に追加したタイトルや別名も保持されます。設定を同時に二つ保存しても、API キーが失われなくなりました"
+    en: "Jobs no longer overwrite newer data. A RetroAchievements sync keeps your progress when the reply is incomplete, a new play time is not undone by an older match, and titles and alternate names you add while a job runs are kept. Two settings saves at once no longer lose API keys"
+  - type: fix
+    label: "重複を統合しても、ゲーム固有のエミュレーター設定と実績のマークが保持されます。設定ファイルを読み込みまたは保存できない場合も、プレイヤーはゲーム内の設定を保持します。時間のかかるPlayStationトロフィーの更新で、更新されたサインインが失われることもなくなりました"
+    en: "Merging duplicates keeps a game's own emulator settings and its achievement marks, the player keeps your in-game settings when a settings file cannot be read or saved, and a long PlayStation trophy refresh no longer loses your renewed sign-in"
   body: "<ul>\n  <li><strong>4.0はRetroDBのWeb版として最後の大きなバージョンです。</strong>今後の新バージョンは、Windows、Linux、macOS向けのデスクトップアプリと、Androidアプリになり、既存のライブラリをそのまま開けます。Web版は引き続き利用でき、バグ修正と、ときどき新機能も提供されます。デスクトップアプリが公開されたら、設定 → アップデート からリンクを確認できます。</li>\n  <li><strong>ヘルプのマニュアルがすべての言語で最新になりました。</strong>\n    英語のマニュアルにしかなかった項目も翻訳されました。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

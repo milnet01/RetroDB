@@ -1148,6 +1148,21 @@
   - type: enhancement
     label: "Досягнення Steam показуються вашою мовою, якщо в Steam є переклад, а приховане досягнення залишається закритим, доки ви не натиснете «Показати»"
     en: "Steam achievements show in your language where Steam has a translation, and a hidden achievement stays covered until you press Show"
+  - type: fix
+    label: "Оновлення стали безпечнішими. Оновлення, перерване вимкненням електрики, скасовується під час наступного запуску, завдання, що виконуються, спершу зберігають прогрес також і у Windows, а якщо повернення до старої версії частково не вдається, RetroDB повідомляє, що не було відновлено, і зберігає ваші останні зміни"
+    en: "Updates are safer. An update cut off by a power failure is undone at the next start, running jobs save their progress first on Windows too, and if going back to the old version fails in part, RetroDB says what was not put back and keeps your latest changes"
+  - type: fix
+    label: "RetroDB знову запускається у двох рідкісних випадках, які цьому заважали: дуже стара бібліотека з трофеями PSN і залишковий тег із такою самою назвою, як один із тегів адміністратора"
+    en: "RetroDB starts again in two rare cases that stopped it: a very old library with PSN trophies, and a leftover tag with the same name as one of the admin's"
+  - type: fix
+    label: "Диски та списки відтворення тримаються разом. Списки відтворення, створені Windows або іншими програмами, читаються правильно, ігри з десятьма й більше дисками перелічують їх по порядку, список відтворення, який не вдалося зберегти, можна спробувати зберегти ще раз, а Пошук дублікатів відмовляється видаляти файл, що змінився після сканування"
+    en: "Discs and playlists stay together. Playlists written by Windows or other tools are read correctly, games with ten or more disks list them in order, a playlist that fails to save can be tried again, and Duplicate Finder refuses to delete a file that changed since the scan"
+  - type: fix
+    label: "Завдання більше не перезаписують новіші дані. Синхронізація RetroAchievements зберігає ваш прогрес, коли відповідь неповна, новий час гри не скасовується старішим збігом, а назви та альтернативні імена, які ви додаєте під час виконання завдання, зберігаються. Два одночасні збереження налаштувань більше не призводять до втрати ключів API"
+    en: "Jobs no longer overwrite newer data. A RetroAchievements sync keeps your progress when the reply is incomplete, a new play time is not undone by an older match, and titles and alternate names you add while a job runs are kept. Two settings saves at once no longer lose API keys"
+  - type: fix
+    label: "Об'єднання дублікатів зберігає власні налаштування емулятора для гри та позначки досягнень, програвач зберігає ваші налаштування в грі, коли файл налаштувань неможливо прочитати чи зберегти, а тривале оновлення трофеїв PlayStation більше не призводить до втрати поновленого входу"
+    en: "Merging duplicates keeps a game's own emulator settings and its achievement marks, the player keeps your in-game settings when a settings file cannot be read or saved, and a long PlayStation trophy refresh no longer loses your renewed sign-in"
   body: "<ul>\n  <li><strong>4.0 — остання велика вебверсія RetroDB.</strong> Нові версії будуть настільним застосунком для Windows, Linux і macOS, а також застосунком для Android, і відкриють вашу наявну бібліотеку. Вебверсія залишається доступною і далі отримує виправлення помилок, а час від часу й нові функції. Налаштування → Оновлення міститиме посилання на настільний застосунок, коли він вийде.</li>\n  <li><strong>Інструкція актуальна в усіх мовах.</strong>\n    Розділи, які раніше були лише в англійській інструкції, тепер перекладено.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

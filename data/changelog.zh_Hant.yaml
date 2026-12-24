@@ -1148,6 +1148,21 @@
   - type: enhancement
     label: "Steam 有譯文時，Steam 成就會以您的語言顯示；隱藏成就在您按下「顯示」之前保持遮蓋"
     en: "Steam achievements show in your language where Steam has a translation, and a hidden achievement stays covered until you press Show"
+  - type: fix
+    label: "更新更安全了。因停電中斷的更新會在下次啟動時復原，正在執行的工作在 Windows 上也會先儲存進度；如果退回舊版本時部分失敗，RetroDB 會說明哪些內容未能放回，並保留您的最新變更"
+    en: "Updates are safer. An update cut off by a power failure is undone at the next start, running jobs save their progress first on Windows too, and if going back to the old version fails in part, RetroDB says what was not put back and keeps your latest changes"
+  - type: fix
+    label: "RetroDB 在兩種導致其無法啟動的罕見情況下可以重新啟動了：帶有 PSN 獎盃的非常舊的遊戲庫，以及與管理員某個標籤同名的殘留標籤"
+    en: "RetroDB starts again in two rare cases that stopped it: a very old library with PSN trophies, and a leftover tag with the same name as one of the admin's"
+  - type: fix
+    label: "光碟和播放清單保持在一起。由 Windows 或其他工具寫入的播放清單能被正確讀取，有十張或更多光碟的遊戲會按順序列出光碟，儲存失敗的播放清單可以重試，重複查找器會拒絕刪除掃描後已發生變化的檔案"
+    en: "Discs and playlists stay together. Playlists written by Windows or other tools are read correctly, games with ten or more disks list them in order, a playlist that fails to save can be tried again, and Duplicate Finder refuses to delete a file that changed since the scan"
+  - type: fix
+    label: "工作不再覆蓋較新的資料。當回覆不完整時，RetroAchievements 同步會保留您的進度；新的遊玩時長不會被較舊的比對結果復原；工作執行期間您新增的標題和別名會予以保留。同時進行兩次設定儲存不再遺失 API 金鑰"
+    en: "Jobs no longer overwrite newer data. A RetroAchievements sync keeps your progress when the reply is incomplete, a new play time is not undone by an older match, and titles and alternate names you add while a job runs are kept. Two settings saves at once no longer lose API keys"
+  - type: fix
+    label: "合併重複項會保留遊戲本身的模擬器設定及其成就標記；當設定檔無法讀取或儲存時，播放器會保留您的遊戲內設定；耗時較長的 PlayStation 獎盃重新整理不再遺失您更新後的登入狀態"
+    en: "Merging duplicates keeps a game's own emulator settings and its achievement marks, the player keeps your in-game settings when a settings file cannot be read or saved, and a long PlayStation trophy refresh no longer loses your renewed sign-in"
   body: "<ul>\n  <li><strong>4.0 是 RetroDB 網頁版的最後一個大版本。</strong>新版本將是適用於 Windows、Linux 和 macOS 的桌面應用程式，以及 Android 應用程式，並可直接開啟你現有的遊戲庫。網頁版仍可使用，並會繼續提供錯誤修正，偶爾也會加入新功能。桌面應用程式推出後，設定 → 更新 會提供連結。</li>\n  <li><strong>各語言的說明書都已更新至最新內容。</strong>\n    原本只有英文說明書才有的章節,現在都已翻譯。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

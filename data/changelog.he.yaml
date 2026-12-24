@@ -1148,6 +1148,21 @@
   - type: enhancement
     label: "הישגי Steam מוצגים בשפה שלכם כשיש ל-Steam תרגום, והישג מוסתר נשאר מכוסה עד שתלחצו על הצג"
     en: "Steam achievements show in your language where Steam has a translation, and a hidden achievement stays covered until you press Show"
+  - type: fix
+    label: "העדכונים בטוחים יותר. עדכון שנקטע בגלל הפסקת חשמל מבוטל בהפעלה הבאה, משימות רצות שומרות קודם את ההתקדמות שלהן גם ב-Windows, ואם החזרה לגרסה הישנה נכשלת בחלקה, RetroDB אומר מה לא הוחזר ושומר את השינויים האחרונים שלכם"
+    en: "Updates are safer. An update cut off by a power failure is undone at the next start, running jobs save their progress first on Windows too, and if going back to the old version fails in part, RetroDB says what was not put back and keeps your latest changes"
+  - type: fix
+    label: "RetroDB שוב עולה בשני מקרים נדירים שעצרו אותו: ספרייה ישנה מאוד עם גביעי PSN, ותגית שנשארה עם אותו שם כמו אחת התגיות של המנהל"
+    en: "RetroDB starts again in two rare cases that stopped it: a very old library with PSN trophies, and a leftover tag with the same name as one of the admin's"
+  - type: fix
+    label: "דיסקים ורשימות השמעה נשארים יחד. רשימות השמעה שנכתבו על ידי Windows או כלים אחרים נקראות כראוי, משחקים עם עשרה דיסקים או יותר מציגים אותם לפי הסדר, רשימת השמעה ששמירתה נכשלה ניתנת לניסיון חוזר, ומאתר הכפילויות מסרב למחוק קובץ שהשתנה מאז הסריקה"
+    en: "Discs and playlists stay together. Playlists written by Windows or other tools are read correctly, games with ten or more disks list them in order, a playlist that fails to save can be tried again, and Duplicate Finder refuses to delete a file that changed since the scan"
+  - type: fix
+    label: "משימות כבר לא דורסות נתונים חדשים יותר. סנכרון RetroAchievements שומר על ההתקדמות שלכם כשהתשובה חלקית, זמן משחק חדש לא מבוטל על ידי התאמה ישנה יותר, וכותרות ושמות חלופיים שאתם מוסיפים בזמן שמשימה רצה נשמרים. שתי שמירות של הגדרות בו-זמנית כבר לא מאבדות מפתחות API"
+    en: "Jobs no longer overwrite newer data. A RetroAchievements sync keeps your progress when the reply is incomplete, a new play time is not undone by an older match, and titles and alternate names you add while a job runs are kept. Two settings saves at once no longer lose API keys"
+  - type: fix
+    label: "מיזוג כפילויות שומר על הגדרות האמולטור של המשחק ועל סימוני ההישגים שלו, הנגן שומר על ההגדרות שלכם בתוך המשחק כשלא ניתן לקרוא או לשמור קובץ הגדרות, ורענון ארוך של גביעי PlayStation כבר לא מאבד את ההתחברות המחודשת שלכם"
+    en: "Merging duplicates keeps a game's own emulator settings and its achievement marks, the player keeps your in-game settings when a settings file cannot be read or saved, and a long PlayStation trophy refresh no longer loses your renewed sign-in"
   body: "<ul>\n  <li><strong>4.0 היא גרסת הווב הגדולה האחרונה של RetroDB.</strong> הגרסאות החדשות יהיו אפליקציית שולחן עבודה ל-Windows, ל-Linux ול-macOS, ואפליקציה ל-Android, והן יפתחו את הספרייה הקיימת שלכם. גרסת הווב נשארת זמינה וממשיכה לקבל תיקוני באגים, ומדי פעם גם תכונה חדשה. הגדרות ← עדכונים יקשר לאפליקציית שולחן העבודה כשהיא תהיה זמינה.</li>\n  <li><strong>מדריך העזרה מעודכן בכל השפות.</strong>\n    קטעים שהיו רק במדריך באנגלית תורגמו.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

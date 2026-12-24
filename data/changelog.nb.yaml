@@ -1148,6 +1148,21 @@
   - type: enhancement
     label: "Steam-prestasjoner vises på ditt språk der Steam har en oversettelse, og en skjult prestasjon forblir tildekket til du trykker på Vis"
     en: "Steam achievements show in your language where Steam has a translation, and a hidden achievement stays covered until you press Show"
+  - type: fix
+    label: "Oppdateringer er tryggere. En oppdatering som ble avbrutt av strømbrudd, angres ved neste oppstart, jobber som kjører, lagrer fremdriften først også på Windows, og hvis det å gå tilbake til den gamle versjonen delvis mislykkes, sier RetroDB hva som ikke ble satt tilbake, og beholder de nyeste endringene dine"
+    en: "Updates are safer. An update cut off by a power failure is undone at the next start, running jobs save their progress first on Windows too, and if going back to the old version fails in part, RetroDB says what was not put back and keeps your latest changes"
+  - type: fix
+    label: "RetroDB starter igjen i to sjeldne tilfeller som stoppet det: et veldig gammelt bibliotek med PSN-trofeer, og en gjenglemt merkelapp med samme navn som en av administratorens"
+    en: "RetroDB starts again in two rare cases that stopped it: a very old library with PSN trophies, and a leftover tag with the same name as one of the admin's"
+  - type: fix
+    label: "Disker og spillelister holder sammen. Spillelister skrevet av Windows eller andre verktøy leses riktig, spill med ti eller flere disker lister dem i rekkefølge, en spilleliste som ikke kunne lagres, kan prøves på nytt, og Duplikatsøker nekter å slette en fil som er endret siden skanningen"
+    en: "Discs and playlists stay together. Playlists written by Windows or other tools are read correctly, games with ten or more disks list them in order, a playlist that fails to save can be tried again, and Duplicate Finder refuses to delete a file that changed since the scan"
+  - type: fix
+    label: "Jobber skriver ikke lenger over nyere data. En RetroAchievements-synkronisering beholder fremdriften din når svaret er ufullstendig, en ny spilletid angres ikke av et eldre treff, og titler og alternative navn du legger til mens en jobb kjører, beholdes. To samtidige lagringer av innstillinger mister ikke lenger API-nøkler"
+    en: "Jobs no longer overwrite newer data. A RetroAchievements sync keeps your progress when the reply is incomplete, a new play time is not undone by an older match, and titles and alternate names you add while a job runs are kept. Two settings saves at once no longer lose API keys"
+  - type: fix
+    label: "Sammenslåing av duplikater beholder et spills egne emulatorinnstillinger og prestasjonsmerkene, spilleren beholder innstillingene dine i spillet når en innstillingsfil ikke kan leses eller lagres, og en lang oppfriskning av PlayStation-trofeer mister ikke lenger den fornyede påloggingen din"
+    en: "Merging duplicates keeps a game's own emulator settings and its achievement marks, the player keeps your in-game settings when a settings file cannot be read or saved, and a long PlayStation trophy refresh no longer loses your renewed sign-in"
   body: "<ul>\n  <li><strong>4.0 er den siste store nettversjonen av RetroDB.</strong> Nye versjoner kommer som skrivebordsapp for Windows, Linux og macOS, og som Android-app, og vil åpne det eksisterende biblioteket ditt. Nettversjonen er fortsatt tilgjengelig og får fortsatt feilrettinger, og innimellom en ny funksjon. Innstillinger → Oppdateringer lenker til skrivebordsappen når den er klar.</li>\n  <li><strong>Hjelpemanualen er oppdatert på alle språk.</strong>\n    Deler som bare fantes i den engelske manualen, er nå oversatt.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

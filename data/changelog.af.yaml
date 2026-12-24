@@ -1148,6 +1148,21 @@
   - type: enhancement
     label: "Steam-prestasies wys in jou taal waar Steam ’n vertaling het, en ’n versteekte prestasie bly bedek totdat jy Wys druk"
     en: "Steam achievements show in your language where Steam has a translation, and a hidden achievement stays covered until you press Show"
+  - type: fix
+    label: "Opdaterings is veiliger. ’n Opdatering wat deur ’n kragonderbreking afgesny is, word by die volgende begin ongedaan gemaak, lopende take stoor nou ook op Windows eers hul vordering, en as die terugkeer na die ou weergawe gedeeltelik misluk, sê RetroDB wat nie teruggesit is nie en hou jou jongste veranderings"
+    en: "Updates are safer. An update cut off by a power failure is undone at the next start, running jobs save their progress first on Windows too, and if going back to the old version fails in part, RetroDB says what was not put back and keeps your latest changes"
+  - type: fix
+    label: "RetroDB begin weer in twee seldsame gevalle wat dit gekeer het: ’n baie ou biblioteek met PSN-trofeë, en ’n oorblywende etiket met dieselfde naam as een van die admin s’n"
+    en: "RetroDB starts again in two rare cases that stopped it: a very old library with PSN trophies, and a leftover tag with the same name as one of the admin's"
+  - type: fix
+    label: "Skywe en snitlyste bly bymekaar. Snitlyste wat deur Windows of ander gereedskap geskryf is, word reg gelees, speletjies met tien of meer skywe lys hulle in volgorde, ’n snitlys wat nie gestoor kan word nie, kan weer probeer word, en Duplikaatvinder weier om ’n lêer uit te vee wat sedert die skandering verander het"
+    en: "Discs and playlists stay together. Playlists written by Windows or other tools are read correctly, games with ten or more disks list them in order, a playlist that fails to save can be tried again, and Duplicate Finder refuses to delete a file that changed since the scan"
+  - type: fix
+    label: "Take skryf nie meer oor nuwer data nie. ’n RetroAchievements-sinkronisering behou jou vordering wanneer die antwoord onvolledig is, ’n nuwe speeltyd word nie deur ’n ouer passing ongedaan gemaak nie, en titels en alternatiewe name wat jy byvoeg terwyl ’n taak loop, word behou. Twee instellingstorings tegelyk verloor nie meer API-sleutels nie"
+    en: "Jobs no longer overwrite newer data. A RetroAchievements sync keeps your progress when the reply is incomplete, a new play time is not undone by an older match, and titles and alternate names you add while a job runs are kept. Two settings saves at once no longer lose API keys"
+  - type: fix
+    label: "Die samevoeging van duplikate behou ’n speletjie se eie emulator-instellings en sy prestasiemerke, die speler behou jou instellings in die speletjie wanneer ’n instellingslêer nie gelees of gestoor kan word nie, en ’n lang PlayStation-trofeeverfrissing verloor nie meer jou hernude aanmelding nie"
+    en: "Merging duplicates keeps a game's own emulator settings and its achievement marks, the player keeps your in-game settings when a settings file cannot be read or saved, and a long PlayStation trophy refresh no longer loses your renewed sign-in"
   body: "<ul>\n  <li><strong>4.0 is die laaste groot webweergawe van RetroDB.</strong> Nuwe weergawes sal 'n lessenaartoepassing vir Windows, Linux en macOS wees, en 'n Android-toepassing, en sal jou bestaande biblioteek oopmaak. Die webweergawe bly beskikbaar en kry steeds foutregstellings, en so nou en dan 'n nuwe funksie. Instellings → Updates bevat 'n skakel na die lessenaartoepassing as dit uit is.</li>\n  <li><strong>Die hulphandleiding is in elke taal op datum.</strong>\n    Afdelings wat net in die Engelse handleiding was, is nou vertaal.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

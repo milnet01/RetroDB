@@ -1148,6 +1148,21 @@
   - type: enhancement
     label: "Steam başarımları, Steam'de çevirisi olduğunda kendi dilinizde gösteriliyor ve gizli bir başarım, Göster'e basana kadar kapalı kalıyor"
     en: "Steam achievements show in your language where Steam has a translation, and a hidden achievement stays covered until you press Show"
+  - type: fix
+    label: "Güncellemeler artık daha güvenli. Elektrik kesintisiyle yarıda kalan bir güncelleme sonraki açılışta geri alınıyor, çalışan işler Windows'ta da önce ilerlemelerini kaydediyor ve eski sürüme dönüş kısmen başarısız olursa RetroDB neyin geri konmadığını bildiriyor ve en son değişikliklerinizi koruyor"
+    en: "Updates are safer. An update cut off by a power failure is undone at the next start, running jobs save their progress first on Windows too, and if going back to the old version fails in part, RetroDB says what was not put back and keeps your latest changes"
+  - type: fix
+    label: "RetroDB, açılmasını engelleyen iki nadir durumda yeniden açılıyor: PSN kupaları olan çok eski bir kütüphane ve yöneticinin etiketlerinden biriyle aynı ada sahip artık bir etiket"
+    en: "RetroDB starts again in two rare cases that stopped it: a very old library with PSN trophies, and a leftover tag with the same name as one of the admin's"
+  - type: fix
+    label: "Diskler ve oynatma listeleri bir arada kalıyor. Windows veya başka araçların yazdığı oynatma listeleri doğru okunuyor, on veya daha fazla diski olan oyunlar diskleri sırayla listeliyor, kaydedilemeyen bir oynatma listesi yeniden denenebiliyor ve Kopya Bulucu, taramadan sonra değişmiş bir dosyayı silmeyi reddediyor"
+    en: "Discs and playlists stay together. Playlists written by Windows or other tools are read correctly, games with ten or more disks list them in order, a playlist that fails to save can be tried again, and Duplicate Finder refuses to delete a file that changed since the scan"
+  - type: fix
+    label: "İşler artık daha yeni verilerin üzerine yazmıyor. RetroAchievements senkronizasyonu yanıt eksik olduğunda ilerlemenizi koruyor, yeni bir oynama süresi daha eski bir eşleşme tarafından geri alınmıyor ve bir iş çalışırken eklediğiniz başlıklar ile alternatif adlar korunuyor. Aynı anda yapılan iki ayar kaydı artık API anahtarlarını kaybettirmiyor"
+    en: "Jobs no longer overwrite newer data. A RetroAchievements sync keeps your progress when the reply is incomplete, a new play time is not undone by an older match, and titles and alternate names you add while a job runs are kept. Two settings saves at once no longer lose API keys"
+  - type: fix
+    label: "Kopyaları birleştirmek bir oyunun kendi emülatör ayarlarını ve başarım işaretlerini koruyor, bir ayar dosyası okunamadığında veya kaydedilemediğinde oynatıcı oyun içi ayarlarınızı koruyor ve uzun süren bir PlayStation kupa yenilemesi artık yenilenen oturumunuzu kaybettirmiyor"
+    en: "Merging duplicates keeps a game's own emulator settings and its achievement marks, the player keeps your in-game settings when a settings file cannot be read or saved, and a long PlayStation trophy refresh no longer loses your renewed sign-in"
   body: "<ul>\n  <li><strong>4.0, RetroDB'nin son büyük web sürümüdür.</strong> Yeni sürümler Windows, Linux ve macOS için bir masaüstü uygulaması ve bir Android uygulaması olacak ve mevcut Kütüphanenizi açacak. Web sürümü indirilebilir kalır, hata düzeltmeleri almaya devam eder ve ara sıra yeni bir özellik de gelir. Masaüstü uygulaması çıktığında Ayarlar → Güncellemeler bölümünde bağlantısı yer alacak.</li>\n  <li><strong>Yardım kılavuzu her dilde güncel.</strong>\n    Yalnızca İngilizce kılavuzda bulunan bölümler artık çevrildi.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4
