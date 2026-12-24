@@ -13,6 +13,19 @@ if len(sys.argv) > 1 and sys.argv[1] == '--apply-update':
     import updater_apply
     sys.exit(updater_apply.main(sys.argv[1:]))
 
+if __name__ == '__main__' and not getattr(sys, 'frozen', False):
+    # PASS-59-845 — a power cut can leave an update's files half swapped. Put
+    # the old ones back before importing any of them, then start again.
+    import os
+    _here = os.path.dirname(os.path.abspath(__file__))
+    if os.path.isdir(os.path.join(_here, '.update')):
+        import updater_apply
+        if updater_apply.recover_at_start(_here):
+            if sys.platform == 'win32':     # os.execv there leaves the console behind
+                import subprocess
+                sys.exit(subprocess.call([sys.executable] + sys.argv))
+            os.execv(sys.executable, [sys.executable] + sys.argv)
+
 from werkzeug.exceptions import HTTPException
 from flask import Flask, render_template, request, redirect, url_for, jsonify, session, g, send_from_directory, abort, has_request_context
 import gzip

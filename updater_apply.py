@@ -188,68 +188,279 @@ def stop(proc):
 # File swap with an undo record
 # -----------------------------------------------------------------------------
 
-class Swap:
-    """Replace files under `install_dir`, keeping what it needs to undo."""
+# In the rollback folder while a swap, or putting it back, is unfinished: the
+# plan and every file it touches, so the next start or the next update can
+# undo one that was cut off (PASS-59-845).
+JOURNAL = 'swap-journal.json'
+# The new file waits under this ending beside the old one, on its own drive.
+NEW_SUFFIX = '.update-new'
+# A journal younger than this whose process is alive belongs to a running helper.
+JOURNAL_LIVE = 3600
 
-    def __init__(self, install_dir, rollback_dir, log):
+
+def _delete(path):
+    """Delete a file, link or folder, if it is there."""
+    if os.path.isdir(path) and not os.path.islink(path):
+        shutil.rmtree(path)
+    elif os.path.lexists(path):
+        os.remove(path)
+
+
+def _move(src, dst):
+    """Rename src to dst, or copy then delete where they are on different
+    drives (a linked static/images). dst appears only once it is whole."""
+    try:
+        os.replace(src, dst)
+        return
+    except OSError as e:
+        if e.errno != errno.EXDEV:
+            raise
+    tmp = dst + '.partial'
+    _delete(tmp)
+    try:
+        if os.path.isdir(src) and not os.path.islink(src):
+            shutil.copytree(src, tmp, symlinks=True)
+        else:
+            shutil.copy2(src, tmp, follow_symlinks=False)
+        os.replace(tmp, dst)
+    except OSError:
+        _delete(tmp)
+        raise
+    _delete(src)
+
+
+def _file_mark(path):
+    """[size, modified time] of a file, [-1, 0] of a folder, None of nothing."""
+    try:
+        st = os.lstat(path)
+    except OSError:
+        return None
+    return [-1, 0] if stat.S_ISDIR(st.st_mode) else [st.st_size, st.st_mtime]
+
+
+def _same_mark(a, b):
+    """Two seconds apart is the same: some drives keep time that coarsely."""
+    return a is not None and b is not None and a[0] == b[0] and abs(a[1] - b[1]) <= 2
+
+
+class Swap:
+    """Replace files under `install_dir`, keeping what it needs to undo.
+
+    What was done is read back from the disk: a file in rollback_dir was
+    replaced, and one with no mark in `files` was not there before."""
+
+    def __init__(self, install_dir, rollback_dir, log, plan=None):
         self.install_dir = install_dir
         self.rollback_dir = rollback_dir
         self.log = log
-        self.moved = []   # rel paths whose old version sits in rollback_dir
-        self.added = []   # rel paths that did not exist before
+        self.plan = plan
+        self.files = {}         # rel path: its _file_mark before the swap
+        self.carried = []       # carry_out's (source, destination) pairs
+        self.packages = False   # pip has run, or was about to
+        self.database = False   # the new version may have changed the database
 
-    def _set_aside(self, rel):
-        src = os.path.join(self.install_dir, rel)
-        if not os.path.lexists(src):
-            return False
-        dst = os.path.join(self.rollback_dir, rel)
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
-        os.replace(src, dst)
-        self.moved.append(rel)
-        return True
+    def save(self, phase):
+        """Write the journal: 'swapping', 'undoing', or 'incomplete' for an
+        undo that ended with files it could not put back."""
+        os.makedirs(self.rollback_dir, exist_ok=True)
+        path = os.path.join(self.rollback_dir, JOURNAL)
+        with open(path + '.tmp', 'w', encoding='utf-8') as f:
+            json.dump({'phase': phase, 'pid': os.getpid(), 'plan': self.plan,
+                       'files': self.files, 'carried': self.carried,
+                       'packages': self.packages, 'database': self.database}, f)
+        _fsync_file(path + '.tmp')
+        os.replace(path + '.tmp', path)
+        _fsync_dir(self.rollback_dir)
 
-    def put(self, rel, new_path):
-        """Install `new_path` (file or directory) at `rel`."""
-        existed = self._set_aside(rel)
-        dst = os.path.join(self.install_dir, rel)
-        if not existed:
-            # Recorded before the copy, so undo() also removes a copy that
-            # died halfway (disk full).
-            self.added.append(rel)
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
+    def close(self):
+        """Delete the journal: nothing is left for a later start to undo."""
+        _delete(os.path.join(self.rollback_dir, JOURNAL))
+
+    def end_undo(self, incomplete):
+        """An incomplete undo keeps its journal, so the next update tries
+        again before it reuses the folder, but never puts the packages or the
+        database back a second time."""
+        if incomplete:
+            self.packages = self.database = False
+            self.carried = []
+            try:
+                self.save('incomplete')
+                return
+            except OSError as e:
+                self.log(f'could not write the swap journal: {e}')
+        self.close()
+
+    def _path(self, rel):
+        return os.path.join(self.install_dir, rel)
+
+    def _kept(self, rel):
+        return os.path.join(self.rollback_dir, rel)
+
+    def begin(self, rels):
+        """Note every file the swap will touch, before it touches one."""
+        self.files = {rel: _file_mark(self._path(rel)) for rel in rels}
+        self.save('swapping')
+
+    def stage(self, rel, new_path):
+        """Copy `new_path` (file or directory) beside `rel`, under a waiting name."""
+        self.files.setdefault(rel, _file_mark(self._path(rel)))
+        waiting = self._path(rel) + NEW_SUFFIX
+        os.makedirs(os.path.dirname(waiting), exist_ok=True)
+        _delete(waiting)
         # shutil.copy, not copy2: a copied file must look newer than any
         # compiled .pyc beside it. Python checks a .pyc by the source's size
         # and whole-second mtime, so carrying over the staged mtime let
         # config.py ("3.33.0" -> "3.33.1", same size) load its stale .pyc.
         if os.path.isdir(new_path):
-            shutil.copytree(new_path, dst, symlinks=False, copy_function=shutil.copy)
+            shutil.copytree(new_path, waiting, symlinks=False, copy_function=shutil.copy)
         else:
-            shutil.copy(new_path, dst)
+            shutil.copy(new_path, waiting)
+
+    def install(self, rel):
+        """Put the staged `rel` in place of the old one."""
+        self.remove(rel)
+        os.replace(self._path(rel) + NEW_SUFFIX, self._path(rel))
+
+    def put(self, rel, new_path):
+        self.stage(rel, new_path)
+        self.install(rel)
 
     def remove(self, rel):
-        self._set_aside(rel)
+        """Set the old `rel` aside in rollback_dir."""
+        self.files.setdefault(rel, _file_mark(self._path(rel)))
+        if os.path.lexists(self._path(rel)):
+            os.makedirs(os.path.dirname(self._kept(rel)), exist_ok=True)
+            _move(self._path(rel), self._kept(rel))
+
+    def drop_staged(self):
+        for rel in self.files:
+            try:
+                _delete(self._path(rel) + NEW_SUFFIX)
+            except OSError as e:
+                self.log(f'could not delete {rel}{NEW_SUFFIX}: {e}')
+
+    def changed_since(self):
+        """True when a file the swap had not reached is no longer the one it
+        noted: someone has replaced the install by hand. config.py is left
+        out, being the user's to edit."""
+        return any(mark is not None and rel != 'config.py'
+                   and not os.path.lexists(self._kept(rel))
+                   and not _same_mark(mark, _file_mark(self._path(rel)))
+                   for rel, mark in self.files.items())
 
     def undo(self):
-        for rel in reversed(self.added):
-            path = os.path.join(self.install_dir, rel)
+        """Put every old file back. Returns the paths it could not."""
+        self.drop_staged()
+        failed = []
+        for rel in reversed(list(self.files)):
+            path, kept = self._path(rel), self._kept(rel)
             try:
-                if os.path.isdir(path) and not os.path.islink(path):
-                    shutil.rmtree(path)
-                elif os.path.lexists(path):
-                    os.remove(path)
+                if os.path.lexists(kept):
+                    if os.path.isdir(path) or os.path.isdir(kept):
+                        _delete(path)
+                    os.makedirs(os.path.dirname(path), exist_ok=True)
+                    _move(kept, path)
+                elif self.files[rel] is None:
+                    _delete(path)
             except OSError as e:
-                self.log(f'undo: could not remove {rel}: {e}')
-        for rel in reversed(self.moved):
-            dst = os.path.join(self.install_dir, rel)
-            try:
-                if os.path.isdir(dst) and not os.path.islink(dst):
-                    shutil.rmtree(dst)
-                elif os.path.lexists(dst):
-                    os.remove(dst)
-                os.makedirs(os.path.dirname(dst), exist_ok=True)
-                os.replace(os.path.join(self.rollback_dir, rel), dst)
-            except OSError as e:
-                self.log(f'undo: could not restore {rel}: {e}')
+                self.log(f'undo: could not put back {rel}: {e}')
+                failed.append(rel)
+        return failed
+
+
+def roll_back(swap, log):
+    """Put back everything `swap` changed: files, the user's carried files,
+    packages, database. Returns what could not be, in words for the admin."""
+    try:
+        swap.save('undoing')
+    except OSError as e:
+        log(f'could not write the swap journal: {e}')    # a full disk, say
+    files = swap.undo()
+    failed = files + put_back(swap.carried, log)
+    if swap.plan['kind'] != 'standalone':
+        purge_bytecode(swap.install_dir)
+    if swap.packages:
+        # The old lockfile is back in place: reinstall what it pins.
+        try:
+            install_dependencies(swap.plan, log)
+        except Exception as e:
+            log(f'could not put the old packages back: {e}')
+            failed.append('the Python packages')
+    if swap.database:
+        try:
+            restore_database(swap.plan, log)
+        except Exception as e:
+            log(f'database restore failed: {e}')
+            failed.append('the database')
+    try:
+        swap.end_undo(incomplete=bool(files))
+    except OSError as e:
+        log(f'could not delete the swap journal: {e}')    # the old version still has to start
+    return failed
+
+
+def write_rolled_back(plan, reason, failed):
+    """The outcome for the admin, naming what is not as it was."""
+    if not failed:
+        write_status(plan, 'rolled_back', reason=reason)
+        return
+    more = f' and {len(failed) - 3} more' if len(failed) > 3 else ''
+    write_status(plan, 'rolled_back', not_restored=failed,
+                 reason=f"{reason}. Not put back: {', '.join(failed[:3])}{more} (see logs/update.log)")
+
+
+def read_journal(rollback_dir):
+    """The journal of an unfinished swap in `rollback_dir`, or None."""
+    try:
+        with open(os.path.join(rollback_dir, JOURNAL), encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def recover_swap(rollback_dir, journal, log, database):
+    """Undo the unfinished swap `journal` describes. Returns what could not
+    be put back, or None when the install was replaced by hand since and is
+    left alone. `database` False keeps the live one: RetroDB has run since."""
+    plan = journal['plan']
+    swap = Swap(plan['install_dir'], rollback_dir, log, plan)
+    swap.files, swap.carried = journal['files'], journal['carried']
+    swap.packages = journal['packages']
+    swap.database = database and journal['database']
+    if swap.changed_since():
+        log('an update was cut off, but its files were replaced since; left as they are')
+        swap.drop_staged()
+        swap.close()
+        return None
+    log('an update was cut off; putting the old version back')
+    return roll_back(swap, log)
+
+
+def recover_at_start(base_dir):
+    """Source installs, before anything else is imported: undo a swap that a
+    power cut stopped halfway. True when files were put back, so the caller
+    must start again from them. Never raises."""
+    log = Log(os.path.join(base_dir, 'logs', 'update.log'))
+    try:
+        update_dir = os.path.join(base_dir, '.update')
+        if not os.path.isdir(update_dir):
+            return False
+        for name in sorted(os.listdir(update_dir)):
+            folder = os.path.join(update_dir, name)
+            journal = read_journal(folder) if name.startswith('rollback-') else None
+            if (not journal or journal['phase'] == 'incomplete'
+                    or os.path.realpath(journal['plan']['install_dir']) != os.path.realpath(base_dir)):
+                continue
+            age = time.time() - os.path.getmtime(os.path.join(folder, JOURNAL))
+            if age < JOURNAL_LIVE and pid_alive(journal['pid']):
+                continue     # its helper is still at work
+            failed = recover_swap(folder, journal, log, database=True)
+            if failed is not None:
+                write_rolled_back(journal['plan'], 'the update was interrupted', failed)
+                return True
+    except Exception as e:
+        log(f'could not look for an interrupted update: {e!r}')
+    return False
 
 
 def purge_bytecode(root):
@@ -342,12 +553,27 @@ def merged_config(example, old_config, out_path):
         os.chmod(out_path, 0o600)
 
 
+def _swap_all(swap, sources, dropped=()):
+    """Install every {rel: new path} and set the `dropped` files aside. Every
+    copy is made before the first file is replaced, so the install is mixed
+    only for as long as the renames take."""
+    swap.begin([*sources, *dropped])
+    for rel, new_path in sources.items():
+        swap.stage(rel, new_path)
+    for rel in sources:
+        swap.install(rel)
+    for rel in dropped:
+        swap.remove(rel)
+
+
 def swap_source(plan, swap):
     staging = plan['staging_dir']
     new_files = [p for p in tree_files(staging) if not is_protected(p)]
+    # First, so a start after a cut-off swap finds both the check for one
+    # (app.py) and the code that undoes it.
+    new_files.sort(key=lambda p: ('updater_apply.py', 'app.py', p).index(p))
     new_set = set(new_files)
-    for rel in new_files:
-        swap.put(rel, os.path.join(staging, rel))
+    sources = {rel: os.path.join(staging, rel) for rel in new_files}
     # config.py is rebuilt from the new config.example.py, so APP_VERSION and
     # new constants follow the release, keeping the user's own keys and the
     # old file's permissions; the old one stays in rollback_dir.
@@ -355,11 +581,11 @@ def swap_source(plan, swap):
     if os.path.isfile(example):
         merged = os.path.join(plan['staging_root'], '.config.py.new')
         merged_config(example, os.path.join(plan['install_dir'], 'config.py'), merged)
-        swap.put('config.py', merged)
+        sources['config.py'] = merged
     # Files the previous update installed that this version dropped.
-    for rel in read_manifest(plan['install_dir']):
-        if rel not in new_set and not is_protected(rel) and '..' not in rel.split('/'):
-            swap.remove(rel)
+    dropped = [rel for rel in read_manifest(plan['install_dir'])
+               if rel not in new_set and not is_protected(rel) and '..' not in rel.split('/')]
+    _swap_all(swap, sources, dropped)
     return new_files
 
 
@@ -368,10 +594,8 @@ def swap_standalone(plan, swap):
     # data/ and static/ are skipped whole, more than PROTECTED names: beside a
     # standalone program they hold the user's writable data, and the shipped
     # copies are inside _internal/.
-    for name in sorted(os.listdir(staging)):
-        if is_protected(name) or name in ('database', 'logs', 'data', 'static'):
-            continue
-        swap.put(name, os.path.join(staging, name))
+    _swap_all(swap, {name: os.path.join(staging, name) for name in sorted(os.listdir(staging))
+                     if not is_protected(name) and name not in ('database', 'logs', 'data', 'static')})
 
 
 # -----------------------------------------------------------------------------
@@ -456,7 +680,9 @@ def carry_out(bundle, base_dir, log, carried, move=False):
 
 
 def put_back(carried, log):
-    """Undo carry_out, once the old bundle is back in place."""
+    """Undo carry_out, once the old bundle is back in place. Returns the
+    files it could not put back."""
+    failed = []
     for src, dst in reversed(carried):
         try:
             if os.path.lexists(src):
@@ -466,6 +692,8 @@ def put_back(carried, log):
                 os.replace(dst, src)
         except OSError as e:
             log(f'undo: could not put back {src}: {e}')
+            failed.append(src)
+    return failed
 
 
 def rollback_bundles(update_dir):
@@ -785,6 +1013,13 @@ def apply(plan):
 
     carried = []
     try:
+        unfinished = read_journal(plan['rollback_dir'])
+        if unfinished:
+            # The folder holds the only copies of the old files.
+            left = recover_swap(plan['rollback_dir'], unfinished, log, database=False)
+            if read_journal(plan['rollback_dir']):
+                raise UpdateFailed('an earlier update was cut off, and these files could not be '
+                                   f"put back: {', '.join(left[:3])}")
         backup_database(plan, log)
         if plan['kind'] == 'standalone':
             # Before the swap takes the old bundle away, and before anything
@@ -793,8 +1028,13 @@ def apply(plan):
                            *rollback_bundles(os.path.dirname(plan['rollback_dir']))]:
                 carry_out(bundle, plan['install_dir'], log, carried)
         shutil.rmtree(plan['rollback_dir'], ignore_errors=True)
+        if os.path.isdir(plan['rollback_dir']):
+            # Not wholly deleted: undo() would take what is left for this
+            # update's. prune_rollbacks deletes it later.
+            os.replace(plan['rollback_dir'], f"{plan['rollback_dir']}-old-{int(time.time())}")
         os.makedirs(plan['rollback_dir'], exist_ok=True)
-        swap = Swap(plan['install_dir'], plan['rollback_dir'], log)
+        swap = Swap(plan['install_dir'], plan['rollback_dir'], log, plan)
+        swap.carried = carried
     except Exception as e:
         # Nothing swapped yet: say why and bring the old version back.
         reason = f'could not prepare the update: {e!r}'
@@ -808,7 +1048,6 @@ def apply(plan):
         return 1
     proc = None
     new_files = None
-    packages_changed = False
     try:
         if plan['kind'] == 'standalone':
             swap_standalone(plan, swap)
@@ -816,8 +1055,10 @@ def apply(plan):
             new_files = swap_source(plan, swap)
             purge_bytecode(plan['install_dir'])
             if lock_changed(plan):
-                packages_changed = True   # before pip: a half-done install counts
+                swap.packages = True   # before pip: a half-done install counts
+                swap.save('swapping')
                 install_dependencies(plan, log)
+        swap.close()    # whole from here on: a start must not undo it
         log('files swapped; starting the new version')
         proc = start_app(plan)
         if not wait_healthy(plan['port'], plan['to_version'], proc, host=bind_host(plan)):
@@ -826,24 +1067,11 @@ def apply(plan):
         reason = str(e) or type(e).__name__
         log(f'rolling back: {reason}')
         stop(proc)
-        swap.undo()
-        put_back(carried, log)
-        if plan['kind'] != 'standalone':
-            purge_bytecode(plan['install_dir'])
-        if packages_changed:
-            # The old lockfile is back in place: reinstall what it pins.
-            try:
-                install_dependencies(plan, log)
-            except Exception as pip_err:
-                log(f'could not put the old packages back: {pip_err}')
-        if proc is not None:
-            # Only a started new version can have changed the database.
-            try:
-                restore_database(plan, log)
-            except OSError as db_err:
-                log(f'database restore failed: {db_err}')
+        # Only a started new version can have changed the database.
+        swap.database = proc is not None
+        failed = roll_back(swap, log)
         _restart_old(plan, log)
-        write_status(plan, 'rolled_back', reason=reason)
+        write_rolled_back(plan, reason, failed)
         return 1
 
     if new_files is not None:

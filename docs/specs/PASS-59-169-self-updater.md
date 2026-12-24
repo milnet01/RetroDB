@@ -149,15 +149,23 @@ database.
    `db_backup` with SQLite's backup API, owner-only and integrity-checked;
    a failed copy or a missing database changes nothing and restarts the old
    version. A relative `db_path` or `db_backup` is read from `restart_cwd`.
-2. Swap, recording every step in `rollback_dir`:
+2. Swap. `rollback_dir/swap-journal.json` first names the plan and every
+   file the swap will touch, with its size and time. Every new file is then
+   copied beside the old one as `<name>.update-new`, and only then are the
+   old ones moved away and the new ones renamed in, `updater_apply.py` and
+   `app.py` first. A move to another drive (a linked `static/images`) is a
+   copy, then a delete. The journal goes once the files and packages are
+   whole, before the new version starts (**interrupted**, below). A
+   `rollback_dir` that already holds a journal is undone before it is
+   emptied, keeping the live database; when that fails, nothing changes.
    - **standalone:** move the old `_internal/` and every top-level file the
      new tree also has (program, start script, `install-launcher.sh`,
-     `packaging/`) into `rollback_dir`, then copy the new ones in. Copied,
-     not moved: the helper is itself running from the staging tree.
+     `packaging/`) into `rollback_dir`. The new ones are copied, not moved:
+     the helper is itself running from the staging tree.
    - **source:** for every file in the new tree, move the existing file (if
-     any) into `rollback_dir`, then copy the new one in; remember files that
-     are new. Files the previous update installed (`.update/manifest.json`)
-     that the new version no longer has are moved to `rollback_dir` too.
+     any) into `rollback_dir` and put the new one in; a file the journal
+     gives no size for is new. Files the previous update installed
+     (`.update/manifest.json`) that the new version no longer has are moved to `rollback_dir` too.
      Afterwards write the new manifest.
    - **`config.py`** is rebuilt from the new `config.example.py`, keeping
      each key of `updater_apply.USER_CONFIG_KEYS` the old file set and the
@@ -199,7 +207,19 @@ database.
    it, then moving `-wal` / `-shm` away and renaming over it; a failure at
    any step leaves the live database and its `-wal` as they were) if the
    new version was started, start the old version the same way, and write
-   `{"result": "rolled_back", "reason": ...}`.
+   `{"result": "rolled_back", "reason": ...}`. When a file, the packages or
+   the database could not be put back, `not_restored` lists them and
+   `reason` names the first three.
+
+**Interrupted** (a power cut, the helper killed). While the helper is putting
+files back, the journal's phase is `undoing`. A source start whose
+`.update/rollback-*` holds a journal, with its helper gone, undoes the swap
+the way step 7 does, the database too if the new version had started, writes
+`rolled_back`, and starts again from the old files (`recover_at_start`,
+called at the top of `app.py`). Files replaced by hand since are left alone.
+A standalone cannot run this from its own bundle: its next update undoes it.
+An undo that could not put every file back leaves its journal as
+`incomplete`, which only the next update tries again.
 
 On the next status request the old/new app reads `status_path` once,
 shows the outcome to the admin, and removes leftovers the helper could not
@@ -256,5 +276,7 @@ Settings > System > Updates has the toggle.
   unknown plan version, a missing plan key, a folder that cannot be made)
   restarts the old version too (`_restart_old`, PASS-59-244). A standalone
   keeps the videos of its old bundle, and a rollback gives them back
-  (`tests/test_pass59_834_video_root.py`).
+  (`tests/test_pass59_834_video_root.py`). An interrupted swap or rollback, a
+  retry after one, files on another drive and an undo that fails in part
+  (`tests/test_pass59_845_updater.py`).
 - Routes: admin-only, state machine refusals.
