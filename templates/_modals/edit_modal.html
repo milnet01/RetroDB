@@ -21,6 +21,8 @@
             <form id="editMetadataForm" method="POST" enctype="multipart/form-data" autocomplete="off">
                 <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
                 <input type="hidden" name="action" value="edit_metadata">
+                {# What the fields below were filled from: a field left as it was is not saved over newer data. #}
+                <input type="hidden" name="edit_loaded" value='{{ edit_loaded|tojson }}'>
 
                 <div class="edit-section">
                     <h3 class="edit-section-title">📝 {{ _('Identity') }}</h3>

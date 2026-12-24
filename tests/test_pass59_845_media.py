@@ -298,3 +298,45 @@ def test_deleting_a_screenshot_keeps_one_added_meanwhile(game, admin_test_client
     assert rv.status_code == 200, rv.get_json()
     assert game['row']()['screenshots'] == 'b.webp,c.webp'
     assert rv.get_json()['screenshots'] == ['b.webp', 'c.webp']
+
+
+def test_a_save_does_not_undo_a_scrape_since_the_page_was_opened(game, admin_test_client):
+    import html
+    import json
+    import re
+    from services.database import execute
+    execute("UPDATE games SET publisher = 'Old', developer = 'Old Dev' WHERE id = ?",
+            (game['id'],))
+    client, csrf = admin_test_client()
+    page = client.get(f"/game/{game['id']}").get_data(as_text=True)
+    found = re.search(r"name=\"edit_loaded\" value='([^']*)'", page)
+    assert found, 'the form does not carry what it was opened with'
+    loaded = json.loads(html.unescape(found.group(1)))
+    execute("UPDATE games SET publisher = 'Scraped', description = 'Scraped text', "
+            "boxart = 'scraped.webp' WHERE id = ?", (game['id'],))
+
+    _save_form(client, csrf, game['id'], edit_loaded=found.group(1) and json.dumps(loaded),
+               edit_publisher='Old', edit_description='', edit_developer='Typed Dev')
+
+    row = game['row']()
+    assert (row['publisher'], row['description'], row['boxart'], row['developer']) == (
+        'Scraped', 'Scraped text', 'scraped.webp', 'Typed Dev')
+    assert 'publisher' not in (row['scrape_history'] or '')
+
+
+def test_a_save_does_not_undo_a_scrape_that_lands_during_it(
+        game, admin_test_client, monkeypatch):
+    import routes.games
+    from services.database import execute
+
+    def scrape_during_the_upload(_files, _game_id, existing):
+        execute("UPDATE games SET boxart = 'scraped.webp' WHERE id = ?", (game['id'],))
+        return existing or '', 0
+
+    monkeypatch.setattr(routes.games, 'save_screenshots', scrape_during_the_upload)
+    client, csrf = admin_test_client()
+
+    _save_form(client, csrf, game['id'], edit_publisher='Typed')
+
+    row = game['row']()
+    assert (row['publisher'], row['boxart']) == ('Typed', 'scraped.webp')

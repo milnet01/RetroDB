@@ -94,6 +94,25 @@ def _flash_picture_refused(files):
         flash(_('Invalid image file'), "error")
 
 
+def _as_stored(value):
+    """A column value for comparing: NULL and '' are one."""
+    return '' if value is None else str(value)
+
+
+def _as_posted(value):
+    """A form value for comparing: browsers send a textarea's lines as CRLF."""
+    return str(value).replace('\r\n', '\n').strip()
+
+
+def _edit_loaded_from_form():
+    """The text values the edit window was opened with, {} when not sent."""
+    try:
+        loaded = json.loads(request.form.get('edit_loaded') or '{}')
+    except ValueError:
+        return {}
+    return loaded if isinstance(loaded, dict) else {}
+
+
 # The game fields the edit window changes as text: the form POST on the game
 # page and the JSON edit route both take exactly these.
 EDITABLE_FIELDS = (
@@ -477,6 +496,12 @@ def game_detail(game_id):
                         if ('edit_controller_support' in request.form
                             or 'edit_controller_support_custom' in request.form)
                         else _stored('controller_support'))
+                    # A field still as the page showed it was not edited: it
+                    # takes what is stored now, which a scrape may have filled
+                    # since the page was opened.
+                    for k, shown in _edit_loaded_from_form().items():
+                        if k in _payload and _as_posted(_payload[k]) == _as_posted(shown):
+                            _payload[k] = _stored(k)
                     _normalized = normalize_game_edit(_payload)
                     # Refused before anything is written or uploaded.
                     if refused_release_date(_payload, _normalized, game['release_date']):
@@ -632,68 +657,42 @@ def game_detail(game_id):
 
                     _note_hand_edits(game_id, _payload)
 
-                    # Update database
-                    execute("""
-                        UPDATE games SET
-                            title = ?,
-                            sort_title = NULLIF(?, ''),
-                            publisher = NULLIF(?, ''),
-                            developer = NULLIF(?, ''),
-                            genre = NULLIF(?, ''),
-                            release_date = NULLIF(?, ''),
-                            region = NULLIF(?, ''),
-                            franchise = NULLIF(?, ''),
-                            other_platforms = NULLIF(?, ''),
-                            modes = NULLIF(?, ''),
-                            campaign = NULLIF(?, ''),
-                            game_structure = NULLIF(?, ''),
-                            perspective = NULLIF(?, ''),
-                            dimension = NULLIF(?, ''),
-                            controller_support = NULLIF(?, ''),
-                            players = NULLIF(?, ''),
-                            units_sold = ?,
-                            esrb_rating = NULLIF(?, ''),
-                            pegi_rating = NULLIF(?, ''),
-                            cero_rating = NULLIF(?, ''),
-                            usk_rating = NULLIF(?, ''),
-                            acb_rating = NULLIF(?, ''),
-                            fpb_rating = NULLIF(?, ''),
-                            grac_rating = NULLIF(?, ''),
-                            classind_rating = NULLIF(?, ''),
-                            china_rating = NULLIF(?, ''),
-                            save_type = NULLIF(?, ''),
-                            similar_games = NULLIF(?, ''),
-                            edition = NULLIF(?, ''),
-                            description = NULLIF(?, ''),
-                            boxart = NULLIF(?, ''),
-                            boxart_3d = NULLIF(?, ''),
-                            fanart = NULLIF(?, ''),
-                            game_logo = NULLIF(?, ''),
-                            boxart_back = NULLIF(?, ''),
-                            screenshots = NULLIF(?, ''),
-                            video = NULLIF(?, ''),
-                            emulator_override_id = ?,
-                            launch_args_override = ?,
-                            title_locked = ?,
-                            box_case = NULLIF(?, '')
-                        WHERE id = ?
-                    """, (
-                        title or game['title'],
-                        sort_title,
-                        publisher, developer, genre, release_date,
-                        region, franchise, other_platforms, modes, campaign, game_structure, perspective, dimension, controller_support, players,
-                        units_sold,
-                        esrb_rating, pegi_rating, cero_rating, usk_rating, acb_rating, fpb_rating, grac_rating, classind_rating,
-                        china_rating,
-                        save_type, similar_games, edition, description,
-                        boxart_filename, boxart_3d_filename, fanart_filename, logo_filename, back_filename,
-                        screenshots, video_filename,
-                        emulator_override_id, launch_args_override,
-                        edit_title_lock(game['title'], game['title_locked'], title,
-                                        request.form.get('edit_title_locked') == '1'),
-                        box_case,
-                        game_id
-                    ))
+                    # Only the columns this save changes are written: the rest
+                    # may have been filled since the game was read above, while
+                    # the uploads were being processed.
+                    _new_values = {
+                        'title': title or game['title'], 'sort_title': sort_title,
+                        'publisher': publisher, 'developer': developer, 'genre': genre,
+                        'release_date': release_date, 'region': region,
+                        'franchise': franchise, 'other_platforms': other_platforms,
+                        'modes': modes, 'campaign': campaign,
+                        'game_structure': game_structure, 'perspective': perspective,
+                        'dimension': dimension, 'controller_support': controller_support,
+                        'players': players, 'units_sold': units_sold,
+                        'esrb_rating': esrb_rating, 'pegi_rating': pegi_rating,
+                        'cero_rating': cero_rating, 'usk_rating': usk_rating,
+                        'acb_rating': acb_rating, 'fpb_rating': fpb_rating,
+                        'grac_rating': grac_rating, 'classind_rating': classind_rating,
+                        'china_rating': china_rating, 'save_type': save_type,
+                        'similar_games': similar_games, 'edition': edition,
+                        'description': description, 'boxart': boxart_filename,
+                        'boxart_3d': boxart_3d_filename, 'fanart': fanart_filename,
+                        'game_logo': logo_filename, 'boxart_back': back_filename,
+                        'screenshots': screenshots, 'video': video_filename,
+                        'emulator_override_id': emulator_override_id,
+                        'launch_args_override': launch_args_override,
+                        'title_locked': edit_title_lock(
+                            game['title'], game['title_locked'], title,
+                            request.form.get('edit_title_locked') == '1'),
+                        'box_case': box_case,
+                    }
+                    _changed = {column: value for column, value in _new_values.items()
+                                if _as_stored(value) != _as_stored(game[column])}
+                    if _changed:
+                        # The column names are the literals above.
+                        sets = ', '.join(f"{column} = NULLIF(?, '')" for column in _changed)
+                        execute(f"UPDATE games SET {sets} WHERE id = ?",  # noqa: S608
+                                (*_changed.values(), game_id))
                     if to_delete:
                         # The same "still named" check delete_unshared_media makes.
                         from services.media_cleanup import names_still_used
@@ -917,8 +916,13 @@ def game_detail(game_id):
             version['region_name'] = (region_display_name(code, get_locale()) if code
                                       else version['region_label'])
 
+        edit_loaded = {key: _as_stored(game_dict[key])
+                       for key in (*EDITABLE_FIELDS, 'launch_args_override')
+                       if key in game_dict}
+
         return render_template('game_detail.html',
                              game=game,
+                             edit_loaded=edit_loaded,
                              playtime_boxes=playtime_boxes(game['playtime_estimate']),
                              system=system,
                              search_results=search_results,

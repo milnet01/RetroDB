@@ -107,7 +107,7 @@ def test_failed_update_keeps_the_replaced_boxart(vdb, admin_test_client, monkeyp
     raised = []
 
     def failing(sql, args=()):
-        if 'UPDATE games SET' in sql and 'boxart_3d = NULLIF' in sql:
+        if 'UPDATE games SET' in sql and 'boxart = NULLIF' in sql:
             raised.append(sql)
             raise sqlite3.OperationalError('database is locked')
         return real_execute(sql, args)
