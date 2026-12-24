@@ -28,6 +28,7 @@ import threading
 import time
 from typing import Optional
 
+from services.child_env import host_env
 from services.launcher.base import (
     LaunchContext, LaunchHandle, LaunchStatus, LauncherError,
 )
@@ -58,7 +59,7 @@ class LocalLauncher:
             proc = subprocess.Popen(
                 ctx.argv,
                 cwd=str(ctx.cwd) if ctx.cwd else None,
-                env=ctx.env,
+                env=host_env(ctx.env),
                 stdin=subprocess.DEVNULL,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.PIPE,

@@ -24,6 +24,7 @@ from pathlib import Path
 import config
 import settings_manager
 from services.atomic_io import atomic_write_json, holding
+from services.child_env import host_env
 from services.database import execute, query
 from services.disc_files import (SHEETS, complete_tracks, playlists_naming, sheet_tracks,
                                  sheets_naming, tracks_in)
@@ -1099,7 +1100,7 @@ def api_chd_verify_verify():
                 file_size = os.path.getsize(file_path)
                 task['results']['total_size'] += file_size
                 result = subprocess.run([chdman_path, 'verify', '-i', file_path],
-                                      capture_output=True, text=True, timeout=600)
+                                      capture_output=True, text=True, timeout=600, env=host_env())
                 reason = chd_verify_failure(result, Path(file_path))
                 status = 'valid' if reason is None else 'invalid'
                 task['results'][status] += 1

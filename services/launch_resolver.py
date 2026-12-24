@@ -50,6 +50,7 @@ from flask import g, has_request_context
 from flask_babel import gettext as _
 
 from services.atomic_io import atomic_write_text
+from services.child_env import host_env
 from services.database import query
 from services.disc_files import playlist_discs, sheet_tracks
 from services.game_query import load_game
@@ -399,7 +400,7 @@ def _mapping_resolves(emu, sys_emu) -> bool:
         if not flatpak:
             return False
         done = subprocess.run([flatpak, 'info', binary_str.split()[2]],
-                              capture_output=True, timeout=10, check=False)
+                              capture_output=True, timeout=10, check=False, env=host_env())
         if done.returncode != 0:
             return False
     elif not (os.path.isfile(binary_str) and os.access(binary_str, os.X_OK)):

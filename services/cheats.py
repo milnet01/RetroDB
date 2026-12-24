@@ -45,6 +45,7 @@ from flask_babel import lazy_gettext as _
 
 import config
 from services import folder_swap
+from services.child_env import host_env
 from services.disc_serial import SERIAL_RE
 from services.mame_names import rom_set_name
 
@@ -480,7 +481,7 @@ def _mame_entries(tool: str, seven: Path) -> list:
     """(path, unpacked size) of each file in the archive, in archive order."""
     try:
         done = subprocess.run([tool, 'l', '-slt', '-ba', str(seven)], stdin=subprocess.DEVNULL,
-                              capture_output=True, timeout=300, check=True)
+                              capture_output=True, timeout=300, check=True, env=host_env())
     except (OSError, subprocess.SubprocessError) as e:
         raise CheatError(_('cheat.7z could not be read.')) from e
     entries, item = [], {}
@@ -506,7 +507,7 @@ def _index_mame(tool: str, seven: Path, dest: Path) -> int:
         raise CheatError(_('cheat.7z is larger than 1 GiB unpacked.'))
     con = sqlite3.connect(dest)
     proc = subprocess.Popen([tool, 'x', '-so', str(seven)], stdin=subprocess.DEVNULL,
-                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=host_env())
     count = 0
     try:
         con.execute('CREATE TABLE cheats (game TEXT PRIMARY KEY, names TEXT NOT NULL, '

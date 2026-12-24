@@ -19,6 +19,7 @@ from flask import Blueprint, request
 from services.api_helpers import handle_api_errors, success
 from services.auth import admin_required
 from services.database import query, execute
+from services.child_env import host_env
 from services.emulator_adapters import (ADAPTERS, app_program, find_data_dir,
                                        program_kinds)
 from services.launch_resolver import _cfg_cores_dir, _mapping_resolves, _pick_mapping
@@ -59,7 +60,7 @@ def _probe_retroarch_binary() -> str:
     try:
         rv = subprocess.run(['flatpak', 'info', 'org.libretro.RetroArch'],
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                            timeout=5)
+                            timeout=5, env=host_env())
         if rv.returncode == 0:
             return 'flatpak run org.libretro.RetroArch'
     except (FileNotFoundError, subprocess.TimeoutExpired, OSError):
@@ -88,7 +89,7 @@ def _validate_binary(path: str) -> dict:
         return {'path': path, 'error': 'not found'}
     try:
         rv = subprocess.run([path, '--version'],
-                            capture_output=True, text=True, timeout=5)
+                            capture_output=True, text=True, timeout=5, env=host_env())
         out = (rv.stdout or '') + (rv.stderr or '')
         if 'RetroArch' not in out:
             return {'path': path, 'error': 'binary did not report RetroArch'}

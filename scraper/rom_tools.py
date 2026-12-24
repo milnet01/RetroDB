@@ -21,6 +21,7 @@ import posixpath
 import uuid
 
 from services.atomic_io import flush_to_disk
+from services.child_env import host_env
 from services.disc_files import (
     SHEETS, disc_order, repoint_playlists, sheet_tracks, sheets_naming, track_names, write_new_playlist,
 )
@@ -65,7 +66,8 @@ def _tool_succeeded(cmd, returncode):
 def _read_small_output(cmd, limit, timeout=60):
     """What `cmd` prints, or None when it fails, runs too long or prints more
     than `limit` bytes. No more than that is ever held in memory."""
-    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                            env=host_env())
     timer = threading.Timer(timeout, proc.kill)
     timer.start()
     try:
@@ -100,7 +102,7 @@ def _run_extract(cmd, folder, max_bytes=None, timeout=300):
         except OSError:
             pass
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                            text=True, start_new_session=True)
+                            text=True, start_new_session=True, env=host_env())
     collected = []
     reader = threading.Thread(target=lambda: collected.append(proc.communicate()), daemon=True)
     reader.start()
@@ -344,7 +346,7 @@ def convert_one_to_chd(
         _remove_stale_parts(dst)
 
         cmd = [chdman_path, *chd_command(src_path, system), "-i", str(src), "-o", str(tmp)]
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=convert_timeout)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=convert_timeout, env=host_env())
 
         if proc.returncode != 0 or not tmp.exists():
             result["status"] = "failed"
@@ -354,7 +356,7 @@ def convert_one_to_chd(
         if do_verify:
             verify = subprocess.run(
                 [chdman_path, "verify", "-i", str(tmp)],
-                capture_output=True, text=True, timeout=verify_timeout,
+                capture_output=True, text=True, timeout=verify_timeout, env=host_env(),
             )
             reason = chd_verify_failure(verify, src)
             if reason is not None:
@@ -979,7 +981,7 @@ class ArchiveScanner:
             # "lt" and "-slt" print one "Key: value" or "Key = value" block per member.
             cmd = (["7z", "l", "-slt", str(archive_path)] if ext == ".7z"
                    else ["unrar", "lt", str(archive_path)])
-            result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+            result = subprocess.run(cmd, capture_output=True, text=True, timeout=60, env=host_env())
             if result.returncode != 0:
                 return None
             if ext == ".7z":
@@ -1033,7 +1035,7 @@ class ArchiveScanner:
             
             logger.info(f"Executing command: {cmd[0]} {cmd[1]} ... ({len(files_to_remove)} files)")
             logger.debug(f"Full command: {cmd}")
-            result = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+            result = subprocess.run(cmd, capture_output=True, text=True, timeout=120, env=host_env())
             
             logger.info(f"Command return code: {result.returncode}")
             if result.stdout:
@@ -1426,7 +1428,7 @@ class ArchiveScanner:
         
         try:
             cmd = self.ARCHIVE_TEST_COMMANDS[ext] + [str(archive_path)]
-            result = subprocess.run(cmd, capture_output=True, timeout=300)
+            result = subprocess.run(cmd, capture_output=True, timeout=300, env=host_env())
             return _tool_succeeded(cmd, result.returncode)
         except FileNotFoundError as e:
             if ext == ".zip":

@@ -18,6 +18,7 @@ import tempfile
 from pathlib import Path
 from typing import Callable, Optional
 
+from services.child_env import host_env
 from services.disc_files import _inside, _playlist_entries, _read, cue_files
 
 logger = logging.getLogger(__name__)
@@ -90,7 +91,7 @@ def _chd_reader(chd: Path) -> Optional[SectorReader]:
     if not chdman:
         return None
     info = subprocess.run([chdman, 'info', '-i', str(chd)], capture_output=True,
-                          text=True, timeout=30, check=False).stdout
+                          text=True, timeout=30, check=False, env=host_env()).stdout
     m = re.search(r'TYPE:(\w+)', info)
     if "Tag='DVD '" in info:  # createdvd: plain 2048-byte units, no track
         frame, offset = _SECTOR, 0
@@ -105,7 +106,7 @@ def _chd_reader(chd: Path) -> Optional[SectorReader]:
             subprocess.run([chdman, 'extractraw', '-i', str(chd), '-o', str(out),
                             '--inputstartbyte', str(lba * frame),
                             '--inputbytes', str(count * frame), '-f'],
-                           capture_output=True, timeout=60, check=False)
+                           capture_output=True, timeout=60, env=host_env(), check=False)
             raw = out.read_bytes() if out.exists() else b''
         return b''.join(raw[i * frame + offset:i * frame + offset + _SECTOR]
                         for i in range(count))
