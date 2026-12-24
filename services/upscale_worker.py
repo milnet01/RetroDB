@@ -31,6 +31,7 @@ import subprocess
 import sys
 import threading
 import time
+import weakref
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
@@ -94,6 +95,9 @@ def _recv(stream):
 # Server side
 # -----------------------------------------------------------------------------
 
+_remotes = weakref.WeakSet()    # every helper stand-in, for stop_all()
+
+
 class _Remote:
     """Stands in for the upscaler: `enhance()` sends the image to the helper.
     `services/rembg_worker.py` reuses it for background removal, with its
@@ -110,6 +114,8 @@ class _Remote:
         self.cpu_only = False
         self.disabled = False
         self.retry_at = 0.0    # monotonic time before which 'unavailable' stands
+        self.stopped = False   # the server is closing for an update
+        _remotes.add(self)
 
     def _argv(self):
         if getattr(sys, 'frozen', False):
@@ -118,7 +124,21 @@ class _Remote:
             argv = [sys.executable, str(Path(__file__).resolve().parent.parent / 'app.py'), self.FLAG]
         return argv + ([CPU_FLAG] if self.cpu_only else [])
 
+    def stop(self):
+        """End the helper, busy or not, and start no other. Takes no lock: the
+        call in progress holds it."""
+        self.stopped = True
+        proc = self._proc
+        if proc is not None and proc.poll() is None:
+            proc.kill()
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                logger.warning(f"{self.NAME} helper did not stop")
+
     def _start(self):
+        if self.stopped:
+            raise RuntimeError(f"{self.NAME.lower()} helper stopped for an update")
         if self._proc is not None:      # the ended helper's pipes
             for pipe in (self._proc.stdin, self._proc.stdout):
                 try:
@@ -233,6 +253,12 @@ class _Remote:
 
 _remote = _Remote()
 _installed = None
+
+
+def stop_all():
+    """Stop every helper this server started (both kinds)."""
+    for remote in list(_remotes):
+        remote.stop()
 
 
 def get():

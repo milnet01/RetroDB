@@ -131,6 +131,13 @@ def _no_real_cheats_or_player_profile(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _not_a_systemd_service(monkeypatch):
+    """A CI runner or a queued run may itself be a systemd service, which
+    turns one-click update off (PASS-59-845)."""
+    monkeypatch.delenv('INVOCATION_ID', raising=False)
+
+
+@pytest.fixture(autouse=True)
 def _no_core_information_download(monkeypatch):
     """The player's BIOS check fetches core information once a run
     (PASS-59-667); a test reaching it must not go to the network."""

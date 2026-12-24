@@ -33,9 +33,11 @@ covered, on Linux, Windows and macOS.
   non-pre-release releases are considered, and only when newer than the
   running version (§3).
 - Git checkouts are never updated (`git pull` is the developer's tool), and
-  neither is an install run under LocalWebServerManager (`LWSM_MANAGED=1`),
-  whose manager restarts the process itself and would race the swap. Both
-  still see the notice and a download link.
+  neither is an install run under LocalWebServerManager (`LWSM_MANAGED=1`)
+  or as a systemd service (`services/updater.py::_is_systemd_service`), whose
+  manager restarts the process itself and would race the swap; systemd also
+  kills the helper with the service. All still see the notice and a download
+  link.
 
 ## 3. Where updates come from
 

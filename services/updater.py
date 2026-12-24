@@ -110,10 +110,35 @@ def host_platform() -> Optional[str]:
     return None
 
 
+_CGROUP_FILE = '/proc/self/cgroup'
+
+
+def _is_systemd_service() -> bool:
+    """Whether a systemd service runs this server. Its stop kills every process
+    in the service, the update helper among them, and its restart would race
+    the swap. A desktop's own app-*.service and user@ units are not services
+    in that sense."""
+    if not os.environ.get('INVOCATION_ID'):
+        return False
+    try:
+        with open(_CGROUP_FILE, encoding='utf-8') as f:
+            lines = f.read().splitlines()
+    except OSError:
+        return False
+    for line in lines:
+        hierarchy, _sep, rest = line.partition(':')
+        controllers, _sep, path = rest.partition(':')
+        if hierarchy == '0' or controllers == 'name=systemd':
+            unit = path.rsplit('/', 1)[-1]
+            if unit.endswith('.service') and not unit.startswith(('app-', 'user@')):
+                return True
+    return False
+
+
 def install_kind() -> tuple:
     """(kind, reason): kind is 'source' / 'standalone', or None with the
     reason one-click install is not offered here."""
-    if os.environ.get('LWSM_MANAGED') == '1':
+    if os.environ.get('LWSM_MANAGED') == '1' or _is_systemd_service():
         return None, 'managed'
     if getattr(sys, 'frozen', False):
         return 'standalone', None
@@ -575,6 +600,7 @@ def _spawn(argv, cwd):
 def _shutdown_soon():
     """As /api/shutdown: let the reply flush, drain jobs, SIGTERM."""
     import signal
+    from services import upscale_worker
     from services.jobs.base import request_shutdown
 
     def go():
@@ -582,6 +608,9 @@ def _shutdown_soon():
         # On Windows os.kill ends the process at once, so app.py's SIGTERM
         # handler never runs there: drain here.
         request_shutdown(timeout=5.0)
+        # A standalone's helpers run from the _internal folder the update
+        # moves; Windows will not move a folder whose files are in use.
+        upscale_worker.stop_all()
         os.kill(os.getpid(), signal.SIGTERM)
     threading.Thread(target=go, daemon=True).start()
 
