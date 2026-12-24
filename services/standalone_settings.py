@@ -300,7 +300,10 @@ def write_lines(path: Path, lines) -> None:
 
 def disc_ids(game) -> tuple:
     """(serial, crc), read from the disc and stored the first time."""
-    if game.get('disc_serial') is not None:
+    # A blank stored for a PS2 CHD may predate reading DVD ones: read it again.
+    stale = (game.get('disc_serial') == '' and game['system_folder'] == 'ps2'
+             and str(game['rom_path']).lower().endswith('.chd'))
+    if game.get('disc_serial') is not None and not stale:
         return game['disc_serial'], game.get('disc_crc')
     serial, crc = read_disc_ids(game['rom_path'], game['system_folder'])
     # '' means "read, none found". A file that is not there was not read.

@@ -92,7 +92,10 @@ def _chd_reader(chd: Path) -> Optional[SectorReader]:
     info = subprocess.run([chdman, 'info', '-i', str(chd)], capture_output=True,
                           text=True, timeout=30, check=False).stdout
     m = re.search(r'TYPE:(\w+)', info)
-    offset = _CHD_OFFSETS.get(m.group(1)) if m else None
+    if "Tag='DVD '" in info:  # createdvd: plain 2048-byte units, no track
+        frame, offset = _SECTOR, 0
+    else:
+        frame, offset = _CHD_FRAME, _CHD_OFFSETS.get(m.group(1)) if m else None
     if offset is None:
         return None
 
@@ -100,11 +103,11 @@ def _chd_reader(chd: Path) -> Optional[SectorReader]:
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / 'raw.bin'
             subprocess.run([chdman, 'extractraw', '-i', str(chd), '-o', str(out),
-                            '--inputstartbyte', str(lba * _CHD_FRAME),
-                            '--inputbytes', str(count * _CHD_FRAME), '-f'],
+                            '--inputstartbyte', str(lba * frame),
+                            '--inputbytes', str(count * frame), '-f'],
                            capture_output=True, timeout=60, check=False)
             raw = out.read_bytes() if out.exists() else b''
-        return b''.join(raw[i * _CHD_FRAME + offset:i * _CHD_FRAME + offset + _SECTOR]
+        return b''.join(raw[i * frame + offset:i * frame + offset + _SECTOR]
                         for i in range(count))
     return read
 

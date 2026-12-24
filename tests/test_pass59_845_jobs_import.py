@@ -121,3 +121,45 @@ def test_auto_link_still_takes_the_same_title_written_another_way(vdb, admin_tes
     disc = vdb.game('Persona 2 Eternal Punishment (Bonus Disc)')
     _auto_link(vdb, admin_test_client)
     assert _parent_of(vdb, disc) == main
+
+
+def _stub_dvd_chdman(bin_dir):
+    """`chdman info` as it answers for a `createdvd` CHD: no track type, a
+    'DVD ' metadata tag; `extractraw` copies the asked bytes of the file."""
+    script = bin_dir / 'chdman'
+    script.write_text(f'''#!{sys.executable}
+import sys
+args = sys.argv[1:]
+opt = {{args[i]: args[i + 1] for i in range(1, len(args) - 1) if args[i].startswith('-')}}
+if args[0] == 'info':
+    print("Unit Size:    2,048 bytes")
+    print("Metadata:     Tag='DVD '  Index=0  Length=1 bytes")
+elif args[0] == 'extractraw':
+    with open(opt['-i'], 'rb') as f:
+        f.seek(int(opt['--inputstartbyte']))
+        data = f.read(int(opt['--inputbytes']))
+    open(opt['-o'], 'wb').write(data)
+''')
+    script.chmod(script.stat().st_mode | stat.S_IXUSR)
+
+
+def test_a_dvd_chd_gives_its_serial(tmp_path, monkeypatch):
+    from services.disc_serial import read_disc_ids
+    bin_dir = tmp_path / 'bin'
+    bin_dir.mkdir()
+    _stub_dvd_chdman(bin_dir)
+    monkeypatch.setenv('PATH', str(bin_dir))
+    chd = tmp_path / 'game.chd'
+    chd.write_bytes(b''.join(s.ljust(SECTOR, b'\x00') for s in _iso()))
+    assert read_disc_ids(chd, 'ps2') == ('SLUS-12345', '33333333')
+
+
+def test_a_ps2_chd_stored_as_blank_is_read_again(tmp_path, monkeypatch):
+    from services import standalone_settings
+    chd = tmp_path / 'game.chd'
+    chd.write_bytes(b'x')
+    monkeypatch.setattr(standalone_settings, 'read_disc_ids',
+                        lambda *_a: ('SLUS-12345', '33333333'))
+    game = {'id': -1, 'rom_path': str(chd), 'system_folder': 'ps2',
+            'disc_serial': '', 'disc_crc': None}
+    assert standalone_settings.disc_ids(game) == ('SLUS-12345', '33333333')
