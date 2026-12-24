@@ -40,6 +40,7 @@ from services.normalization import (
 )
 from services.release_dates import (
     igdb_regional_dates,
+    igdb_same_console,
     is_fuller_date,
     merge_release_dates,
     pick_release_date,
@@ -834,8 +835,9 @@ def _fill_other_platforms(metadata, platforms, own_platform_id, result):
     if metadata.get('other_platforms') or own_platform_id is None:
         return
     from scraper.scrape_ai import known_platforms
+    own = igdb_same_console(own_platform_id)
     others = known_platforms(p.get('name') for p in _igdb_objects(platforms)
-                             if p.get('id') != own_platform_id)
+                             if p.get('id') not in own)
     if others:
         metadata['other_platforms'] = others
         result['filled_fields'].append('other_platforms (IGDB)')

@@ -152,6 +152,18 @@ def test_igdb_platforms_fill_other_platforms_without_this_console():
     assert 'other_platforms (IGDB)' in result['filled_fields']
 
 
+@pytest.mark.parametrize('own, twin, name', [
+    (18, 99, 'Family Computer'), (99, 18, 'Nintendo Entertainment System'),
+    (19, 58, 'Super Famicom'), (58, 19, 'Super Nintendo Entertainment System'),
+])
+def test_the_japanese_twin_of_this_console_is_not_another_platform(own, twin, name):
+    metadata = _metadata()
+    answer = {'platforms': [{'id': own, 'name': 'Own'}, {'id': twin, 'name': name},
+                            {'id': 6, 'name': 'PC (Microsoft Windows)'}]}
+    metadata_merger.apply_igdb_to_metadata(metadata, answer, 1, _result(), platform_id=own)
+    assert metadata['other_platforms'] == 'PC'
+
+
 def test_one_platform_is_not_called_exclusive():
     metadata = _metadata()
     metadata_merger.apply_igdb_to_metadata(metadata, {'platforms': _igdb_platforms('SNES')}, 1,

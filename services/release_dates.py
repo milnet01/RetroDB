@@ -66,6 +66,13 @@ _IGDB_FULL_DATE, _IGDB_MONTH, _IGDB_TBD = 0, 1, 7
 # IGDB lists the Japanese release of these under a console of its own.
 _IGDB_SAME_CONSOLE = {18: {18, 99}, 99: {18, 99}, 19: {19, 58}, 58: {19, 58}}
 
+
+def igdb_same_console(platform_id):
+    """The IGDB platform ids that are one console with `platform_id`, itself
+    included."""
+    return _IGDB_SAME_CONSOLE.get(platform_id, {platform_id})
+
+
 _DATE_FORMATS = {4: '%Y', 7: '%Y-%m', 10: '%Y-%m-%d'}
 _EARLIEST_YEAR = 1950
 
@@ -135,7 +142,7 @@ def igdb_regional_dates(entries, platform_id=None):
     Only entries for this console count; with no console known, all of them do.
     A region listed twice keeps its earliest date.
     """
-    consoles = _IGDB_SAME_CONSOLE.get(platform_id, {platform_id})
+    consoles = igdb_same_console(platform_id)
     found = {}
     for entry in entries or []:
         if not isinstance(entry, dict):
