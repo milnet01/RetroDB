@@ -437,8 +437,8 @@ def apply_for_launch(game_id) -> Optional[str]:
             if current != raw:
                 lines = write_value(lines, spec, raw)
             records.append((setting, raw))
-        if lines != before:
-            write_lines(path, lines)
+        # The record first, the file inside the same transaction: keys in the
+        # file with no record would read as the user's own from then on.
         with get_db_with_context() as conn:
             conn.executemany("""
                 INSERT INTO emulator_written_settings (emulator_id, file_path, setting, written)
@@ -446,7 +446,18 @@ def apply_for_launch(game_id) -> Optional[str]:
                 ON CONFLICT (file_path, setting) DO UPDATE SET written = excluded.written,
                                                                emulator_id = excluded.emulator_id
             """, [(emu['id'], str(path), s, raw) for s, raw in records])
-            conn.commit()
+            existed = path.exists()
+            if lines != before:
+                write_lines(path, lines)
+            try:
+                conn.commit()
+            except Exception:
+                if lines != before:
+                    if existed:
+                        write_lines(path, before)
+                    else:
+                        path.unlink()
+                raise
         return str(path)
     except Exception as e:  # noqa: BLE001 — a settings problem never stops a launch (§6)
         logger.warning(f"standalone settings: not written for game {game_id}: {e}")

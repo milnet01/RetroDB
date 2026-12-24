@@ -172,3 +172,33 @@ def test_an_emulator_a_game_chose_can_be_deleted(game, admin_test_client):
     assert rv.status_code == 200, rv.get_json()
     assert game['row']()['emulator_override_id'] is None
     assert query("SELECT 1 FROM emulators WHERE id = ?", (emu_id,)) == []
+
+
+@pytest.mark.parametrize('had_file', [True, False])
+def test_emulator_file_is_left_alone_when_its_record_cannot_be_saved(
+        game, tmp_path, monkeypatch, had_file):
+    from services import standalone_settings as ss
+    from services.database import execute
+    path = tmp_path / 'game.ini'
+    if had_file:
+        path.write_text('mine=1\n')
+    emu_id = execute("INSERT INTO emulators (name, binary_name, args_template) "
+                     "VALUES (?, ?, '')", ('Pass845 Writer', 'pass845-writer'))
+    monkeypatch.setattr(ss, '_context', lambda _id: {
+        'file': path, 'emulator': {'id': emu_id}, 'table': {'scale': {'values': {'a': '1'}}},
+        'game': {'system_id': game['system_id']}})
+    monkeypatch.setattr(ss, 'read_value', lambda *_a: None)
+    monkeypatch.setattr(ss, 'write_value', lambda lines, *_a: lines + ['scale=1\n'])
+    monkeypatch.setattr(ss, 'effective', lambda *_a: ('a', 'default'))
+    execute("CREATE TRIGGER pass845_full BEFORE INSERT ON emulator_written_settings "
+            "BEGIN SELECT RAISE(ABORT, 'disk is full'); END")
+    try:
+        assert ss.apply_for_launch(game['id']) is None
+    finally:
+        execute("DROP TRIGGER pass845_full")
+        execute("DELETE FROM emulators WHERE id = ?", (emu_id,))
+
+    if had_file:
+        assert path.read_text() == 'mine=1\n'
+    else:
+        assert not path.exists()
