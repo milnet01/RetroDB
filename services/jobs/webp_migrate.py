@@ -357,7 +357,8 @@ def _migrate_one(item):
     """
     import config
     from PIL import Image
-    from services.image_utils import _RESPONSIVE_VARIANTS, _save_image, _make_responsive_variants
+    from services.image_utils import (_RESPONSIVE_VARIANTS, _save_image,
+                                       _make_responsive_variants, _upright)
 
     full_path = item['full_path']
     stem, ext = os.path.splitext(item['filename'])
@@ -388,7 +389,8 @@ def _migrate_one(item):
     try:
         with Image.open(full_path) as src:
             src.load()
-            img = src.copy()
+            # The new file carries no EXIF, so the picture is turned here.
+            img = _upright(src).copy()
     except Exception as e:
         logger.warning(f"WebP migration: cannot open {full_path}: {e}")
         return ('failed', 0)
