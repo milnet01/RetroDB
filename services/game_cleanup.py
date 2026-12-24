@@ -51,7 +51,9 @@ def scraped_fields_null_clause():
     """The SET list that empties every scraped field: bulk Clear Scraped Data
     and the game page's Reset both use it, so they clear the same fields
     (PASS-59-415). The names are this module's constants, never input."""
-    return ', '.join(f"{field} = NULL" for field in _SCRAPED_FIELDS)
+    # The "match reviewed" mark goes with the match; the column holds no NULL.
+    return ', '.join([f"{field} = NULL" for field in _SCRAPED_FIELDS]
+                     + ['hltb_match_reviewed = 0'])
 
 
 def delete_games_detached(conn, game_ids):

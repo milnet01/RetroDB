@@ -132,3 +132,29 @@ def test_a_palette_picture_is_resized_smoothly(see_through):
     assert out.mode == ('RGBA' if see_through else 'RGB')
     if not see_through:
         assert 60 < out.getpixel((16, 16))[0] < 200  # a blend, not one of the two
+
+
+# --- Stored values ------------------------------------------------------------
+
+@pytest.fixture
+def game():
+    from services.database import execute, query
+    sys_id = execute("INSERT INTO systems (name, folder) VALUES (?, ?)",
+                     ('Pass845 System', 'pass845-system'))
+    game_id = execute("INSERT INTO games (system_id, title, rom_path) VALUES (?, ?, ?)",
+                      (sys_id, 'Pass845 Game', '/nonexistent/pass845/game.iso'))
+
+    def row():
+        return query("SELECT * FROM games WHERE id = ?", (game_id,), one=True)
+
+    yield {'id': game_id, 'system_id': sys_id, 'row': row}
+    execute("DELETE FROM games WHERE id = ?", (game_id,))
+    execute("DELETE FROM systems WHERE id = ?", (sys_id,))
+
+
+def test_clearing_scraped_data_lets_play_time_be_looked_up_again(game):
+    from services.database import execute
+    from services.game_cleanup import scraped_fields_null_clause
+    execute("UPDATE games SET hltb_match_reviewed = 1 WHERE id = ?", (game['id'],))
+    execute(f"UPDATE games SET {scraped_fields_null_clause()} WHERE id = ?", (game['id'],))
+    assert game['row']()['hltb_match_reviewed'] == 0
