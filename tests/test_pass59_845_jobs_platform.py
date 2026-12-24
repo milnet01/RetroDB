@@ -53,3 +53,26 @@ def test_bulk_scrape_start_takes_only_a_list_of_game_ids(admin_test_client, monk
     reply = client.post('/api/bulk-scrape-job/start', json={'game_ids': game_ids},
                         headers={'X-CSRF-Token': csrf})
     assert (reply.status_code, started) == (400, [])
+
+
+@pytest.mark.parametrize('module_name,class_name,sibling', [
+    ('image_resize', 'ImageResizeJob', 'webp_migrate_job'),
+    ('webp_migrate', 'WebPMigrateJob', 'image_resize_job'),
+])
+def test_image_jobs_stay_apart_without_file_locks(monkeypatch, module_name, class_name, sibling):
+    """Windows has no flock, so only the other job's own flag can say it runs."""
+    import importlib
+    from services import jobs
+    module = importlib.import_module(f'services.jobs.{module_name}')
+    monkeypatch.setattr(module, 'acquire_job_singleton_lock', lambda _name: 0)
+    monkeypatch.setattr(module, 'job_lock_held', lambda _name: False)
+    monkeypatch.setattr(getattr(jobs, sibling), 'running', True)
+    job = getattr(module, class_name)()
+    job._worker = lambda *_a: None
+    from flask import Flask
+    from flask_babel import Babel
+    app = Flask(__name__)
+    Babel(app)
+    with app.test_request_context('/'):
+        assert job.start()['success'] is False
+    assert job.running is False

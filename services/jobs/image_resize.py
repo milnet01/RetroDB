@@ -112,7 +112,9 @@ class ImageResizeJob:
             # Both jobs rewrite the same image folders (PASS-49-7). Own lock
             # first, then the other's (PASS-59-441): two starts at once can
             # both refuse, never both run.
-            if job_lock_held('webp_migrate'):
+            # Without file locks (Windows) only the other job's flag knows.
+            from services.jobs import webp_migrate_job
+            if job_lock_held('webp_migrate') or webp_migrate_job.running:
                 release_job_singleton_lock(singleton_fd)
                 from flask_babel import gettext as _
                 return {'success': False, 'error': _('Wait for the WebP migration to finish first.')}
