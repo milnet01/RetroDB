@@ -311,6 +311,7 @@ def _build_work_list():
                 f"WHERE {column} IS NOT NULL AND {column} != ''"
             ).fetchall()
             directory = os.path.join(config.IMAGE_PATH, image_subdir)
+            link_targets = _link_targets(directory)
             for row in rows:
                 raw = row['val'] or ''
                 entries = [s.strip() for s in raw.split(',')] if is_csv else [raw.strip()]
@@ -319,6 +320,10 @@ def _build_work_list():
                         continue
                     ext = os.path.splitext(entry)[1].lower()
                     if ext not in _CONVERTIBLE_EXTS:
+                        continue
+                    # A linked entry is left as it is: converting it would
+                    # delete the file it points at, which is another's.
+                    if os.path.islink(os.path.join(directory, entry)):
                         continue
                     # PASS-59-238 — a stored name must stay inside its folder.
                     full_path = safe_path(os.path.join(directory, entry), directory)
@@ -330,7 +335,9 @@ def _build_work_list():
                         # Stale DB pointer — skip silently; image-resize / media-
                         # cleanup jobs are the right place to garbage-collect.
                         continue
+                    linked_to = os.path.normcase(full_path) in link_targets
                     items.append({
+                        'linked_to': linked_to,
                         'game_id': row['id'],
                         'column': column,
                         'image_type': image_subdir,
@@ -344,6 +351,16 @@ def _build_work_list():
         conn.close()
 
     return items, in_scope_bytes
+
+
+def _link_targets(directory):
+    """The files the links in `directory` point at."""
+    try:
+        with os.scandir(directory) as entries:
+            return {os.path.normcase(os.path.realpath(e.path))
+                    for e in entries if e.is_symlink()}
+    except OSError:
+        return set()
 
 
 def _migrate_one(item):
@@ -537,10 +554,11 @@ def _webp_target(item, directory, stem):
 
 
 def _named_elsewhere(item):
-    """True when a wishlist row, or another game's same column, names the
-    original: it then stays. Also true when that cannot be read."""
+    """True when a wishlist row, another game's same column or a link in the
+    folder names the original: it then stays. Also true when the rows cannot
+    be read."""
     filename, column = item['filename'], item['column']
-    if _wishlist_names(filename):
+    if item.get('linked_to') or _wishlist_names(filename):
         return True
     conn = _get_conn()
     try:

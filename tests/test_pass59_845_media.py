@@ -32,3 +32,18 @@ def test_conversion_keeps_a_photo_upright(webp_env):  # noqa: F811
 
     with Image.open(path.with_suffix('.webp')) as out:
         assert out.size == (20, 40)
+
+
+@pytest.mark.skipif(os.name == 'nt', reason='symlinks need admin on Windows')
+def test_conversion_leaves_links_and_their_targets(webp_env):  # noqa: F811
+    folder = webp_env['tmp'] / 'images' / 'fanart'
+    Image.new('RGB', (40, 20)).save(folder / '13.jpg', 'JPEG')
+    os.symlink('13.jpg', folder / '12.jpg')
+    linked = webp_env['insert_game'](fanart='12.jpg')
+    target = webp_env['insert_game'](fanart='13.jpg')
+
+    _convert()
+
+    for game_id in (linked, target):
+        name = webp_env['read_game'](game_id)['fanart']
+        assert (folder / name).is_file(), f'game {game_id} names a missing file: {name}'
