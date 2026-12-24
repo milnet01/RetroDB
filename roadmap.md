@@ -12861,6 +12861,12 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   - The review is not complete: games, scraping, launching, museum,
     trophies, reports, CI, JavaScript, templates and CSS are still to be
     read. The same folder lists them.
+  Done so far (2026-12-24, commits named PASS-59-845): the medium findings
+  that could lose files or data, in three batches: discs and playlists;
+  jobs, settings and merges; updater, player and start-up. All were real.
+  Left: the other medium findings (sign-in size limit, setup retry, log
+  categories, Windows job locks, CLZ and bonus-disc matching, box scans and
+  image checks) and the low ones.
   **Layman:** The review also listed smaller problems, which need checking and fixing in batches.
   Kind: review-fix.
   Source: review-code 2026-12-23, checked against the code 2026-12-24.
