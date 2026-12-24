@@ -1477,6 +1477,16 @@ def reset_game_title_from_filename(game_id, conn=None):
         
         if not rom_path:
             return None
+
+        if rom_path.startswith(tuple(IMPORT_SOURCES)):
+            # No file behind an imported game: the last part of its path is an
+            # id or a cut-down name, so the stored title stays.
+            title = game[2] if isinstance(game, tuple) else game['title']
+            cursor.execute("UPDATE games SET sort_title = ? WHERE id = ? AND title_locked = 0",
+                           (generate_sort_title(title), game_id))
+            if close_conn:
+                conn.commit()
+            return title if cursor.rowcount else None
         
         if is_arcade_set(system_folder):
             # MAME finds a set by its file name, which says nothing, so its
