@@ -64,17 +64,21 @@ def page_emulators_settings():
 @handle_api_errors
 def api_list_emulators():
     rows = query("SELECT * FROM emulators ORDER BY name")
-    emulators = [dict(r) for r in rows if _listed(r)]
-    # Server paths and command lines are for those who manage settings
-    # (PASS-59-363).
+    return success(emulators=_for_caller(r for r in rows if _listed(r)))
+
+
+_SETTINGS_ONLY_FIELDS = ('binary_path_override', 'args_template', 'extra_args')
+
+
+def _for_caller(rows) -> list:
+    """Emulator rows as dicts. Server paths and command lines are for those who
+    manage settings (PASS-59-363)."""
+    emulators = [dict(r) for r in rows]
     if not has_permission('manage_settings'):
         for emu in emulators:
             for key in _SETTINGS_ONLY_FIELDS:
                 emu.pop(key, None)
-    return success(emulators=emulators)
-
-
-_SETTINGS_ONLY_FIELDS = ('binary_path_override', 'args_template', 'extra_args')
+    return emulators
 
 
 def _listed(emu) -> bool:
@@ -103,7 +107,7 @@ def api_emulators_for_system(system_id):
         WHERE se.system_id = ? AND e.enabled = 1
         ORDER BY se.is_default DESC, e.name
     """, (system_id,))
-    return success(emulators=[dict(r) for r in rows])
+    return success(emulators=_for_caller(rows))
 
 
 # -----------------------------------------------------------------------------
