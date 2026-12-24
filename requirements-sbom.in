@@ -1,0 +1,7 @@
+# The release job's SBOM tool (.github/workflows/release.yml), installed
+# hash-checked in the job that signs releases. Kept out of
+# requirements-build.in, whose lock goes into the Standalone bundle's venv.
+# Compile into the hash-pinned requirements-sbom.lock with:
+#   uv pip compile requirements-sbom.in -c requirements.lock --strip-extras --generate-hashes --universal --python-version 3.12 -o requirements-sbom.lock
+# Exact pin so Dependabot's pip group bumps it (docs/DEPENDENCY_POLICY.md).
+cyclonedx-bom==9.0.2

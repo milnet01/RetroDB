@@ -58,13 +58,15 @@ Dependabot config: `.github/dependabot.yml` (weekly Monday scan, grouped PRs,
    depend on which Python uv finds).
    (Pass 57.3 — was `pip-compile`; pip-tools imports a pip internal that pip 26
    removed, so it dies on any current pip. uv reproduces the lock byte-for-byte.)
-   The release builds' tools (PyInstaller, and cyclonedx-bom for the SBOM) have
-   their own exact pins in
+   The Standalone build's tools (PyInstaller) have their own exact pin in
    `requirements-build.in` and hashed `requirements-build.lock`, held to the app
    lock's versions:
    `uv pip compile requirements-build.in -c requirements.lock --strip-extras --generate-hashes --universal --python-version 3.12 -o requirements-build.lock`.
    Recompile it after regenerating `requirements.lock`; `build_dist.py` installs
    both locks with `--require-hashes` (PASS-59-365).
+   The release job's SBOM tool (cyclonedx-bom) has its own `requirements-sbom.in`
+   and hashed `requirements-sbom.lock`, compiled the same way, so it stays out of
+   the Standalone bundle.
 3. **CI gates** (`scripts/ci_local.sh`, which `.github/workflows/ci.yml` calls
    and the pre-push hook runs):
    - `pip-audit --requirement requirements.lock --strict` — fails on any known CVE.

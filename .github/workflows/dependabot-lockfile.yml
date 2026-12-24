@@ -17,6 +17,7 @@ on:
     paths:
       - "requirements.txt"
       - "requirements-build.in"
+      - "requirements-sbom.in"
 
 # Read-only by default; only push-lockfile widens to contents: write.
 # Nothing here calls the PR API, so no `pull-requests` permission.
@@ -67,7 +68,7 @@ jobs:
         # Pinned in requirements-ci.txt, the same uv ci.yml uses.
         run: pip install -c requirements-ci.txt uv
 
-      - name: Regenerate requirements.lock and requirements-build.lock with hashes
+      - name: Regenerate the lockfiles with hashes
         run: |
           # Match exactly the recipe baked into each lockfile header so the
           # CI drift check stays comparable. Pass 39.4 added --generate-hashes;
@@ -78,6 +79,8 @@ jobs:
             --python-version 3.12 --quiet -o requirements.lock
           uv pip compile requirements-build.in -c requirements.lock --strip-extras \
             --generate-hashes --universal --python-version 3.12 --quiet -o requirements-build.lock
+          uv pip compile requirements-sbom.in -c requirements.lock --strip-extras \
+            --generate-hashes --universal --python-version 3.12 --quiet -o requirements-sbom.lock
 
       - name: Hand the locks to push-lockfile
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
@@ -86,11 +89,12 @@ jobs:
           path: |
             requirements.lock
             requirements-build.lock
+            requirements-sbom.lock
           if-no-files-found: error
           retention-days: 1
 
-  # Commits the two lockfiles and pushes. It runs no package code: no Python,
-  # no install, only git. It takes the two named files from the artifact and
+  # Commits the lockfiles and pushes. It runs no package code: no Python,
+  # no install, only git. It takes the named files from the artifact and
   # nothing else.
   push-lockfile:
     needs: regenerate-lockfile
@@ -127,12 +131,13 @@ jobs:
         run: |
           cp "$RUNNER_TEMP/lockfiles/requirements.lock" requirements.lock
           cp "$RUNNER_TEMP/lockfiles/requirements-build.lock" requirements-build.lock
-          if git diff --quiet -- requirements.lock requirements-build.lock; then
+          cp "$RUNNER_TEMP/lockfiles/requirements-sbom.lock" requirements-sbom.lock
+          if git diff --quiet -- requirements.lock requirements-build.lock requirements-sbom.lock; then
             echo "No lockfile changes — Dependabot bump didn't move pinned versions."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add requirements.lock requirements-build.lock
+          git add requirements.lock requirements-build.lock requirements-sbom.lock
           git commit -m "deps: regenerate lockfiles for Dependabot bump"
           git push

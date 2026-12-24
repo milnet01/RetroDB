@@ -265,6 +265,16 @@ job_lockfile_drift() {
     tail -n 3 "$errlog"
     fail "uv pip compile failed to run — build lock drift NOT checked (see error above)"
   fi
+  # The release job's SBOM tool lock, held to the app lock's pins too.
+  cp requirements-sbom.lock "$fresh"
+  if uv pip compile requirements-sbom.in -c requirements.lock --strip-extras --generate-hashes \
+       --universal --python-version 3.12 --quiet -o "$fresh" >/dev/null 2>"$errlog"; then
+    if diff -u <(grep -v '^#' requirements-sbom.lock) <(grep -v '^#' "$fresh"); then ok "SBOM lockfile in sync"
+    else fail "SBOM lockfile drift — run: uv pip compile requirements-sbom.in -c requirements.lock --strip-extras --generate-hashes --universal --python-version 3.12 -o requirements-sbom.lock"; fi
+  else
+    tail -n 3 "$errlog"
+    fail "uv pip compile failed to run — SBOM lock drift NOT checked (see error above)"
+  fi
   rm -f "$fresh" "$errlog"
 }
 

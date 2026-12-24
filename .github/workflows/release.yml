@@ -111,8 +111,8 @@ jobs:
           # requirements.txt): the SBOM below is generated from
           # requirements.lock, so the release build environment must match
           # the exact dependency set the SBOM describes.
-          # requirements-build.lock holds cyclonedx-bom, the `cyclonedx-py` CLI.
-          pip install --require-hashes -r requirements.lock -r requirements-build.lock
+          # requirements-sbom.lock holds cyclonedx-bom, the `cyclonedx-py` CLI.
+          pip install --require-hashes -r requirements.lock -r requirements-sbom.lock
 
       # Pass 45.19 — the Python body is passed via an env-var with the YAML
       # block-literal scalar, then run with `python -c "$VAR"`. The YAML
