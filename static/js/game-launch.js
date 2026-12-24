@@ -156,8 +156,31 @@
         if (select && body.status) select.value = body.status;
     });
 
+    // An emulator that dies as it starts says why. Watched apart from the
+    // play screen, which closes when the game's window takes focus.
+    const CRASH_WATCH_MS = 30000;
+    // A clean quit, and a stop RetroDB asked for (SIGTERM, then SIGKILL).
+    const NOT_A_CRASH = [0, -15, -9];
+    async function watchForCrash(token) {
+        for (let waited = 0; waited < CRASH_WATCH_MS; waited += STATUS_POLL_MS) {
+            await sleep(STATUS_POLL_MS);
+            const rv = await fetch(`/api/launch/${token}/status`).catch(() => null);
+            const st = rv && rv.ok ? ((await rv.json().catch(() => ({}))).data || {}) : {};
+            if (st.state !== 'exited') continue;
+            if (!NOT_A_CRASH.includes(st.exit_code) && typeof showNotification === 'function') {
+                // The last lines of the emulator's own error output;
+                // showNotification escapes them.
+                const tail = (st.stderr_tail || '').trim().split('\n').slice(-3).join('\n').slice(-300);
+                showNotification(t('Launch failed: {error}', {error: tail || String(st.exit_code)}),
+                                 'error', 15000);
+            }
+            return;
+        }
+    }
+
     // The game started: close on focus loss, when it quits, or at the limit.
     function screenStarted(token) {
+        if (token) watchForCrash(token);
         if (playQuestion() && !watchingQuestion) {
             watchingQuestion = true;
             window.addEventListener('focus', checkPlayQuestion);
