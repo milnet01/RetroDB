@@ -174,6 +174,10 @@ class _PlatformExtras:
     def tie(self, platform_id, game_id):
         """Called whenever the import finds or makes the game holding an ID."""
 
+    def linked_game(self, platform_id):
+        """A game the platform's sync already matched with this ID, else None."""
+        return None
+
     def after_commit(self, counts):
         """Extra fields for the reply."""
         return {}
@@ -198,6 +202,10 @@ class _PsnExtras(_PlatformExtras):
         self._hand_linked = {row['npwr_id'] for row in cursor.execute(
             "SELECT npwr_id FROM psn_games WHERE user_id = ? AND link_set_by_hand = 1 "
             "AND linked_game_id IS NOT NULL", (g.user['id'],)).fetchall()}
+        self._links = _psn_links()
+
+    def linked_game(self, platform_id):
+        return self._links.get(platform_id)
 
     def has_game(self, platform_id):
         return platform_id in self._hand_linked
@@ -211,6 +219,14 @@ class _PsnExtras(_PlatformExtras):
             "UPDATE psn_games SET linked_game_id = ?, link_set_by_hand = 1 "
             "WHERE npwr_id = ? AND user_id = ? AND link_set_by_hand = 0",
             (game_id, platform_id, g.user['id']))
+
+
+def _psn_links():
+    """{npwr_id: game_id} for the games this user's trophy rows point at. The
+    PSN preview and import both look here first."""
+    return {row['npwr_id']: row['linked_game_id'] for row in query(
+        "SELECT npwr_id, linked_game_id FROM psn_games "
+        "WHERE user_id = ? AND linked_game_id IS NOT NULL", (g.user['id'],))}
 
 
 def _import_games(selected_games, source, id_key, field, systems, platform_of,
@@ -260,7 +276,7 @@ def _import_games(selected_games, source, id_key, field, systems, platform_of,
                 if extras.has_game(platform_id):
                     counts['skipped'] += 1
                     continue
-                match = dupes.find(title, system_id)
+                match = extras.linked_game(platform_id) or dupes.find(title, system_id)
                 if match:
                     if _link_by_title(c, field, platform_id, match):
                         extras.tie(platform_id, match)
@@ -816,6 +832,7 @@ def _build_psn_library_response(games_data, from_api=False):
             psn_systems_by_code[platform_str] = system
 
     dupes = _DuplicateIndex('psn_npwr_id', {sys['id'] for sys in psn_systems_by_code.values()})
+    links = _psn_links()
     result_games = []
     for game in games_data:
         if from_api:
@@ -824,14 +841,12 @@ def _build_psn_library_response(games_data, from_api=False):
             platform_str = game['platform']
             icon_url = game['icon_url']
             progress = game['progress']
-            linked_game_id = None
         else:
             npwr_id = game['npwr_id'] or ''
             name = game['title'] or ''
             platform_str = (game['platform'] or 'PS4').upper()
             icon_url = game['icon_url'] or ''
             progress = game['progress'] or 0
-            linked_game_id = game['linked_game_id']
 
         if not npwr_id or not name:
             continue
@@ -842,7 +857,7 @@ def _build_psn_library_response(games_data, from_api=False):
         system_id = system['id'] if system else None
 
         # Check duplicates
-        existing_id = linked_game_id or dupes.find(name, system_id, npwr_id)
+        existing_id = links.get(npwr_id) or dupes.find(name, system_id, npwr_id)
 
         result_games.append({
             'npwr_id': npwr_id,

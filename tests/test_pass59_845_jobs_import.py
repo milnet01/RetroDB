@@ -65,3 +65,21 @@ def test_a_renamed_clz_game_is_known_when_imported_again(vdb, admin_test_client)
     reply = client.post('/api/clz-import/import', headers={'X-CSRF-Token': csrf}, json={
         'games': [{'title': 'Old Name', 'system_id': vdb.sid, 'system_folder': 'ps4'}]}).get_json()
     assert (reply['imported'], reply['skipped']) == (0, 1)
+
+
+def test_the_psn_import_uses_the_trophy_syncs_link(vdb, monkeypatch,  # noqa: F811
+                                                   admin_test_client):
+    import routes.platform_import as pi
+    monkeypatch.setattr(pi, '_ensure_system_exists', lambda folder, name=None: {
+        'id': vdb.sid, 'name': folder, 'folder': folder})
+    npwr = f'NPWR845-{vdb.sid}'
+    mine = vdb.game('My Own Name For It')
+    vdb.conn.execute("INSERT INTO psn_games (npwr_id, user_id, title, linked_game_id) "
+                     "VALUES (?, 1, 'Trophy List Name', ?)", (npwr, mine))
+    vdb.conn.commit()
+    client, csrf = admin_test_client()
+    reply = client.post('/api/psn/import', headers={'X-CSRF-Token': csrf}, json={'games': [
+        {'npwr_id': npwr, 'name': 'Trophy List Name', 'platform': 'ps3'}]}).get_json()
+    assert (reply['imported'], reply['linked']) == (0, 1)
+    row = vdb.conn.execute("SELECT psn_npwr_id FROM games WHERE id = ?", (mine,)).fetchone()
+    assert row['psn_npwr_id'] == npwr
