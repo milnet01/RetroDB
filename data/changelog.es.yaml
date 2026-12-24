@@ -1193,6 +1193,24 @@
   - type: fix
     label: "La actualización con un clic ya no se ofrece cuando RetroDB se ejecuta como servicio del sistema, ya que eso detendría la actualización a medias"
     en: "One-click update is no longer offered when RetroDB runs as a system service, which would stop the update halfway"
+  - type: fix
+    label: "Borrar y Restablecer ya no sustituyen el título de un juego importado por un número o un nombre cortado"
+    en: "Clear and Reset no longer replace an imported game's title with a number or a cut-off name"
+  - type: fix
+    label: "El filtro de clasificación ahora muestra solo los juegos clasificados por el organismo que elegiste, así que ESRB Mature ya no incluye también juegos a los que otro organismo dio la misma letra"
+    en: "The rating filter now shows only games rated by the board you picked, so ESRB Mature no longer also lists games another board gave the same letter"
+  - type: fix
+    label: "El scraping es más seguro. Un archivo de captura de pantalla que falte ya no pone en riesgo las demás capturas del juego, una respuesta de error de ScreenScraper ya no se guarda como vídeo o manual, los juegos de NES y SNES ya no muestran su propia consola en otras plataformas, y las búsquedas de OpenAI ya no envían dos opciones que pueden no funcionar juntas"
+    en: "Scraping is safer. One missing screenshot file no longer risks the game's other screenshots, an error reply from ScreenScraper is no longer saved as a video or manual, NES and SNES games no longer list their own console under other platforms, and OpenAI searches no longer send two options that may not work together"
+  - type: fix
+    label: "Hacer scraping de un artículo de la lista de deseos ya no lo rellena con los datos de otro juego. Un título sin una coincidencia segura ahora se marca como no encontrado"
+    en: "Scraping a wishlist item no longer fills it with a different game's details. A title with no sure match is now marked as not found"
+  - type: fix
+    label: "Jugar funciona mejor. Si un emulador se cierra con un error al arrancar, RetroDB ahora muestra por qué; el reproductor integrado encuentra tu carpeta de BIOS de RetroArch en Windows, macOS y Flatpak; y en la versión independiente para Linux, los emuladores y las herramientas auxiliares usan las bibliotecas de tu propio equipo"
+    en: "Playing games works better. If an emulator crashes as it starts, RetroDB now shows why; the built-in player finds your RetroArch BIOS folder on Windows, macOS and Flatpak; and in the standalone Linux version, emulators and helper tools use your computer's own libraries"
+  - type: fix
+    label: "Asignar predeterminados automáticamente ahora elige solo un mando que pertenezca a esa consola, así que TurboGrafx-CD ya no recibe un mando de GameCube. Las consolas sin una coincidencia segura se dejan vacías"
+    en: "\"Auto-Assign Defaults\" now picks only a controller that belongs to that console, so TurboGrafx-CD no longer gets a GameCube controller. Consoles without a sure match are left empty"
   body: "<ul>\n  <li><strong>La 4.0 es la última gran versión web de RetroDB.</strong> Las nuevas versiones serán una aplicación de escritorio para Windows, Linux y macOS, y una aplicación para Android, y abrirán tu biblioteca actual. La versión web sigue disponible y sigue recibiendo correcciones de errores y, de vez en cuando, alguna función nueva. En Ajustes → Actualizaciones habrá un enlace a la aplicación de escritorio cuando salga.</li>\n  <li><strong>El manual de ayuda está al día en todos los idiomas.</strong>\n    Las secciones que solo estaban en el manual en inglés ya están traducidas.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

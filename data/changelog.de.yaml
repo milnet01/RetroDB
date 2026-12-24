@@ -1193,6 +1193,24 @@
   - type: fix
     label: "Das Ein-Klick-Update wird nicht mehr angeboten, wenn RetroDB als Systemdienst läuft, da das Update dabei auf halbem Weg abbrechen würde"
     en: "One-click update is no longer offered when RetroDB runs as a system service, which would stop the update halfway"
+  - type: fix
+    label: "Löschen und Zurücksetzen ersetzen den Titel eines importierten Spiels nicht mehr durch eine Nummer oder einen abgeschnittenen Namen"
+    en: "Clear and Reset no longer replace an imported game's title with a number or a cut-off name"
+  - type: fix
+    label: "Der Bewertungsfilter zeigt jetzt nur noch Spiele, die von der gewählten Prüfstelle bewertet wurden, sodass ESRB Mature nicht mehr auch Spiele auflistet, denen eine andere Prüfstelle denselben Buchstaben gegeben hat"
+    en: "The rating filter now shows only games rated by the board you picked, so ESRB Mature no longer also lists games another board gave the same letter"
+  - type: fix
+    label: "Das Scraping ist sicherer. Eine einzelne fehlende Screenshot-Datei gefährdet nicht mehr die anderen Screenshots des Spiels, eine Fehlerantwort von ScreenScraper wird nicht mehr als Video oder Handbuch gespeichert, NES- und SNES-Spiele führen ihre eigene Konsole nicht mehr unter anderen Plattformen auf, und OpenAI-Suchen senden nicht mehr zwei Optionen, die möglicherweise nicht zusammen funktionieren"
+    en: "Scraping is safer. One missing screenshot file no longer risks the game's other screenshots, an error reply from ScreenScraper is no longer saved as a video or manual, NES and SNES games no longer list their own console under other platforms, and OpenAI searches no longer send two options that may not work together"
+  - type: fix
+    label: "Beim Scrapen eines Wunschlisten-Eintrags wird er nicht mehr mit den Angaben eines anderen Spiels gefüllt. Ein Titel ohne sichere Übereinstimmung wird jetzt als nicht gefunden markiert"
+    en: "Scraping a wishlist item no longer fills it with a different game's details. A title with no sure match is now marked as not found"
+  - type: fix
+    label: "Spielen funktioniert besser. Wenn ein Emulator beim Start abstürzt, zeigt RetroDB jetzt den Grund an; der eingebaute Player findet deinen RetroArch-BIOS-Ordner unter Windows, macOS und Flatpak; und in der eigenständigen Linux-Version verwenden Emulatoren und Hilfsprogramme die Bibliotheken deines Computers"
+    en: "Playing games works better. If an emulator crashes as it starts, RetroDB now shows why; the built-in player finds your RetroArch BIOS folder on Windows, macOS and Flatpak; and in the standalone Linux version, emulators and helper tools use your computer's own libraries"
+  - type: fix
+    label: "„Standards automatisch zuweisen“ wählt jetzt nur noch einen Controller, der zu dieser Konsole gehört, sodass TurboGrafx-CD keinen GameCube-Controller mehr bekommt. Konsolen ohne sichere Zuordnung bleiben leer"
+    en: "\"Auto-Assign Defaults\" now picks only a controller that belongs to that console, so TurboGrafx-CD no longer gets a GameCube controller. Consoles without a sure match are left empty"
   body: "<ul>\n  <li><strong>4.0 ist die letzte große Web-Version von RetroDB.</strong> Neue Versionen erscheinen als Desktop-App für Windows, Linux und macOS sowie als Android-App und öffnen Ihre vorhandene Bibliothek. Die Web-Version bleibt verfügbar und erhält weiterhin Fehlerkorrekturen und ab und zu eine neue Funktion. Einstellungen → Updates verweist auf die Desktop-App, sobald sie erhältlich ist.</li>\n  <li><strong>Das Handbuch ist in allen Sprachen auf dem neuesten Stand.</strong>\n    Abschnitte, die es bisher nur im englischen Handbuch gab, sind jetzt übersetzt.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

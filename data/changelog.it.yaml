@@ -1193,6 +1193,24 @@
   - type: fix
     label: "L'aggiornamento con un clic non viene più proposto quando RetroDB è in esecuzione come servizio di sistema, cosa che interromperebbe l'aggiornamento a metà"
     en: "One-click update is no longer offered when RetroDB runs as a system service, which would stop the update halfway"
+  - type: fix
+    label: "Cancella e Reimposta non sostituiscono più il titolo di un gioco importato con un numero o un nome troncato"
+    en: "Clear and Reset no longer replace an imported game's title with a number or a cut-off name"
+  - type: fix
+    label: "Il filtro della classificazione ora mostra solo i giochi classificati dall'ente che hai scelto, quindi ESRB Mature non elenca più anche i giochi a cui un altro ente ha dato la stessa lettera"
+    en: "The rating filter now shows only games rated by the board you picked, so ESRB Mature no longer also lists games another board gave the same letter"
+  - type: fix
+    label: "Lo scraping è più sicuro. Un file di screenshot mancante non mette più a rischio gli altri screenshot del gioco, una risposta di errore di ScreenScraper non viene più salvata come video o manuale, i giochi NES e SNES non elencano più la propria console tra le altre piattaforme e le ricerche OpenAI non inviano più due opzioni che potrebbero non funzionare insieme"
+    en: "Scraping is safer. One missing screenshot file no longer risks the game's other screenshots, an error reply from ScreenScraper is no longer saved as a video or manual, NES and SNES games no longer list their own console under other platforms, and OpenAI searches no longer send two options that may not work together"
+  - type: fix
+    label: "Lo scraping di un elemento della lista dei desideri non lo riempie più con i dati di un altro gioco. Un titolo senza una corrispondenza certa ora viene segnato come non trovato"
+    en: "Scraping a wishlist item no longer fills it with a different game's details. A title with no sure match is now marked as not found"
+  - type: fix
+    label: "Giocare funziona meglio. Se un emulatore va in crash all'avvio, RetroDB ora mostra il motivo; il player integrato trova la tua cartella BIOS di RetroArch su Windows, macOS e Flatpak; e nella versione Linux autonoma, emulatori e strumenti di supporto usano le librerie del tuo computer"
+    en: "Playing games works better. If an emulator crashes as it starts, RetroDB now shows why; the built-in player finds your RetroArch BIOS folder on Windows, macOS and Flatpak; and in the standalone Linux version, emulators and helper tools use your computer's own libraries"
+  - type: fix
+    label: "Assegna automaticamente i predefiniti ora sceglie solo un controller che appartiene a quella console, quindi TurboGrafx-CD non riceve più un controller GameCube. Le console senza una corrispondenza certa vengono lasciate vuote"
+    en: "\"Auto-Assign Defaults\" now picks only a controller that belongs to that console, so TurboGrafx-CD no longer gets a GameCube controller. Consoles without a sure match are left empty"
   body: "<ul>\n  <li><strong>La 4.0 è l'ultima grande versione web di RetroDB.</strong> Le nuove versioni saranno un'app desktop per Windows, Linux e macOS e un'app per Android, e apriranno la tua Libreria esistente. La versione web resta disponibile e continua a ricevere correzioni di bug e, di tanto in tanto, una nuova funzione. In Impostazioni → Aggiornamenti troverai il link all'app desktop quando sarà disponibile.</li>\n  <li><strong>Il manuale di aiuto è aggiornato in tutte le lingue.</strong>\n    Le sezioni che prima erano solo nel manuale in inglese ora sono tradotte.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

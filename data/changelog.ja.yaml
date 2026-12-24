@@ -1193,6 +1193,24 @@
   - type: fix
     label: "RetroDBがシステムサービスとして動作している場合は、ワンクリック更新が表示されなくなりました。この状態では更新が途中で止まってしまうためです"
     en: "One-click update is no longer offered when RetroDB runs as a system service, which would stop the update halfway"
+  - type: fix
+    label: "「消去」と「リセット」で、インポートしたゲームのタイトルが番号や途中で切れた名前に置き換わることはなくなりました"
+    en: "Clear and Reset no longer replace an imported game's title with a number or a cut-off name"
+  - type: fix
+    label: "レーティングフィルターは、選んだ審査機関がレーティングしたゲームだけを表示するようになりました。ESRB Mature で、別の機関が同じ文字を付けたゲームまで一覧に出ることはありません"
+    en: "The rating filter now shows only games rated by the board you picked, so ESRB Mature no longer also lists games another board gave the same letter"
+  - type: fix
+    label: "スクレイピングがより安全になりました。スクリーンショットのファイルが 1 つ欠けていても、そのゲームの他のスクリーンショットが危険にさらされることはありません。ScreenScraper のエラー応答が動画やマニュアルとして保存されることはなくなり、NES と SNES のゲームで自分のコンソールが他のプラットフォームに表示されることもなくなり、OpenAI 検索では併用できない可能性のある 2 つのオプションを送らなくなりました"
+    en: "Scraping is safer. One missing screenshot file no longer risks the game's other screenshots, an error reply from ScreenScraper is no longer saved as a video or manual, NES and SNES games no longer list their own console under other platforms, and OpenAI searches no longer send two options that may not work together"
+  - type: fix
+    label: "ウィッシュリストの項目をスクレイプしても、別のゲームの詳細が入ることはなくなりました。確実に一致するものがないタイトルは、「見つからない」と記録されるようになりました"
+    en: "Scraping a wishlist item no longer fills it with a different game's details. A title with no sure match is now marked as not found"
+  - type: fix
+    label: "ゲームのプレイがより快適になりました。エミュレーターが起動時にクラッシュした場合、RetroDB が原因を表示するようになりました。内蔵プレイヤーは Windows、macOS、Flatpak で RetroArch の BIOS フォルダーを見つけます。また、スタンドアロン版 Linux では、エミュレーターと補助ツールがお使いのコンピューター自身のライブラリを使います"
+    en: "Playing games works better. If an emulator crashes as it starts, RetroDB now shows why; the built-in player finds your RetroArch BIOS folder on Windows, macOS and Flatpak; and in the standalone Linux version, emulators and helper tools use your computer's own libraries"
+  - type: fix
+    label: "「デフォルトを自動割り当て」は、そのコンソール用のコントローラーだけを選ぶようになりました。TurboGrafx-CD に GameCube のコントローラーが割り当てられることはありません。確実に一致するものがないコンソールは空欄のままになります"
+    en: "\"Auto-Assign Defaults\" now picks only a controller that belongs to that console, so TurboGrafx-CD no longer gets a GameCube controller. Consoles without a sure match are left empty"
   body: "<ul>\n  <li><strong>4.0はRetroDBのWeb版として最後の大きなバージョンです。</strong>今後の新バージョンは、Windows、Linux、macOS向けのデスクトップアプリと、Androidアプリになり、既存のライブラリをそのまま開けます。Web版は引き続き利用でき、バグ修正と、ときどき新機能も提供されます。デスクトップアプリが公開されたら、設定 → アップデート からリンクを確認できます。</li>\n  <li><strong>ヘルプのマニュアルがすべての言語で最新になりました。</strong>\n    英語のマニュアルにしかなかった項目も翻訳されました。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

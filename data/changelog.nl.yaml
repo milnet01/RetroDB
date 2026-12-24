@@ -1193,6 +1193,24 @@
   - type: fix
     label: "Bijwerken met één klik wordt niet meer aangeboden wanneer RetroDB als systeemdienst draait, omdat de update dan halverwege zou stoppen"
     en: "One-click update is no longer offered when RetroDB runs as a system service, which would stop the update halfway"
+  - type: fix
+    label: "Wissen en Resetten vervangen de titel van een geïmporteerde game niet meer door een nummer of een afgekapte naam"
+    en: "Clear and Reset no longer replace an imported game's title with a number or a cut-off name"
+  - type: fix
+    label: "Het classificatiefilter toont nu alleen games die zijn beoordeeld door de instantie die je hebt gekozen, dus ESRB Mature toont niet langer ook games die van een andere instantie dezelfde letter kregen"
+    en: "The rating filter now shows only games rated by the board you picked, so ESRB Mature no longer also lists games another board gave the same letter"
+  - type: fix
+    label: "Scrapen is veiliger. Eén ontbrekend screenshotbestand brengt de andere screenshots van de game niet meer in gevaar, een foutmelding van ScreenScraper wordt niet meer als video of handleiding opgeslagen, NES- en SNES-games vermelden hun eigen console niet meer onder andere platforms, en OpenAI-zoekopdrachten sturen niet meer twee opties mee die mogelijk niet samen werken"
+    en: "Scraping is safer. One missing screenshot file no longer risks the game's other screenshots, an error reply from ScreenScraper is no longer saved as a video or manual, NES and SNES games no longer list their own console under other platforms, and OpenAI searches no longer send two options that may not work together"
+  - type: fix
+    label: "Het scrapen van een item op de verlanglijst vult het niet meer met de gegevens van een andere game. Een titel zonder zekere overeenkomst wordt nu als niet gevonden gemarkeerd"
+    en: "Scraping a wishlist item no longer fills it with a different game's details. A title with no sure match is now marked as not found"
+  - type: fix
+    label: "Games spelen werkt beter. Als een emulator crasht tijdens het starten, laat RetroDB nu zien waarom; de ingebouwde speler vindt je RetroArch-BIOS-map op Windows, macOS en Flatpak; en in de zelfstandige Linux-versie gebruiken emulators en hulpprogramma's de bibliotheken van je eigen computer"
+    en: "Playing games works better. If an emulator crashes as it starts, RetroDB now shows why; the built-in player finds your RetroArch BIOS folder on Windows, macOS and Flatpak; and in the standalone Linux version, emulators and helper tools use your computer's own libraries"
+  - type: fix
+    label: "Standaarden automatisch toewijzen kiest nu alleen een controller die bij die console hoort, dus TurboGrafx-CD krijgt geen GameCube-controller meer. Consoles zonder zekere overeenkomst blijven leeg"
+    en: "\"Auto-Assign Defaults\" now picks only a controller that belongs to that console, so TurboGrafx-CD no longer gets a GameCube controller. Consoles without a sure match are left empty"
   body: "<ul>\n  <li><strong>4.0 is de laatste grote webversie van RetroDB.</strong> Nieuwe versies komen als desktop-app voor Windows, Linux en macOS, en als Android-app, en openen je bestaande bibliotheek. De webversie blijft beschikbaar en krijgt nog steeds bugfixes, en af en toe een nieuwe functie. Instellingen → Updates verwijst naar de desktop-app zodra die uit is.</li>\n  <li><strong>De Handleiding is in elke taal up-to-date.</strong>\n    Onderdelen die alleen in de Engelse handleiding stonden, zijn nu vertaald.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

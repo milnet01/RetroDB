@@ -1193,6 +1193,24 @@
   - type: fix
     label: "Oppdatering med ett klikk tilbys ikke lenger når RetroDB kjører som en systemtjeneste, siden det ville stoppet oppdateringen halvveis"
     en: "One-click update is no longer offered when RetroDB runs as a system service, which would stop the update halfway"
+  - type: fix
+    label: "Fjern og Tilbakestill erstatter ikke lenger tittelen på et importert spill med et tall eller et avkuttet navn"
+    en: "Clear and Reset no longer replace an imported game's title with a number or a cut-off name"
+  - type: fix
+    label: "Aldersgrensefilteret viser nå bare spill som er vurdert av organet du valgte, så ESRB Mature viser ikke lenger også spill som et annet organ ga samme bokstav"
+    en: "The rating filter now shows only games rated by the board you picked, so ESRB Mature no longer also lists games another board gave the same letter"
+  - type: fix
+    label: "Skraping er tryggere. Én manglende skjermbildefil setter ikke lenger spillets andre skjermbilder i fare, et feilsvar fra ScreenScraper lagres ikke lenger som video eller håndbok, NES- og SNES-spill viser ikke lenger sin egen konsoll under andre plattformer, og OpenAI-søk sender ikke lenger to valg som kanskje ikke virker sammen"
+    en: "Scraping is safer. One missing screenshot file no longer risks the game's other screenshots, an error reply from ScreenScraper is no longer saved as a video or manual, NES and SNES games no longer list their own console under other platforms, and OpenAI searches no longer send two options that may not work together"
+  - type: fix
+    label: "Skraping av et element i ønskelisten fyller det ikke lenger med detaljene til et annet spill. En tittel uten et sikkert treff merkes nå som ikke funnet"
+    en: "Scraping a wishlist item no longer fills it with a different game's details. A title with no sure match is now marked as not found"
+  - type: fix
+    label: "Det fungerer bedre å spille. Hvis en emulator krasjer mens den starter, viser RetroDB nå hvorfor; den innebygde spilleren finner RetroArch-BIOS-mappen din på Windows, macOS og Flatpak; og i den frittstående Linux-versjonen bruker emulatorer og hjelpeverktøy datamaskinens egne biblioteker"
+    en: "Playing games works better. If an emulator crashes as it starts, RetroDB now shows why; the built-in player finds your RetroArch BIOS folder on Windows, macOS and Flatpak; and in the standalone Linux version, emulators and helper tools use your computer's own libraries"
+  - type: fix
+    label: "Auto-tilordne standarder velger nå bare en kontroller som hører til den konsollen, så TurboGrafx-CD får ikke lenger en GameCube-kontroller. Konsoller uten et sikkert treff blir stående tomme"
+    en: "\"Auto-Assign Defaults\" now picks only a controller that belongs to that console, so TurboGrafx-CD no longer gets a GameCube controller. Consoles without a sure match are left empty"
   body: "<ul>\n  <li><strong>4.0 er den siste store nettversjonen av RetroDB.</strong> Nye versjoner kommer som skrivebordsapp for Windows, Linux og macOS, og som Android-app, og vil åpne det eksisterende biblioteket ditt. Nettversjonen er fortsatt tilgjengelig og får fortsatt feilrettinger, og innimellom en ny funksjon. Innstillinger → Oppdateringer lenker til skrivebordsappen når den er klar.</li>\n  <li><strong>Hjelpemanualen er oppdatert på alle språk.</strong>\n    Deler som bare fantes i den engelske manualen, er nå oversatt.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

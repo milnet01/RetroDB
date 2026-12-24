@@ -1193,6 +1193,24 @@
   - type: fix
     label: "עדכון בלחיצה אחת כבר לא מוצע כש-RetroDB פועל כשירות מערכת, מצב שהיה עוצר את העדכון באמצע"
     en: "One-click update is no longer offered when RetroDB runs as a system service, which would stop the update halfway"
+  - type: fix
+    label: "נקה ואפס כבר לא מחליפים את הכותרת של משחק מיובא במספר או בשם קטוע"
+    en: "Clear and Reset no longer replace an imported game's title with a number or a cut-off name"
+  - type: fix
+    label: "מסנן הדירוג מציג עכשיו רק משחקים שדורגו על ידי הגוף שבחרתם, כך ש-ESRB Mature כבר לא מציג גם משחקים שגוף אחר נתן להם את אותה אות"
+    en: "The rating filter now shows only games rated by the board you picked, so ESRB Mature no longer also lists games another board gave the same letter"
+  - type: fix
+    label: "הגרידה בטוחה יותר. קובץ צילום מסך אחד חסר כבר לא מסכן את שאר צילומי המסך של המשחק, תגובת שגיאה מ-ScreenScraper כבר לא נשמרת כסרטון או כמדריך, משחקי NES ו-SNES כבר לא מציגים את הקונסולה שלהם עצמם תחת פלטפורמות אחרות, וחיפושי OpenAI כבר לא שולחים שתי אפשרויות שאולי לא עובדות יחד"
+    en: "Scraping is safer. One missing screenshot file no longer risks the game's other screenshots, an error reply from ScreenScraper is no longer saved as a video or manual, NES and SNES games no longer list their own console under other platforms, and OpenAI searches no longer send two options that may not work together"
+  - type: fix
+    label: "גרידה של פריט ברשימת המשאלות כבר לא ממלאת אותו בפרטים של משחק אחר. כותרת ללא התאמה ודאית מסומנת עכשיו כלא נמצאה"
+    en: "Scraping a wishlist item no longer fills it with a different game's details. A title with no sure match is now marked as not found"
+  - type: fix
+    label: "הפעלת משחקים עובדת טוב יותר. אם אמולטור קורס בזמן שהוא עולה, RetroDB מציגה עכשיו למה; הנגן המובנה מוצא את תיקיית ה-BIOS של RetroArch ב-Windows, ב-macOS וב-Flatpak; ובגרסת Linux העצמאית, אמולטורים וכלי עזר משתמשים בספריות של המחשב שלכם"
+    en: "Playing games works better. If an emulator crashes as it starts, RetroDB now shows why; the built-in player finds your RetroArch BIOS folder on Windows, macOS and Flatpak; and in the standalone Linux version, emulators and helper tools use your computer's own libraries"
+  - type: fix
+    label: "\"הקצה ברירות מחדל אוטומטית\" בוחר עכשיו רק בקר ששייך לאותה קונסולה, כך ש-TurboGrafx-CD כבר לא מקבלת בקר GameCube. קונסולות ללא התאמה ודאית נשארות ריקות"
+    en: "\"Auto-Assign Defaults\" now picks only a controller that belongs to that console, so TurboGrafx-CD no longer gets a GameCube controller. Consoles without a sure match are left empty"
   body: "<ul>\n  <li><strong>4.0 היא גרסת הווב הגדולה האחרונה של RetroDB.</strong> הגרסאות החדשות יהיו אפליקציית שולחן עבודה ל-Windows, ל-Linux ול-macOS, ואפליקציה ל-Android, והן יפתחו את הספרייה הקיימת שלכם. גרסת הווב נשארת זמינה וממשיכה לקבל תיקוני באגים, ומדי פעם גם תכונה חדשה. הגדרות ← עדכונים יקשר לאפליקציית שולחן העבודה כשהיא תהיה זמינה.</li>\n  <li><strong>מדריך העזרה מעודכן בכל השפות.</strong>\n    קטעים שהיו רק במדריך באנגלית תורגמו.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

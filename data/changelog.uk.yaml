@@ -1193,6 +1193,24 @@
   - type: fix
     label: "Оновлення в один клік більше не пропонується, коли RetroDB працює як системна служба, бо тоді оновлення зупинилося б на півдорозі"
     en: "One-click update is no longer offered when RetroDB runs as a system service, which would stop the update halfway"
+  - type: fix
+    label: "«Очистити» та «Скинути» більше не замінюють назву імпортованої гри числом або обрізаною назвою"
+    en: "Clear and Reset no longer replace an imported game's title with a number or a cut-off name"
+  - type: fix
+    label: "Фільтр рейтингу тепер показує лише ігри, яким рейтинг присвоїла вибрана вами організація, тож за ESRB Mature більше не виводяться ігри, яким інша організація дала ту саму літеру"
+    en: "The rating filter now shows only games rated by the board you picked, so ESRB Mature no longer also lists games another board gave the same letter"
+  - type: fix
+    label: "Скрапінг став безпечнішим. Один відсутній файл знімка екрана більше не ставить під загрозу інші знімки гри, відповідь про помилку від ScreenScraper більше не зберігається як відео чи посібник, ігри для NES і SNES більше не вказують власну консоль серед інших платформ, а пошук OpenAI більше не надсилає два параметри, які можуть не працювати разом"
+    en: "Scraping is safer. One missing screenshot file no longer risks the game's other screenshots, an error reply from ScreenScraper is no longer saved as a video or manual, NES and SNES games no longer list their own console under other platforms, and OpenAI searches no longer send two options that may not work together"
+  - type: fix
+    label: "Скрапінг позиції зі списку бажань більше не заповнює її даними іншої гри. Назва без певного збігу тепер позначається як не знайдена"
+    en: "Scraping a wishlist item no longer fills it with a different game's details. A title with no sure match is now marked as not found"
+  - type: fix
+    label: "Грати стало зручніше. Якщо емулятор аварійно завершується під час запуску, RetroDB тепер показує чому; вбудований плеєр знаходить вашу теку BIOS RetroArch у Windows, macOS і Flatpak; а в автономній версії для Linux емулятори та допоміжні інструменти використовують бібліотеки вашого комп'ютера"
+    en: "Playing games works better. If an emulator crashes as it starts, RetroDB now shows why; the built-in player finds your RetroArch BIOS folder on Windows, macOS and Flatpak; and in the standalone Linux version, emulators and helper tools use your computer's own libraries"
+  - type: fix
+    label: "«Автопризначення за замовчуванням» тепер вибирає лише контролер, що належить цій консолі, тож TurboGrafx-CD більше не отримує контролер GameCube. Консолі без певного збігу залишаються порожніми"
+    en: "\"Auto-Assign Defaults\" now picks only a controller that belongs to that console, so TurboGrafx-CD no longer gets a GameCube controller. Consoles without a sure match are left empty"
   body: "<ul>\n  <li><strong>4.0 — остання велика вебверсія RetroDB.</strong> Нові версії будуть настільним застосунком для Windows, Linux і macOS, а також застосунком для Android, і відкриють вашу наявну бібліотеку. Вебверсія залишається доступною і далі отримує виправлення помилок, а час від часу й нові функції. Налаштування → Оновлення міститиме посилання на настільний застосунок, коли він вийде.</li>\n  <li><strong>Інструкція актуальна в усіх мовах.</strong>\n    Розділи, які раніше були лише в англійській інструкції, тепер перекладено.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

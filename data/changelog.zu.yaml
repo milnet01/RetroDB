@@ -1193,6 +1193,24 @@
   - type: fix
     label: "Ukubuyekeza ngokuchofoza kanye akusanikezwa lapho i-RetroDB isebenza njengesevisi yesistimu, okungamisa isibuyekezo phakathi nendawo"
     en: "One-click update is no longer offered when RetroDB runs as a system service, which would stop the update halfway"
+  - type: fix
+    label: "U-Sula no-Setha kabusha abasafaki inombolo noma igama elinqanyuliwe esikhundleni sesihloko somdlalo ongenisiwe"
+    en: "Clear and Reset no longer replace an imported game's title with a number or a cut-off name"
+  - type: fix
+    label: "Isihlungi sesilinganiso manje sibonisa kuphela imidlalo elinganiswe yibhodi oyikhethile, ngakho i-ESRB Mature ayisafaki ohlwini nemidlalo enikezwe uhlamvu olufanayo yenye ibhodi"
+    en: "The rating filter now shows only games rated by the board you picked, so ESRB Mature no longer also lists games another board gave the same letter"
+  - type: fix
+    label: "Ukuklebhula sekuphephe kakhudlwana. Ifayela elilodwa lomfanekiso-skrini elingekho alisayibeki engozini eminye imifanekiso-skrini yomdlalo, impendulo yephutha evela ku-ScreenScraper ayisalondolozwa njengevidiyo noma imanyuwali, imidlalo ye-NES ne-SNES ayisabali ikhonsoli yayo ngaphansi kwamanye amapulatifomu, futhi ukusesha kwe-OpenAI akusathumeli izinketho ezimbili ezingase zingasebenzi ndawonye"
+    en: "Scraping is safer. One missing screenshot file no longer risks the game's other screenshots, an error reply from ScreenScraper is no longer saved as a video or manual, NES and SNES games no longer list their own console under other platforms, and OpenAI searches no longer send two options that may not work together"
+  - type: fix
+    label: "Ukuklebhula into esohlwini lwezifiso akusayigcwalisi ngemininingwane yomunye umdlalo. Isihloko esingenakho ukufana okuqinisekile manje siphawulwa njengesingatholakalanga"
+    en: "Scraping a wishlist item no longer fills it with a different game's details. A title with no sure match is now marked as not found"
+  - type: fix
+    label: "Ukudlala imidlalo kusebenza kangcono. Uma i-emulator iphahlazeka lapho iqala, i-RetroDB manje ibonisa isizathu; umdlali owakhelwe ngaphakathi uthola ifolda yakho ye-BIOS ye-RetroArch ku-Windows, i-macOS ne-Flatpak; futhi enguqulweni ye-Linux ezimele, ama-emulator namathuluzi asizayo asebenzisa imitapo yekhompyutha yakho"
+    en: "Playing games works better. If an emulator crashes as it starts, RetroDB now shows why; the built-in player finds your RetroArch BIOS folder on Windows, macOS and Flatpak; and in the standalone Linux version, emulators and helper tools use your computer's own libraries"
+  - type: fix
+    label: "U-Yabela Okuzenzakalelayo Ngokuzenzakalela manje ikhetha kuphela isilawuli esiyingxenye yaleyo khonsoli, ngakho i-TurboGrafx-CD ayisatholi isilawuli se-GameCube. Amakhonsoli angenakho ukufana okuqinisekile ashiywa engenalutho"
+    en: "\"Auto-Assign Defaults\" now picks only a controller that belongs to that console, so TurboGrafx-CD no longer gets a GameCube controller. Consoles without a sure match are left empty"
   body: "<ul>\n  <li><strong>4.0 iyinguqulo enkulu yokugcina ye-RetroDB esebenza kuwebhu.</strong> Izinguqulo ezintsha zizoba uhlelo lwasekhompyutheni lwe-Windows, Linux ne-macOS, kanye nohlelo lwe-Android, futhi zizovula umtapo wakho okhona. Inguqulo yewebhu ihlala itholakala futhi isathola izixazululo zeziphazamisi, kanti ngezinye izikhathi nesici esisha. Izilungiselelo → Izibuyekezo zixhumanisa nohlelo lwasekhompyutheni uma selufikile.</li>\n  <li><strong>Incwadi Yokusebenzisa yosizo isesikhathini ngezilimi zonke.</strong>\n    Izingxenye ebezikhona kuphela encwadini yesiNgisi manje sezihunyushiwe.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

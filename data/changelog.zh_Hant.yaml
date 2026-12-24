@@ -1193,6 +1193,24 @@
   - type: fix
     label: "當 RetroDB 以系統服務執行時，不再提供一鍵更新，因為那樣會使更新中途停止"
     en: "One-click update is no longer offered when RetroDB runs as a system service, which would stop the update halfway"
+  - type: fix
+    label: "「清除」和「重置」不再把匯入遊戲的標題替換成數字或被截斷的名稱"
+    en: "Clear and Reset no longer replace an imported game's title with a number or a cut-off name"
+  - type: fix
+    label: "分級篩選現在只顯示由你所選分級機構評定的遊戲，因此 ESRB Mature 不會再列出被其他機構給了相同字母的遊戲"
+    en: "The rating filter now shows only games rated by the board you picked, so ESRB Mature no longer also lists games another board gave the same letter"
+  - type: fix
+    label: "抓取更安全了。一個遺失的螢幕截圖檔案不再危及該遊戲的其他螢幕截圖，ScreenScraper 傳回的錯誤回應不再被儲存為影片或手冊，NES 和 SNES 遊戲不再把自己的主機列在其他平台下，OpenAI 搜尋也不再傳送兩個可能無法同時使用的選項"
+    en: "Scraping is safer. One missing screenshot file no longer risks the game's other screenshots, an error reply from ScreenScraper is no longer saved as a video or manual, NES and SNES games no longer list their own console under other platforms, and OpenAI searches no longer send two options that may not work together"
+  - type: fix
+    label: "抓取願望單項目時，不再填入另一款遊戲的詳細資訊。沒有確切相符結果的標題現在會標記為找不到"
+    en: "Scraping a wishlist item no longer fills it with a different game's details. A title with no sure match is now marked as not found"
+  - type: fix
+    label: "玩遊戲的體驗更好了。如果模擬器在啟動時當機，RetroDB 現在會顯示原因；內建播放器能在 Windows、macOS 和 Flatpak 上找到你的 RetroArch BIOS 資料夾；在獨立 Linux 版本中，模擬器和輔助工具使用你電腦本身的函式庫"
+    en: "Playing games works better. If an emulator crashes as it starts, RetroDB now shows why; the built-in player finds your RetroArch BIOS folder on Windows, macOS and Flatpak; and in the standalone Linux version, emulators and helper tools use your computer's own libraries"
+  - type: fix
+    label: "「自動指派預設值」現在只會選擇屬於該主機的手把，因此 TurboGrafx-CD 不再被指派 GameCube 手把。沒有確切相符的主機會留空"
+    en: "\"Auto-Assign Defaults\" now picks only a controller that belongs to that console, so TurboGrafx-CD no longer gets a GameCube controller. Consoles without a sure match are left empty"
   body: "<ul>\n  <li><strong>4.0 是 RetroDB 網頁版的最後一個大版本。</strong>新版本將是適用於 Windows、Linux 和 macOS 的桌面應用程式，以及 Android 應用程式，並可直接開啟你現有的遊戲庫。網頁版仍可使用，並會繼續提供錯誤修正，偶爾也會加入新功能。桌面應用程式推出後，設定 → 更新 會提供連結。</li>\n  <li><strong>各語言的說明書都已更新至最新內容。</strong>\n    原本只有英文說明書才有的章節,現在都已翻譯。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4
