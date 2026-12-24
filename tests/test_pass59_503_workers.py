@@ -233,7 +233,7 @@ def test_wishlist_scrape_writes_the_source_data_to_the_row(db, monkeypatch):
     from services.wishlist_scraper import scrape_wishlist_item
     wid = _wish(db, f'{PREFIX} Zelda')
     _fake_sources(monkeypatch,
-                  [{'source': 'thegamesdb', 'id': 5, 'name': 'Zelda', 'score': 90}],
+                  [{'source': 'thegamesdb', 'id': 5, 'name': f'{PREFIX} Zelda', 'score': 90}],
                   {'name': 'Zelda', 'publisher': 'Nintendo', 'developer': 'Nintendo EAD',
                    'summary': 'A hero.'})
     out = scrape_wishlist_item(wid)
@@ -249,7 +249,7 @@ def test_wishlist_scrape_no_source_data_is_failed_and_keeps_old_source(db, monke
     from services.wishlist_scraper import scrape_wishlist_item
     wid = _wish(db, f'{PREFIX} Mario', source='tgdb', source_id='1', publisher='Kept Pub')
     _fake_sources(monkeypatch,
-                  [{'source': 'thegamesdb', 'id': 5, 'name': 'Mario', 'score': 90}], None)
+                  [{'source': 'thegamesdb', 'id': 5, 'name': f'{PREFIX} Mario', 'score': 90}], None)
     out = scrape_wishlist_item(wid)
     row = _wish_row(db, wid)
     assert not out['success'] and out['status'] == 'failed'
@@ -267,6 +267,47 @@ def test_wishlist_scrape_ignores_sources_that_need_a_rom(db, monkeypatch):
     row = _wish_row(db, wid)
     assert out['status'] == 'no_match'
     assert (row['scrape_status'], row['publisher']) == ('no_match', None)
+
+
+@pytest.mark.parametrize('result', [
+    {'name': 'Completely Different Racer', 'score': 250},
+    {'name': f'{PREFIX} Kirby', 'score': 250, 'platform_match': False},
+])
+def test_wishlist_scrape_refuses_a_wrong_game(db, monkeypatch, result):
+    from services.wishlist_scraper import scrape_wishlist_item
+    wid = _wish(db, f'{PREFIX} Kirby', system_id=db.sid)
+    _fake_sources(monkeypatch, [{'source': 'thegamesdb', 'id': 5, **result}],
+                  {'name': 'x', 'publisher': 'Wrong'})
+    out = scrape_wishlist_item(wid)
+    row = _wish_row(db, wid)
+    assert out['status'] == 'no_match'
+    assert (row['scrape_status'], row['publisher']) == ('no_match', None)
+
+
+def test_wishlist_gap_fill_refuses_a_wrong_game(db, monkeypatch):
+    from scraper import hybrid_scraper
+    from scraper.scraper_manager import scraper_manager
+    from services.wishlist_scraper import scrape_wishlist_item
+    wid = _wish(db, f'{PREFIX} Pikmin')
+    asked = []
+
+    def search(title, system_name=None, system_folder=None, limit=10, sources=None, **kw):
+        if sources == ['igdb']:
+            return [{'source': 'igdb', 'id': 9, 'name': 'Completely Different Racer',
+                     'score': 250}]
+        if sources:
+            return []
+        # No console on the item, so no source can confirm one.
+        return [{'source': 'thegamesdb', 'id': 5, 'name': f'{PREFIX} Pikmin', 'score': 90,
+                 'platform_match': False}]
+
+    monkeypatch.setattr(scraper_manager, 'search_games', search)
+    monkeypatch.setattr(hybrid_scraper, 'fetch_tgdb_extended',
+                        lambda source_id: {'name': f'{PREFIX} Pikmin', 'publisher': 'Right'})
+    monkeypatch.setattr(hybrid_scraper, 'fetch_igdb_extended', asked.append)
+    out = scrape_wishlist_item(wid)
+    assert out['sources_used'] == ['tgdb']
+    assert asked == []
 
 
 # --- M1#19: Steam achievements ----------------------------------------------------

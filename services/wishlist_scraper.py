@@ -156,6 +156,17 @@ def _normalize_source_name(source):
     return 'tgdb' if source == 'thegamesdb' else source
 
 
+def _best_match(results, title, system_folder):
+    """The result that is this game: the title floor and console check every
+    fallback source gets (scrapers.md §6), or None."""
+    from scraper.hybrid_scraper import _pick_best_fallback
+    if not system_folder:
+        # An item with no console folder gives no source a console to confirm.
+        results = [{**r, 'platform_match': None} for r in results]
+    ranked = sorted(results, key=lambda r: -r.get('score', 0))
+    return _pick_best_fallback(ranked, title)
+
+
 def scrape_wishlist_item(item_id):
     """Scrape metadata for a single wishlist item. Synchronous.
 
@@ -218,19 +229,20 @@ def _scrape_wishlist_item(item_id):
         )
         return {'success': False, 'status': 'no_match', 'message': 'No matches found'}
 
-    # Pick the highest-scoring enabled result as primary
+    # Pick the best title match among the enabled sources as primary
     scraper_settings = load_scraper_settings()
     enabled = scraper_settings.get('enabled', {})
-    sorted_results = sorted(results, key=lambda r: -r.get('score', 0))
-
-    primary = None
-    for r in sorted_results:
-        src = _normalize_source_name(r.get('source', ''))
-        if enabled.get(src, True):
-            primary = r
-            break
+    usable = [r for r in results
+              if enabled.get(_normalize_source_name(r.get('source', '')), True)]
+    primary = _best_match(usable or results, title, system_folder)
     if primary is None:
-        primary = sorted_results[0]
+        logger.info(f"Wishlist scrape item {item_id}: no result matches the title")
+        _set_status(item_id, 'no_match')
+        execute(
+            "UPDATE wishlist SET scraped_at = ? WHERE id = ?",
+            (_utcnow_iso(), item_id)
+        )
+        return {'success': False, 'status': 'no_match', 'message': 'No matches found'}
 
     primary_source = _normalize_source_name(primary.get('source', ''))
     primary_id = primary.get('id')
@@ -249,7 +261,7 @@ def _scrape_wishlist_item(item_id):
     # 3. Gap-fill from remaining supported+enabled sources.
     # For each remaining source, re-search with the primary's canonical title
     # (if we got one) so we match the *same game*, not a same-named one, then
-    # apply the highest-scoring result. apply_* only fills empty keys, so this naturally
+    # apply the highest-scoring result of the same title. apply_* only fills empty keys, so this naturally
     # gap-fills without overwriting.
     canonical_title = metadata.get('title') or title
     used_sources = {primary_source}
@@ -276,10 +288,10 @@ def _scrape_wishlist_item(item_id):
             r for r in gap_results
             if _normalize_source_name(r.get('source', '')) == candidate_source
         ]
-        if not gap_results:
+        best = _best_match(gap_results, canonical_title, system_folder)
+        if best is None:
             continue
 
-        best = max(gap_results, key=lambda r: r.get('score', 0))
         if _apply_source(candidate_source, metadata, fake_db_id, best.get('id'), apply_result):
             apply_result['sources_used'].append(candidate_source)
             used_sources.add(candidate_source)
