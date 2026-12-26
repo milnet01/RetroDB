@@ -82,6 +82,9 @@ def ra_sequel_numbers(words):
     return {w for w in words if w.isdigit()}
 
 
+# Remembered: every Library page with a PS3 game cleans every PlayStation
+# title again (PASS-59-708).
+@lru_cache(maxsize=65536)
 def clean_title_for_matching(title):
     """Normalize a title for fuzzy cross-provider matching.
 
