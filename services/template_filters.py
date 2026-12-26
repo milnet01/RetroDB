@@ -4,6 +4,7 @@
 # Call `register_filters(app)` from the Flask app setup to install these.
 # =============================================================================
 
+import os
 import re
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
@@ -144,6 +145,12 @@ def company_names_filter(value):
     return split_names(value)
 
 
+def file_name_filter(path):
+    """The last part of a path on this server, whose separator is a backslash
+    on Windows."""
+    return os.path.basename(path or '')
+
+
 def register_filters(app):
     """Register all RetroDB Jinja filters on the given Flask app."""
     app.template_filter('trophy_type_name')(trophy_type_name_filter)
@@ -154,4 +161,5 @@ def register_filters(app):
     app.template_filter('play_time')(play_time_filter)
     app.template_filter('play_time_text')(play_time_text_filter)
     app.template_filter('company_names')(company_names_filter)
+    app.template_filter('file_name')(file_name_filter)
     app.jinja_env.globals['boxart_srcset'] = boxart_srcset

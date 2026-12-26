@@ -1,10 +1,16 @@
 """Faults the first full run on a real Windows PC showed in the app itself.
 Each test fakes the Windows behaviour, so it holds on Linux too."""
+import ntpath
+import os
+import re
 import stat
 import sys
 from pathlib import Path
 
 import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+
 
 # --- RetroArch keeps its files beside retroarch.exe --------------------------
 
@@ -65,3 +71,36 @@ def test_windows_retroarch_bios_is_looked_for_in_its_system_folder(
     (folder / 'system').mkdir()
     (folder / 'system' / 'scph5501.bin').write_bytes(b'x')
     assert bios_status(emu, row)['state'] == 'ok'
+
+
+# --- A file's name, out of a path with backslashes ---------------------------
+
+def test_the_game_page_takes_the_file_name_from_a_windows_path(monkeypatch):
+    import app as app_module
+    file_name = app_module.app.jinja_env.filters['file_name']
+    assert file_name(None) == ''
+    assert file_name('/roms/psx/Game.cue') == 'Game.cue'
+    monkeypatch.setattr(os.path, 'basename', ntpath.basename)
+    assert file_name('D:\\ROMS\\psx\\Game.cue') == 'Game.cue'
+
+
+def test_no_page_or_script_splits_a_path_at_forward_slashes_alone():
+    """The server's paths hold backslashes on Windows; a page takes a name
+    with the file_name filter, a script with split(/[\\\\/]/)."""
+    pages = [*ROOT.glob('templates/**/*.html'),
+             *(f for f in ROOT.glob('static/js/*.js') if 'bundle' not in f.name)]
+    path_split = re.compile(r"path\.split\('/'\)")
+    assert [f.name for f in pages if path_split.search(f.read_text(encoding='utf-8'))] == []
+
+
+def test_duplicate_entries_show_the_file_name_of_a_windows_path(monkeypatch):
+    from services import duplicate_entries
+    rows = [{'id': 1, 'title': 'Halo', 'system_id': 1, 'system_name': 'PC',
+             'rom_path': 'D:\\ROMS\\pc\\Halo.exe'},
+            {'id': 2, 'title': 'Halo', 'system_id': 1, 'system_name': 'PC',
+             'rom_path': 'steam_import/123'}]
+    monkeypatch.setattr(duplicate_entries, 'query',
+                        lambda sql, *a, **k: rows if 'FROM games' in sql else [])
+    monkeypatch.setattr(os.path, 'basename', ntpath.basename)
+    [group] = duplicate_entries.find_groups()
+    assert [g['file'] for g in group['games']] == ['Halo.exe', '123']
