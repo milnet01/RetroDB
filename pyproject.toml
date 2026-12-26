@@ -82,6 +82,10 @@ python_functions = ["test_*"]
 # asyncio, anyio, platformdirs); a plugin that is not installed is ignored. xdist
 # and randomly stay: CI runs -n 4 and a shuffled order.
 addopts = "-ra --strict-markers --strict-config -p no:xvfb -p no:pytest-qt -p no:asyncio -p no:anyio -p no:platformdirs"
+# A test stuck for ten minutes prints where every thread is and ends the run,
+# instead of holding the gate silently.
+faulthandler_timeout = 600
+faulthandler_exit_on_timeout = true
 
 # Coverage (Pass 22.3). No threshold gate yet — establish a baseline first,
 # then raise the floor in a later pass. CI prints term-missing + uploads XML.

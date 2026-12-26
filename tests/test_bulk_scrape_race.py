@@ -19,7 +19,6 @@ import pytest
 from services.jobs.bulk_scrape import BulkScrapeJob
 from tests._bulk_scrape_fixtures import (
     bulk_scrape_persistence_patches,
-    make_memory_db,
 )
 
 
@@ -32,7 +31,6 @@ def job_with_real_thread():
     The persistence + singleton-lock stub stanza lives in
     `tests/_bulk_scrape_fixtures.py` (test-audit c-001 MED duplication).
     """
-    mem_db = make_memory_db()
     # Pass 41.6.A — track BulkScrapeJob instances created via this fixture
     # so we can release any singleton FDs they acquired in teardown. Without
     # this, the cross-process flock survives the test and the next test's
@@ -44,7 +42,7 @@ def job_with_real_thread():
             super().__init__()
             _instances.append(self)
 
-    with bulk_scrape_persistence_patches(mem_db):
+    with bulk_scrape_persistence_patches():
         yield _TrackingJob
 
     from services.jobs.base import release_job_singleton_lock

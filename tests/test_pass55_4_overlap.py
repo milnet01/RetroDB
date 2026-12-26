@@ -5,7 +5,7 @@ from unittest.mock import patch
 import pytest
 
 from services.jobs import bulk_scrape
-from tests._bulk_scrape_fixtures import bulk_scrape_persistence_patches, make_memory_db
+from tests._bulk_scrape_fixtures import bulk_scrape_persistence_patches
 
 GAMES = list(range(1, 9))
 
@@ -52,7 +52,7 @@ def run(monkeypatch):
     monkeypatch.setattr(bulk_scrape.BulkScrapeJob, '_skip_game',
                         staticmethod(lambda *_args: False))
     monkeypatch.setattr(bulk_scrape.BulkScrapeJob, '_finish_worker', lambda job: None)
-    with bulk_scrape_persistence_patches(make_memory_db()), \
+    with bulk_scrape_persistence_patches(), \
          patch('scraper.scraper_manager.load_scraper_settings', return_value={}), \
          patch('scraper.scraper_manager.get_match_settings', return_value={'mode': 'off'}):
         job = bulk_scrape.BulkScrapeJob()

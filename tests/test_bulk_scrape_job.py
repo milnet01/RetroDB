@@ -19,7 +19,6 @@ import pytest
 from services.jobs.bulk_scrape import BulkScrapeJob
 from tests._bulk_scrape_fixtures import (
     bulk_scrape_persistence_patches,
-    make_memory_db as _make_memory_db,
 )
 
 
@@ -33,9 +32,7 @@ def job():
     `tests/_bulk_scrape_fixtures.py` so adding a new helper requires one
     update site (test-audit c-001 MED duplication).
     """
-    mem_db = _make_memory_db()
-
-    with bulk_scrape_persistence_patches(mem_db), \
+    with bulk_scrape_persistence_patches(), \
          patch.object(BulkScrapeJob, '_run_scrape', lambda self: None):
         j = BulkScrapeJob()
         yield j
