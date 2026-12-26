@@ -126,7 +126,7 @@ def test_apply_handler_bound_once():
     """A listener added inside performSearch fired once per search made, so
     one Apply click started several applies and the progress gauge went
     back and forth between them."""
-    page = (ROOT / 'templates/game_detail.html').read_text(encoding='utf-8')
+    page = (ROOT / 'static/js/game-detail.js').read_text(encoding='utf-8')
     start = page.index('async function performSearch')
     # Search from the start so a reordered page cannot give an empty slice.
     search = page[start:page.index('function applyMetadata(', start)]

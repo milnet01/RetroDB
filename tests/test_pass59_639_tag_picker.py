@@ -11,7 +11,7 @@ from tests._util import read_source
 from tests.test_pass59_63_js import _node, needs_node
 
 MODALS = read_source('static/js/game-modals.js')
-PAGE = read_source('templates/game_detail.html')
+PAGE = read_source('static/js/game-detail.js')
 
 _KINDS = ['genre', 'modes', 'save_type', 'controller', 'game_structure', 'perspective', 'dimension']
 

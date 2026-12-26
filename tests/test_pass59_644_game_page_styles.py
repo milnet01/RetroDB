@@ -5,7 +5,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGE = (ROOT / 'templates/game_detail.html').read_text(encoding='utf-8')
-STYLE = PAGE[PAGE.index('<style'):PAGE.index('</style>')]
+STYLE = (ROOT / 'static/css/pages/game-detail.css').read_text(encoding='utf-8')
 FILTER = (ROOT / 'templates/_modals/filter_modal.html').read_text(encoding='utf-8')
 SELECT = (ROOT / 'templates/_modals/select_filter_modal.html').read_text(encoding='utf-8')
 
@@ -28,7 +28,7 @@ def test_dead_legacy_rules_are_gone():
                 'quick-stats', 'stat-row', 'stat-label', 'stat-value',
                 'boxart-empty-text'):
         assert '.' + cls not in STYLE
-        assert cls not in PAGE.replace(STYLE, '')
+        assert cls not in PAGE
 
 
 def test_headings_say_what_they_cover():

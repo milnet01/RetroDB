@@ -1,0 +1,2671 @@
+/* The game page (templates/game_detail.html). Linked by that page alone, not in main.min.css. */
+/* ============================================== */
+/* COMPLETION STATUS DROPDOWN */
+/* ============================================== */
+
+.completion-dropdown-wrapper {
+    display: inline-block;
+}
+
+.completion-select {
+    height: 32px;
+    padding: 0 32px 0 12px;
+    background: color-mix(in srgb, var(--primary-cyan) 10%, transparent);
+    border: 1px solid var(--primary-cyan);
+    border-radius: var(--radius-full);
+    color: var(--primary-cyan);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    appearance: none;
+    box-sizing: border-box;
+    background-image: var(--select-arrow);
+    background-repeat: no-repeat;
+    background-position: right calc(10px + 5px) center, right 10px center;
+    background-size: 5px 5px;
+    transition: all 0.2s ease;
+}
+
+.completion-select:hover {
+    background-color: color-mix(in srgb, var(--primary-cyan) 20%, transparent);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--primary-cyan) 30%, transparent);
+}
+
+.completion-select:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-cyan) 30%, transparent);
+}
+
+.completion-select option {
+    background: var(--bg-medium);
+    color: var(--text-primary);
+    padding: 8px;
+}
+
+/* PASS-59-332 — the one-click question after a long, quiet session */
+.play-question {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin: var(--spacing-sm) 0 0;
+}
+.play-question[hidden] {
+    display: none;
+}
+@media (max-width: 768px) {
+    .play-question {
+        justify-content: center;   /* the hero centres its text on a phone */
+    }
+}
+
+/* ============================================== */
+/* CRITIC/USER SCORE BADGES */
+/* ============================================== */
+
+.score-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border: 1px solid;
+    cursor: help;
+}
+
+.user-score {
+    /* User scores are slightly muted */
+    opacity: 0.9;
+}
+
+/* ============================================== */
+/* FANART BACKGROUND */
+/* ============================================== */
+
+.game-fanart-bg {
+    z-index: 0;
+    background-position: center top;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+/* Gradient overlay */
+.game-fanart-bg::after {
+    background: linear-gradient(
+        to bottom,
+        rgba(10, 14, 20, 0.5) 0%,
+        rgba(10, 14, 20, 0.75) 40%,
+        rgba(10, 14, 20, 0.95) 100%
+    );
+    z-index: 1;
+}
+
+.game-fanart-bg.active {
+    opacity: 1;
+}
+
+/* Override body backgrounds when fanart is present */
+body:has(.game-fanart-bg.active)::before {
+    opacity: 0;
+}
+
+/* Ensure breadcrumb is visible over fanart */
+.breadcrumb {
+    position: relative;
+    z-index: 1;
+    background: rgba(20, 25, 35, 0.75);
+    backdrop-filter: blur(8px);
+    padding: 10px 15px;
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-md);
+    border: 1px solid color-mix(in srgb, var(--primary-cyan) 15%, transparent);
+}
+
+/* ============================================== */
+/* GAME PAGE LAYOUT - COMPACT */
+/* ============================================== */
+
+.game-title-row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+/* Also Known As card: the game's other titles, on the card background so
+   they read clearly (user, 2026-10-17). */
+.aka-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 0.5rem;
+    overflow-y: auto;
+}
+
+.alt-title-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.6rem;
+    background: color-mix(in srgb, var(--primary-cyan) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--primary-cyan) 25%, transparent);
+    border-radius: var(--radius-full);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.alt-title-region {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--primary-cyan);
+    padding: 0.1rem 0.4rem;
+    background: color-mix(in srgb, var(--primary-cyan) 12%, transparent);
+    border-radius: var(--radius-sm);
+}
+
+.alt-title-text {
+    font-style: italic;
+}
+
+.clz-import-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: color-mix(in srgb, var(--neon-purple) 15%, transparent);
+    border: 1px solid var(--neon-purple);
+    border-radius: var(--radius-full);
+    color: var(--neon-purple-text);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.bonus-disc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: color-mix(in srgb, var(--neon-orange) 15%, transparent);
+    border: 1px solid var(--neon-orange);
+    border-radius: var(--radius-full);
+    color: var(--neon-orange);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.platform-import-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.platform-import-badge.steam {
+    background: color-mix(in srgb, var(--brand-steam) 15%, transparent);
+    border: 1px solid var(--brand-steam);
+    color: var(--brand-steam);
+}
+
+.platform-import-badge.xbox {
+    background: color-mix(in srgb, var(--brand-xbox) 15%, transparent);
+    border: 1px solid var(--brand-xbox);
+    color: var(--brand-xbox-light);
+}
+
+.platform-import-badge.psn {
+    background: color-mix(in srgb, var(--accent-psn) 15%, transparent);
+    border: 1px solid var(--accent-psn);
+    color: var(--brand-psn-light);
+}
+
+.platform-import-icon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+.platform-import-badge.steam .platform-import-icon {
+    filter: brightness(0) saturate(100%) invert(70%) sepia(50%) saturate(500%) hue-rotate(170deg);
+}
+
+.platform-import-badge.xbox .platform-import-icon {
+    filter: brightness(0) saturate(100%) invert(55%) sepia(70%) saturate(500%) hue-rotate(70deg) brightness(1.1);
+}
+
+.platform-import-badge.psn .platform-import-icon {
+    filter: brightness(0) saturate(100%) invert(55%) sepia(80%) saturate(500%) hue-rotate(190deg) brightness(1.2);
+}
+
+.ed-row .platform-import-icon {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    vertical-align: middle;
+    margin-right: 4px;
+}
+
+.parent-game-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 0.9rem;
+}
+
+.parent-game-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    background: color-mix(in srgb, var(--primary-cyan) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--primary-cyan) 30%, transparent);
+    border-radius: var(--radius-md);
+    color: var(--primary-cyan);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.parent-game-link-btn:hover {
+    background: color-mix(in srgb, var(--primary-cyan) 20%, transparent);
+    border-color: var(--primary-cyan);
+}
+
+.parent-game-thumb {
+    width: 24px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+/* PASS-59-106 — regional versions: switcher under the title, comparison below */
+.version-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-xs);
+    width: 100%;
+}
+
+.version-switcher-label {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.version-chip {
+    padding: 2px 10px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-full);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+
+.version-chip:hover,
+.version-chip.current {
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+}
+
+/* PASS-59-91 §4.6 — per-game emulator settings */
+
+.emu-settings-section[hidden] {
+    display: none;
+}
+
+.emu-settings-name {
+    display: block;
+    color: var(--primary-cyan);
+    font-size: 0.85em;
+}
+
+.emu-settings-note {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin: 0 0 var(--spacing-sm);
+}
+
+.emu-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-sm);
+}
+
+.emu-setting label {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    margin-bottom: 2px;
+}
+
+.emu-setting .form-input {
+    width: 100%;
+}
+
+.emu-setting-source {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+}
+
+/* PASS-59-155 §4.6 — cheats */
+.cheats-section {
+    margin-bottom: var(--spacing-lg);
+}
+
+.cheats-section[hidden],
+.cheats-picker[hidden],
+.cheats-filter[hidden],
+.cheats-list li[hidden] {
+    display: none;
+}
+
+.cheats-filter {
+    width: 100%;
+    max-width: 24rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.cheats-note,
+.cheats-hardcore {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin: 0 0 var(--spacing-sm);
+}
+
+.cheats-picker {
+    margin-bottom: var(--spacing-sm);
+}
+
+.cheats-picker label {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    margin-bottom: 2px;
+}
+
+.cheats-list {
+    list-style: none;
+    margin: 0 0 var(--spacing-sm);
+    padding: 0;
+    display: grid;
+    /* At most four columns, each at least 260px wide. */
+    grid-template-columns: repeat(auto-fill, minmax(max(260px, calc(25% - var(--spacing-md))), 1fr));
+    gap: var(--spacing-xs) var(--spacing-md);
+    /* A game can have hundreds of cheats: scroll inside the panel. */
+    max-height: 24rem;
+    overflow-y: auto;
+}
+
+.cheats-list li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    min-width: 0;
+}
+
+.cheats-list .cheat-name {
+    overflow-wrap: anywhere;
+}
+
+.cheats-list .cheat-locked {
+    color: var(--text-secondary);
+}
+
+
+.versions-table-wrap {
+    overflow-x: auto;
+    margin-top: var(--spacing-sm);
+}
+
+.versions-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.versions-table th,
+.versions-table td {
+    padding: 6px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--card-border);
+    white-space: nowrap;
+}
+
+.versions-table thead th {
+    color: var(--text-secondary);
+    font-weight: normal;
+}
+
+.versions-table tr.current {
+    background: color-mix(in srgb, var(--neon-cyan) 8%, transparent);
+}
+
+.version-current-tag,
+.versions-empty {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.versions-ai {
+    margin-top: var(--spacing-md);
+}
+
+.versions-ai-title {
+    font-size: 0.95rem;
+    margin: 0 0 var(--spacing-xs);
+}
+
+.versions-ai-tag {
+    margin-left: var(--spacing-xs);
+    padding: 1px 8px;
+    border: 1px solid var(--neon-cyan);
+    border-radius: var(--radius-full);
+    color: var(--neon-cyan);
+    font-size: 0.75rem;
+    font-weight: normal;
+}
+
+.versions-ai-note {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    margin: 0 0 var(--spacing-xs);
+}
+
+.versions-ai ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    list-style: disc;
+    font-size: 0.9rem;
+}
+
+.versions-ai li + li {
+    margin-top: var(--spacing-xs);
+}
+
+.versions-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    align-items: center;
+    margin-top: var(--spacing-sm);
+}
+
+.versions-actions .form-input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.version-link-results {
+    list-style: none;
+    margin: var(--spacing-xs) 0 0;
+    padding: 0;
+}
+
+.version-link-results li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: 4px 0;
+    border-bottom: 1px solid var(--card-border);
+}
+
+/* Bonus Discs Section */
+.bonus-discs-section {
+    background: color-mix(in srgb, var(--neon-orange) 5%, transparent);
+    border: 1px solid color-mix(in srgb, var(--neon-orange) 20%, transparent);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+}
+
+.bonus-discs-section .section-title-sm {
+    color: var(--neon-orange);
+}
+
+.bonus-discs-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
+}
+
+.bonus-disc-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: color-mix(in srgb, var(--card-bg) 80%, transparent);
+    border: 1px solid color-mix(in srgb, var(--neon-orange) 30%, transparent);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+}
+
+.bonus-disc-item:hover {
+    background: color-mix(in srgb, var(--neon-orange) 15%, transparent);
+    border-color: var(--neon-orange);
+}
+
+.bonus-disc-thumb {
+    width: 24px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.bonus-disc-thumb-placeholder {
+    width: 24px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, var(--neon-orange) 10%, transparent);
+    border-radius: 2px;
+    font-size: 0.8rem;
+}
+
+.clz-notice .clz-import-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--neon-purple-text);
+}
+
+.clz-icon {
+    font-size: 1rem;
+}
+
+.game-compact-layout {
+    position: relative;
+    z-index: 1;
+}
+
+/* PASS-59-104 — the page grows to two comfortable panel columns, no wider.
+   The hero and the media row share a row once each gets 760px. */
+.game-page {
+    max-width: calc(2 * 1100px + var(--spacing-lg));
+    margin-inline: auto;
+}
+
+.game-top {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 760px), 1fr));
+    column-gap: var(--spacing-lg);
+    align-items: start;
+}
+
+/* Beside the hero (2 × 760px columns + the 24px gap = 1544px), screenshots
+   and video stack, and hero and media stretch to the taller of the two so
+   both columns end level (user, 2026-10-17). Under the hero they stay side
+   by side. */
+@container (min-width: 1544px) {
+    .game-top > .game-hero,
+    .game-top > .media-row {
+        align-self: stretch;
+    }
+
+    /* Screenshots across the top; video and Also Known As share the row
+       below, or one of them takes it alone. */
+    .game-top .media-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: minmax(220px, 1fr);
+    }
+
+    .game-top .media-row > .screenshots-section,
+    .game-top .media-row:not(:has(.aka-section)) > .video-section,
+    .game-top .media-row:not(:has(.video-section)) > .aka-section {
+        grid-column: 1 / -1;
+    }
+
+    /* Size containment stops a card's content from growing its row past
+       220px; a taller hero still stretches the rows. */
+    .game-top .media-section {
+        height: auto;
+        contain: size;
+        margin: 0;
+    }
+}
+
+/* Hero Section - Boxart + Core Info */
+.game-hero {
+    background: rgba(20, 25, 35, 0.85);
+    margin-bottom: var(--spacing-lg);
+}
+
+.game-boxart-image.clickable {
+    cursor: zoom-in;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.game-boxart-image.clickable:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 40px color-mix(in srgb, var(--primary-cyan) 30%, transparent);
+}
+
+.game-boxart-empty {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--bg-medium);
+    border: 2px dashed var(--card-border);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: var(--text-muted);
+}
+
+.boxart-toggle-btn,
+.boxart-back-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    padding: 6px 12px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid var(--neon-cyan);
+    border-radius: var(--radius-md);
+    color: var(--neon-cyan);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s ease;
+    z-index: 10;
+}
+
+.boxart-toggle-btn:hover,
+.boxart-back-btn:hover {
+    background: color-mix(in srgb, var(--primary-cyan) 20%, transparent);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--primary-cyan) 40%, transparent);
+}
+
+.boxart-toggle-btn.active,
+.boxart-back-btn.active {
+    background: color-mix(in srgb, var(--primary-cyan) 30%, transparent);
+    border-color: var(--neon-cyan);
+}
+
+/* PASS-59-225 — Back sits opposite the 2D/3D button and shares its look. */
+.boxart-back-btn {
+    left: 10px;
+    right: auto;
+}
+
+.hero-rating-item img {
+    height: 36px;
+    width: auto;
+    display: block;
+    margin-inline: auto;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+    transition: transform 0.15s ease;
+}
+
+.hero-rating-item img:hover {
+    transform: scale(1.1);
+}
+
+.ai-mark {
+    display: inline-block;
+    padding: 0 4px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.hero-rating-item .ai-mark {
+    display: block;
+    width: fit-content;
+    margin: 2px auto 0;
+    color: var(--text-primary);
+}
+
+.ai-guess-note {
+    margin: var(--spacing-sm) 0 0;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+}
+
+.hero-rating-text {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    padding: 4px 8px;
+    background: rgba(100, 116, 139, 0.15);
+    border-radius: var(--radius-sm);
+}
+
+.hero-info {
+    gap: var(--spacing-md);
+}
+
+/* Quick Tags */
+.quick-tags {
+    gap: var(--spacing-xs);
+}
+
+.tag {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    border-radius: var(--radius-sm);
+}
+
+.tag-system { background: color-mix(in srgb, var(--primary-cyan) 15%, transparent); color: var(--primary-cyan); }
+.tag-date { background: rgba(255, 193, 7, 0.2); color: #ffc107; border-color: rgba(255, 193, 7, 0.4); }
+.tag-region { background: color-mix(in srgb, var(--secondary-magenta) 15%, transparent); color: var(--secondary-magenta-text); }
+.tag-rating { background: color-mix(in srgb, var(--primary-cyan) 20%, transparent); font-weight: 600; }
+
+/* Description */
+.hero-description {
+    max-width: 75ch;
+    font-size: 0.95rem;
+    max-height: 100px;
+    overflow: hidden;
+}
+
+.hero-description .no-data {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* Key Details */
+.key-details {
+    gap: var(--spacing-md) var(--spacing-xl);
+}
+
+.kd-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.5px;
+}
+
+.kd-value {
+    color: var(--primary-cyan);
+    text-decoration: none;
+}
+
+.kd-value:hover {
+    text-decoration: underline;
+}
+
+.kd-value.franchise {
+    color: var(--secondary-magenta);
+}
+
+/* Achievement & Trophy Row */
+.achievement-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-top: auto;
+}
+
+.achievement-item-row {
+    display: flex;
+    align-items: stretch;
+    gap: var(--spacing-sm);
+}
+
+.achievement-ext-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 1px solid;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all var(--transition-fast);
+}
+
+.achievement-ext-link.ra {
+    border-color: rgba(255, 215, 0, 0.3);
+    color: #ffd700;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.06) 0%, rgba(255, 165, 0, 0.04) 100%);
+}
+
+.achievement-ext-link.ra:hover {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.18) 0%, rgba(255, 165, 0, 0.12) 100%);
+    transform: translateY(-1px);
+}
+
+.achievement-ext-icon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.ext-arrow {
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+.achievement-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: 10px 16px;
+    border: 1px solid;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+    width: fit-content;
+}
+
+.achievement-item:hover {
+    transform: translateX(4px);
+}
+
+/* Platform colors */
+.achievement-item.ra {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 165, 0, 0.08) 100%);
+    border-color: rgba(255, 215, 0, 0.3);
+}
+.achievement-item.ra:hover {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 165, 0, 0.15) 100%);
+}
+
+.achievement-item.steam {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--brand-steam) 10%, transparent) 0%, color-mix(in srgb, var(--brand-steam-navy) 15%, transparent) 100%);
+    border-color: color-mix(in srgb, var(--brand-steam) 30%, transparent);
+}
+.achievement-item.steam:hover {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--brand-steam) 20%, transparent) 0%, color-mix(in srgb, var(--brand-steam-navy) 25%, transparent) 100%);
+}
+
+.achievement-item.xbox {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--brand-xbox) 12%, transparent) 0%, color-mix(in srgb, var(--brand-xbox) 8%, transparent) 100%);
+    border-color: color-mix(in srgb, var(--brand-xbox) 35%, transparent);
+}
+.achievement-item.xbox:hover {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--brand-xbox) 22%, transparent) 0%, color-mix(in srgb, var(--brand-xbox) 15%, transparent) 100%);
+}
+
+.achievement-item.psn {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent-psn) 10%, transparent) 0%, color-mix(in srgb, var(--brand-psn-deep) 8%, transparent) 100%);
+    border-color: color-mix(in srgb, var(--accent-psn) 30%, transparent);
+}
+.achievement-item.psn:hover {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent-psn) 20%, transparent) 0%, color-mix(in srgb, var(--brand-psn-deep) 15%, transparent) 100%);
+}
+
+.achievement-item.rpcs3 {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--primary-cyan) 10%, transparent) 0%, rgba(147, 51, 234, 0.08) 100%);
+    border-color: color-mix(in srgb, var(--primary-cyan) 30%, transparent);
+}
+.achievement-item.rpcs3:hover {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--primary-cyan) 20%, transparent) 0%, rgba(147, 51, 234, 0.15) 100%);
+}
+
+.achievement-platform-icon {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.achievement-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.achievement-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.achievement-ra-title {
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+}
+
+.achievement-progress {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.achievement-bar {
+    width: 80px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.achievement-fill {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+.ra-fill { background: linear-gradient(90deg, #ffd700, #ff8c00); }
+.steam-fill { background: linear-gradient(90deg, var(--brand-steam), var(--brand-steam-navy)); }
+.xbox-fill { background: linear-gradient(90deg, var(--brand-xbox), var(--brand-xbox-light)); }
+.psn-fill { background: linear-gradient(90deg, #0070d2, #003791); }
+.rpcs3-fill { background: linear-gradient(90deg, var(--primary-cyan), #9333ea); }
+
+.achievement-stats {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+.trophy-type-counts {
+    display: flex;
+    gap: var(--spacing-sm);
+    font-size: 0.7rem;
+}
+
+.tc-mini { white-space: nowrap; }
+.tc-mini.platinum { color: #a8c8dc; }
+.tc-mini.gold { color: #ffd700; }
+.tc-mini.silver { color: #c0c0c0; }
+.tc-mini.bronze { color: #cd7f32; }
+
+.achievement-arrow {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.achievement-item.ra .achievement-arrow { color: #ffd700; }
+.achievement-item.steam .achievement-arrow { color: var(--brand-steam); }
+.achievement-item.xbox .achievement-arrow { color: var(--brand-xbox-light); }
+.achievement-item.psn .achievement-arrow { color: #0070d2; }
+.achievement-item.rpcs3 .achievement-arrow { color: var(--primary-cyan); }
+
+/* Media Row */
+.media-row {
+    display: flex;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    max-width: 100%;
+}
+
+.media-section {
+    flex: 1 1 50%;
+    min-width: 0; /* Allow flex items to shrink below content size */
+    max-width: 100%;
+    height: 220px;
+    background: rgba(20, 25, 35, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* When only screenshots (no video), still limit width to match other cards */
+.media-row .screenshots-section:only-child {
+    flex: 1 1 100%;
+    max-width: 100%;
+}
+
+.media-title {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-sm);
+    flex-shrink: 0;
+}
+
+/* Screenshots with horizontal scroll */
+.screenshots-wrapper {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    min-width: 0; /* Allow shrinking */
+    width: 100%;
+}
+
+.screenshots-row {
+    display: flex;
+    gap: var(--spacing-sm);
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 8px 10px; /* Extra padding to accommodate hover scale effect */
+    align-items: center;
+    max-width: 100%;
+    /* Hide scrollbar by default */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+}
+
+.screenshots-row::-webkit-scrollbar {
+    display: none; /* Chrome/Safari - hide by default */
+}
+
+/* Only show scrollbar when content is actually scrollable */
+.screenshots-row.is-scrollable {
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: var(--primary-cyan) rgba(0, 0, 0, 0.2);
+}
+
+.screenshots-row.is-scrollable::-webkit-scrollbar {
+    display: block;
+    height: 6px;
+}
+
+.screenshots-row.is-scrollable::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+}
+
+.screenshots-row.is-scrollable::-webkit-scrollbar-thumb {
+    background: var(--primary-cyan);
+    border-radius: 3px;
+}
+
+.screenshot-thumb {
+    position: relative;
+    flex-shrink: 0;
+    width: 140px;
+    height: 105px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform var(--transition-fast), border-color var(--transition-fast);
+    border: 2px solid var(--card-border);
+}
+
+.screenshot-thumb:hover {
+    transform: scale(1.02);
+    border-color: var(--primary-cyan);
+}
+
+/* Shown on hover, to the keyboard, and always on a touch screen (§11 "Keyboard") */
+.screenshot-thumb:hover .screenshot-delete-btn,
+.screenshot-thumb:focus-within .screenshot-delete-btn {
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .screenshot-delete-btn { opacity: 1; }
+}
+
+.screenshot-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* The thumb clips its children, so the focus ring is drawn inside it. */
+.screenshot-thumb img:focus-visible {
+    outline: 2px solid var(--primary-cyan);
+    outline-offset: -2px;
+}
+
+.screenshot-delete-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 24px;
+    height: 24px;
+    background: color-mix(in srgb, var(--neon-red) 70%, black);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+}
+
+.screenshot-delete-btn:hover {
+    background: color-mix(in srgb, var(--neon-red) 75%, black);
+    transform: scale(1.1);
+}
+
+.hltb-search-input:focus {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-cyan) 15%, transparent);
+}
+
+/* Additional HLTB styles in features/hltb.css */
+
+/* Screenshot scroll buttons */
+.screenshots-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid var(--primary-cyan);
+    border-radius: 50%;
+    color: var(--primary-cyan);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all var(--transition-fast);
+}
+
+.screenshots-nav:hover {
+    background: var(--primary-cyan);
+    color: var(--bg-darkest);
+}
+
+.screenshots-nav.prev { left: 5px; }
+.screenshots-nav.next { right: 5px; }
+
+.video-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.video-compact {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-compact video {
+    width: 100%;
+    max-height: 170px;
+    border-radius: var(--radius-sm);
+    object-fit: contain;
+    background: #000;
+}
+
+/* Bottom Row */
+.bottom-row {
+    flex-wrap: wrap;
+    margin-bottom: var(--spacing-lg);
+}
+
+.bottom-section {
+    display: flex;
+    flex-direction: column;
+    background: rgba(20, 25, 35, 0.85);
+}
+
+/* The comparison table's cells don't wrap: it gets a line of its own and
+   scrolls inside itself if that is still too narrow. */
+.bottom-row .versions-section:has(.versions-table-wrap) {
+    flex-basis: 100%;
+    min-width: 0;
+}
+
+.section-title-sm {
+    margin-bottom: var(--spacing-sm);
+}
+
+.similar-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+}
+
+.similar-tag {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--primary-cyan) 15%, transparent), color-mix(in srgb, var(--secondary-magenta) 15%, transparent));
+    border: 1px solid color-mix(in srgb, var(--primary-cyan) 30%, transparent);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+}
+
+/* Extra Details */
+.extra-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ed-row {
+    display: flex;
+    gap: var(--spacing-sm);
+    font-size: 0.85rem;
+}
+
+.ed-label {
+    color: var(--text-muted);
+    min-width: 60px;
+}
+
+.ed-value {
+    color: var(--text-secondary);
+}
+
+.ed-value.mono {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 300px;
+}
+
+.ed-value.path-value {
+    font-size: 0.7rem;
+    max-width: 350px;
+    color: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    
+    .hero-boxart {
+        width: 180px;
+    }
+    
+    .hero-info {
+        text-align: center;
+    }
+    
+    .quick-tags, .key-details {
+        justify-content: center;
+    }
+    
+    .achievement-row {
+        align-items: center;
+    }
+
+    .achievement-item {
+        width: 100%;
+        max-width: 400px;
+    }
+    
+    .media-row, .bottom-row {
+        flex-direction: column;
+    }
+
+    /* Wrapping a column would size it to its widest panel, not the page. */
+    .bottom-row {
+        flex-wrap: nowrap;
+    }
+    
+    .screenshots-row {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+}
+
+/* Cover image: radius and shadow (the box-art rules above own the hover and zoom) */
+.game-boxart-image {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+.boxart-empty-icon { font-size: 4rem; margin-bottom: var(--spacing-md); }
+
+/* Game page body: info sections, file info, filters, similar games, video, RetroAchievements */
+/* Info Sections - Glass Effect */
+.info-section {
+    background: rgba(20, 28, 40, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid color-mix(in srgb, var(--primary-cyan) 15%, transparent);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    transition: all 0.3s ease;
+}
+
+.info-section:hover {
+    border-color: color-mix(in srgb, var(--primary-cyan) 30%, transparent);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--primary-cyan) 10%, transparent);
+}
+
+/* Smaller than the shared title in typography.css: these sit inside cards. */
+.section-title {
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.overview-text {
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.no-data {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* File Info */
+.file-info-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.file-row {
+    display: flex;
+    gap: var(--spacing-md);
+    padding: var(--spacing-xs) 0;
+}
+
+.file-label {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    min-width: 130px;
+    flex-shrink: 0;
+}
+
+.file-value {
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    word-break: break-all;
+}
+
+.file-value.mono { font-family: var(--font-mono); }
+.file-value.small { font-size: 0.75rem; color: var(--text-secondary); }
+/* .text-success / .text-warning colors from utilities.css; bold variant for detail values */
+.ed-value.text-success,
+.ed-value.text-warning { font-weight: 600; }
+
+/* Details Grid */
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+}
+
+.detail-item {
+    background: var(--bg-medium);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+}
+
+.detail-label {
+    display: block;
+    font-size: 0.7rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.detail-value {
+    display: block;
+    font-size: 0.9rem;
+}
+
+/* Filter Links */
+.filter-link {
+    color: var(--primary-cyan);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.filter-link:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+}
+
+/* Filter Sort Controls */
+.filter-sort-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--card-border);
+}
+
+.sort-label {
+    margin-right: var(--spacing-xs);
+}
+
+.sort-btn {
+    padding: 6px 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.sort-btn:hover {
+    border-color: var(--primary-cyan);
+    color: var(--text-primary);
+}
+
+.sort-btn.active {
+    background: color-mix(in srgb, var(--primary-cyan) 20%, transparent);
+    border-color: var(--primary-cyan);
+    color: var(--primary-cyan);
+}
+
+/* Filter Results */
+.filter-results {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.filter-game-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-sm);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.filter-game-item:hover {
+    border-color: var(--primary-cyan);
+    background: var(--bg-medium);
+}
+
+.filter-game-thumb {
+    width: 50px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background: var(--bg-medium);
+}
+
+.filter-game-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.filter-game-title {
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.filter-game-system {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.filter-game-meta {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.filter-results-count {
+    text-align: center;
+    color: var(--text-muted);
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--card-border);
+    margin-bottom: var(--spacing-md);
+}
+
+/* Similar Games */
+.similar-games-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.similar-game-tag {
+    padding: 6px 12px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--primary-cyan) 15%, transparent), color-mix(in srgb, var(--secondary-magenta) 15%, transparent));
+    border: 1px solid color-mix(in srgb, var(--primary-cyan) 30%, transparent);
+    border-radius: var(--radius-full);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    transition: all var(--transition-fast);
+}
+
+.similar-games-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.similar-game-card {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.75rem;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: var(--text-primary);
+    font-size: 0.8rem;
+    transition: all 0.2s ease;
+    max-width: 200px;
+}
+
+.similar-game-card:hover {
+    border-color: var(--primary-cyan);
+    background: color-mix(in srgb, var(--primary-cyan) 10%, transparent);
+}
+
+.similar-game-card img {
+    width: 28px;
+    height: 38px;
+    object-fit: cover;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.similar-game-card .sg-info {
+    overflow: hidden;
+}
+
+.similar-game-card .sg-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+    font-weight: 500;
+}
+
+.similar-game-card .sg-system {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.similar-game-tag:hover {
+    border-color: var(--primary-cyan);
+    background: color-mix(in srgb, var(--primary-cyan) 25%, transparent);
+    transform: scale(1.05);
+}
+
+/* Franchise Link */
+.franchise-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--secondary-magenta) 20%, transparent), color-mix(in srgb, var(--accent-purple) 20%, transparent));
+    border-radius: var(--radius-sm);
+}
+
+/* Video Container */
+.video-container {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #000;
+}
+
+.video-container video {
+    width: 100%;
+    max-height: 400px;
+    display: block;
+}
+
+/* RetroAchievements */
+.ra-section { background: linear-gradient(135deg, rgba(255, 215, 0, 0.08) 0%, var(--card-bg) 100%); }
+
+.ra-link-box {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.ra-link-box:hover {
+    background: rgba(255, 215, 0, 0.15);
+    border-color: rgba(255, 215, 0, 0.5);
+}
+
+.ra-count { font-size: 1.8rem; font-weight: 700; color: #ffd700; }
+.ra-text { color: var(--text-secondary); flex: 1; }
+.ra-arrow { color: #ffd700; font-size: 1.5rem; }
+.ra-none { color: var(--text-muted); font-style: italic; }
+
+/* ============================================== */
+/* SCRAPE MODAL */
+/* ============================================== */
+
+.scrape-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+
+.scrape-modal.active {
+    display: flex;
+}
+
+.scrape-modal-content {
+    background: var(--bg-medium);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    width: 95%;
+    max-width: 1760px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.scrape-modal-header {
+    padding: var(--spacing-lg);
+    border-bottom: 1px solid var(--card-border);
+    position: relative;
+}
+
+.scrape-modal-header h2 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0 0 var(--spacing-xs) 0;
+}
+
+.scrape-modal-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Base style in modals.css unified rule; only position overrides here */
+.modal-close-btn {
+    position: absolute;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+}
+
+.modal-top-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid var(--card-border);
+}
+
+.scrape-modal-body {
+    padding: var(--spacing-lg);
+    overflow-y: auto;
+    flex: 1;
+}
+
+.search-input-row {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+}
+
+.search-input-row input {
+    flex: 1;
+    padding: var(--spacing-md);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.search-input-row input:focus {
+    outline: none;
+    border-color: var(--primary-cyan);
+}
+
+/* Scrape Results */
+.scrape-results {
+    min-height: 150px;
+}
+
+.scrape-results-placeholder {
+    text-align: center;
+    color: var(--text-muted);
+    padding: var(--spacing-xl);
+}
+
+.scrape-results-loading {
+    text-align: center;
+    color: var(--primary-cyan);
+    padding: var(--spacing-xl);
+}
+
+.scrape-result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-sm);
+    transition: border-color var(--transition-fast);
+}
+
+.scrape-result-item:hover {
+    border-color: var(--primary-cyan);
+}
+
+.result-info { flex: 1; }
+
+.result-title {
+    color: var(--text-primary);
+    font-weight: 500;
+    margin-bottom: var(--spacing-xs);
+}
+
+.result-meta {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.result-badge {
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.result-badge.esde { background: rgba(0, 200, 83, 0.2); color: #69f0ae; }
+.result-badge.thegamesdb { background: color-mix(in srgb, var(--primary-cyan) 20%, transparent); color: var(--neon-cyan); }
+.result-badge.igdb { background: rgba(156, 39, 176, 0.2); color: #ce93d8; }
+.result-badge.rawg { background: rgba(30, 175, 90, 0.2); color: #4caf50; }
+.result-badge.mobygames { background: rgba(255, 112, 67, 0.2); color: #ff8a65; }
+.result-badge.screenscraper { background: rgba(255, 193, 7, 0.2); color: #ffca28; }
+
+.result-platform {
+    font-size: 0.75rem;
+    color: var(--primary-cyan);
+    background: color-mix(in srgb, var(--primary-cyan) 10%, transparent);
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+}
+
+/* Platform match indicator - green highlight when platform matches search */
+.result-platform.platform-match {
+    color: var(--neon-green);
+    background: color-mix(in srgb, var(--neon-green) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--neon-green) 30%, transparent);
+}
+
+.result-region {
+    font-size: 0.75rem;
+    color: var(--secondary-magenta-text);
+    background: color-mix(in srgb, var(--secondary-magenta) 15%, transparent);
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+}
+
+.result-year {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* One column per search source; the search script sets the columns per row */
+.scrape-results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--spacing-md);
+    min-height: 200px;
+}
+
+.scrape-column {
+    display: flex;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.scrape-column-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-weight: 600;
+    border-bottom: 2px solid;
+}
+
+.scrape-column-header.esde {
+    background: rgba(0, 200, 83, 0.15);
+    border-color: #69f0ae;
+    color: #69f0ae;
+}
+
+.scrape-column-header.tgdb {
+    background: color-mix(in srgb, var(--primary-cyan) 15%, transparent);
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+}
+
+.scrape-column-header.igdb {
+    background: rgba(156, 39, 176, 0.15);
+    border-color: #ce93d8;
+    color: #ce93d8;
+}
+
+.scrape-column-header.rawg {
+    background: rgba(30, 175, 90, 0.15);
+    border-color: #4caf50;
+    color: #4caf50;
+}
+
+.scrape-column-header.mobygames {
+    background: rgba(255, 112, 67, 0.15);
+    border-color: #ff8a65;
+    color: #ff8a65;
+}
+
+.scrape-column-header.screenscraper {
+    background: rgba(255, 193, 7, 0.15);
+    border-color: #ffca28;
+    color: #ffca28;
+}
+
+.column-icon {
+    font-size: 1rem;
+}
+
+.column-title {
+    flex: 1;
+}
+
+.column-count {
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-sm);
+}
+
+.scrape-column-results {
+    flex: 1;
+    padding: var(--spacing-sm);
+    max-height: 400px;
+    overflow-y: auto;
+    /* Every column keeps room for the scrollbar, so a column that scrolls
+       gives its titles the same width as one that does not. That room is
+       the right-hand spacing, so the padding there is dropped. */
+    padding-right: 0;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-cyan) transparent;
+}
+
+.scrape-column-empty {
+    color: var(--text-muted);
+    text-align: center;
+    padding: var(--spacing-lg);
+    font-size: 0.85rem;
+}
+
+/* Scrape result selection checkbox (radio-like per column) */
+.scrape-select-checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+}
+
+/* Hidden the .visually-hidden way, so Tab still reaches it. */
+.scrape-select-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.scrape-select-input:focus-visible + .scrape-select-mark {
+    outline: 3px solid var(--primary-cyan-light);
+    outline-offset: 2px;
+}
+
+.scrape-select-mark {
+    display: block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--text-muted);
+    background: transparent;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    position: relative;
+}
+
+.scrape-select-checkbox:hover .scrape-select-mark {
+    border-color: var(--text-secondary);
+}
+
+.scrape-select-input:checked + .scrape-select-mark {
+    border-color: var(--neon-green);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--neon-green) 40%, transparent);
+}
+
+.scrape-select-input:checked + .scrape-select-mark::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--neon-green);
+}
+
+.scrape-result-item-compact {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm);
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--spacing-xs);
+    gap: var(--spacing-sm);
+}
+
+.scrape-result-item-compact:hover {
+    background: color-mix(in srgb, var(--primary-cyan) 10%, transparent);
+}
+
+.result-info-compact {
+    flex: 1;
+    min-width: 0;
+}
+
+.result-title-compact {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    word-wrap: break-word;
+    line-height: 1.3;
+}
+
+.result-meta-compact {
+    display: flex;
+    gap: var(--spacing-xs);
+    flex-wrap: wrap;
+    font-size: 0.7rem;
+    margin-top: 2px;
+}
+
+.btn-xs {
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+}
+
+@media (max-width: 700px) {
+    .scrape-results-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .scrape-column-results {
+        max-height: 200px;
+    }
+}
+
+.scrape-modal-footer {
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-top: 1px solid var(--card-border);
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Screenshot viewer and cover zoom: both are a .modal, so these rules serve both */
+.modal {
+    z-index: 3000;
+    background-color: rgba(0, 0, 0, 0.95);
+}
+
+.modal.active {
+    flex-direction: column;
+}
+
+.modal .modal-content {
+    max-width: 90%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Base style in modals.css unified rule; only position overrides here */
+.modal .modal-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    z-index: 3001;
+}
+
+.modal .modal-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--card-border);
+    color: var(--text-primary);
+    font-size: 3rem;
+    /* modals.css sizes .modal-nav at 50px; this larger arrow sizes itself */
+    width: auto;
+    height: auto;
+    line-height: 1;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    z-index: 3001;
+}
+
+.modal .modal-nav:hover {
+    background: color-mix(in srgb, var(--primary-cyan) 30%, transparent);
+    border-color: var(--primary-cyan);
+    color: var(--primary-cyan);
+}
+
+.modal .modal-nav.prev {
+    left: 20px;
+}
+
+.modal .modal-nav.next {
+    right: 20px;
+}
+
+.modal-counter {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-secondary);
+    font-size: 1rem;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+}
+
+.modal-hint {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.edit-section:last-of-type {
+    border-bottom: none;
+    margin-bottom: var(--spacing-md);
+}
+
+.edit-section-title {
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.edit-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.edit-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.edit-field label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.edit-field input,
+.edit-field textarea {
+    padding: 10px 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    transition: border-color var(--transition-fast);
+}
+
+.edit-field select {
+    padding: 10px 12px;
+    padding-right: 30px;
+    background-color: #1a1a2e;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: var(--select-arrow);
+    background-repeat: no-repeat;
+    background-position: right calc(10px + 5px) center, right 10px center;
+    background-size: 5px 5px;
+    transition: border-color var(--transition-fast);
+}
+
+.edit-field select option {
+    background-color: #1a1a2e;
+    color: #e0e0e0;
+    padding: 10px;
+}
+
+.edit-field input:focus,
+.edit-field select:focus,
+.edit-field textarea:focus {
+    outline: none;
+    border-color: var(--primary-cyan);
+}
+
+.edit-field input[type="file"] {
+    padding: 8px;
+    cursor: pointer;
+}
+
+.edit-field input[type="file"]::file-selector-button {
+    padding: 8px 16px;
+    margin-right: 12px;
+    background: color-mix(in srgb, var(--primary-cyan) 15%, transparent);
+    border: 2px solid var(--neon-cyan);
+    border-radius: var(--radius-md);
+    color: var(--neon-cyan);
+    cursor: pointer;
+    font-weight: 600;
+    font-family: var(--font-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.85rem;
+    box-shadow: 0 0 15px color-mix(in srgb, var(--primary-cyan) 50%, transparent), 0 0 30px color-mix(in srgb, var(--primary-cyan) 30%, transparent), inset 0 0 20px color-mix(in srgb, var(--primary-cyan) 10%, transparent);
+    text-shadow: 0 0 10px color-mix(in srgb, var(--primary-cyan) 80%, transparent);
+    transition: all 0.3s ease;
+}
+
+.edit-field input[type="file"]::file-selector-button:hover {
+    background: color-mix(in srgb, var(--primary-cyan) 25%, transparent);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--primary-cyan) 70%, transparent), 0 0 40px color-mix(in srgb, var(--primary-cyan) 40%, transparent), inset 0 0 25px color-mix(in srgb, var(--primary-cyan) 15%, transparent);
+}
+
+.edit-field .current-file {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--card-border);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal .modal-nav {
+        font-size: 2rem;
+        padding: 8px 15px;
+    }
+    
+    .modal .modal-nav.prev {
+        left: 10px;
+    }
+    
+    .modal .modal-nav.next {
+        right: 10px;
+    }
+    
+    .edit-grid {
+        grid-template-columns: 1fr;
+    }
+    
+}
+
+/* Applying Overlay */
+.applying-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 14, 20, 0.95);
+    z-index: 5000;
+    align-items: center;
+    justify-content: center;
+}
+
+.applying-overlay.active {
+    display: flex;
+}
+
+.applying-content {
+    text-align: center;
+}
+
+/* PASS-59-108 — ring gauge, filled by static/js/apply-progress.js */
+.applying-gauge {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 20px;
+}
+
+.applying-gauge svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.applying-gauge circle {
+    fill: none;
+    stroke-width: 8;
+}
+
+.applying-gauge-track {
+    stroke: var(--border-color);
+}
+
+.applying-gauge-fill {
+    stroke: var(--primary-cyan);
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 6px var(--primary-cyan-glow));
+    transition: stroke-dashoffset var(--transition-slow);
+}
+
+.applying-gauge-percent {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    color: var(--primary-cyan);
+}
+
+.applying-text {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--primary-cyan);
+    margin-bottom: 10px;
+}
+
+.applying-subtext {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Modal overlay (the manual reader) */
+.modal-overlay {
+    display: none;
+    z-index: 2500;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-overlay .modal-content {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-overlay .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-lg);
+    border-bottom: 1px solid var(--card-border);
+}
+
+.modal-overlay .modal-header h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-family: var(--font-display);
+}
+
+.modal-overlay .modal-body {
+    padding: var(--spacing-lg);
+}
+
+.modal-overlay .modal-footer {
+    padding: var(--spacing-lg);
+    border-top: 1px solid var(--card-border);
+}
+
+.modal-overlay .form-input {
+    width: 100%;
+    padding: 10px 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.modal-overlay .form-input:focus {
+    outline: none;
+    border-color: var(--primary-cyan);
+}
+
+/* Scrape History Section */
+.scrape-history-section {
+    margin-top: 2rem;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent-purple) 10%, transparent) 0%, var(--card-bg) 100%);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+}
+
+.source-credit {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-align: right;
+}
+
+.scrape-history-section .section-title-sm {
+    margin-bottom: 1rem;
+}
+
+.scrape-history-section .scrape-history-toggle,
+.cheats-section .cheats-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    padding: 0;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.scrape-history-content {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.history-entry {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.history-entry:last-child {
+    margin-bottom: 0;
+}
+
+.history-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.history-date {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-family: var(--font-mono);
+}
+
+.history-mode {
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.history-mode.mode-fill {
+    background: color-mix(in srgb, var(--primary-cyan) 20%, transparent);
+    color: var(--neon-cyan);
+}
+
+.history-mode.mode-full {
+    background: color-mix(in srgb, var(--neon-orange) 20%, transparent);
+    color: var(--neon-orange);
+}
+
+.history-sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.source-badge {
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+}
+
+.source-badge.source-es-de { background: rgba(46, 213, 115, 0.2); color: #2ed573; }
+.source-badge.source-thegamesdb { background: color-mix(in srgb, var(--primary-cyan) 20%, transparent); color: var(--neon-cyan); }
+.source-badge.source-igdb { background: color-mix(in srgb, var(--secondary-magenta) 20%, transparent); color: var(--secondary-magenta-text); }
+.source-badge.source-rawg { background: rgba(30, 175, 90, 0.2); color: #4caf50; }
+.source-badge.source-mobygames { background: rgba(255, 112, 67, 0.2); color: #ff8a65; }
+.source-badge.source-screenscraper { background: rgba(255, 193, 7, 0.2); color: #ffca28; }
+
+.history-fields {
+    font-size: 0.9rem;
+}
+
+.fields-filled ul {
+    margin: 0.5rem 0 0 1.5rem;
+    padding: 0;
+    columns: 2;
+}
+
+.fields-filled li {
+    color: var(--text-secondary);
+    padding: 0.15rem 0;
+}
+
+.fields-missing {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+}
+
+/* Rename ROM Button */
+.btn-rename {
+    background: color-mix(in srgb, var(--primary-cyan) 20%, transparent);
+    border: 1px solid color-mix(in srgb, var(--primary-cyan) 40%, transparent);
+    color: var(--primary-cyan);
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 0.8rem;
+    margin-left: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.btn-rename:hover {
+    background: color-mix(in srgb, var(--primary-cyan) 30%, transparent);
+    border-color: var(--primary-cyan);
+}
+
+/* Rename Modal */
+.rename-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+}
+
+.rename-modal-overlay.active {
+    display: flex;
+}
+
+.rename-modal {
+    background: var(--bg-medium);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    max-width: 600px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.rename-modal h3 {
+    margin: 0 0 1.5rem 0;
+    color: var(--primary-cyan);
+    font-family: var(--font-display);
+}
+
+.rename-modal label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.rename-modal input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.rename-modal input:focus {
+    outline: none;
+    border-color: var(--primary-cyan);
+}
+
+.rename-modal .current-name {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    word-break: break-all;
+}
+
+.rename-modal .warning {
+    background: rgba(255, 193, 7, 0.1);
+    border: 1px solid rgba(255, 193, 7, 0.3);
+    color: #ffc107;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+}
+
+.rename-modal .btn-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+}
+
+.rename-modal .btn-cancel {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--card-border);
+    color: var(--text-secondary);
+    padding: 0.6rem 1.5rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.rename-modal .btn-rename-confirm {
+    background: var(--primary-cyan);
+    border: none;
+    color: var(--bg-darkest);
+    padding: 0.6rem 1.5rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.rename-modal .btn-rename-confirm:hover {
+    opacity: 0.9;
+}
+
+.rename-modal .error-message {
+    background: color-mix(in srgb, var(--status-error) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--status-error) 30%, transparent);
+    color: var(--status-error);
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 1rem;
+    display: none;
+}
+
+.rename-modal .error-message.show {
+    display: block;
+}

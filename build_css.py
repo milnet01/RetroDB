@@ -102,13 +102,12 @@ def render_bundle(css_dir, do_minify=True):
 
 
 def _hashes(css_dir):
-    """The cache-bust entries for main.min.css and the standalone fonts.css.
-
-    Pass 46.1 — fonts.css is served on its own (not bundled), so it is hashed
-    per file and a font-set update propagates without an APP_VERSION bump.
-    """
+    """The cache-bust entries for main.min.css and the files served on their
+    own (not bundled): fonts.css and the game page's sheet. Hashed per file, so
+    a change propagates without an APP_VERSION bump."""
     paths = {'css/main.min.css': css_dir / 'main.min.css',
-             'css/core/fonts.css': css_dir / 'core' / 'fonts.css'}
+             'css/core/fonts.css': css_dir / 'core' / 'fonts.css',
+             'css/pages/game-detail.css': css_dir / 'pages' / 'game-detail.css'}
     return {key: _content_hash(path) for key, path in paths.items() if path.exists()}
 
 

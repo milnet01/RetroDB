@@ -137,11 +137,11 @@ def test_playtime_text_leaves_a_missing_time_out():
 
 def test_pages_build_the_playtime_text_through_the_one_helper():
     assert _read('static/js/utils.js').count('Main+Extras: ${') == 1
-    for rel in ('static/js/game-modals.js', 'templates/game_detail.html',
+    for rel in ('static/js/game-modals.js', 'static/js/game-detail.js',
                 'templates/psn_trophy_detail.html'):
         assert 'Main+Extras: $' not in _read(rel), rel
     # The PSN page saves through HLTBManager's own save, which uses the helper.
-    for rel in ('static/js/game-modals.js', 'templates/game_detail.html'):
+    for rel in ('static/js/game-modals.js', 'static/js/game-detail.js'):
         assert 'formatHltbPlaytime(' in _read(rel), rel
     assert 'bindPanel(' in _read('templates/psn_trophy_detail.html')
     assert 'customSave' not in _read('templates/psn_trophy_detail.html')

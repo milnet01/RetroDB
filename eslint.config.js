@@ -7,6 +7,8 @@ import globals from "globals";
 // <script> files sharing one page scope, so ESLint cannot see across them.
 // A new shared name goes here, under the file that defines it.
 const shared = {
+  // static/js/apply-progress.js
+  ApplyProgress: "readonly",
   // static/js/all-games-controller.js
   AllGamesController: "readonly",
   exitBulkMode: "readonly",
@@ -26,10 +28,15 @@ const shared = {
   FanartController: "readonly",
   RetroDB: "readonly",
   // static/js/game-modals.js
+  HLTBManager: "readonly",
+  TagPicker: "readonly",
   initDateMask: "readonly",
   openGameDetailModal: "readonly",
+  sortTitleFor: "readonly",
   // static/js/hardware-model.js
   HardwareModel: "readonly",
+  // static/js/main.js
+  syncScreenshotModal: "readonly",
   // static/js/toast-controller.js
   ToastController: "readonly",
   UnifiedToastController: "readonly",
@@ -68,6 +75,8 @@ const shared = {
   showConfirm: "readonly",
   showModal: "readonly",
   // templates/game_detail.html
+  GAME_PAGE: "readonly",
+  // static/js/game-detail.js
   openEditModal: "readonly",
   openScrapeModal: "readonly",
 };

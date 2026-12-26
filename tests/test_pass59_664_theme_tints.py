@@ -212,7 +212,7 @@ def _ratios(text_value, background_value, variables, bases=TEXT_BGS):
 B, BADGES, BTN = 'static/css/', 'static/css/components/badges.css', 'static/css/components/buttons.css'
 LIST, SIDE = 'static/css/pages/game-list.css', 'static/css/layout/sidebar.css'
 LOGS, TAGS = 'templates/logs.html', 'static/css/components/tags.css'
-DETAIL, SETTINGS = 'templates/game_detail.html', 'templates/settings.html'
+DETAIL, SETTINGS = 'static/css/pages/game-detail.css', 'templates/settings.html'
 # (file, the rule that paints the tint, the rule that colours the text if another)
 TINTED = [
     (BADGES, '.badge-danger'), (BADGES, '.badge-purple'), (BADGES, '.game-badge.genre'),

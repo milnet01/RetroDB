@@ -128,7 +128,7 @@ def test_template_text_is_wrapped():
         'templates/compare_games.html': ['>Select a Game<', "'No games found.'"],
         'templates/rom_tools_settings.html': ['>General Settings<', '>Save Settings<'],
         'templates/base.html': ['queue-item-title">Running<', "'Multi-System'"],
-        'templates/game_detail.html': ['title="Select for hybrid scraping"'],
+        'static/js/game-detail.js': ['title="Select for hybrid scraping"'],
     }
     def unwrapped(f):
         return re.sub(r"_\('[^']*'", '', read_source(f))
