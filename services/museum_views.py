@@ -9,7 +9,9 @@
 
 import re
 
-_LAUNCH_RE = re.compile(r'(\d{4})(?:\s*\(([^)]*)\))?')
+_LAUNCH_RE = re.compile(r'(\d{4})(?!s)(?:\s*\(([^)]*)\))?')
+# The closing year of a range ("1980–1991", "1970s–Present") is not a launch.
+_RANGE_END_RE = re.compile(r'(?<=\d)(s?)\s*[–-]\s*(?:\d{4}|Present)')
 _MHZ_RE = re.compile(r'(\d+(?:\.\d+)?)\s*(MHz|GHz|kHz)', re.IGNORECASE)
 _RAM_RE = re.compile(r'(\d+(?:\.\d+)?)\s*(bytes|KB|MB|GB)\b', re.IGNORECASE)
 _RAM_KB = {'bytes': 1 / 1024, 'kb': 1, 'mb': 1024, 'gb': 1024 * 1024}
@@ -17,9 +19,11 @@ _MHZ = {'khz': 0.001, 'mhz': 1, 'ghz': 1000}
 
 
 def launches(released):
-    """[(year, regions)] in the order the release text gives them."""
+    """[(year, regions)] in the order the release text gives them; a range
+    gives its first year, and a decade ("1970s") none."""
+    text = _RANGE_END_RE.sub(r'\1', released or '')
     return [(int(year), (regions or '').strip())
-            for year, regions in _LAUNCH_RE.findall(released or '')]
+            for year, regions in _LAUNCH_RE.findall(text)]
 
 
 def first_year(released):

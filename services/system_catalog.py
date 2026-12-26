@@ -1074,7 +1074,7 @@ SYSTEM_SPECS = {
         "colors": "8",
         "sound": "1 channel (500 Hz / 1 kHz)",
         "media": "Videocart",
-        "generation": "1st Generation",
+        "generation": "2nd Generation",
     },
     "odyssey2": {
         "manufacturer": "Magnavox / Philips",
@@ -1195,7 +1195,7 @@ SYSTEM_SPECS = {
         "colors": "32,768",
         "sound": "Custom (16 channels)",
         "media": "Cartridge",
-        "generation": "4th/5th Generation",
+        "generation": "4th Generation",
     },
     "crvision": {
         "manufacturer": "VTech",
@@ -1217,12 +1217,12 @@ SYSTEM_SPECS = {
         "colors": "16",
         "sound": "3 channels",
         "media": "Cartridge",
-        "generation": "2nd/3rd Generation",
+        "generation": "3rd Generation",
     },
     "arcadia": {
         "manufacturer": "Emerson",
         "released": "1982",
-        "cpu": "Signetics 2637 @ 3.58 MHz",
+        "cpu": "Signetics 2650 @ 3.58 MHz",
         "ram": "1 KB",
         "resolution": "128×208",
         "colors": "8",

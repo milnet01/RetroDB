@@ -803,7 +803,7 @@ def handle_internal_error(e):
     # shared error() helper; non-API path stays HTML.
     logger.error(f"Internal server error: {e}", exc_info=True)
     if request.path.startswith('/api/'):
-        return api_error(_('Internal server error'), 500)
+        return api_error(_('An internal error occurred'), 500)
     return render_template('base.html'), 500
 
 @app.errorhandler(413)

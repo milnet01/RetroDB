@@ -30,7 +30,7 @@ def test_job_errors_set_in_a_thread_are_translated_when_read():
 
 def test_app_replies_are_wrapped():
     src = read_source('app.py')
-    for text in ('Not found', 'Internal server error', 'Job not found or already handled',
+    for text in ('Not found', 'An internal error occurred', 'Job not found or already handled',
                  'Invalid or missing CSRF token', 'No games in library',
                  'Setup has already been completed'):
         stripped = src.replace(f"_('{text}'", '').replace(f'_("{text}"', '')
