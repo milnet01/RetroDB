@@ -323,7 +323,8 @@ RetroDB's Archive Scanner can automatically create M3U playlists:
 2. **Create M3U** extracts the archive, creates the folder structure, adds `noload.txt`, and generates the M3U playlist. It refuses when the playlist or the game folder already exists, so hand edits are never overwritten; move or rename them first
 3. **Original archive** is moved — never deleted — to a server-side staging
    folder: `m3u_staging` inside the *Temporary Path* set on the ROM Tools
-   Settings page (the system temp folder when that is empty). The Archive
+   Settings page (`data/m3u_staging` in RetroDB's own folder when that is
+   empty). The Archive
    Scanner page always moves it. The API accepts `move_to_staging: false` on
    `/api/rom-tools/archive-scanner/create-m3u` to leave it in place. The
    original survives as a fallback if the extracted set is rejected; delete

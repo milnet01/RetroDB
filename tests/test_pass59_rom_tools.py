@@ -236,13 +236,14 @@ def test_playlist_never_lists_a_symlink_from_the_archive(tmp_path, monkeypatch):
     def unpack(cmd, folder, *a, **k):
         (folder / 'inner').mkdir()
         (folder / 'inner' / 'Game.sfc').write_bytes(b'x')
+        (folder / 'inner' / 'Other.sfc').write_bytes(b'y')
         (folder / 'inner' / 'Evil.sfc').symlink_to(outside)
         return types.SimpleNamespace(returncode=0, stderr='', stdout='')
     monkeypatch.setattr(rom_tools, '_run_extract', unpack)
     result = ArchiveScanner(ROMToolsConfig()).create_m3u_playlist(
         str(archive), move_to_staging=False)
     assert result['success'], result
-    assert (tmp_path / 'Game.m3u').read_text().splitlines() == ['Game/inner/Game.sfc']
+    assert (tmp_path / 'Game.m3u').read_text().splitlines() == ['Game/inner/Game.sfc', 'Game/inner/Other.sfc']
 
 
 # --- PASS-59-56: a worker that hits an error ends its task, never hangs it ---

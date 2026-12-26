@@ -1478,6 +1478,8 @@ async function createM3U(path) {
                     let movedInfo = '';
                     if (data.archive_moved) {
                         movedInfo = '\n📦 ' + t({{ _('Archive moved to: {path}')|tojson }}, {path: data.moved_to});
+                    } else if (data.move_error) {
+                        movedInfo = '\n⚠️ ' + t({{ _('The archive could not be moved and is still in the ROM folder: {reason}')|tojson }}, {reason: data.move_error});
                     }
                     movedInfo += skippedFilesNote(data.skipped_files);
 
@@ -1763,6 +1765,8 @@ async function processBatchM3U() {
                     if (data.moved_to) {
                         movedFolder = data.moved_to.replace(/[\\/][^\\/]*$/, '');
                     }
+                } else if (data.move_error) {
+                    skippedNotes += '\n\n' + filename + '\n⚠️ ' + t({{ _('The archive could not be moved and is still in the ROM folder: {reason}')|tojson }}, {reason: data.move_error});
                 }
             } else {
                 batchState.failed++;

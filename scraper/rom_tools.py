@@ -14,7 +14,7 @@ import fnmatch
 import tempfile
 from pathlib import Path
 from datetime import datetime
-from typing import List, Optional, Dict, Any, Tuple
+from typing import Any
 from dataclasses import dataclass, field, asdict
 import logging
 import posixpath
@@ -81,6 +81,21 @@ def _read_small_output(cmd, limit, timeout=60):
             proc.kill()
         proc.stdout.close()
         proc.wait()
+
+
+def _reserve_name(folder, stem, ext):
+    """A new empty file in `folder` named after `stem`, with `_1`, `_2` and so
+    on when the name is taken. Creating it claims the name, so two runs never
+    pick the same one."""
+    path = folder / f"{stem}{ext}"
+    counter = 1
+    while True:
+        try:
+            open(path, 'x').close()
+            return path
+        except FileExistsError:
+            path = folder / f"{stem}_{counter}{ext}"
+            counter += 1
 
 
 def _run_extract(cmd, folder, max_bytes=None, timeout=300):
@@ -179,7 +194,7 @@ def chd_system_of(path: str, rom_root: str) -> str:
     return ''
 
 
-def chd_skip_reason(path: str, system: str) -> Optional[str]:
+def chd_skip_reason(path: str, system: str) -> str | None:
     """Why a disc image is not converted: 'no_chd_support' (its emulator
     cannot read CHD), 'mds_unsupported' (chdman cannot read .mds),
     'sheet_track' (a .cue or .gdi names it, so it is part of that disc), or
@@ -200,7 +215,7 @@ def _is_sheet_track(path: str) -> bool:
             and bool(sheets_naming(path)))
 
 
-def chd_command(path: str, system: str) -> List[str]:
+def chd_command(path: str, system: str) -> list[str]:
     """The chdman command and its options for a source: createdvd for a DVD
     system's .iso, createcd for everything else. A PSP image takes 2048-byte
     hunks, as PPSSPP's docs give the command."""
@@ -235,7 +250,7 @@ def _failure_reason(text: str, src: Path, limit: int = 200) -> str:
     return line[:limit]
 
 
-def chd_verify_failure(proc, src: Path) -> Optional[str]:
+def chd_verify_failure(proc, src: Path) -> str | None:
     """None when `chdman verify` passed, else its reason ('' when it gave none).
     chdman 0.289 exits 0 on a wrong checksum, so its message is read too."""
     text = proc.stderr or ''
@@ -274,7 +289,7 @@ def convert_one_to_chd(
     skip_existing: bool = True,
     convert_timeout: int = 3600,
     verify_timeout: int = 600,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Convert a single disc image to CHD atomically.
 
     Pure per-file helper used by ``routes/tools.py:api_chd_converter_convert``.
@@ -310,7 +325,7 @@ def convert_one_to_chd(
     tmp = dst.with_name(f"{dst.name}.{uuid.uuid4().hex[:12]}.part")
     legacy_tmp = dst.with_suffix(".chd.part")
 
-    result: Dict[str, Any] = {
+    result: dict[str, Any] = {
         "source": str(src),
         "destination": str(dst),
         "original_size": _disc_size(src),
@@ -435,7 +450,7 @@ _DISK_MARKER = re.compile(
     r'(?i)[\s_-]*(?<![a-z])(?:disk|disc|side|tape)[\s_-]*(?:\d+|[a-z])\b(?:\s*of\s*\d+)?')
 
 
-def _first_release(rom_files: List[str]) -> Tuple[List[str], List[str]]:
+def _first_release(rom_files: list[str]) -> tuple[list[str], list[str]]:
     """PASS-59-138 — split an archive's disks by release and keep the first.
 
     The release is the name up to the disk number's closing bracket, minus
@@ -444,7 +459,7 @@ def _first_release(rom_files: List[str]) -> Tuple[List[str], List[str]]:
     Returns (kept, skipped). Every file is kept unless each file has a disk
     number and each release has two or more disks: otherwise the names
     cannot say which disks belong together."""
-    releases: Dict[str, List[str]] = {}
+    releases: dict[str, list[str]] = {}
     for name in rom_files:
         marks = list(_DISK_MARKER.finditer(name))  # "Tape 1 - Side 2" has two
         if not marks:
@@ -485,7 +500,7 @@ def _zip_member_name(info) -> str:
     return info.filename
 
 
-def _parse_7z_listing(text: str, archive_path: Path) -> List[Dict[str, Any]]:
+def _parse_7z_listing(text: str, archive_path: Path) -> list[dict[str, Any]]:
     """The files in `7z l -slt` output."""
     archive_name = archive_path.name
     entries, current = [], None
@@ -508,7 +523,7 @@ def _parse_7z_listing(text: str, archive_path: Path) -> List[Dict[str, Any]]:
     return [e for e in entries if not e.pop("folder", False)]
 
 
-def _parse_rar_listing(text: str) -> List[Dict[str, Any]]:
+def _parse_rar_listing(text: str) -> list[dict[str, Any]]:
     """The files in `unrar lt` output."""
     entries, current = [], None
     for line in text.splitlines():
@@ -532,7 +547,7 @@ def _parse_rar_listing(text: str) -> List[Dict[str, Any]]:
 # CONFIGURATION
 # =============================================================================
 
-def find_files_by_suffix(root, suffixes, recursive=True) -> List[Path]:
+def find_files_by_suffix(root, suffixes, recursive=True) -> list[Path]:
     """Files under `root` whose names end in one of `suffixes` (any case),
     sorted, in one walk of the tree (PASS-59-380: it walked once per
     suffix). No glob pattern is built from `root`, so a folder named like
@@ -551,7 +566,7 @@ def find_files_by_suffix(root, suffixes, recursive=True) -> List[Path]:
 _SHEET_MAX_BYTES = 1024 * 1024
 
 
-def _drop_sheet_tracks(names: List[str], read_text) -> List[str]:
+def _drop_sheet_tracks(names: list[str], read_text) -> list[str]:
     """PASS-59-379 — `names` less every track a .cue or .gdi among them
     names: the sheet stands for its whole disc, so a playlist lists the
     sheet and a multi-file count counts one disc. `read_text(name)` returns
@@ -614,7 +629,7 @@ class ROMToolsConfig:
     
     # Archive Scanner settings
     recursive_scan: bool = True
-    unwanted_patterns: List[str] = field(default_factory=lambda: list(DEFAULT_UNWANTED_PATTERNS))
+    unwanted_patterns: list[str] = field(default_factory=lambda: list(DEFAULT_UNWANTED_PATTERNS))
     
     # CHD settings
     chdman_path: str = "chdman"  # Assumes in PATH
@@ -650,10 +665,10 @@ class TaskStatus:
     current_file: str = ""
     start_time: float = 0
     end_time: float = 0
-    results: Dict[str, Any] = field(default_factory=dict)
-    logs: List[str] = field(default_factory=list)
+    results: dict[str, Any] = field(default_factory=dict)
+    logs: list[str] = field(default_factory=list)
     error: str = ""
-    started_by: Optional[int] = None  # user id; that user or an admin may pause or cancel
+    started_by: int | None = None  # user id; that user or an admin may pause or cancel
     
     def to_dict(self) -> dict:
         result = {
@@ -676,11 +691,11 @@ class TaskStatus:
 
 
 # Global task storage
-_tasks: Dict[str, TaskStatus] = {}
+_tasks: dict[str, TaskStatus] = {}
 _task_lock = threading.Lock()
 
 
-def get_task(task_id: str) -> Optional[TaskStatus]:
+def get_task(task_id: str) -> TaskStatus | None:
     with _task_lock:
         return _tasks.get(task_id)
 
@@ -688,7 +703,7 @@ def get_task(task_id: str) -> Optional[TaskStatus]:
 _TASK_RETENTION_SECONDS = 1800  # as routes/tools.py's registry
 
 
-def create_task(task_type: str, started_by: Optional[int] = None) -> TaskStatus:
+def create_task(task_type: str, started_by: int | None = None) -> TaskStatus:
     """PASS-59-119 — a full UUID, as routes/tools.py's registry uses; and
     finished tasks older than the retention window are dropped here, the one
     point every new task passes through."""
@@ -729,9 +744,11 @@ class ArchiveScanner:
     # The archive types handled here, each with the command that tests it.
     # Listing, extracting and deleting spell their commands out where they run.
     ARCHIVE_TEST_COMMANDS = {
-        ".zip": ["unzip", "-tqq"],
-        ".7z": ["7z", "t"],
-        ".rar": ["unrar", "t"],
+        # Each with an empty password, so a protected archive fails at once
+        # instead of waiting at a prompt until the time limit.
+        ".zip": ["unzip", "-tqq", "-P", ""],
+        ".7z": ["7z", "t", "-p"],
+        ".rar": ["unrar", "t", "-p-"],
     }
     # RAR has no command to delete a member.
     DELETABLE_TYPES = (".zip", ".7z")
@@ -740,11 +757,11 @@ class ArchiveScanner:
     
     def __init__(self, config: ROMToolsConfig):
         self.config = config
-        self.task: Optional[TaskStatus] = None
+        self.task: TaskStatus | None = None
         # The patterns of the running scan; None means UNWANTED_PATTERNS.
-        self._custom_unwanted_patterns: Optional[List[str]] = None
+        self._custom_unwanted_patterns: list[str] | None = None
         # One reason for each archive the running scan could not test.
-        self._unchecked: List[str] = []
+        self._unchecked: list[str] = []
     
     def _staging_folder(self) -> str:
         """Where Create M3U moves original archives: under the saved
@@ -761,10 +778,10 @@ class ArchiveScanner:
         return os.path.join(base, 'm3u_staging')
 
     def scan_for_issues(self, path: str, task: TaskStatus, 
-                        excluded_paths: List[str] = None,
-                        types: List[str] = None,
-                        modes: Dict[str, bool] = None,
-                        unwanted_patterns: List[str] = None) -> Dict[str, Any]:
+                        excluded_paths: list[str] = None,
+                        types: list[str] = None,
+                        modes: dict[str, bool] = None,
+                        unwanted_patterns: list[str] = None) -> dict[str, Any]:
         """Scan directory for archives with issues (corrupted, multi-file, unwanted)"""
         self.task = task
         task.status = "running"
@@ -844,7 +861,7 @@ class ArchiveScanner:
         update_task(task)
         return task.results
     
-    def _find_archives_filtered(self, root: Path, excluded_paths: List[str], types: List[str]) -> List[Path]:
+    def _find_archives_filtered(self, root: Path, excluded_paths: list[str], types: list[str]) -> list[Path]:
         """Find all archive files, excluding specified folders"""
         excluded_lower = [p.lower() for p in excluded_paths]
         archives = []
@@ -857,7 +874,7 @@ class ArchiveScanner:
                 archives.append(archive_path)
         return archives
     
-    def _check_archive_issues(self, archive_path: Path, root: Path, modes: Dict[str, bool]) -> List[Dict]:
+    def _check_archive_issues(self, archive_path: Path, root: Path, modes: dict[str, bool]) -> list[dict]:
         """Check an archive for various issues"""
         issues = []
         timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -914,11 +931,11 @@ class ArchiveScanner:
         return issues
     
     @staticmethod
-    def _as_globs(patterns: List[str]) -> List[str]:
+    def _as_globs(patterns: list[str]) -> list[str]:
         """Saved patterns may be bare extensions: ".png" becomes "*.png"."""
         return [f"*{p}" if p.startswith('.') and '*' not in p else p for p in patterns]
 
-    def _find_unwanted_files(self, contents: List[str], custom_patterns: List[str] = None) -> List[str]:
+    def _find_unwanted_files(self, contents: list[str], custom_patterns: list[str] = None) -> list[str]:
         """Find unwanted files in archive contents
         
         Args:
@@ -953,7 +970,7 @@ class ArchiveScanner:
         logger.debug(f"Total unwanted files found: {len(unwanted)}")
         return unwanted
     
-    def get_archive_contents_detailed(self, archive_path: str) -> Dict[str, Any]:
+    def get_archive_contents_detailed(self, archive_path: str) -> dict[str, Any]:
         """Get detailed contents of an archive with file sizes"""
         path = Path(archive_path)
         ext = self._get_extension(path)
@@ -966,7 +983,7 @@ class ArchiveScanner:
             return {"success": False, "error": _("The archive could not be read")}
         return {"success": True, "files": files}
 
-    def _list_members(self, archive_path: Path) -> Optional[List[Dict[str, Any]]]:
+    def _list_members(self, archive_path: Path) -> list[dict[str, Any]] | None:
         """The files in an archive (no folders), each {name, size} and
         `compressed` when the tool gives it, or None when it could not be
         listed (PASS-59-405: an unreadable archive is not an empty one)."""
@@ -991,7 +1008,7 @@ class ArchiveScanner:
             logger.error(f"Error listing archive contents: {e}")
             return None
 
-    def remove_files_from_archive(self, archive_path: str, files_to_remove: List[str]) -> Dict[str, Any]:
+    def remove_files_from_archive(self, archive_path: str, files_to_remove: list[str]) -> dict[str, Any]:
         """Remove specific files from an archive"""
         path = Path(archive_path)
         ext = self._get_extension(path)
@@ -1018,16 +1035,20 @@ class ArchiveScanner:
         contents_before = set(listed)
         logger.debug(f"Archive contains {len(contents_before)} files before deletion")
         
+        work = None
         try:
+            # The tool builds the new archive here, so one stopped at the time
+            # limit leaves nothing in the ROM folder.
+            work = tempfile.mkdtemp(prefix=".retrodb-work-", dir=path.parent)
             if ext == ".zip":
                 # Use "--" to indicate end of options, preventing filenames starting with "-" from being interpreted as switches
                 # -nw: names are literal, so "Game [!].sfc" is not a pattern.
-                cmd = ["zip", "-d", "-nw", str(path), "--"] + files_to_remove
+                cmd = ["zip", "-d", "-nw", "-b", work, str(path), "--"] + files_to_remove
             elif ext == ".7z":
                 # 7z has no "--" for these names, so each goes in as an exact
                 # include (-i!). It still reads * and ? as wildcards, which
                 # is why such names are refused above.
-                cmd = ["7z", "d", str(path)]
+                cmd = ["7z", "d", f"-w{work}", str(path)]
                 for f in files_to_remove:
                     cmd.extend(["-i!" + f])
             else:
@@ -1090,8 +1111,11 @@ class ArchiveScanner:
         except Exception as e:
             logger.error(f"Exception removing files: {e}")
             return {"success": False, "error": str(e)}
+        finally:
+            if work:
+                shutil.rmtree(work, ignore_errors=True)
     
-    def clean_archive(self, archive_path: str, unwanted_patterns: List[str] = None) -> Dict[str, Any]:
+    def clean_archive(self, archive_path: str, unwanted_patterns: list[str] = None) -> dict[str, Any]:
         """Remove unwanted files from an archive
         
         Args:
@@ -1124,7 +1148,7 @@ class ArchiveScanner:
         return self.remove_files_from_archive(archive_path, unwanted)
     
     def create_m3u_playlist(self, archive_path: str, move_to_staging: bool = True,
-                              staging_folder: str = None) -> Dict[str, Any]:
+                              staging_folder: str = None) -> dict[str, Any]:
         """Create M3U playlist for multi-file archive (ES-DE compatible)
         
         This extracts the archive to a subfolder, adds noload.txt, and creates
@@ -1239,7 +1263,7 @@ class ArchiveScanner:
                     m3u_entries.append(relative_path)
                     logger.debug(f"  M3U entry: {relative_path}")
             
-            if not m3u_entries:
+            if len(m3u_entries) < len(rom_files):
                 # Files might be in a nested folder inside the archive
                 # Try to find them
                 # PASS-59-51 — the archive may carry symlink members.
@@ -1258,6 +1282,7 @@ class ArchiveScanner:
                 # The walk replaces the listing, so its skipped list does too.
                 found, skipped_files = _first_release(
                     _drop_sheet_tracks(found, read_extracted))
+                m3u_entries = []
                 for name in found:
                     relative_path = Path(folder_name) / name
                     m3u_entries.append(relative_path.as_posix())
@@ -1265,7 +1290,10 @@ class ArchiveScanner:
             
             if not m3u_entries:
                 return {"success": False, "error": _("Extraction succeeded but no ROM files found in extracted folder")}
-            
+            if len(m3u_entries) < len(rom_files):
+                return {"success": False,
+                        "error": _("Not every disc listed in the archive was found after unpacking")}
+
             # Sort entries for consistent ordering (Disc 1, Disc 2, etc.)
             m3u_entries = sorted(m3u_entries, key=disc_order)
             
@@ -1278,26 +1306,25 @@ class ArchiveScanner:
             # Move original archive to staging folder after successful extraction
             archive_moved = False
             moved_to = None
+            move_error = None
             if move_to_staging:
                 try:
                     staging_path = Path(staging_folder)
                     staging_path.mkdir(parents=True, exist_ok=True)
                     
-                    # Create destination path, handling duplicates
-                    dest_path = staging_path / path.name
-                    counter = 1
-                    while dest_path.exists():
-                        stem = path.stem
-                        dest_path = staging_path / f"{stem}_{counter}{ext}"
-                        counter += 1
-                    
-                    # Move the archive
-                    shutil.move(str(path), str(dest_path))
+                    dest_path = _reserve_name(staging_path, path.stem, ext)
+                    try:
+                        shutil.move(str(path), str(dest_path))
+                    except OSError:
+                        if path.exists():  # the archive is still in place
+                            dest_path.unlink(missing_ok=True)
+                        raise
                     archive_moved = True
                     moved_to = str(dest_path)
                     logger.info(f"Moved original archive to {dest_path}")
-                except Exception as move_error:
-                    logger.warning(f"Failed to move archive to staging: {move_error}")
+                except Exception as e:
+                    move_error = str(e)
+                    logger.warning(f"Failed to move archive to staging: {e}")
             
             return {
                 "success": True, 
@@ -1307,6 +1334,7 @@ class ArchiveScanner:
                 "files": m3u_entries,
                 "archive_moved": archive_moved,
                 "moved_to": moved_to,
+                "move_error": move_error,
                 "skipped_files": skipped_files,
             }
             
@@ -1320,9 +1348,9 @@ class ArchiveScanner:
             if not playlist_written and extract_folder.is_dir() and not extract_folder.is_symlink():
                 shutil.rmtree(extract_folder, ignore_errors=True)
     
-    def batch_create_m3u(self, archive_paths: List[str], delete_archives: bool = False, 
+    def batch_create_m3u(self, archive_paths: list[str], delete_archives: bool = False, 
                           staging_folder: str = None,
-                          on_created=None) -> Dict[str, Any]:
+                          on_created=None) -> dict[str, Any]:
         """Create M3U playlists for multiple multi-file archives
         
         Args:
@@ -1419,7 +1447,7 @@ class ArchiveScanner:
                 return ext
         return path.suffix.lower()
     
-    def _verify_archive(self, archive_path: Path) -> Optional[bool]:
+    def _verify_archive(self, archive_path: Path) -> bool | None:
         """Test an archive: True if sound, False if damaged, None if it could
         not be tested (no test program, or it did not finish)."""
         ext = self._get_extension(archive_path)
@@ -1428,7 +1456,8 @@ class ArchiveScanner:
         
         try:
             cmd = self.ARCHIVE_TEST_COMMANDS[ext] + [str(archive_path)]
-            result = subprocess.run(cmd, capture_output=True, timeout=300, env=host_env())
+            result = subprocess.run(cmd, capture_output=True, timeout=300, env=host_env(),
+                                    stdin=subprocess.DEVNULL)
             return _tool_succeeded(cmd, result.returncode)
         except FileNotFoundError as e:
             if ext == ".zip":
@@ -1438,7 +1467,7 @@ class ArchiveScanner:
             self._unchecked.append(f"{archive_path.name}: {e}")
         return None
 
-    def _test_zip(self, archive_path: Path) -> Optional[bool]:
+    def _test_zip(self, archive_path: Path) -> bool | None:
         """_verify_archive for a .zip when unzip is not installed."""
         import zipfile
         import zlib
@@ -1452,14 +1481,14 @@ class ArchiveScanner:
             self._unchecked.append(f"{archive_path.name}: {e}")
             return None
     
-    def _list_archive_contents(self, archive_path: Path) -> Optional[List[str]]:
+    def _list_archive_contents(self, archive_path: Path) -> list[str] | None:
         """The member names of an archive, or None when it could not be listed."""
         if self._get_extension(archive_path) not in self.ARCHIVE_TEST_COMMANDS:
             return []
         members = self._list_members(archive_path)
         return None if members is None else [m["name"] for m in members]
 
-    def _read_member_text(self, archive_path: Path, member: str) -> Optional[str]:
+    def _read_member_text(self, archive_path: Path, member: str) -> str | None:
         """The text of one small member (a .cue or .gdi), or None when it
         cannot be read or is over _SHEET_MAX_BYTES (PASS-59-379)."""
         ext = self._get_extension(Path(archive_path))
@@ -1504,7 +1533,7 @@ def format_size(size: int) -> str:
     return f"{size:.2f} PB"
 
 
-def check_tool_availability() -> Dict[str, bool]:
+def check_tool_availability() -> dict[str, bool]:
     """Check which tools are available"""
     return {
         "unzip": shutil.which("unzip") is not None,

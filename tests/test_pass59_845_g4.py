@@ -109,3 +109,115 @@ def test_a_delete_that_cannot_remove_a_file_still_succeeds(db, admin_test_client
     reply = _post(client, csrf, '/api/delete-game/1')
 
     assert reply.status_code == 200 and reply.get_json()['success']
+
+
+# --- ROM tools ----------------------------------------------------------------
+
+def _zip(path, names):
+    with zipfile.ZipFile(path, 'w') as zf:
+        for name in names:
+            zf.writestr(name, name * 50)
+
+
+def test_a_disc_missing_after_unpacking_fails_the_playlist(tmp_path, monkeypatch):
+    archive = tmp_path / 'Game.zip'
+    _zip(archive, ['Game (Disc 1).iso', 'Game (Disc 2).iso'])
+    real = rom_tools._run_extract
+
+    def lose_one(cmd, folder, **kwargs):
+        result = real(cmd, folder, **kwargs)
+        os.remove(folder / 'Game (Disc 2).iso')
+        return result
+    monkeypatch.setattr(rom_tools, '_run_extract', lose_one)
+
+    result = ArchiveScanner(ROMToolsConfig()).create_m3u_playlist(
+        str(archive), staging_folder=str(tmp_path / 'staging'))
+
+    assert not result['success']
+    assert archive.exists() and not (tmp_path / 'Game.m3u').exists()
+
+
+def test_a_failed_staging_move_is_reported_and_leaves_nothing(tmp_path, monkeypatch):
+    archive = tmp_path / 'Game.zip'
+    _zip(archive, ['Game.iso'])
+    staging = tmp_path / 'staging'
+
+    def fail(_src, dest):
+        assert os.path.exists(dest), 'the name is claimed before the move'
+        raise OSError('disk full')
+    monkeypatch.setattr(rom_tools.shutil, 'move', fail)
+
+    result = ArchiveScanner(ROMToolsConfig()).create_m3u_playlist(
+        str(archive), staging_folder=str(staging))
+
+    assert result['success'] and not result['archive_moved']
+    assert result['move_error'] == 'disk full'
+    assert list(staging.iterdir()) == []
+
+
+@pytest.mark.parametrize('ext', ['.zip', '.7z'])
+def test_a_removal_stopped_at_the_time_limit_leaves_no_temp_file(tmp_path, monkeypatch, ext):
+    archive = tmp_path / f'Game{ext}'
+    archive.write_bytes(b'x')
+    scanner = ArchiveScanner(ROMToolsConfig())
+    monkeypatch.setattr(scanner, '_list_archive_contents', lambda _p: ['a.iso', 'a.nfo'])
+
+    def killed(cmd, **_kwargs):
+        # Where each tool builds the new archive: its own -b / -w folder, else
+        # beside the archive.
+        if '-b' in cmd:
+            work = cmd[cmd.index('-b') + 1]
+        else:
+            work = next((a[2:] for a in cmd if a.startswith('-w')), str(tmp_path))
+        with open(os.path.join(work, 'zi000001'), 'wb') as f:
+            f.write(b'half written')
+        raise subprocess.TimeoutExpired(cmd, 120)
+    monkeypatch.setattr(rom_tools.subprocess, 'run', killed)
+
+    assert not scanner.remove_files_from_archive(str(archive), ['a.nfo'])['success']
+    assert os.listdir(tmp_path) == [f'Game{ext}']
+
+
+def test_archive_tests_never_wait_for_a_password(tmp_path, monkeypatch):
+    seen = []
+
+    def run(cmd, **kwargs):
+        seen.append((cmd, kwargs.get('stdin')))
+        return subprocess.CompletedProcess(cmd, 0)
+    monkeypatch.setattr(rom_tools.subprocess, 'run', run)
+    scanner = ArchiveScanner(ROMToolsConfig())
+
+    for name in ('a.zip', 'a.7z', 'a.rar'):
+        scanner._verify_archive(tmp_path / name)
+
+    assert [stdin for _cmd, stdin in seen] == [subprocess.DEVNULL] * 3
+    assert seen[0][0][2:4] == ['-P', ''] and '-p' in seen[1][0] and '-p-' in seen[2][0]
+
+
+def test_a_converted_game_takes_the_new_file_size(db, tmp_path):
+    from routes.tools import _game_follows
+    old, new = tmp_path / 'a.cue', tmp_path / 'a.chd'
+    new.write_bytes(b'x' * 321)
+    db.add(1, str(old), file_size=5)
+
+    _game_follows(str(old), str(new))
+
+    assert db.run("SELECT rom_path, file_size FROM games") == [(str(new), 321)]
+
+
+def test_clean_is_refused_while_the_saved_settings_cannot_be_read(
+        tmp_path, monkeypatch, admin_test_client):
+    from routes import tools
+    saved = tmp_path / 'rom_tools_config.json'
+    saved.write_text('{broken')
+    monkeypatch.setattr(tools, '_rom_tools_config_path', lambda: str(saved))
+    monkeypatch.setattr(tools, '_get_rom_path', lambda: str(tmp_path))
+    archive = tmp_path / 'Game.zip'
+    _zip(archive, ['Game.iso', 'readme.nfo'])
+    client, csrf = admin_test_client()
+
+    reply = _post(client, csrf, '/api/rom-tools/archive-scanner/clean', json={'path': str(archive)})
+
+    assert reply.status_code == 409
+    with zipfile.ZipFile(archive) as zf:
+        assert len(zf.namelist()) == 2
