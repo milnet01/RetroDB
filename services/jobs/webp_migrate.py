@@ -378,7 +378,7 @@ def _migrate_one(item):
     import config
     from PIL import Image
     from services.image_utils import (_RESPONSIVE_VARIANTS, _save_image,
-                                       _make_responsive_variants, _upright,
+                                       make_responsive_variants, _upright,
                                        ALLOWED_IMAGE_FORMATS)
 
     full_path = item['full_path']
@@ -469,7 +469,7 @@ def _migrate_one(item):
                     except OSError:
                         pass
         try:
-            _make_responsive_variants(new_full_path, item['image_type'])
+            make_responsive_variants(new_full_path, item['image_type'])
         except Exception as e:
             logger.warning(f"WebP migration: variant regen failed for {new_full_path}: {e}")
 

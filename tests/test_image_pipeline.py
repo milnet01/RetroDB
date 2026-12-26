@@ -12,7 +12,7 @@ from services import image_srcset, image_utils
 from services.image_srcset import boxart_srcset
 from services.image_utils import (
     _ensure_format_matches_extension,
-    _make_responsive_variants,
+    make_responsive_variants,
     finalize_downloaded_image,
 )
 
@@ -118,7 +118,7 @@ class TestResponsiveVariants:
     def test_variants_written_for_boxart(self, tmp_path):
         path = tmp_path / 'game.webp'
         Image.new('RGB', (800, 1120), color='blue').save(path, format='WEBP')
-        _make_responsive_variants(str(path), 'boxart')
+        make_responsive_variants(str(path), 'boxart')
 
         sm = tmp_path / 'game-sm.webp'
         md = tmp_path / 'game-md.webp'
@@ -134,7 +134,7 @@ class TestResponsiveVariants:
         """Source narrower than a variant target must NOT be upscaled."""
         path = tmp_path / 'small.webp'
         Image.new('RGB', (120, 160)).save(path, format='WEBP')
-        _make_responsive_variants(str(path), 'boxart')
+        make_responsive_variants(str(path), 'boxart')
 
         # -sm (160w) and -md (320w) both >= source width → both skipped.
         assert not (tmp_path / 'small-sm.webp').exists()
@@ -144,7 +144,7 @@ class TestResponsiveVariants:
         """Only boxart-family types get variants; screenshots don't."""
         path = tmp_path / 'shot.webp'
         Image.new('RGB', (1920, 1080)).save(path, format='WEBP')
-        _make_responsive_variants(str(path), 'screenshots')
+        make_responsive_variants(str(path), 'screenshots')
         assert not (tmp_path / 'shot-sm.webp').exists()
         assert not (tmp_path / 'shot-md.webp').exists()
 

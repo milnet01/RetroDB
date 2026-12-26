@@ -73,7 +73,7 @@ def test_image_processing_is_its_own_step(tmp_path, monkeypatch):
     monkeypatch.setattr(iu, '_ensure_format_matches_extension', lambda p: None)
     monkeypatch.setattr(iu, 'standardize_downloaded_image',
                         lambda p, t: seen.append(apply_progress._current.get().snapshot()['step']))
-    monkeypatch.setattr(iu, '_make_responsive_variants', lambda p, t: None)
+    monkeypatch.setattr(iu, 'make_responsive_variants', lambda p, t: None)
     img = tmp_path / 'screenshots' / 'a.webp'
     img.parent.mkdir()
     img.write_bytes(b'x')

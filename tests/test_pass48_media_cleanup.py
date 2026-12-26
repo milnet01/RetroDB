@@ -3,7 +3,7 @@
 # =============================================================================
 # Regression pins for the media-pipeline cleanup bundle:
 #   48.5  delete_game_images also unlinks responsive -sm/-md siblings
-#   48.3  _make_responsive_variants prunes a stale variant when the primary
+#   48.3  make_responsive_variants prunes a stale variant when the primary
 #         shrinks below the breakpoint
 #   48.2  orphan detection matches references on basename, not substring
 #   48.4  /clean honours the original preview scan-start (race window) and
@@ -219,7 +219,7 @@ class TestPass48_4ACleanPreviewWindow:
 
 
 # -----------------------------------------------------------------------------
-# 48.3 — _make_responsive_variants prunes a stale variant when primary shrinks
+# 48.3 — make_responsive_variants prunes a stale variant when primary shrinks
 # -----------------------------------------------------------------------------
 class TestPass48_3PruneStaleVariant:
     def _png(self, path, width, height=100):
@@ -238,7 +238,7 @@ class TestPass48_3PruneStaleVariant:
         self._png(stale_sm, width=160)
         self._png(stale_md, width=320)
 
-        image_utils._make_responsive_variants(str(primary), 'boxart')
+        image_utils.make_responsive_variants(str(primary), 'boxart')
 
         assert not stale_sm.exists(), "stale -sm must be pruned (Pass 48.3)"
         assert not stale_md.exists(), "stale -md must be pruned (Pass 48.3)"
@@ -250,7 +250,7 @@ class TestPass48_3PruneStaleVariant:
         primary = tmp_path / 'big.png'
         self._png(primary, width=400)  # larger than both breakpoints
 
-        image_utils._make_responsive_variants(str(primary), 'boxart')
+        image_utils.make_responsive_variants(str(primary), 'boxart')
 
         sm = tmp_path / 'big-sm.png'
         md = tmp_path / 'big-md.png'

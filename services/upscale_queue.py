@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from services.security import safe_path
 
 from services.image_utils import (
-    _make_responsive_variants,
+    make_responsive_variants,
     defer_upscale,
     SaveFailed,
     standardize_downloaded_image,
@@ -197,7 +197,7 @@ def process_game(game_id, queued_at):
                 # (PASS-59-395): else two resize passes per cover, for nothing.
                 if _still_named(conn, game_id, path) and (
                         _identity(path) != seen or _variants_missing(path, image_type)):
-                    _make_responsive_variants(path, image_type)
+                    make_responsive_variants(path, image_type)
             except SaveFailed as e:
                 logger.warning(f"Upscale queue: {path} not saved, to be tried again: {e}")
                 done = False

@@ -238,13 +238,13 @@ def boxart_game(tmp_path, monkeypatch):
     (tmp_path / 'boxart').mkdir()
     path = tmp_path / 'boxart' / 'a.png'
     _png(path, 600, config.IMAGE_TARGET_HEIGHT)
-    image_utils._make_responsive_variants(str(path), 'boxart')
+    image_utils.make_responsive_variants(str(path), 'boxart')
     return path
 
 
 def test_variants_are_not_rebuilt_when_nothing_changed(boxart_game, monkeypatch):
     built = []
-    monkeypatch.setattr(upscale_queue, '_make_responsive_variants', lambda *a: built.append(a))
+    monkeypatch.setattr(upscale_queue, 'make_responsive_variants', lambda *a: built.append(a))
     upscale_queue.process_game(7, 'q')
     assert built == []
 
@@ -252,7 +252,7 @@ def test_variants_are_not_rebuilt_when_nothing_changed(boxart_game, monkeypatch)
 def test_a_missing_variant_is_rebuilt(boxart_game, monkeypatch):
     os.remove(image_utils._variant_path(str(boxart_game), 'sm'))
     built = []
-    monkeypatch.setattr(upscale_queue, '_make_responsive_variants', lambda *a: built.append(a))
+    monkeypatch.setattr(upscale_queue, 'make_responsive_variants', lambda *a: built.append(a))
     upscale_queue.process_game(7, 'q')
     assert len(built) == 1
 

@@ -202,6 +202,13 @@ It is called:
   own priority (`os.setpriority` on its native thread id, niceness 10),
   so the server stays quick while it runs.
 
+**The drawn 3D box picture** (PASS-59-340). After `built`, `unchanged` or
+`imported`, a game with no `boxart_3d` gets one drawn from its box's front
+and spine by `services/box3d/picture.py`, at the angle of ScreenScraper's.
+Its name holds `_retrodb3d_` (`build.is_own_picture`), and a changed box is
+drawn again. It only stands in: a scrape reads it as no picture, so a source's
+real one replaces it, and `build.inputs` never reads it.
+
 ### 4.6 What changes in PASS-59-142
 
 - **Import over a built box asks nothing** (§4.2 item 7): `exists` is
@@ -305,6 +312,13 @@ like the image resizer, confirms and calls
   `CD Jewel Case`.
   *Breaks when:* the label wins over the scan's shape, or a wrap's shape
   is used.
+
+- **INV-14** — A drawn 3D box picture never replaces a source's or an
+  uploaded one, gives way to a source's at the next scrape, and is never an
+  input to a build.
+  *Test:* `tests/test_pass59_340_drawn_box_picture.py`.
+  *Breaks when:* `is_own_picture` is not asked in the scrape or in
+  `build.inputs`.
 
 ## 6. Failure modes
 

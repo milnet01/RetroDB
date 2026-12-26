@@ -14,10 +14,15 @@ import os
 
 import config
 from services import box_faces
-from services.database import query
+from services.database import execute, query
 from services.security import safe_file_path
 
 logger = logging.getLogger(__name__)
+
+# In the file name of every 3D box picture RetroDB drew itself (PASS-59-340).
+_OWN_PICTURE = '_retrodb3d_'
+# Bump to draw them all again.
+_PICTURE_VERSION = 1
 
 # Bump when a change here or in the port should rebuild every built box.
 BUILD_VERSION = 4
@@ -236,7 +241,8 @@ def inputs(row):
      or None, 'packaging': str or None, 'countries': [codes]}. `box3d` is the
     downloaded 3D box picture, which shows the box as it looks (PASS-59-331)."""
     found = {face: None for face in ('front', 'full', 'back', 'spine', 'edge', 'top', 'bottom')}
-    found.update(packaging=None, countries=[], box3d=_file('boxart_3d', row['boxart_3d']))
+    found.update(packaging=None, countries=[], box3d=(
+        None if is_own_picture(row['boxart_3d']) else _file('boxart_3d', row['boxart_3d'])))
     try:
         record = json.loads(row['box_scans']) if row['box_scans'] else {}
     except (TypeError, ValueError):
@@ -378,9 +384,63 @@ def _game(game_id):
     """, (game_id,), one=True)
 
 
+def is_own_picture(name):
+    """Whether a `boxart_3d` value is a picture RetroDB drew, which stands in
+    only until a source has a real one."""
+    return _OWN_PICTURE in (name or '')
+
+
+def _draw_picture(game_id):
+    """Give a game with a box and no 3D box picture one drawn from the box,
+    and draw RetroDB's own again when the box has changed."""
+    from PIL import Image
+    from services.atomic_io import atomic_write_bytes
+    from services.box3d import picture
+    from services.image_utils import make_responsive_variants
+    row = _game(game_id)
+    old = row and row['boxart_3d']
+    record = box_faces.faces_for(row) if row and (not old or is_own_picture(old)) else None
+    if record is None:
+        return
+    # A face's name carries a token of its own build.
+    front, spine = (record['faces'][face] for face in ('front', 'spine'))
+    token = hashlib.sha1(f'{_PICTURE_VERSION}:{front}:{spine}'.encode(),
+                         usedforsecurity=False).hexdigest()[:8]
+    name = f'{game_id}{_OWN_PICTURE}{token}.webp'
+    if name == old and _file('boxart_3d', old):
+        return
+    case = record['case']
+    with (Image.open(_file('box_faces', front)) as front_im,
+          Image.open(_file('box_faces', spine)) as spine_im):
+        drawn = picture.draw(front_im, spine_im, case['width_mm'], case['height_mm'],
+                             case['depth_mm'])
+    folder = os.path.join(config.IMAGE_PATH, 'boxart_3d')
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, name)
+    atomic_write_bytes(path, box_faces.to_webp(drawn))
+    make_responsive_variants(path, 'boxart_3d')
+    # Only over the value read: a real picture saved meanwhile stays.
+    execute('UPDATE games SET boxart_3d = ? WHERE id = ? AND boxart_3d IS ?', (name, game_id, old))
+    from services.media_cleanup import delete_unshared_media
+    now = _game(game_id)
+    delete_unshared_media({'boxart_3d': old if now and now['boxart_3d'] == name else name},
+                          box_faces=False)
+
+
 def build_for_game(game_id):
     """Build the game's box from its scans when it has none, or a built one
-    whose inputs changed. Returns one of OUTCOMES; never raises."""
+    whose inputs changed, then its 3D box picture when no source gave one.
+    Returns one of OUTCOMES; never raises."""
+    outcome = _build(game_id)
+    if outcome in ('built', 'unchanged', 'imported'):
+        try:
+            _draw_picture(game_id)
+        except Exception as e:  # the box stands without it
+            logger.warning(f'Could not draw a 3D box picture for game {game_id}: {e}')
+    return outcome
+
+
+def _build(game_id):
     try:
         row = _game(game_id)
         if row is None:

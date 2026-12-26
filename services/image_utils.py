@@ -735,7 +735,7 @@ def finalize_downloaded_image(path, image_type):
         if not _will_be_resaved(path, image_type):
             _ensure_format_matches_extension(path)
         standardize_downloaded_image(path, image_type)
-        _make_responsive_variants(path, image_type)
+        make_responsive_variants(path, image_type)
 
 
 # Responsive boxart variants: keep cards light without touching the original.
@@ -755,7 +755,7 @@ def _variant_path(original_path, suffix):
     return f"{stem}-{suffix}{ext}"
 
 
-def _make_responsive_variants(path, image_type):
+def make_responsive_variants(path, image_type):
     """Write `-sm` and `-md` sibling files for boxart-family images.
 
     Variants are Lanczos-downscaled and saved in the same format as the

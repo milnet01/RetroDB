@@ -92,7 +92,7 @@ def test_worker_upscales_a_scraped_back_cover(queue_env, monkeypatch):
     (tmp / 'boxart_back').mkdir()
     back = tmp / 'boxart_back' / 'back.png'
     _image(back, 100)
-    monkeypatch.setattr(image_utils, '_make_responsive_variants', lambda *a: None)
+    monkeypatch.setattr(image_utils, 'make_responsive_variants', lambda *a: None)
     c = connect()
     c.execute("UPDATE games SET screenshots = NULL, boxart_back = 'back.png' WHERE id = ?",
               (GAME_ID,))

@@ -1700,6 +1700,12 @@ def apply_hybrid_metadata(db_game_id, primary_source, primary_id, system_folder,
             logger.info(f"Force overwrite mode - starting with empty metadata for game {db_game_id}")
             _clear_stale_media_refs_for_overwrite(
                 c, conn, db_game_id, game, metadata, own_clears, keep_media)
+        from services.box3d.build import build_for_game, is_own_picture
+        if is_own_picture(game.get('boxart_3d')):
+            # RetroDB's drawing stands in only until a source has a real
+            # picture, which then replaces it (PASS-59-340).
+            metadata['boxart_3d'] = None
+            result.setdefault('_replaced_art', set()).add('boxart_3d')
         # ES-DE replaces media only when this is set.
         media_force = force_overwrite and not keep_media
         if media_force:
@@ -2003,7 +2009,6 @@ def apply_hybrid_metadata(db_game_id, primary_source, primary_id, system_folder,
         _delete_replaced_art(game, to_write, result.pop('_replaced_art', ()))
         # The 3D box, from the scans just saved (PASS-59-326). It never
         # raises, and does nothing when the inputs are unchanged.
-        from services.box3d.build import build_for_game
         if build_for_game(db_game_id) == 'built':
             result['filled_fields'].append('box_faces')
         apply_progress.step_done()

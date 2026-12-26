@@ -257,7 +257,7 @@ def delete_game_images(games):
     screenshots/video/manual columns. Returns the number of files removed.
     """
     # Pass 48.5 — boxart-family fields carry responsive `-sm`/`-md` siblings
-    # (written by image_utils._make_responsive_variants) that the DB never
+    # (written by image_utils.make_responsive_variants) that the DB never
     # references. Unlink them alongside the primary so they don't strand on
     # disk until the next orphan sweep. Lazy import keeps the heavier image
     # stack out of the orphan-detection-only code path.
