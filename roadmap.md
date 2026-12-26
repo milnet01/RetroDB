@@ -11654,8 +11654,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: ROM Tools feature review 2026-12-21.
 
-- 📋 [PASS-59-765] **ROM Tools deletes go to a recycle bin with Restore (feature, MEDIUM).**
+- ✅ [PASS-59-765] **ROM Tools deletes go to a recycle bin with Restore (feature, MEDIUM).**
   Duplicate delete, CHD source delete and archive member removal move files to a holding folder kept N days (setting), with a Restore list; today each is os.remove/zip -d with no undo (rom-tools.md §4.2, §13).
+  services/rom_recycle.py; page /tools/recycle-bin; setting
+  recycle_days.
   **Layman:** Files ROM Tools deletes can be brought back for a while, instead of being gone at once.
   Kind: feature.
   Source: ROM Tools feature review 2026-12-21 (user approved).
