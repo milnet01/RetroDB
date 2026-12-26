@@ -133,7 +133,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: implement.
   Lanes: release.
 
-- 🚧 [PASS-52-1] **Translate JS-driven toasts / dialogs — the last i18n seam (I18N, M)**
+- ✅ [PASS-52-1] **Translate JS-driven toasts / dialogs — the last i18n seam (I18N, M)**
   - **Status**: in-progress (raises the priority of the Pass 49.x deferral now that
     v3.14.0 ships ten UI locales, two of them Chinese).
   - **Problem**: the UI catalogs cover templates and Python, but user-facing
@@ -171,6 +171,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   msgstr.
   Waiting-on (2026-12-14): PASS-59-113 step 7, the end-of-4.0.0
   translation batch, which translates these strings into the 20 locales.
+  Shipped 2026-12-26 (1b20c03f): every pop-up string is translated in all 20
+  languages, and each manual quotes the "No results found" message as the
+  app shows it.
   **Layman:** Pop-up messages and dialogs show in your own language, not English.
   Kind: implement.
 
@@ -649,7 +652,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** The last buttons a keyboard can't reach, or a screen reader can't name, get fixed.
   Kind: implement.
 
-- 📋 [PASS-59-278] **Translate the page scripts still in English: Lists, settings, achievements, trophies, reports, dashboard (i18n, L).**
+- ✅ [PASS-59-278] **Translate the page scripts still in English: Lists, settings, achievements, trophies, reports, dashboard (i18n, L).**
   - **Status**: todo
   - **Source**: PASS-59-251 review 2026-11-09.
   - **Do**: wrap per CLAUDE.md step 8 and `docs/specs/i18n.md` §6; regenerate the catalogs.
@@ -695,10 +698,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Also still English on 2026-12-23: some text in
   templates/psn_trophies.html, templates/game_detail.html and
   templates/local_trophies.html.
+  Shipped 2026-12-26 (18ab91c4, 1b20c03f): page titles, the Lists page,
+  script messages, collector trophies, museum generations, system types,
+  roles and play times are translated into all 20 languages. Checked in the
+  test language and in French at 1440 and 375 px. Product and service names
+  stay as they are.
   **Layman:** The Lists, Settings, achievements, trophies, reports and dashboard pages show in your language.
   Kind: implement.
 
-- 📋 [PASS-59-279] **Translation follow-ups: small untranslated strings, plurals and dates (i18n, S).**
+- ✅ [PASS-59-279] **Translation follow-ups: small untranslated strings, plurals and dates (i18n, S).**
   - **Status**: todo
   - **Source**: PASS-59-251 review 2026-11-09.
   - **After**: PASS-59-278.
@@ -712,6 +720,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   B05a#8, B07#7, B07#8, B09#24, B09#26. Details in
   .review-reports/2026-12-07/close-findings-review-code-bugs-perf.json
   (local only).
+  Shipped 2026-12-26 (5e3140af, 1b20c03f). The November list was checked
+  again in today's source: most was already done. Fixed: the split Systems
+  title, script dates that followed the browser's language, the Analytics
+  exports and the RetroArch check. The installers stay English: they run
+  before RetroDB and its translations are installed.
   **Layman:** Small leftover English words, plurals and dates get translated.
   Kind: implement.
 
