@@ -5,6 +5,7 @@ import os
 import re
 import stat
 import sys
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -114,3 +115,59 @@ def test_a_folder_is_inside_a_root_that_ends_with_the_separator():
     drive = os.path.abspath(os.sep)
     assert tools._inside_root(os.path.join(drive, 'psx'), drive)
     assert tools._inside_root(drive, drive)
+
+
+# --- A program that is not installed -----------------------------------------
+
+@pytest.fixture
+def no_programs(tmp_path, monkeypatch):
+    empty = tmp_path / 'no programs'
+    empty.mkdir()
+    monkeypatch.setenv('PATH', str(empty))
+
+
+@pytest.fixture
+def scanner():
+    from scraper.rom_tools import ArchiveScanner, ROMToolsConfig
+    return ArchiveScanner(ROMToolsConfig())
+
+
+def _zip(path, *names):
+    with zipfile.ZipFile(path, 'w') as zf:
+        for name in names:
+            zf.writestr(name, name)
+    return str(path)
+
+
+def test_a_missing_unzip_is_named(tmp_path, no_programs, scanner):
+    pair = _zip(tmp_path / 'Pair.zip', 'G (Disc 1).nds', 'G (Disc 2).nds')
+    one = _zip(tmp_path / 'One.zip', 'G.nds')
+    for reply in (scanner.create_m3u_playlist(pair, move_to_staging=False),
+                  scanner.unpack_game(one, {'.nds'}, lambda paths: None)):
+        assert reply['success'] is False
+        assert 'unzip is not installed' in reply['error']
+    assert sorted(p.name for p in tmp_path.iterdir()) == ['One.zip', 'Pair.zip', 'no programs']
+
+
+def test_a_missing_zip_is_named_before_anything_is_copied(tmp_path, no_programs, scanner):
+    archive = _zip(tmp_path / 'G.zip', 'G.nds', 'readme.txt')
+    copies = []
+    reply = scanner.remove_files_from_archive(archive, ['readme.txt'], keep_copy=copies.append)
+    assert reply['success'] is False and 'zip is not installed' in reply['error']
+    assert copies == []
+
+
+@pytest.mark.parametrize('ext, program', [('.7z', '7z'), ('.rar', 'unrar')])
+def test_an_archive_is_not_called_unreadable_when_its_program_is_missing(
+        tmp_path, no_programs, scanner, ext, program):
+    archive = tmp_path / f'G{ext}'
+    archive.write_bytes(b'x')
+    replies = [scanner.get_archive_contents_detailed(str(archive)),
+               scanner.create_m3u_playlist(str(archive)),
+               scanner.unpack_game(str(archive), {'.nds'}, lambda paths: None)]
+    if ext == '.7z':
+        replies.append(scanner.remove_files_from_archive(str(archive), ['a']))
+    for reply in replies:
+        assert f'{program} is not installed' in reply['error']
+    assert scanner._verify_archive(archive) is None
+    assert f'{program} is not installed' in scanner._unchecked[0]
