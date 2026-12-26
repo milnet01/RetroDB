@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 16:56+0200\n"
+"POT-Creation-Date: 2026-12-26 17:00+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: he\n"
@@ -229,8 +229,8 @@ msgstr "המערכת לא נמצאה או שאין בה משחקים עם היש
 #: routes/games.py:1404 routes/games.py:1516 routes/games.py:1557
 #: routes/games_ai.py:43 routes/games_media.py:42 routes/games_media.py:88
 #: routes/games_media.py:160 routes/games_media.py:227
-#: routes/games_media.py:260 routes/launch.py:279 routes/reports.py:819
-#: routes/reports.py:921 routes/trophies.py:1023 services/cheats.py:1082
+#: routes/games_media.py:260 routes/launch.py:279 routes/reports.py:843
+#: routes/reports.py:945 routes/trophies.py:1023 services/cheats.py:1082
 #: services/hltb_service.py:291 services/hltb_service.py:417
 msgid "Game not found"
 msgstr "המשחק לא נמצא"
@@ -309,7 +309,7 @@ msgstr "תיאור המשחק"
 #: templates/analytics.html:2227 templates/analytics.html:2518
 #: templates/compare_games.html:73 templates/dashboard.html:385
 #: templates/game_detail.html:362 templates/psn_trophy_detail.html:248
-#: templates/reports.html:1160 templates/settings.html:1316
+#: templates/reports.html:1330 templates/settings.html:1316
 #: templates/steam_achievement_game.html:121
 #: templates/xbox_achievement_game.html:114
 msgid "Genre"
@@ -324,7 +324,7 @@ msgstr "ז'אנר"
 #: templates/_modals/game_edit_modal.html:173
 #: templates/_settings_tabs/data.html:102 templates/analytics.html:539
 #: templates/analytics.html:2228 templates/compare_games.html:70
-#: templates/game_detail.html:352 templates/reports.html:1160
+#: templates/game_detail.html:352 templates/reports.html:1330
 #: templates/settings.html:1315
 msgid "Developer"
 msgstr "מפתח"
@@ -339,7 +339,7 @@ msgstr "מפתח"
 #: templates/_settings_tabs/data.html:101 templates/analytics.html:540
 #: templates/analytics.html:2229 templates/compare_games.html:71
 #: templates/game_detail.html:342 templates/game_detail.html:846
-#: templates/reports.html:1160 templates/settings.html:1314
+#: templates/reports.html:1330 templates/settings.html:1314
 msgid "Publisher"
 msgstr "מוציא לאור"
 
@@ -379,8 +379,9 @@ msgstr "מצבי משחק"
 #: templates/_modals/edit_modal.html:88
 #: templates/_modals/game_edit_modal.html:160 templates/analytics.html:549
 #: templates/analytics.html:2238 templates/compare_games.html:75
-#: templates/game_detail.html:843 templates/reports.html:462
-#: templates/reports.html:1160 templates/settings.html:1312
+#: templates/game_detail.html:843 templates/reports.html:480
+#: templates/reports.html:659 templates/reports.html:1330
+#: templates/settings.html:1312
 msgid "Region"
 msgstr "אזור"
 
@@ -670,7 +671,7 @@ msgstr "גוף הבקשה חייב להיות אובייקט JSON"
 msgid "Missing bonus_id or parent_id"
 msgstr "חסר bonus_id או parent_id"
 
-#: routes/bonus_discs.py:363 routes/reports.py:909
+#: routes/bonus_discs.py:363 routes/reports.py:933
 msgid "Missing game_id"
 msgstr "חסר game_id"
 
@@ -1673,12 +1674,12 @@ msgstr "מודול מגרד ה-AI אינו זמין"
 msgid "No filename provided"
 msgstr "לא סופק שם קובץ"
 
-#: routes/games_media.py:82 routes/reports.py:812 routes/scrape_logs.py:40
+#: routes/games_media.py:82 routes/reports.py:836 routes/scrape_logs.py:40
 #: routes/settings.py:361
 msgid "Invalid filename"
 msgstr "שם קובץ לא חוקי"
 
-#: routes/games_media.py:90 routes/reports.py:821 routes/reports.py:923
+#: routes/games_media.py:90 routes/reports.py:845 routes/reports.py:947
 msgid "MAME finds a game by its file name, so this file cannot be renamed."
 msgstr "MAME מזהה משחק לפי שם הקובץ שלו, ולכן אי אפשר לשנות את שם הקובץ הזה."
 
@@ -1686,7 +1687,7 @@ msgstr "MAME מזהה משחק לפי שם הקובץ שלו, ולכן אי אפ
 msgid "ROM file not found on disk"
 msgstr "קובץ ה-ROM לא נמצא בדיסק"
 
-#: routes/games_media.py:100 routes/reports.py:852 routes/reports.py:936
+#: routes/games_media.py:100 routes/reports.py:876 routes/reports.py:960
 msgid ""
 "A .cue or .gdi file names this track, so renaming it would break that "
 "disc. Rename the .cue or .gdi file instead."
@@ -1694,21 +1695,21 @@ msgstr ""
 "קובץ .cue או .gdi מפנה למסלול הזה בשמו, ולכן שינוי השם ישבור את הדיסק. "
 "שנו במקום זאת את שם קובץ ה-.cue או ה-.gdi."
 
-#: routes/games_media.py:115 routes/reports.py:861 routes/reports.py:981
+#: routes/games_media.py:115 routes/reports.py:885 routes/reports.py:1005
 msgid "Destination is outside the configured ROM root"
 msgstr "היעד נמצא מחוץ לתיקיית השורש המוגדרת של ה-ROM"
 
-#: routes/games_media.py:119 routes/reports.py:865
+#: routes/games_media.py:119 routes/reports.py:889
 #, python-format
 msgid "Cannot rename: %(reason)s"
 msgstr "לא ניתן לשנות שם: %(reason)s"
 
-#: routes/games_media.py:124 routes/reports.py:871 routes/reports.py:987
+#: routes/games_media.py:124 routes/reports.py:895 routes/reports.py:1011
 #: services/rom_rename.py:127
 msgid "A file with that name already exists"
 msgstr "קובץ בשם זה כבר קיים"
 
-#: routes/games_media.py:127 routes/reports.py:880
+#: routes/games_media.py:127 routes/reports.py:904
 msgid "M3U files must keep the .m3u extension"
 msgstr "קבצי M3U חייבים לשמור על הסיומת .m3u"
 
@@ -2241,8 +2242,9 @@ msgstr ""
 
 #: routes/ra_sync.py:65 services/js_i18n_strings.py:780
 #: templates/_macros/library_controls.html:31
-#: templates/_settings_tabs/system.html:62 templates/reports.html:346
-#: templates/reports.html:423 templates/reports.html:498
+#: templates/_settings_tabs/system.html:62 templates/reports.html:364
+#: templates/reports.html:441 templates/reports.html:518
+#: templates/reports.html:577
 msgid "All Systems"
 msgstr "כל המערכות"
 
@@ -2255,20 +2257,20 @@ msgstr "המערכת %(name)s אינה תומכת ב-RetroAchievements"
 msgid "That job is no longer waiting"
 msgstr "המשימה הזו כבר לא ממתינה"
 
-#: routes/reports.py:544
+#: routes/reports.py:568
 msgid "Unknown system"
 msgstr "מערכת לא ידועה"
 
-#: routes/reports.py:552 routes/reports.py:693
+#: routes/reports.py:576 routes/reports.py:717
 msgid "ROM path not configured. Go to Settings → Paths to set it."
 msgstr "נתיב ה-ROM לא הוגדר. עבור להגדרות ← נתיבים כדי להגדירו."
 
-#: routes/reports.py:652
+#: routes/reports.py:676
 #, python-format
 msgid "%(sheet)s names no track file, so this game was not organized."
 msgstr "%(sheet)s לא מציין אף קובץ רצועה, ולכן המשחק הזה לא אורגן."
 
-#: routes/reports.py:659
+#: routes/reports.py:683
 #, python-format
 msgid ""
 "%(sheet)s names the track %(track)s, which is not beside it, so this game"
@@ -2277,7 +2279,7 @@ msgstr ""
 "%(sheet)s מציין את הרצועה %(track)s, שאינה נמצאת לצדו, ולכן המשחק הזה לא "
 "אורגן."
 
-#: routes/reports.py:669
+#: routes/reports.py:693
 #, python-format
 msgid ""
 "%(sheet)s also uses %(track)s, so moving it would break that disc. This "
@@ -2286,31 +2288,31 @@ msgstr ""
 "%(sheet)s משתמש גם ב-%(track)s, ולכן העברתו תקלקל את הדיסק ההוא. המשחק "
 "הזה לא אורגן."
 
-#: routes/reports.py:686
+#: routes/reports.py:710
 msgid "Missing required parameters"
 msgstr "חסרים פרמטרים נדרשים"
 
-#: routes/reports.py:689 routes/reports.py:699 routes/tools.py:677
+#: routes/reports.py:713 routes/reports.py:723 routes/tools.py:677
 #: routes/tools.py:741 routes/tools.py:794
 msgid "Invalid path"
 msgstr "נתיב לא חוקי"
 
-#: routes/reports.py:706 routes/reports.py:743
+#: routes/reports.py:730 routes/reports.py:767
 #, python-format
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s כבר קיים. העבירו אותו או שנו את שמו קודם."
 
-#: routes/reports.py:714 routes/tools.py:1568
+#: routes/reports.py:738 routes/tools.py:1568
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "הקובץ לא נמצא: %(path)s"
 
-#: routes/reports.py:719
+#: routes/reports.py:743
 #, python-format
 msgid "Folder does not exist: %(folder_path)s"
 msgstr "התיקייה אינה קיימת: %(folder_path)s"
 
-#: routes/reports.py:781
+#: routes/reports.py:805
 #, python-format
 msgid ""
 "Organizing failed (%(reason)s), and these files could not be put back. "
@@ -2319,44 +2321,44 @@ msgstr ""
 "הארגון נכשל (%(reason)s), ואת הקבצים האלה לא ניתן היה להחזיר. הם עדיין "
 "בתיקייה %(folder)s: %(files)s"
 
-#: routes/reports.py:783
+#: routes/reports.py:807
 #, python-format
 msgid "Organizing failed (%(reason)s). Every file was put back where it was."
 msgstr "הארגון נכשל (%(reason)s). כל הקבצים הוחזרו למקום שבו היו."
 
-#: routes/reports.py:809
+#: routes/reports.py:833
 msgid "Missing game_id or new_name"
 msgstr "חסר game_id או new_name"
 
-#: routes/reports.py:825 routes/reports.py:927
+#: routes/reports.py:849 routes/reports.py:951
 msgid "No ROM path set"
 msgstr "לא הוגדר נתיב ROM"
 
-#: routes/reports.py:831
+#: routes/reports.py:855
 msgid "This file was renamed after the last scan. Scan again, then rename."
 msgstr "שם הקובץ הזה שונה אחרי הסריקה האחרונה. סרוק שוב ואז שנה את השם."
 
-#: routes/reports.py:833
+#: routes/reports.py:857
 msgid "The file already has this name; nothing to rename."
 msgstr "לקובץ כבר יש את השם הזה; אין מה לשנות."
 
-#: routes/reports.py:848 routes/reports.py:932
+#: routes/reports.py:872 routes/reports.py:956
 msgid "ROM file not found"
 msgstr "קובץ ה-ROM לא נמצא"
 
-#: routes/reports.py:940
+#: routes/reports.py:964
 msgid "No scraped title available"
 msgstr "אין כותרת מגורדת זמינה"
 
-#: routes/reports.py:952
+#: routes/reports.py:976
 msgid "Title is empty after sanitization"
 msgstr "הכותרת ריקה לאחר הניקוי"
 
-#: routes/reports.py:955
+#: routes/reports.py:979
 msgid "Generated filename contains invalid characters"
 msgstr "שם הקובץ שנוצר מכיל תווים לא חוקיים"
 
-#: routes/reports.py:961
+#: routes/reports.py:985
 #, python-format
 msgid ""
 "This game changed since the scan, so its new name would be %(name)s. Scan"
@@ -3586,8 +3588,9 @@ msgstr "כל המערכות"
 
 #: services/js_i18n_strings.py:776 templates/_settings_tabs/account.html:736
 #: templates/archive_scanner.html:686 templates/list_detail.html:47
-#: templates/multi_disc_organizer.html:180 templates/reports.html:385
-#: templates/reports.html:468 templates/settings.html:3020
+#: templates/multi_disc_organizer.html:180 templates/reports.html:403
+#: templates/reports.html:486 templates/reports.html:547
+#: templates/settings.html:3020
 msgid "Actions"
 msgstr "פעולות"
 
@@ -3817,7 +3820,7 @@ msgstr "מסך CRT"
 #: templates/museum/_parts/controllers.html:18
 #: templates/museum/_parts/facts_editor.html:16 templates/psn_trophies.html:277
 #: templates/psn_trophies.html:1267 templates/psn_trophy_detail.html:318
-#: templates/reports.html:543 templates/screenshot_dedup.html:276
+#: templates/reports.html:622 templates/screenshot_dedup.html:276
 #: templates/settings_emulators.html:280 templates/tags.html:68
 #: templates/wishlist.html:111
 msgid "Cancel"
@@ -3876,7 +3879,7 @@ msgstr "נקה קובצי ROM חסרים"
 #: templates/duplicate_finder.html:301 templates/game_detail.html:134
 #: templates/game_detail.html:690 templates/local_trophy_detail.html:155
 #: templates/local_trophy_detail.html:379 templates/museum/encyclopedia.html:80
-#: templates/reports.html:305 templates/screenshot_dedup.html:340
+#: templates/reports.html:318 templates/screenshot_dedup.html:340
 #: templates/systems.html:52
 msgid "Clear"
 msgstr "נקה"
@@ -3953,7 +3956,7 @@ msgstr "לחץ כדי לסנן, Shift+לחיצה כדי להוציא"
 #: templates/compare_games.html:190 templates/controllers.html:267
 #: templates/dashboard.html:33 templates/dashboard.html:41
 #: templates/list_detail.html:91 templates/lists.html:48
-#: templates/reports.html:490 templates/systems.html:124 templates/tags.html:43
+#: templates/reports.html:569 templates/systems.html:124 templates/tags.html:43
 #: templates/tags.html:82 templates/wishlist.html:63
 msgid "Close"
 msgstr "סגור"
@@ -4274,7 +4277,7 @@ msgstr "מזהה…"
 #: services/js_i18n_strings.py:925 templates/_bulk_scrape_modal.html:72
 #: templates/_macros/library_controls.html:174 templates/psn_trophies.html:227
 #: templates/psn_trophies.html:287 templates/psn_trophies.html:1630
-#: templates/reports.html:547
+#: templates/reports.html:626
 msgid "Done"
 msgstr "בוצע"
 
@@ -4418,9 +4421,9 @@ msgstr "הרשומות מוזגו."
 #: templates/multi_disc_organizer.html:275
 #: templates/multi_disc_organizer.html:278
 #: templates/multi_disc_organizer.html:351
-#: templates/multi_disc_organizer.html:354 templates/reports.html:1143
-#: templates/reports.html:1146 templates/reports.html:1212
-#: templates/reports.html:1215 templates/rom_tools_settings.html:512
+#: templates/multi_disc_organizer.html:354 templates/reports.html:1313
+#: templates/reports.html:1316 templates/reports.html:1382
+#: templates/reports.html:1385 templates/rom_tools_settings.html:512
 #: templates/rom_tools_settings.html:515 templates/settings.html:2245
 #: templates/settings.html:2399 templates/settings.html:2821
 #: templates/settings.html:2825 templates/settings.html:2844
@@ -4520,7 +4523,7 @@ msgstr "בלעדי"
 
 #: services/js_i18n_strings.py:971 templates/archive_scanner.html:746
 #: templates/chd_converter.html:221 templates/game_imports.html:698
-#: templates/logs.html:786 templates/reports.html:514
+#: templates/logs.html:786 templates/reports.html:593
 #: templates/wishlist.html:472
 msgid "Failed"
 msgstr "נכשלו"
@@ -4974,7 +4977,7 @@ msgstr "שינוי קנה מידה בכפולות שלמות"
 msgid "Its last scrape found nothing new; asked again after 30 days"
 msgstr "הגירוד האחרון שלו לא מצא דבר חדש; נשאל שוב אחרי 30 יום"
 
-#: services/js_i18n_strings.py:1074 templates/reports.html:706
+#: services/js_i18n_strings.py:1074 templates/reports.html:805
 msgid "Just now"
 msgstr "הרגע"
 
@@ -5925,8 +5928,8 @@ msgstr "נסרקו {paths} נתיבים · נמצאו {found} התאמות."
 #: services/js_i18n_strings.py:1282 templates/chd_converter.html:204
 #: templates/chd_verify.html:202 templates/duplicate_finder.html:431
 #: templates/duplicate_finder.html:448 templates/multi_disc_organizer.html:167
-#: templates/multi_disc_organizer.html:225 templates/screenshot_dedup.html:431
-#: templates/settings.html:1588
+#: templates/multi_disc_organizer.html:225 templates/reports.html:845
+#: templates/screenshot_dedup.html:431 templates/settings.html:1588
 msgid "Scanning..."
 msgstr "סורק..."
 
@@ -6256,7 +6259,7 @@ msgstr "נעצר."
 
 #: services/js_i18n_strings.py:1350 templates/archive_scanner.html:742
 #: templates/controllers.html:913 templates/controllers.html:1191
-#: templates/reports.html:510 templates/settings.html:3114
+#: templates/reports.html:589 templates/settings.html:3114
 msgid "Success"
 msgstr "הצלחה"
 
@@ -6341,8 +6344,8 @@ msgstr "מסנכרן: {processed} / {total}"
 #: templates/logs.html:731 templates/multi_disc_organizer.html:176
 #: templates/museum/encyclopedia_system.html:4
 #: templates/museum/gallery_system.html:4 templates/museum/hall_system.html:4
-#: templates/reports.html:376 templates/reports.html:453
-#: templates/screenshot_review.html:68
+#: templates/reports.html:394 templates/reports.html:471
+#: templates/reports.html:541 templates/screenshot_review.html:68
 #: templates/steam_achievement_game.html:116 templates/versions_review.html:21
 #: templates/wishlist.html:73 templates/xbox_achievement_game.html:109
 msgid "System"
@@ -6747,8 +6750,8 @@ msgid "Xbox Imports"
 msgstr "ייבוא Xbox"
 
 #: services/js_i18n_strings.py:1450 templates/dashboard.html:386
-#: templates/reports.html:465 templates/reports.html:1160
-#: templates/settings.html:1313
+#: templates/reports.html:483 templates/reports.html:659
+#: templates/reports.html:1330 templates/settings.html:1313
 msgid "Year"
 msgstr "שנה"
 
@@ -6955,49 +6958,49 @@ msgstr "🛑 כבה את השרת"
 msgid "🧹 Clean Missing ROMs"
 msgstr "🧹 נקה קובצי ROM חסרים"
 
-#: services/js_i18n_strings.py:1584
+#: services/js_i18n_strings.py:1586
 #, python-brace-format
 msgid "Applied {n} update."
 msgid_plural "Applied {n} updates."
 msgstr[0] "הוחל {n} עדכון."
 msgstr[1] "הוחלו {n} עדכונים."
 
-#: services/js_i18n_strings.py:1585
+#: services/js_i18n_strings.py:1587
 #, python-brace-format
 msgid "Apply {n} normalization rule?"
 msgid_plural "Apply {n} normalization rules?"
 msgstr[0] "להחיל {n} כלל נורמליזציה?"
 msgstr[1] "להחיל {n} כללי נורמליזציה?"
 
-#: services/js_i18n_strings.py:1586
+#: services/js_i18n_strings.py:1588
 #, python-brace-format
 msgid "Cleared RA data for {count} game in {system}"
 msgid_plural "Cleared RA data for {count} games in {system}"
 msgstr[0] "נוקו נתוני RA עבור {count} משחק ב-{system}"
 msgstr[1] "נוקו נתוני RA עבור {count} משחקים ב-{system}"
 
-#: services/js_i18n_strings.py:1587
+#: services/js_i18n_strings.py:1589
 #, python-brace-format
 msgid "Cleared RA data for {n} game"
 msgid_plural "Cleared RA data for {n} games"
 msgstr[0] "נוקו נתוני RA עבור {n} משחק"
 msgstr[1] "נוקו נתוני RA עבור {n} משחקים"
 
-#: services/js_i18n_strings.py:1588
+#: services/js_i18n_strings.py:1590
 #, python-brace-format
 msgid "Cleared scraped data from {count} game."
 msgid_plural "Cleared scraped data from {count} games."
 msgstr[0] "נוקו נתונים שנגרדו מ-{count} משחק."
 msgstr[1] "נוקו נתונים שנגרדו מ-{count} משחקים."
 
-#: services/js_i18n_strings.py:1589
+#: services/js_i18n_strings.py:1591
 #, python-brace-format
 msgid "Cleared your progress for {count} game"
 msgid_plural "Cleared your progress for {count} games"
 msgstr[0] "ההתקדמות שלך נוקתה עבור {count} משחק"
 msgstr[1] "ההתקדמות שלך נוקתה עבור {count} משחקים"
 
-#: services/js_i18n_strings.py:1590
+#: services/js_i18n_strings.py:1592
 #, python-brace-format
 msgid ""
 "Cleared {count} picture. Run a bulk scrape with Fill Missing to look for "
@@ -7012,112 +7015,112 @@ msgstr[1] ""
 "נוקו {count} תמונות. הרץ גרידה מרוכזת עם Fill Missing כדי לחפש עטיפות "
 "אמיתיות."
 
-#: services/js_i18n_strings.py:1591
+#: services/js_i18n_strings.py:1593
 #, python-brace-format
 msgid "Critic Score ({count} review)"
 msgid_plural "Critic Score ({count} reviews)"
 msgstr[0] "ציון מבקרים ({count} ביקורת)"
 msgstr[1] "ציון מבקרים ({count} ביקורות)"
 
-#: services/js_i18n_strings.py:1592
+#: services/js_i18n_strings.py:1594
 #, python-brace-format
 msgid "Deleted {count} image file."
 msgid_plural "Deleted {count} image files."
 msgstr[0] "נמחק {count} קובץ תמונה."
 msgstr[1] "נמחקו {count} קובצי תמונה."
 
-#: services/js_i18n_strings.py:1593
+#: services/js_i18n_strings.py:1595
 #, python-brace-format
 msgid "Deleted {count} orphaned file."
 msgid_plural "Deleted {count} orphaned files."
 msgstr[0] "נמחק {count} קובץ יתום."
 msgstr[1] "נמחקו {count} קבצים יתומים."
 
-#: services/js_i18n_strings.py:1594
+#: services/js_i18n_strings.py:1596
 #, python-brace-format
 msgid "Downloaded {date}, {n} file"
 msgid_plural "Downloaded {date}, {n} files"
 msgstr[0] "הורד ב-{date}, {n} קובץ"
 msgstr[1] "הורד ב-{date}, {n} קבצים"
 
-#: services/js_i18n_strings.py:1595
+#: services/js_i18n_strings.py:1597
 #, python-brace-format
 msgid "Fill {count} game with AI? Your AI provider charges for it."
 msgid_plural "Fill {count} games with AI? Your AI provider charges for each game."
 msgstr[0] "למלא {count} משחק עם AI? ספק ה-AI שלכם גובה על כך תשלום."
 msgstr[1] "למלא {count} משחקים עם AI? ספק ה-AI שלכם גובה תשלום על כל משחק."
 
-#: services/js_i18n_strings.py:1596
+#: services/js_i18n_strings.py:1598
 #, python-brace-format
 msgid "Fixed {count} region."
 msgid_plural "Fixed {count} regions."
 msgstr[0] "תוקן {count} אזור."
 msgstr[1] "תוקנו {count} אזורים."
 
-#: services/js_i18n_strings.py:1597
+#: services/js_i18n_strings.py:1599
 #, python-brace-format
 msgid "Found the size of {count} game."
 msgid_plural "Found the size of {count} games."
 msgstr[0] "נמצא הגודל של {count} משחק."
 msgstr[1] "נמצא הגודל של {count} משחקים."
 
-#: services/js_i18n_strings.py:1598
+#: services/js_i18n_strings.py:1600
 #, python-brace-format
 msgid "Found {count} orphaned file ({size} MB)"
 msgid_plural "Found {count} orphaned files ({size} MB)"
 msgstr[0] "נמצא {count} קובץ יתום ({size} MB)"
 msgstr[1] "נמצאו {count} קבצים יתומים ({size} MB)"
 
-#: services/js_i18n_strings.py:1599
+#: services/js_i18n_strings.py:1601
 #, python-brace-format
 msgid "Found {count} potential bonus disc:"
 msgid_plural "Found {count} potential bonus discs:"
 msgstr[0] "נמצא {count} דיסק בונוס אפשרי:"
 msgstr[1] "נמצאו {count} דיסקי בונוס אפשריים:"
 
-#: services/js_i18n_strings.py:1600
+#: services/js_i18n_strings.py:1602
 #, python-brace-format
 msgid "Found {n} game"
 msgid_plural "Found {n} games"
 msgstr[0] "נמצא {n} משחק"
 msgstr[1] "נמצאו {n} משחקים"
 
-#: services/js_i18n_strings.py:1601
+#: services/js_i18n_strings.py:1603
 #, python-brace-format
 msgid "Has {count} bonus disc"
 msgid_plural "Has {count} bonus discs"
 msgstr[0] "כולל {count} דיסק בונוס"
 msgstr[1] "כולל {count} דיסקי בונוס"
 
-#: services/js_i18n_strings.py:1602
+#: services/js_i18n_strings.py:1604
 #, python-brace-format
 msgid "Importing {n} game..."
 msgid_plural "Importing {n} games..."
 msgstr[0] "מייבא משחק ({n})..."
 msgstr[1] "מייבא {n} משחקים..."
 
-#: services/js_i18n_strings.py:1603
+#: services/js_i18n_strings.py:1605
 #, python-brace-format
 msgid "Installed {n} core."
 msgid_plural "Installed {n} cores."
 msgstr[0] "הותקנה {n} ליבה."
 msgstr[1] "הותקנו {n} ליבות."
 
-#: services/js_i18n_strings.py:1604
+#: services/js_i18n_strings.py:1606
 #, python-brace-format
 msgid "Installed {n} core. Failed: {failed}"
 msgid_plural "Installed {n} cores. Failed: {failed}"
 msgstr[0] "הותקנה {n} ליבה. נכשלו: {failed}"
 msgstr[1] "הותקנו {n} ליבות. נכשלו: {failed}"
 
-#: services/js_i18n_strings.py:1605
+#: services/js_i18n_strings.py:1607
 #, python-brace-format
 msgid "Library scan complete! Found {n} new game."
 msgid_plural "Library scan complete! Found {n} new games."
 msgstr[0] "סריקת הספרייה הושלמה! נמצא {n} משחק חדש."
 msgstr[1] "סריקת הספרייה הושלמה! נמצאו {n} משחקים חדשים."
 
-#: services/js_i18n_strings.py:1606
+#: services/js_i18n_strings.py:1608
 #, python-brace-format
 msgid ""
 "Library scan found {n} new game, but could not finish: {folders}. See the"
@@ -7132,126 +7135,133 @@ msgstr[1] ""
 "סריקת הספרייה מצאה {n} משחקים חדשים, אך לא הצליחה להסתיים: {folders}. ראה"
 " את היומן לסיבה."
 
-#: services/js_i18n_strings.py:1607
+#: services/js_i18n_strings.py:1609
 #, python-brace-format
 msgid "Linked: {count} bonus disc"
 msgid_plural "Linked: {count} bonus discs"
 msgstr[0] "קושר: {count} דיסק בונוס"
 msgstr[1] "קושרו: {count} דיסקי בונוס"
 
-#: services/js_i18n_strings.py:1608
+#: services/js_i18n_strings.py:1610
 #, python-brace-format
 msgid "Removed {n} CLZ Import game"
 msgid_plural "Removed {n} CLZ Import games"
 msgstr[0] "הוסר {n} משחק ייבוא CLZ"
 msgstr[1] "הוסרו {n} משחקי ייבוא CLZ"
 
-#: services/js_i18n_strings.py:1609
+#: services/js_i18n_strings.py:1611
 #, python-brace-format
 msgid "Removed {n} CLZ Import game:"
 msgid_plural "Removed {n} CLZ Import games:"
 msgstr[0] "הוסר {n} משחק ייבוא CLZ:"
 msgstr[1] "הוסרו {n} משחקי ייבוא CLZ:"
 
-#: services/js_i18n_strings.py:1610
+#: services/js_i18n_strings.py:1612
 #, python-brace-format
 msgid "Removed {n} game with a missing ROM"
 msgid_plural "Removed {n} games with missing ROMs"
 msgstr[0] "הוסר {n} משחק עם קובץ ROM חסר"
 msgstr[1] "הוסרו {n} משחקים עם קובצי ROM חסרים"
 
-#: services/js_i18n_strings.py:1611
+#: services/js_i18n_strings.py:1613
 #, python-brace-format
 msgid "Removed {n} game:"
 msgid_plural "Removed {n} games:"
 msgstr[0] "הוסר {n} משחק:"
 msgstr[1] "הוסרו {n} משחקים:"
 
-#: services/js_i18n_strings.py:1612
+#: services/js_i18n_strings.py:1614
+#, python-brace-format
+msgid "Renamed {n} file."
+msgid_plural "Renamed {n} files."
+msgstr[0] ""
+msgstr[1] ""
+
+#: services/js_i18n_strings.py:1615
 #, python-brace-format
 msgid "Scraping {n} item in the background."
 msgid_plural "Scraping {n} items in the background."
 msgstr[0] "גורדים {n} פריט ברקע."
 msgstr[1] "גורדים {n} פריטים ברקע."
 
-#: services/js_i18n_strings.py:1613
+#: services/js_i18n_strings.py:1616
 #, python-brace-format
 msgid "See {n} result"
 msgid_plural "See all {n} results"
 msgstr[0] "הצג {n} תוצאה"
 msgstr[1] "הצג את כל {n} התוצאות"
 
-#: services/js_i18n_strings.py:1614
+#: services/js_i18n_strings.py:1617
 #, python-brace-format
 msgid "Selected {count} game across all pages"
 msgid_plural "Selected {count} games across all pages"
 msgstr[0] "נבחר {count} משחק בכל העמודים"
 msgstr[1] "נבחרו {count} משחקים בכל העמודים"
 
-#: services/js_i18n_strings.py:1615
+#: services/js_i18n_strings.py:1618
 #, python-brace-format
 msgid "Selected {count} unscraped game across all pages"
 msgid_plural "Selected {count} unscraped games across all pages"
 msgstr[0] "נבחר {count} משחק שלא נגרד בכל העמודים"
 msgstr[1] "נבחרו {count} משחקים שלא נגרדו בכל העמודים"
 
-#: services/js_i18n_strings.py:1616
+#: services/js_i18n_strings.py:1619
 #, python-brace-format
 msgid "Sent {count} play time to the play time review page."
 msgid_plural "Sent {count} play times to the play time review page."
 msgstr[0] "{count} זמן משחק נשלח לדף בדיקת זמני המשחק."
 msgstr[1] "{count} זמני משחק נשלחו לדף בדיקת זמני המשחק."
 
-#: services/js_i18n_strings.py:1617
+#: services/js_i18n_strings.py:1620
 #, python-brace-format
 msgid "Show {n} older line"
 msgid_plural "Show {n} older lines"
 msgstr[0] "הצג {n} שורה ישנה יותר"
 msgstr[1] "הצג {n} שורות ישנות יותר"
 
-#: services/js_i18n_strings.py:1618
+#: services/js_i18n_strings.py:1621
 #, python-brace-format
 msgid "Successfully assigned {count} default controller to a system."
 msgid_plural "Successfully assigned {count} default controllers to systems."
 msgstr[0] "{count} בקר ברירת מחדל שויך למערכת."
 msgstr[1] "{count} בקרי ברירת מחדל שויכו למערכות."
 
-#: services/js_i18n_strings.py:1619
+#: services/js_i18n_strings.py:1622
 #, python-brace-format
 msgid "Successfully updated {count} game"
 msgid_plural "Successfully updated {count} games"
 msgstr[0] "עודכן בהצלחה {count} משחק"
 msgstr[1] "עודכנו בהצלחה {count} משחקים"
 
-#: services/js_i18n_strings.py:1620
+#: services/js_i18n_strings.py:1623
 #, python-brace-format
 msgid "Synced {n} day ago"
 msgid_plural "Synced {n} days ago"
 msgstr[0] "סונכרן לפני יום ({n})"
 msgstr[1] "סונכרן לפני {n} ימים"
 
-#: services/js_i18n_strings.py:1621
+#: services/js_i18n_strings.py:1624
 #, python-brace-format
 msgid "Synced {n} game"
 msgid_plural "Synced {n} games"
 msgstr[0] "סונכרן משחק ({n})"
 msgstr[1] "סונכרנו {n} משחקים"
 
-#: services/js_i18n_strings.py:1622
+#: services/js_i18n_strings.py:1625
 #, python-brace-format
 msgid "Synced {n} hour ago"
 msgid_plural "Synced {n} hours ago"
 msgstr[0] "סונכרן לפני שעה ({n})"
 msgstr[1] "סונכרן לפני {n} שעות"
 
-#: services/js_i18n_strings.py:1623
+#: services/js_i18n_strings.py:1626
 #, python-brace-format
 msgid "Synced {n} minute ago"
 msgid_plural "Synced {n} minutes ago"
 msgstr[0] "סונכרן לפני דקה ({n})"
 msgstr[1] "סונכרן לפני {n} דקות"
 
-#: services/js_i18n_strings.py:1624
+#: services/js_i18n_strings.py:1627
 #, python-brace-format
 msgid ""
 "The other {count} queued match is dropped, and that game keeps what it "
@@ -7262,21 +7272,21 @@ msgid_plural ""
 msgstr[0] "ההתאמה האחרת שבתור ({count}) תוסר, והמשחק הזה יישאר כפי שהוא."
 msgstr[1] "{count} ההתאמות האחרות שבתור יוסרו, והמשחקים האלה יישארו כפי שהם."
 
-#: services/js_i18n_strings.py:1625
+#: services/js_i18n_strings.py:1628
 #, python-brace-format
 msgid "This will clear scraped data from {count} game (all systems)."
 msgid_plural "This will clear scraped data from {count} games (all systems)."
 msgstr[0] "פעולה זו תנקה נתונים שנגרדו מ-{count} משחק (כל המערכות)."
 msgstr[1] "פעולה זו תנקה נתונים שנגרדו מ-{count} משחקים (כל המערכות)."
 
-#: services/js_i18n_strings.py:1626
+#: services/js_i18n_strings.py:1629
 #, python-brace-format
 msgid "This will clear scraped data from {count} game in {system}."
 msgid_plural "This will clear scraped data from {count} games in {system}."
 msgstr[0] "פעולה זו תנקה נתונים שנגרדו מ-{count} משחק במערכת {system}."
 msgstr[1] "פעולה זו תנקה נתונים שנגרדו מ-{count} משחקים במערכת {system}."
 
-#: services/js_i18n_strings.py:1627
+#: services/js_i18n_strings.py:1630
 #, python-brace-format
 msgid ""
 "This will clear the play time from {count} game that already has one. A "
@@ -7291,7 +7301,7 @@ msgstr[1] ""
 "פעולה זו תמחק את זמן המשחק מ-{count} משחקים שכבר יש להם זמן. חיפוש מרוכז "
 "יכול להביא את הזמנים שוב."
 
-#: services/js_i18n_strings.py:1628
+#: services/js_i18n_strings.py:1631
 #, python-brace-format
 msgid ""
 "Tidied {count} game. Run a bulk scrape with Fill Missing to fill anything"
@@ -7306,7 +7316,7 @@ msgstr[1] ""
 "סודרו {count} משחקים. הפעילו גרידה קבוצתית עם \"מילוי חסרים\" כדי למלא את"
 " מה שנשאר ריק."
 
-#: services/js_i18n_strings.py:1629
+#: services/js_i18n_strings.py:1632
 #, python-brace-format
 msgid ""
 "Tidied {count} game. Run a bulk scrape with Fill Missing to look for "
@@ -7321,14 +7331,14 @@ msgstr[1] ""
 "סודרו {count} משחקים. הפעילו גרידה קבוצתית עם \"מילוי חסרים\" כדי לחפש "
 "תאריכים מלאים יותר."
 
-#: services/js_i18n_strings.py:1630
+#: services/js_i18n_strings.py:1633
 #, python-brace-format
 msgid "Times from IGDB ({count} report)"
 msgid_plural "Times from IGDB ({count} reports)"
 msgstr[0] "זמנים מ-IGDB ({count} דיווח)"
 msgstr[1] "זמנים מ-IGDB ({count} דיווחים)"
 
-#: services/js_i18n_strings.py:1631
+#: services/js_i18n_strings.py:1634
 #, python-brace-format
 msgid ""
 "Update {count} game?\n"
@@ -7347,91 +7357,91 @@ msgstr[1] ""
 "\n"
 "שדות: {fields}"
 
-#: services/js_i18n_strings.py:1632
+#: services/js_i18n_strings.py:1635
 #, python-brace-format
 msgid "Use {n} spelling?"
 msgid_plural "Use these {n} spellings?"
 msgstr[0] "להשתמש ב-{n} צורת הכתיב הזו?"
 msgstr[1] "להשתמש ב-{n} צורות הכתיב האלה?"
 
-#: services/js_i18n_strings.py:1633
+#: services/js_i18n_strings.py:1636
 #, python-brace-format
 msgid "User Score ({count} rating)"
 msgid_plural "User Score ({count} ratings)"
 msgstr[0] "ציון משתמשים ({count} דירוג)"
 msgstr[1] "ציון משתמשים ({count} דירוגים)"
 
-#: services/js_i18n_strings.py:1634
+#: services/js_i18n_strings.py:1637
 #, python-brace-format
 msgid "{count} Achievement"
 msgid_plural "{count} Achievements"
 msgstr[0] "{count} הישג"
 msgstr[1] "{count} הישגים"
 
-#: services/js_i18n_strings.py:1635
+#: services/js_i18n_strings.py:1638
 #, python-brace-format
 msgid "{count} alt-title match"
 msgid_plural "{count} alt-title matches"
 msgstr[0] "{count} התאמה לפי כותרת חלופית"
 msgstr[1] "{count} התאמות לפי כותרת חלופית"
 
-#: services/js_i18n_strings.py:1636
+#: services/js_i18n_strings.py:1639
 #, python-brace-format
 msgid "{count} app or phone-only title was left out."
 msgid_plural "{count} apps and phone-only titles were left out."
 msgstr[0] "{count} אפליקציה או כותר לטלפון בלבד הושמטו."
 msgstr[1] "{count} אפליקציות וכותרים לטלפון בלבד הושמטו."
 
-#: services/js_i18n_strings.py:1637
+#: services/js_i18n_strings.py:1640
 #, python-brace-format
 msgid "{count} configured API is offline"
 msgid_plural "{count} configured APIs are offline"
 msgstr[0] "{count} ממשק API מוגדר אינו מקוון"
 msgstr[1] "{count} ממשקי API מוגדרים אינם מקוונים"
 
-#: services/js_i18n_strings.py:1638
+#: services/js_i18n_strings.py:1641
 #, python-brace-format
 msgid "{count} day ago"
 msgid_plural "{count} days ago"
 msgstr[0] "לפני {count} יום"
 msgstr[1] "לפני {count} ימים"
 
-#: services/js_i18n_strings.py:1639
+#: services/js_i18n_strings.py:1642
 #, python-brace-format
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} קובץ"
 msgstr[1] "{count} קבצים"
 
-#: services/js_i18n_strings.py:1640
+#: services/js_i18n_strings.py:1643
 #, python-brace-format
 msgid "{count} file could not be deleted."
 msgid_plural "{count} files could not be deleted."
 msgstr[0] "לא ניתן היה למחוק {count} קובץ."
 msgstr[1] "לא ניתן היה למחוק {count} קבצים."
 
-#: services/js_i18n_strings.py:1641
+#: services/js_i18n_strings.py:1644
 #, python-brace-format
 msgid "{count} folder"
 msgid_plural "{count} folders"
 msgstr[0] "{count} תיקייה"
 msgstr[1] "{count} תיקיות"
 
-#: services/js_i18n_strings.py:1642
+#: services/js_i18n_strings.py:1645
 #, python-brace-format
 msgid "{count} game"
 msgid_plural "{count} games"
 msgstr[0] "{count} משחק"
 msgstr[1] "{count} משחקים"
 
-#: services/js_i18n_strings.py:1643
+#: services/js_i18n_strings.py:1646
 #, python-brace-format
 msgid "{count} game found"
 msgid_plural "{count} games found"
 msgstr[0] "נמצא {count} משחק"
 msgstr[1] "נמצאו {count} משחקים"
 
-#: services/js_i18n_strings.py:1644
+#: services/js_i18n_strings.py:1647
 #, python-brace-format
 msgid ""
 "{count} game has a region from the AI that its file name contradicts. It "
@@ -7458,14 +7468,14 @@ msgstr[1] ""
 "רק אזורים שה־AI מילא ישתנו. אם תיקנת ידנית אחד מהם כך שיהיה שונה משם "
 "הקובץ, גם הוא ישתנה."
 
-#: services/js_i18n_strings.py:1645
+#: services/js_i18n_strings.py:1648
 #, python-brace-format
 msgid "{count} game is listed more than once."
 msgid_plural "{count} games are listed more than once."
 msgstr[0] "{count} משחק מופיע יותר מפעם אחת."
 msgstr[1] "{count} משחקים מופיעים יותר מפעם אחת."
 
-#: services/js_i18n_strings.py:1646
+#: services/js_i18n_strings.py:1649
 #, python-brace-format
 msgid ""
 "{count} game or wishlist item uses a RAWG picture as its box art. That "
@@ -7494,28 +7504,28 @@ msgstr[1] ""
 "עטיפות ממקורות אחרים וכל אמנות מעריצים יישארו. לאחר מכן הרץ גרידה מרוכזת "
 "עם Fill Missing כדי לחפש עטיפות אמיתיות."
 
-#: services/js_i18n_strings.py:1647
+#: services/js_i18n_strings.py:1650
 #, python-brace-format
 msgid "{count} game running"
 msgid_plural "{count} games running"
 msgstr[0] "{count} משחק פועל"
 msgstr[1] "{count} משחקים פועלים"
 
-#: services/js_i18n_strings.py:1648
+#: services/js_i18n_strings.py:1651
 #, python-brace-format
 msgid "{count} game waiting"
 msgid_plural "{count} games waiting"
 msgstr[0] "{count} משחק ממתין"
 msgstr[1] "{count} משחקים ממתינים"
 
-#: services/js_i18n_strings.py:1649
+#: services/js_i18n_strings.py:1652
 #, python-brace-format
 msgid "{count} game was skipped because its file is not on disk."
 msgid_plural "{count} games were skipped because their files are not on disk."
 msgstr[0] "{count} משחק דולג כי הקובץ שלו אינו בדיסק."
 msgstr[1] "{count} משחקים דולגו כי הקבצים שלהם אינם בדיסק."
 
-#: services/js_i18n_strings.py:1650
+#: services/js_i18n_strings.py:1653
 #, python-brace-format
 msgid ""
 "{count} game will change.\n"
@@ -7538,7 +7548,7 @@ msgstr[1] ""
 "תאריך כמו 1 בינואר 1987 יהפוך ל-1987. תאריך ששום גרידה לא מילאה יישאר כפי"
 " שהוא."
 
-#: services/js_i18n_strings.py:1651
+#: services/js_i18n_strings.py:1654
 #, python-brace-format
 msgid ""
 "{count} game will change.\n"
@@ -7583,49 +7593,49 @@ msgstr[1] ""
 "לאחר מכן, הפעילו גרידה קבוצתית עם \"מילוי חסרים\" כדי למלא את מה שנשאר "
 "ריק."
 
-#: services/js_i18n_strings.py:1652
+#: services/js_i18n_strings.py:1655
 #, python-brace-format
 msgid "{count} hour ago"
 msgid_plural "{count} hours ago"
 msgstr[0] "לפני {count} שעה"
 msgstr[1] "לפני {count} שעות"
 
-#: services/js_i18n_strings.py:1653
+#: services/js_i18n_strings.py:1656
 #, python-brace-format
 msgid "{count} imported game has no file, so it has no size."
 msgid_plural "{count} imported games have no file, so they have no size."
 msgstr[0] "ל-{count} משחק שיובא אין קובץ, ולכן אין לו גודל."
 msgstr[1] "ל-{count} משחקים שיובאו אין קובץ, ולכן אין להם גודל."
 
-#: services/js_i18n_strings.py:1654
+#: services/js_i18n_strings.py:1657
 #, python-brace-format
 msgid "{count} minute ago"
 msgid_plural "{count} minutes ago"
 msgstr[0] "לפני {count} דקה"
 msgstr[1] "לפני {count} דקות"
 
-#: services/js_i18n_strings.py:1655
+#: services/js_i18n_strings.py:1658
 #, python-brace-format
 msgid "{count} reference"
 msgid_plural "{count} references"
 msgstr[0] "{count} הפניה"
 msgstr[1] "{count} הפניות"
 
-#: services/js_i18n_strings.py:1656
+#: services/js_i18n_strings.py:1659
 #, python-brace-format
 msgid "{count} reference in a missing, empty or unreadable folder was preserved."
 msgid_plural "{count} references in missing, empty or unreadable folders were preserved."
 msgstr[0] "{count} הפניה בתיקייה חסרה, ריקה או בלתי קריאה נשמרה."
 msgstr[1] "{count} הפניות בתיקיות חסרות, ריקות או בלתי קריאות נשמרו."
 
-#: services/js_i18n_strings.py:1657
+#: services/js_i18n_strings.py:1660
 #, python-brace-format
 msgid "{count} regional version"
 msgid_plural "{count} regional versions"
 msgstr[0] "{count} גרסה אזורית"
 msgstr[1] "{count} גרסאות אזוריות"
 
-#: services/js_i18n_strings.py:1658
+#: services/js_i18n_strings.py:1661
 #, python-brace-format
 msgid ""
 "{count} saved play time looks like another game. It will go to the review"
@@ -7648,70 +7658,77 @@ msgstr[1] ""
 "\n"
 "שם, אישור משאיר את הזמן ודחייה מוחקת אותו."
 
-#: services/js_i18n_strings.py:1659
+#: services/js_i18n_strings.py:1662
 #, python-brace-format
 msgid "{count} screenshot to review."
 msgid_plural "{count} screenshots, most suspicious first."
 msgstr[0] "{count} צילום מסך לבדיקה."
 msgstr[1] "{count} צילומי מסך, החשודים ביותר קודם."
 
-#: services/js_i18n_strings.py:1660
+#: services/js_i18n_strings.py:1663
 #, python-brace-format
 msgid "{count} suggested group. Untick any game that does not belong, then link."
 msgid_plural "{count} suggested groups. Untick any game that does not belong, then link."
 msgstr[0] "{count} קבוצה מוצעת. בטל סימון של כל משחק שאינו שייך, ואז קשר."
 msgstr[1] "{count} קבוצות מוצעות. בטל סימון של כל משחק שאינו שייך, ואז קשר."
 
-#: services/js_i18n_strings.py:1661
+#: services/js_i18n_strings.py:1664
 #, python-brace-format
 msgid "{n} Player"
 msgid_plural "{n} Players"
 msgstr[0] "{n} שחקן"
 msgstr[1] "{n} שחקנים"
 
-#: services/js_i18n_strings.py:1662
+#: services/js_i18n_strings.py:1665
 #, python-brace-format
 msgid "{n} core"
 msgid_plural "{n} cores"
 msgstr[0] "{n} ליבה"
 msgstr[1] "{n} ליבות"
 
-#: services/js_i18n_strings.py:1663
+#: services/js_i18n_strings.py:1666
+#, python-brace-format
+msgid "{n} failed."
+msgid_plural "{n} failed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: services/js_i18n_strings.py:1667
 #, python-brace-format
 msgid "{n} game"
 msgid_plural "{n} games"
 msgstr[0] "{n} משחק"
 msgstr[1] "{n} משחקים"
 
-#: services/js_i18n_strings.py:1664
+#: services/js_i18n_strings.py:1668
 #, python-brace-format
 msgid "{n} game selected"
 msgid_plural "{n} games selected"
 msgstr[0] "נבחר משחק ({n})"
 msgstr[1] "נבחרו {n} משחקים"
 
-#: services/js_i18n_strings.py:1665
+#: services/js_i18n_strings.py:1669
 #, python-brace-format
 msgid "{n} image downloaded"
 msgid_plural "{n} images downloaded"
 msgstr[0] "ירדה תמונה ({n})"
 msgstr[1] "ירדו {n} תמונות"
 
-#: services/js_i18n_strings.py:1666
+#: services/js_i18n_strings.py:1670
 #, python-brace-format
 msgid "{n} line"
 msgid_plural "{n} lines"
 msgstr[0] "{n} שורה"
 msgstr[1] "{n} שורות"
 
-#: services/js_i18n_strings.py:1667
+#: services/js_i18n_strings.py:1671
 #, python-brace-format
 msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} תוצאה"
 msgstr[1] "{n} תוצאות"
 
-#: services/js_i18n_strings.py:1668
+#: services/js_i18n_strings.py:1672
 #, python-brace-format
 msgid "{title} ({count} version)"
 msgid_plural "{title} ({count} versions)"
@@ -8170,7 +8187,7 @@ msgid "Bulk Scraping"
 msgstr "גירוד המוני"
 
 #: templates/_bulk_scrape_modal.html:13 templates/chd_converter.html:163
-#: templates/chd_verify.html:136 templates/reports.html:527
+#: templates/chd_verify.html:136 templates/reports.html:606
 msgid "Preparing..."
 msgstr "מכין..."
 
@@ -9461,7 +9478,7 @@ msgid "ROM files / Total files"
 msgstr "קובצי ROM / סך הקבצים"
 
 #: templates/archive_scanner.html:1267 templates/logs.html:796
-#: templates/reports.html:556 templates/settings.html:3034
+#: templates/reports.html:635 templates/settings.html:3034
 msgid "View"
 msgstr "תצוגה"
 
@@ -10944,8 +10961,8 @@ msgstr "המשך לשחק"
 #: templates/_modals/game_edit_modal.html:112 templates/dashboard.html:335
 #: templates/dashboard.html:383 templates/dashboard.html:449
 #: templates/dashboard.html:504 templates/game_detail.html:844
-#: templates/list_detail.html:45 templates/reports.html:1161
-#: templates/settings.html:1352
+#: templates/list_detail.html:45 templates/reports.html:659
+#: templates/reports.html:1331 templates/settings.html:1352
 msgid "Title"
 msgstr "כותרת"
 
@@ -11324,7 +11341,7 @@ msgid "Network error. Please try again."
 msgstr "שגיאת רשת. נסו שוב."
 
 #: templates/_macros/nav_tabs.html:65 templates/game_detail.html:21
-#: templates/reports.html:21 templates/reports.html:296
+#: templates/reports.html:34 templates/reports.html:309
 #: templates/rom_tools_hub.html:233
 msgid "ROM Reports"
 msgstr "דוחות ROM"
@@ -11688,7 +11705,7 @@ msgstr "כותרת מקורית:"
 msgid "File:"
 msgstr "קובץ:"
 
-#: templates/game_detail.html:726 templates/reports.html:557
+#: templates/game_detail.html:726 templates/reports.html:636
 msgid "Rename ROM file"
 msgstr "שנה שם קובץ ROM"
 
@@ -13000,9 +13017,9 @@ msgstr "מוסיף קובץ <code>noload.txt</code> כדי למנוע מ-ES-DE �
 msgid "Creates an M3U playlist file for ES-DE compatibility"
 msgstr "יוצר קובץ רשימת השמעה M3U לתאימות עם ES-DE"
 
-#: templates/multi_disc_organizer.html:141 templates/reports.html:344
-#: templates/reports.html:421 templates/reports.html:498
-#: templates/reports.html:1173
+#: templates/multi_disc_organizer.html:141 templates/reports.html:362
+#: templates/reports.html:439 templates/reports.html:516
+#: templates/reports.html:577 templates/reports.html:1343
 msgid "System:"
 msgstr "מערכת:"
 
@@ -13452,92 +13469,158 @@ msgstr "ביטול קישור המשחק נכשל"
 msgid "Missing Region"
 msgstr "אזור חסר"
 
+#: templates/reports.html:12
+msgid "No Region"
+msgstr ""
+
 #: templates/reports.html:13
 msgid "Missing Year"
 msgstr "שנה חסרה"
+
+#: templates/reports.html:13
+msgid "No Year"
+msgstr ""
 
 #: templates/reports.html:14
 msgid "Missing Publisher"
 msgstr "מוציא לאור חסר"
 
+#: templates/reports.html:14
+msgid "No Publisher"
+msgstr ""
+
 #: templates/reports.html:15
 msgid "Invalid Characters"
 msgstr "תווים לא חוקיים"
+
+#: templates/reports.html:15
+msgid "Bad Characters"
+msgstr ""
 
 #: templates/reports.html:16
 msgid "Contains Underscores"
 msgstr "מכיל קווים תחתונים"
 
+#: templates/reports.html:16
+msgid "Underscore"
+msgstr ""
+
 #: templates/reports.html:17
 msgid "Wrong Brackets"
 msgstr "סוגריים שגויים"
+
+#: templates/reports.html:17
+msgid "Brackets"
+msgstr ""
 
 #: templates/reports.html:18
 msgid "Moved Article"
 msgstr "תווית שהוזזה"
 
-#: templates/reports.html:297 templates/rom_tools_hub.html:236
+#: templates/reports.html:18
+msgid "Article"
+msgstr ""
+
+#: templates/reports.html:24
+msgid "Bad dump"
+msgstr ""
+
+#: templates/reports.html:25
+msgid "Overdump"
+msgstr ""
+
+#: templates/reports.html:26
+msgid "Hack"
+msgstr ""
+
+#: templates/reports.html:27
+msgid "Trainer"
+msgstr ""
+
+#: templates/reports.html:28
+msgid "Pirate copy"
+msgstr ""
+
+#: templates/reports.html:29
+msgid "Beta"
+msgstr ""
+
+#: templates/reports.html:30
+msgid "Prototype"
+msgstr ""
+
+#: templates/reports.html:31
+msgid "Demo"
+msgstr ""
+
+#: templates/reports.html:310 templates/rom_tools_hub.html:236
 msgid "Analyze ROM filenames against naming standards and scraped metadata"
 msgstr "נתח שמות קובצי ROM מול תקני שמות ומטא-נתונים מגורדים"
 
-#: templates/reports.html:302
+#: templates/reports.html:315
 msgid "Last scan:"
 msgstr "סריקה אחרונה:"
 
-#: templates/reports.html:304
+#: templates/reports.html:317
 msgid "Clear cached results"
 msgstr "נקה תוצאות שמורות במטמון"
 
-#: templates/reports.html:308
+#: templates/reports.html:321
 msgid "Scan All ROMs"
 msgstr "סרוק את כל קובצי ה-ROM"
 
-#: templates/reports.html:317
+#: templates/reports.html:330
 msgid "Non-Standard Names"
 msgstr "שמות לא תקניים"
 
-#: templates/reports.html:322
+#: templates/reports.html:335
 msgid "Name Mismatches"
 msgstr "אי-התאמות שם"
 
-#: templates/reports.html:338
+#: templates/reports.html:340
+msgid "Marked Copies"
+msgstr ""
+
+#: templates/reports.html:356
 msgid "Other Issues"
 msgstr "בעיות אחרות"
 
-#: templates/reports.html:350 templates/reports.html:499
+#: templates/reports.html:368 templates/reports.html:578
 msgid "Issue Type:"
 msgstr "סוג בעיה:"
 
-#: templates/reports.html:352 templates/reports.html:499
+#: templates/reports.html:370 templates/reports.html:578
 msgid "All Issues"
 msgstr "כל הבעיות"
 
-#: templates/reports.html:359 templates/reports.html:436
+#: templates/reports.html:377 templates/reports.html:454
+#: templates/reports.html:531
 msgid "Search:"
 msgstr "חיפוש:"
 
-#: templates/reports.html:360
+#: templates/reports.html:378 templates/reports.html:532
 msgid "Search filenames..."
 msgstr "חפש שמות קבצים..."
 
-#: templates/reports.html:365 templates/reports.html:442
-#: templates/reports.html:489
+#: templates/reports.html:383 templates/reports.html:460
+#: templates/reports.html:568 templates/reports.html:1447
 msgid "Batch Rename"
 msgstr "שינוי שם מרוכז"
 
-#: templates/reports.html:379 templates/reports.html:456
+#: templates/reports.html:397 templates/reports.html:474
+#: templates/reports.html:544
 msgid "Current Filename"
 msgstr "שם קובץ נוכחי"
 
-#: templates/reports.html:381
+#: templates/reports.html:399
 msgid "Issues"
 msgstr "בעיות"
 
-#: templates/reports.html:383
+#: templates/reports.html:401
 msgid "Suggested Name"
 msgstr "שם מוצע"
 
-#: templates/reports.html:393
+#: templates/reports.html:411
 msgid ""
 "Click \"Scan All ROMs\" to analyze your ROM collection against the naming"
 " standard."
@@ -13545,41 +13628,41 @@ msgstr ""
 "לחץ על \"סרוק את כל קובצי ה-ROM\" כדי לנתח את אוסף ה-ROM שלך מול תקן "
 "השמות."
 
-#: templates/reports.html:407 templates/reports.html:430
+#: templates/reports.html:425 templates/reports.html:448
 msgid "Title Mismatch"
 msgstr "אי-התאמת כותרת"
 
-#: templates/reports.html:411 templates/reports.html:431
+#: templates/reports.html:429 templates/reports.html:449
 msgid "Region Mismatch"
 msgstr "אי-התאמת אזור"
 
-#: templates/reports.html:415 templates/reports.html:432
+#: templates/reports.html:433 templates/reports.html:450
 msgid "Year Mismatch"
 msgstr "אי-התאמת שנה"
 
-#: templates/reports.html:427
+#: templates/reports.html:445
 msgid "Mismatch Type:"
 msgstr "סוג אי-התאמה:"
 
 #: templates/_macros/library_controls.html:40
-#: templates/museum/_parts/filters.html:13 templates/reports.html:429
+#: templates/museum/_parts/filters.html:13 templates/reports.html:447
 #: templates/systems.html:37
 msgid "All Types"
 msgstr "כל הסוגים"
 
-#: templates/reports.html:437
+#: templates/reports.html:455
 msgid "Search..."
 msgstr "חיפוש..."
 
-#: templates/reports.html:459
+#: templates/reports.html:477
 msgid "Scraped Title"
 msgstr "כותרת מגורדת"
 
-#: templates/reports.html:467
+#: templates/reports.html:485
 msgid "Mismatch"
 msgstr "אי-התאמה"
 
-#: templates/reports.html:476
+#: templates/reports.html:494
 msgid ""
 "Click \"Scan All ROMs\" to find filenames that don't match scraped "
 "metadata."
@@ -13587,7 +13670,25 @@ msgstr ""
 "לחץ על \"סרוק את כל קובצי ה-ROM\" כדי למצוא שמות קבצים שאינם תואמים "
 "למטא-נתונים המגורדים."
 
-#: templates/reports.html:495
+#: templates/reports.html:522
+msgid "Mark:"
+msgstr ""
+
+#: templates/reports.html:524
+msgid "All Marks"
+msgstr ""
+
+#: templates/reports.html:546
+msgid "Marks"
+msgstr ""
+
+#: templates/reports.html:555
+msgid ""
+"Click \"Scan All ROMs\" to list files whose names mark them as a bad "
+"dump, a hack, a beta or a prototype."
+msgstr ""
+
+#: templates/reports.html:574
 msgid ""
 "This will rename <strong id=\"batchTotalCount\">0</strong> ROM files to "
 "their suggested names."
@@ -13595,120 +13696,132 @@ msgstr ""
 "פעולה זו תשנה את שם <strong id=\"batchTotalCount\">0</strong> קובצי ROM "
 "לשמותיהם המוצעים."
 
-#: templates/reports.html:502
+#: templates/reports.html:581
 msgid "This action cannot be undone. Make sure you have backups."
 msgstr "לא ניתן לבטל פעולה זו. ודא שיש לך גיבויים."
 
-#: templates/reports.html:518
+#: templates/reports.html:597
 msgid "Remaining"
 msgstr "נותרו"
 
-#: templates/reports.html:534
+#: templates/reports.html:613 templates/reports.html:1622
 msgid "Batch Rename Complete"
 msgstr "שינוי השם המרוכז הושלם"
 
-#: templates/reports.html:537
+#: templates/reports.html:616
 msgid "These files were not renamed:"
 msgstr "שמות הקבצים האלה לא שונו:"
 
-#: templates/reports.html:545
+#: templates/reports.html:624
 msgid "Start Rename"
 msgstr "התחל שינוי שם"
 
-#: templates/reports.html:694
+#: templates/reports.html:793
 msgid "Cleared"
 msgstr "נוקה"
 
-#: templates/reports.html:694
+#: templates/reports.html:793
 msgid "Scan results have been cleared."
 msgstr "תוצאות הסריקה נוקו."
 
-#: templates/reports.html:799
+#: templates/reports.html:915
 msgid "Some scan checks encountered errors. Check browser console for details."
 msgstr "חלק מבדיקות הסריקה נתקלו בשגיאות. פרטים נוספים בקונסולת הדפדפן."
 
-#: templates/reports.html:981
+#: templates/reports.html:1097
 msgid "No naming issues match the current filter."
 msgstr "אין בעיות מתן שמות התואמות את המסנן הנוכחי."
 
-#: templates/reports.html:982
+#: templates/reports.html:1098
 msgid "No naming issues found! All ROMs follow the naming standard."
 msgstr "לא נמצאו בעיות מתן שמות! כל ה-ROMs עומדים בתקן מתן השמות."
 
-#: templates/reports.html:1087
+#: templates/reports.html:1203
 msgid "No name mismatches found! All ROM filenames match scraped metadata."
 msgstr "לא נמצאו אי-התאמות בשמות! כל שמות קובצי ה-ROM תואמים למטא-נתונים שנגרדו."
 
-#: templates/_modals/rename_modal.html:20 templates/reports.html:1129
+#: templates/reports.html:1266
+msgid "No marked copies match the current filter."
+msgstr ""
+
+#: templates/reports.html:1267
+msgid "No marked copies found."
+msgstr ""
+
+#: templates/_modals/rename_modal.html:20 templates/reports.html:1299
 msgid "Rename File"
 msgstr "שנה שם קובץ"
 
-#: templates/reports.html:1129
+#: templates/reports.html:1299
 #, python-brace-format
 msgid "Rename ROM file to:<br><code>{name}</code>"
 msgstr "שנה את שם קובץ ה-ROM ל:<br><code>{name}</code>"
 
-#: templates/reports.html:1140
+#: templates/reports.html:1310
 msgid "Renamed"
 msgstr "השם שונה"
 
-#: templates/reports.html:1140 templates/reports.html:1204
+#: templates/reports.html:1310 templates/reports.html:1374
 msgid "File renamed successfully."
 msgstr "שם הקובץ שונה בהצלחה."
 
-#: templates/reports.html:1160 templates/settings.html:1317
+#: templates/reports.html:1330 templates/settings.html:1317
 msgid "System Type"
 msgstr "סוג מערכת"
 
-#: templates/reports.html:1160 templates/settings.html:1318
+#: templates/reports.html:1330 templates/settings.html:1318
 msgid "System Name"
 msgstr "שם מערכת"
 
-#: templates/reports.html:1166
+#: templates/reports.html:1336
 msgid "Cannot Rename"
 msgstr "לא ניתן לשנות שם"
 
-#: templates/reports.html:1166
+#: templates/reports.html:1336
 msgid "No suggested filename available. Please re-scan to refresh the data."
 msgstr "אין שם קובץ מוצע. סרוק שוב כדי לרענן את הנתונים."
 
-#: templates/reports.html:1179
+#: templates/reports.html:1349
 msgid "Naming convention:"
 msgstr "מוסכמת מתן שמות:"
 
-#: templates/_modals/rename_modal.html:8 templates/reports.html:1183
+#: templates/_modals/rename_modal.html:8 templates/reports.html:1353
 msgid "Current filename:"
 msgstr "שם קובץ נוכחי:"
 
-#: templates/reports.html:1187
+#: templates/reports.html:1357
 msgid "Rename to:"
 msgstr "שנה שם ל:"
 
-#: templates/reports.html:1190
+#: templates/reports.html:1360
 msgid "This will rename the file on disk. Make sure you have backups."
 msgstr "פעולה זו תשנה את שם הקובץ בדיסק. ודא שיש לך גיבויים."
 
-#: templates/_modals/rename_modal.html:4 templates/reports.html:1193
+#: templates/_modals/rename_modal.html:4 templates/reports.html:1363
 msgid "Rename ROM File"
 msgstr "שנה שם קובץ ROM"
 
-#: templates/reports.html:1318
+#: templates/reports.html:1458
+msgid "Batch Rename Mismatches"
+msgstr ""
+
+#: templates/reports.html:1488
 msgid "No Items"
 msgstr "אין פריטים"
 
-#: templates/reports.html:1318
+#: templates/reports.html:1488
 msgid "No items with suggested names match your current filters."
 msgstr "אין פריטים עם שמות מוצעים התואמים למסננים הנוכחיים."
 
-#: templates/reports.html:1348
+#: templates/reports.html:1518
 msgid "Cancel Batch Rename?"
 msgstr "לבטל שינוי שמות קבוצתי?"
 
-#: templates/reports.html:1349
+#: templates/reports.html:1519
 msgid "A batch rename is in progress. Are you sure you want to cancel?"
 msgstr "שינוי שמות קבוצתי מתבצע כעת. לבטל אותו?"
 
-#: templates/reports.html:1396
+#: templates/reports.html:1566
 #, python-brace-format
 msgid "Renaming: {name}"
 msgstr "משנה שם: {name}"

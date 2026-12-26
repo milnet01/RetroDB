@@ -40,7 +40,8 @@ def test_a_system_gone_from_the_scan_goes_back_to_all_systems():
         get value() { return (this.options[this.selectedIndex] || {value: ''}).value; }
         set value(v) { this.selectedIndex = this.options.findIndex(o => o.value === v); }
       }
-      const els = {'filter-system': new Select(), 'filter-mismatch-system': new Select()};
+      const els = {'filter-system': new Select(), 'filter-mismatch-system': new Select(),
+                   'filter-marks-system': new Select()};
       els['filter-mismatch-system'].options[1].value = 'NES';
       const document = {getElementById: id => els[id]};
       function Option(text, value) { this.value = value; }
@@ -49,7 +50,7 @@ def test_a_system_gone_from_the_scan_goes_back_to_all_systems():
       populateSystemFilters();
       console.log(JSON.stringify(Object.values(els).map(e => [e.selectedIndex, e.value])));
     """)
-    assert out == [[0, ''], [1, 'NES']]
+    assert out == [[0, ''], [1, 'NES'], [0, '']]
 
 
 def test_clear_switches_the_batch_buttons_off():

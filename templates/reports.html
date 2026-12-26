@@ -9,13 +9,26 @@
    with no box is counted under "Other Issues". Each key also has an
    .issue-badge colour below. #}
 {% set issue_types = [
-    ('missing-region', _('Missing Region'), 'No Region', 'warning'),
-    ('missing-year', _('Missing Year'), 'No Year', 'warning'),
-    ('missing-publisher', _('Missing Publisher'), 'No Publisher', 'warning'),
-    ('invalid-chars', _('Invalid Characters'), 'Bad Chars', 'error'),
-    ('underscore', _('Contains Underscores'), 'Underscore', ''),
-    ('bracket', _('Wrong Brackets'), 'Brackets', ''),
-    ('moved-article', _('Moved Article'), 'Article', '')
+    ('missing-region', _('Missing Region'), _('No Region'), 'warning'),
+    ('missing-year', _('Missing Year'), _('No Year'), 'warning'),
+    ('missing-publisher', _('Missing Publisher'), _('No Publisher'), 'warning'),
+    ('invalid-chars', _('Invalid Characters'), _('Bad Characters'), 'error'),
+    ('underscore', _('Contains Underscores'), _('Underscore'), ''),
+    ('bracket', _('Wrong Brackets'), _('Brackets'), ''),
+    ('moved-article', _('Moved Article'), _('Article'), '')
+] %}
+
+{# The marks services/game_utils.copy_marks() finds, in filter order: key,
+   label, and the colour of its stat box. #}
+{% set mark_types = [
+    ('bad', _('Bad dump'), 'error'),
+    ('overdump', _('Overdump'), 'warning'),
+    ('hack', _('Hack'), 'warning'),
+    ('trainer', _('Trainer'), 'warning'),
+    ('pirate', _('Pirate copy'), 'warning'),
+    ('beta', _('Beta'), ''),
+    ('prototype', _('Prototype'), ''),
+    ('demo', _('Demo'), '')
 ] %}
 
 {% block title %}{{ _('ROM Reports') }} - RetroDB{% endblock %}
@@ -322,6 +335,11 @@
         <span class="tab-label">{{ _('Name Mismatches') }}</span>
         <span class="tab-count" id="count-mismatch">-</span>
     </button>
+    <button type="button" class="report-tab" aria-pressed="false" data-on-click="switchTab" data-args='["marks"]' id="tab-marks">
+        <span class="tab-icon">🏷️</span>
+        <span class="tab-label">{{ _('Marked Copies') }}</span>
+        <span class="tab-count" id="count-marks">-</span>
+    </button>
 </div>
 
 <!-- Non-Standard Names Panel -->
@@ -482,6 +500,67 @@
     </div>
 </div>
 
+<!-- Marked Copies Panel (PASS-59-770) -->
+<div class="report-panel" id="panel-marks">
+    <div class="stats-summary">
+        {% for key, label, box in mark_types %}
+        <div class="stat-box {{ box }}">
+            <div class="stat-value" id="stat-mark-{{ key }}">-</div>
+            <div class="stat-label">{{ label }}</div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="filter-bar">
+        <div class="filter-group">
+            <label for="filter-marks-system">{{ _('System:') }}</label>
+            <select id="filter-marks-system" data-on-change="applyMarksFilters">
+                <option value="">{{ _('All Systems') }}</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="filter-marks-type">{{ _('Mark:') }}</label>
+            <select id="filter-marks-type" data-on-change="applyMarksFilters">
+                <option value="">{{ _('All Marks') }}</option>
+                {% for key, label, box in mark_types %}
+                <option value="{{ key }}">{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="filter-marks-search">{{ _('Search:') }}</label>
+            <input type="text" id="filter-marks-search" placeholder="{{ _('Search filenames...') }}" data-on-input="applyMarksFilters">
+        </div>
+    </div>
+
+    <div class="results-table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th class="sortable" style="width: 100px;" data-sort="system" data-tab="marks" aria-sort="none">
+                        <button type="button" class="sort-btn" data-on-click="sortColumn" data-args='["marks", "system", "$event"]'>{{ _('System') }} <span class="sort-indicator" aria-hidden="true"></span></button>
+                    </th>
+                    <th class="sortable" data-sort="filename" data-tab="marks" aria-sort="none">
+                        <button type="button" class="sort-btn" data-on-click="sortColumn" data-args='["marks", "filename", "$event"]'>{{ _('Current Filename') }} <span class="sort-indicator" aria-hidden="true"></span></button>
+                    </th>
+                    <th style="width: 200px;">{{ _('Marks') }}</th>
+                    <th style="width: 100px;">{{ _('Actions') }}</th>
+                </tr>
+            </thead>
+            <tbody id="marks-results">
+                <tr>
+                    <td colspan="4">
+                        <div class="empty-state">
+                            <div class="icon">🏷️</div>
+                            <p>{{ _('Click "Scan All ROMs" to list files whose names mark them as a bad dump, a hack, a beta or a prototype.') }}</p>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
 <!-- Batch Rename Modal -->
 <div class="modal-overlay" id="batchRenameModal" data-focus-trap data-focus-trap-onescape="closeBatchModal">
     <div class="modal-content" style="max-width: 600px;" role="dialog" aria-modal="true" aria-labelledby="batchModalTitle">
@@ -557,6 +636,7 @@ const VIEW_LABEL = {{ _('View')|tojson }};
 const RENAME_LABEL = {{ _('Rename ROM file')|tojson }};
 let namingIssues = [];
 let mismatchIssues = [];
+let markedCopies = [];
 let allSystems = [];
 
 // Sort state per tab — array of {column, direction} for multi-column sort
@@ -565,20 +645,23 @@ let allSystems = [];
 function defaultSort() {
     return [{ column: 'filename', direction: 'asc' }];
 }
-let sortState = { naming: defaultSort(), mismatch: defaultSort() };
+let sortState = { naming: defaultSort(), mismatch: defaultSort(), marks: defaultSort() };
 
 const STORAGE_KEY = 'retrodb_rom_reports';
 const FILTERS_KEY = 'retrodb_reports_filters';
 // Rename endpoints are editor-only; viewers get no rename controls.
 const CAN_RENAME = {{ _can_rename|tojson }};
-const CACHE_VERSION = 3;  // Bump when data shape changes (3: mismatch_types array)
+const CACHE_VERSION = 4;  // Bump when data shape changes (4: marked copies)
 const ISSUE_TYPES = {{ issue_types|tojson }};  // [key, label, badge, box]
 const ISSUE_BADGES = Object.fromEntries(ISSUE_TYPES.map(([key, , badge]) => [key, badge]));
 const STAT_ISSUES = ISSUE_TYPES.filter(([, , , box]) => box).map(([key]) => key);
+const MARK_LABELS = Object.fromEntries({{ mark_types|tojson }}.map(([key, label]) => [key, label]));
+const MISMATCH_LABELS = {title: {{ _('Title')|tojson }}, region: {{ _('Region')|tojson }}, year: {{ _('Year')|tojson }}};
 // The empty rows as the server rendered them, for Clear to put back.
 const EMPTY_ROWS = {
     'naming-results': document.getElementById('naming-results').innerHTML,
-    'mismatch-results': document.getElementById('mismatch-results').innerHTML
+    'mismatch-results': document.getElementById('mismatch-results').innerHTML,
+    'marks-results': document.getElementById('marks-results').innerHTML
 };
 
 // Save current filter values to localStorage
@@ -591,6 +674,9 @@ function saveFilterState() {
             mismatchSystem: document.getElementById('filter-mismatch-system').value,
             mismatchType: document.getElementById('filter-mismatch-type').value,
             mismatchSearch: document.getElementById('filter-mismatch-search').value,
+            marksSystem: document.getElementById('filter-marks-system').value,
+            marksType: document.getElementById('filter-marks-type').value,
+            marksSearch: document.getElementById('filter-marks-search').value,
             sortState: sortState
         }));
     } catch(e) {}
@@ -608,7 +694,13 @@ function restoreFilterState() {
         if (f.mismatchSystem) document.getElementById('filter-mismatch-system').value = f.mismatchSystem;
         if (f.mismatchType) document.getElementById('filter-mismatch-type').value = f.mismatchType;
         if (f.mismatchSearch) document.getElementById('filter-mismatch-search').value = f.mismatchSearch;
+        if (f.marksSystem) document.getElementById('filter-marks-system').value = f.marksSystem;
+        if (f.marksType) document.getElementById('filter-marks-type').value = f.marksType;
+        if (f.marksSearch) document.getElementById('filter-marks-search').value = f.marksSearch;
         if (f.sortState) {
+            if (Array.isArray(f.sortState.marks) && f.sortState.marks.length)
+                sortState.marks = f.sortState.marks;
+            updateSortIndicators('marks');
             if (Array.isArray(f.sortState.naming) && f.sortState.naming.length)
                 sortState.naming = f.sortState.naming;
             if (Array.isArray(f.sortState.mismatch) && f.sortState.mismatch.length)
@@ -624,6 +716,7 @@ function saveScanResults() {
     const data = {
         namingIssues: namingIssues,
         mismatchIssues: mismatchIssues,
+        markedCopies: markedCopies,
         allSystems: allSystems,
         timestamp: Date.now(),
         cacheVersion: CACHE_VERSION
@@ -648,6 +741,7 @@ function loadScanResults() {
             }
             namingIssues = data.namingIssues || [];
             mismatchIssues = data.mismatchIssues || [];
+            markedCopies = data.markedCopies || [];
             allSystems = data.allSystems || [];
             return data.timestamp;
         }
@@ -661,6 +755,7 @@ function loadScanResults() {
 function clearScanResults() {
     namingIssues = [];
     mismatchIssues = [];
+    markedCopies = [];
     allSystems = [];
     try {
         localStorage.removeItem(STORAGE_KEY);
@@ -671,11 +766,15 @@ function clearScanResults() {
     // Reset sort state
     sortState.naming = defaultSort();
     sortState.mismatch = defaultSort();
+    sortState.marks = defaultSort();
+    updateSortIndicators('marks');
     updateSortIndicators('naming');
     updateSortIndicators('mismatch');
     // Reset UI
     document.getElementById('count-naming').textContent = '-';
     document.getElementById('count-mismatch').textContent = '-';
+    document.getElementById('count-marks').textContent = '-';
+    Object.keys(MARK_LABELS).forEach(key => { document.getElementById('stat-mark-' + key).textContent = '-'; });
     STAT_ISSUES.forEach(key => { document.getElementById('stat-' + key).textContent = '-'; });
     document.getElementById('stat-other-issues').textContent = '-';
     document.getElementById('stat-title-mismatch').textContent = '-';
@@ -685,7 +784,7 @@ function clearScanResults() {
         document.getElementById(id).innerHTML = rows;
     });
     // Keep only each system filter's first option, "All Systems"
-    ['filter-system', 'filter-mismatch-system'].forEach(id => {
+    ['filter-system', 'filter-mismatch-system', 'filter-marks-system'].forEach(id => {
         document.getElementById(id).options.length = 1;
     });
     updateBatchCount('batchRenameBtn', 'batchCount', 0);
@@ -743,8 +842,7 @@ function switchTab(tab) {
 // Run full scan
 async function runFullScan() {
     const btn = document.querySelector('.page-actions .btn-primary');
-    btn.disabled = true;
-    btn.innerHTML = '<span class="btn-icon">⏳</span> Scanning...';
+    const restoreButton = setButtonBusy(btn, {{ _('Scanning...')|tojson }});
 
     let hasError = false;
 
@@ -784,7 +882,25 @@ async function runFullScan() {
         hasError = true;
     }
 
+    try {
+        // List files marked as bad dumps, betas and the like
+        const marksResponse = await fetch('/api/reports/marked-copies');
+        const marksData = await marksResponse.json();
+
+        if (!marksResponse.ok || !marksData.success) {
+            console.error('Marked copies scan failed:', marksData.error);
+            hasError = true;
+        } else {
+            markedCopies = marksData.copies || [];
+            updateMarksResults();
+        }
+    } catch (error) {
+        console.error('Marked copies scan error:', error);
+        hasError = true;
+    }
+
     // Update tab counts
+    document.getElementById('count-marks').textContent = formatNumber(markedCopies.length);
     document.getElementById('count-naming').textContent = formatNumber(namingIssues.length);
     document.getElementById('count-mismatch').textContent = formatNumber(mismatchIssues.length);
 
@@ -799,13 +915,12 @@ async function runFullScan() {
         showNotification({{ _('Some scan checks encountered errors. Check browser console for details.')|tojson }}, 'warning');
     }
 
-    btn.disabled = false;
-    btn.innerHTML = '<span class="btn-icon">🔄</span> Scan All ROMs';
+    restoreButton();
 }
 
 // Populate system filters
 function populateSystemFilters() {
-    const selects = ['filter-system', 'filter-mismatch-system'];
+    const selects = ['filter-system', 'filter-mismatch-system', 'filter-marks-system'];
     selects.forEach(id => {
         const select = document.getElementById(id);
         const current = select.value;
@@ -920,6 +1035,7 @@ function sortColumn(tab, column, event) {
 
     // Re-apply the appropriate tab's filters (which also re-sorts)
     if (tab === 'naming') applyFilters();
+    else if (tab === 'marks') applyMarksFilters();
     else applyMismatchFilters();
 }
 
@@ -1101,7 +1217,7 @@ function renderMismatchTable(items) {
             <td title="${escapeHtml(item.scraped_title)}">${escapeHtml(item.scraped_title)}</td>
             <td>${escapeHtml(item.region || '')}</td>
             <td>${escapeHtml(year)}</td>
-            <td>${(item.mismatch_types || []).map(t => `<span class="issue-badge name-mismatch">${escapeHtml(t)}</span>`).join(' ')}</td>
+            <td>${(item.mismatch_types || []).map(t => `<span class="issue-badge name-mismatch">${escapeHtml(MISMATCH_LABELS[t] || t)}</span>`).join(' ')}</td>
             <td class="action-cell">
                 <button type="button" class="action-btn" data-on-click="viewGame" data-args="${actionArgs(item.game_id)}" title="${escapeHtml(VIEW_LABEL)}" aria-label="${escapeHtml(VIEW_LABEL)}">👁️</button>
                 ${CAN_RENAME ? `<button type="button" class="action-btn rename" data-game-id="${item.game_id}" title="${escapeHtml(RENAME_LABEL)}" aria-label="${escapeHtml(RENAME_LABEL)}">✏️</button>` : ''}
@@ -1117,6 +1233,60 @@ function renderMismatchTable(items) {
             if (item) renameToScraped(item);
         });
     });
+}
+
+// Update marked copies
+function updateMarksResults() {
+    Object.keys(MARK_LABELS).forEach(key => {
+        const n = markedCopies.filter(item => item.marks.includes(key)).length;
+        document.getElementById('stat-mark-' + key).textContent = formatNumber(n);
+    });
+    applyMarksFilters();
+}
+
+// Apply filters to marked copies
+function applyMarksFilters() {
+    const system = document.getElementById('filter-marks-system').value;
+    const mark = document.getElementById('filter-marks-type').value;
+    const search = document.getElementById('filter-marks-search').value.toLowerCase();
+    const filtered = markedCopies.filter(item =>
+        (!system || item.system === system)
+        && (!mark || item.marks.includes(mark))
+        && (!search || item.filename.toLowerCase().includes(search)));
+    renderMarksTable(reportSortItems(filtered, 'marks'));
+    saveFilterState();
+}
+
+// Render marked copies table
+function renderMarksTable(items) {
+    const tbody = document.getElementById('marks-results');
+    if (items.length === 0) {
+        const hidden = markedCopies.length > 0;
+        const message = hidden
+            ? {{ _('No marked copies match the current filter.')|tojson }}
+            : {{ _('No marked copies found.')|tojson }};
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="4">
+                    <div class="empty-state">
+                        <div class="icon">${hidden ? '🔍' : '✅'}</div>
+                        <p>${escapeHtml(message)}</p>
+                    </div>
+                </td>
+            </tr>
+        `;
+        return;
+    }
+    tbody.innerHTML = items.map(item => `
+        <tr data-game-id="${item.game_id}">
+            <td><span class="system-badge">${escapeHtml(item.system)}</span></td>
+            <td class="filename-cell" title="${escapeHtml(item.filename)}">${escapeHtml(item.filename)}</td>
+            <td>${item.marks.map(m => `<span class="issue-badge name-mismatch">${escapeHtml(MARK_LABELS[m] || m)}</span>`).join(' ')}</td>
+            <td class="action-cell">
+                <button type="button" class="action-btn" data-on-click="viewGame" data-args="${actionArgs(item.game_id)}" title="${escapeHtml(VIEW_LABEL)}" aria-label="${escapeHtml(VIEW_LABEL)}">👁️</button>
+            </td>
+        </tr>
+    `).join('');
 }
 
 // View game - opens modal
@@ -1173,7 +1343,7 @@ function renameToScraped(item) {
                 <span style="color: var(--text-secondary);">${ {{ _('System:')|tojson }} }</span>
                 <strong>${escapeHtml(item.system_name || item.system)}</strong>
                 <span style="color: var(--text-muted); margin-left: 0.25rem;">(${escapeHtml(item.system)})</span>
-                <span class="issue-badge name-mismatch" style="margin-left: 0.5rem; vertical-align: middle;">${escapeHtml(systemType)}</span>
+                <span class="issue-badge name-mismatch" style="margin-left: 0.5rem; vertical-align: middle;">${escapeHtml(tField(systemType))}</span>
             </div>
             <div style="margin-bottom: 0.75rem;">
                 <span style="color: var(--text-secondary);">${ {{ _('Naming convention:')|tojson }} }</span>
@@ -1274,7 +1444,7 @@ function getFilteredMismatchItemsWithSuggestions() {
 // One dialog and one runner serve both tabs; this is what differs between them.
 const BATCH_KINDS = {
     naming: {
-        title: '✏️ Batch Rename',
+        title: '✏️ ' + {{ _('Batch Rename')|tojson }},
         systemFilter: 'filter-system',
         typeFilter: 'filter-issue',
         candidates: getFilteredItemsWithSuggestions,
@@ -1285,7 +1455,7 @@ const BATCH_KINDS = {
         refresh: applyFilters
     },
     mismatch: {
-        title: '✏️ Batch Rename Mismatches',
+        title: '✏️ ' + {{ _('Batch Rename Mismatches')|tojson }},
         systemFilter: 'filter-mismatch-system',
         typeFilter: 'filter-mismatch-type',
         candidates: getFilteredMismatchItemsWithSuggestions,
@@ -1445,31 +1615,31 @@ async function executeBatchRename() {
     document.getElementById('batchDoneBtn').style.display = 'inline-flex';
     document.getElementById('batchCloseBtn').style.display = 'block';
     
-    let message = `Successfully renamed ${success} files.`;
-    if (failed > 0) message += ` Failed: ${failed}.`;
-    if (batchRenameCancelled) message += ' (Cancelled by user)';
+    let message = tn('Renamed {n} file.', 'Renamed {n} files.', success);
+    if (failed > 0) message += ' ' + tn('{n} failed.', '{n} failed.', failed);
     document.getElementById('batchCompleteMessage').textContent = message;
     showBatchFailures(failures);
-    document.getElementById('batchModalTitle').textContent = '✅ Batch Complete';
+    document.getElementById('batchModalTitle').textContent = '✅ ' + {{ _('Batch Rename Complete')|tojson }};
 }
 
 // On page load
 document.addEventListener('DOMContentLoaded', function() {
     updateSortIndicators('naming');
     updateSortIndicators('mismatch');
+    updateSortIndicators('marks');
 
     // Restore last-used tab (hash takes priority over localStorage)
     const hashTab = window.location.hash ? window.location.hash.substring(1) : null;
     let savedTab;
     try { savedTab = localStorage.getItem('retrodb_reports_tab'); } catch(e) {}
     const restoreTab = hashTab || savedTab;
-    if (restoreTab && ['naming', 'mismatch'].includes(restoreTab)) {
+    if (restoreTab && ['naming', 'mismatch', 'marks'].includes(restoreTab)) {
         switchTab(restoreTab);
     }
     
     // Restore cached scan results from localStorage
     const timestamp = loadScanResults();
-    if (timestamp && (namingIssues.length > 0 || mismatchIssues.length > 0)) {
+    if (timestamp && (namingIssues.length > 0 || mismatchIssues.length > 0 || markedCopies.length > 0)) {
         // Populate dropdowns first so saved filter values can be set
         populateSystemFilters();
         // Restore saved filter selections before rendering (which calls applyFilters)
@@ -1479,6 +1649,8 @@ document.addEventListener('DOMContentLoaded', function() {
         updateMismatchResults();
         document.getElementById('count-naming').textContent = formatNumber(namingIssues.length);
         document.getElementById('count-mismatch').textContent = formatNumber(mismatchIssues.length);
+        updateMarksResults();
+        document.getElementById('count-marks').textContent = formatNumber(markedCopies.length);
         updateLastScanIndicator(timestamp);
     }
     

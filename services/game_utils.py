@@ -1316,6 +1316,28 @@ def parse_dump_tags(rom_path):
     return tags
 
 
+# What a file name says is wrong or unfinished about a copy (PASS-59-770):
+# GoodTools and TOSEC flags in square brackets, [b1] [h1C] [t +2] [cr Hotline],
+# and No-Intro words in round ones, (Beta 2) (Possible Proto). The flags are
+# lower case: [T+Eng] is a translation, not a trainer.
+_COPY_MARKS = (
+    ('bad', re.compile(r'\[b(?:\d\w*|f)?\]')),
+    ('hack', re.compile(r'\[(?:h|cr)(?:\d\w*| [^\]]*)?\]|[(\[](?i:Hack)[)\]]')),
+    ('overdump', re.compile(r'\[o\d*\]')),
+    ('trainer', re.compile(r'\[t(?:\d\w*| [^\]]*)?\]')),
+    ('pirate', re.compile(r'\[p(?:\d\w*| [^\]]*)?\]|\((?i:Pirate)\)')),
+    ('beta', re.compile(r'\((?i:(?:Possible )?(?:Alpha|Beta|Preview|Pre-Release))(?: (?:\d[\w.]*|\w))?\)')),
+    ('prototype', re.compile(r'\((?i:(?:Possible )?Proto(?:type)?)(?: (?:\d[\w.]*|\w))?\)')),
+    ('demo', re.compile(r'\((?i:Demo(?:-\w+)?|Sample|Kiosk(?: Demo)?)(?: \d+)?\)')),
+)
+
+
+def copy_marks(rom_path):
+    """The kinds of mark a ROM file name carries, such as ['bad', 'beta']."""
+    name = os.path.basename(rom_path or '')
+    return [kind for kind, pattern in _COPY_MARKS if pattern.search(name)]
+
+
 # Folders of arcade sets. MAME finds each set by its exact file name, and a name
 # like `dyger` tells a search nothing (PASS-59-227).
 ARCADE_SET_FOLDERS = ('mame', 'mame-advmame', 'fbneo', 'fba', 'arcade', 'neogeo')

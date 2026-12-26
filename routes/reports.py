@@ -19,7 +19,7 @@ from services.database import query, execute
 from services.disc_files import (SHEETS, disc_order, named_tracks, playlists_naming,
                                  sheet_tracks, sheets_naming, tracks_in, write_new_playlist)
 from services.game_cleanup import VIRTUAL_ROM_PREFIXES
-from services.game_utils import (ARCADE_SET_FOLDERS, DISC_SYSTEM_FOLDERS, REGION_WORDS, get_system_type, is_arcade_set, suggested_filename)
+from services.game_utils import (ARCADE_SET_FOLDERS, DISC_SYSTEM_FOLDERS, REGION_WORDS, copy_marks, get_system_type, is_arcade_set, suggested_filename)
 from services.api_helpers import handle_api_errors, success, error
 from services.auth import login_required, editor_required
 from services.rom_scanner import rom_type_problem
@@ -372,6 +372,30 @@ def api_reports_name_mismatch():
         total_checked=len(games),
     )
     
+
+
+# =============================================================================
+# API ROUTES - Marked Copies
+# =============================================================================
+
+@reports_bp.route('/api/reports/marked-copies')
+@login_required
+@handle_api_errors
+def api_reports_marked_copies():
+    """Files whose names mark them as a bad dump, hack, beta, prototype and
+    the like (PASS-59-770)."""
+    rows = query("""
+        SELECT g.id, s.folder AS system, g.rom_path
+        FROM games g LEFT JOIN systems s ON g.system_id = s.id
+        WHERE g.rom_path IS NOT NULL AND g.rom_path != '' AND {}
+    """.format(_NOT_IMPORTED), _IMPORT_LIKES)
+    copies = []
+    for row in rows:
+        marks = copy_marks(row['rom_path'])
+        if marks:
+            copies.append({'game_id': row['id'], 'system': row['system'] or 'unknown',
+                           'filename': os.path.basename(row['rom_path']), 'marks': marks})
+    return success(copies=copies, total_checked=len(rows))
 
 
 # =============================================================================

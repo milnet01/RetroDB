@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 16:56+0200\n"
+"POT-Creation-Date: 2026-12-26 17:00+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -236,8 +236,8 @@ msgstr "System nicht gefunden oder hat keine Spiele mit Achievements"
 #: routes/games.py:1404 routes/games.py:1516 routes/games.py:1557
 #: routes/games_ai.py:43 routes/games_media.py:42 routes/games_media.py:88
 #: routes/games_media.py:160 routes/games_media.py:227
-#: routes/games_media.py:260 routes/launch.py:279 routes/reports.py:819
-#: routes/reports.py:921 routes/trophies.py:1023 services/cheats.py:1082
+#: routes/games_media.py:260 routes/launch.py:279 routes/reports.py:843
+#: routes/reports.py:945 routes/trophies.py:1023 services/cheats.py:1082
 #: services/hltb_service.py:291 services/hltb_service.py:417
 msgid "Game not found"
 msgstr "Spiel nicht gefunden"
@@ -318,7 +318,7 @@ msgstr "Spielbeschreibung"
 #: templates/analytics.html:2227 templates/analytics.html:2518
 #: templates/compare_games.html:73 templates/dashboard.html:385
 #: templates/game_detail.html:362 templates/psn_trophy_detail.html:248
-#: templates/reports.html:1160 templates/settings.html:1316
+#: templates/reports.html:1330 templates/settings.html:1316
 #: templates/steam_achievement_game.html:121
 #: templates/xbox_achievement_game.html:114
 msgid "Genre"
@@ -333,7 +333,7 @@ msgstr "Genre"
 #: templates/_modals/game_edit_modal.html:173
 #: templates/_settings_tabs/data.html:102 templates/analytics.html:539
 #: templates/analytics.html:2228 templates/compare_games.html:70
-#: templates/game_detail.html:352 templates/reports.html:1160
+#: templates/game_detail.html:352 templates/reports.html:1330
 #: templates/settings.html:1315
 msgid "Developer"
 msgstr "Entwickler"
@@ -348,7 +348,7 @@ msgstr "Entwickler"
 #: templates/_settings_tabs/data.html:101 templates/analytics.html:540
 #: templates/analytics.html:2229 templates/compare_games.html:71
 #: templates/game_detail.html:342 templates/game_detail.html:846
-#: templates/reports.html:1160 templates/settings.html:1314
+#: templates/reports.html:1330 templates/settings.html:1314
 msgid "Publisher"
 msgstr "Publisher"
 
@@ -388,8 +388,9 @@ msgstr "Spielmodi"
 #: templates/_modals/edit_modal.html:88
 #: templates/_modals/game_edit_modal.html:160 templates/analytics.html:549
 #: templates/analytics.html:2238 templates/compare_games.html:75
-#: templates/game_detail.html:843 templates/reports.html:462
-#: templates/reports.html:1160 templates/settings.html:1312
+#: templates/game_detail.html:843 templates/reports.html:480
+#: templates/reports.html:659 templates/reports.html:1330
+#: templates/settings.html:1312
 msgid "Region"
 msgstr "Region"
 
@@ -683,7 +684,7 @@ msgstr "Der Anfragetext muss ein JSON-Objekt sein"
 msgid "Missing bonus_id or parent_id"
 msgstr "bonus_id oder parent_id fehlt"
 
-#: routes/bonus_discs.py:363 routes/reports.py:909
+#: routes/bonus_discs.py:363 routes/reports.py:933
 msgid "Missing game_id"
 msgstr "game_id fehlt"
 
@@ -1698,12 +1699,12 @@ msgstr "AI-Scraper-Modul nicht verfügbar"
 msgid "No filename provided"
 msgstr "Kein Dateiname angegeben"
 
-#: routes/games_media.py:82 routes/reports.py:812 routes/scrape_logs.py:40
+#: routes/games_media.py:82 routes/reports.py:836 routes/scrape_logs.py:40
 #: routes/settings.py:361
 msgid "Invalid filename"
 msgstr "Ungültiger Dateiname"
 
-#: routes/games_media.py:90 routes/reports.py:821 routes/reports.py:923
+#: routes/games_media.py:90 routes/reports.py:845 routes/reports.py:947
 msgid "MAME finds a game by its file name, so this file cannot be renamed."
 msgstr ""
 "MAME findet ein Spiel über seinen Dateinamen, daher kann diese Datei "
@@ -1713,7 +1714,7 @@ msgstr ""
 msgid "ROM file not found on disk"
 msgstr "ROM-Datei nicht auf dem Datenträger gefunden"
 
-#: routes/games_media.py:100 routes/reports.py:852 routes/reports.py:936
+#: routes/games_media.py:100 routes/reports.py:876 routes/reports.py:960
 msgid ""
 "A .cue or .gdi file names this track, so renaming it would break that "
 "disc. Rename the .cue or .gdi file instead."
@@ -1722,21 +1723,21 @@ msgstr ""
 "umbenennst, funktioniert die Disc nicht mehr. Benenne stattdessen die "
 ".cue- oder .gdi-Datei um."
 
-#: routes/games_media.py:115 routes/reports.py:861 routes/reports.py:981
+#: routes/games_media.py:115 routes/reports.py:885 routes/reports.py:1005
 msgid "Destination is outside the configured ROM root"
 msgstr "Das Ziel liegt außerhalb des konfigurierten ROM-Stammverzeichnisses"
 
-#: routes/games_media.py:119 routes/reports.py:865
+#: routes/games_media.py:119 routes/reports.py:889
 #, python-format
 msgid "Cannot rename: %(reason)s"
 msgstr "Umbenennen nicht möglich: %(reason)s"
 
-#: routes/games_media.py:124 routes/reports.py:871 routes/reports.py:987
+#: routes/games_media.py:124 routes/reports.py:895 routes/reports.py:1011
 #: services/rom_rename.py:127
 msgid "A file with that name already exists"
 msgstr "Eine Datei mit diesem Namen existiert bereits"
 
-#: routes/games_media.py:127 routes/reports.py:880
+#: routes/games_media.py:127 routes/reports.py:904
 msgid "M3U files must keep the .m3u extension"
 msgstr "M3U-Dateien müssen die Endung .m3u behalten"
 
@@ -2295,8 +2296,9 @@ msgstr ""
 
 #: routes/ra_sync.py:65 services/js_i18n_strings.py:780
 #: templates/_macros/library_controls.html:31
-#: templates/_settings_tabs/system.html:62 templates/reports.html:346
-#: templates/reports.html:423 templates/reports.html:498
+#: templates/_settings_tabs/system.html:62 templates/reports.html:364
+#: templates/reports.html:441 templates/reports.html:518
+#: templates/reports.html:577
 msgid "All Systems"
 msgstr "Alle Systeme"
 
@@ -2309,24 +2311,24 @@ msgstr "System %(name)s unterstützt keine RetroAchievements"
 msgid "That job is no longer waiting"
 msgstr "Dieser Job wartet nicht mehr"
 
-#: routes/reports.py:544
+#: routes/reports.py:568
 msgid "Unknown system"
 msgstr "Unbekanntes System"
 
-#: routes/reports.py:552 routes/reports.py:693
+#: routes/reports.py:576 routes/reports.py:717
 msgid "ROM path not configured. Go to Settings → Paths to set it."
 msgstr ""
 "ROM-Pfad nicht konfiguriert. Gehen Sie zu Einstellungen → Pfade, um ihn "
 "festzulegen."
 
-#: routes/reports.py:652
+#: routes/reports.py:676
 #, python-format
 msgid "%(sheet)s names no track file, so this game was not organized."
 msgstr ""
 "%(sheet)s nennt keine Track-Datei, daher wurde dieses Spiel nicht "
 "organisiert."
 
-#: routes/reports.py:659
+#: routes/reports.py:683
 #, python-format
 msgid ""
 "%(sheet)s names the track %(track)s, which is not beside it, so this game"
@@ -2335,7 +2337,7 @@ msgstr ""
 "%(sheet)s nennt den Track %(track)s, der nicht daneben liegt, daher wurde"
 " dieses Spiel nicht organisiert."
 
-#: routes/reports.py:669
+#: routes/reports.py:693
 #, python-format
 msgid ""
 "%(sheet)s also uses %(track)s, so moving it would break that disc. This "
@@ -2344,31 +2346,31 @@ msgstr ""
 "%(sheet)s verwendet auch %(track)s; ein Verschieben würde diese Disc "
 "unbrauchbar machen. Dieses Spiel wurde nicht organisiert."
 
-#: routes/reports.py:686
+#: routes/reports.py:710
 msgid "Missing required parameters"
 msgstr "Erforderliche Parameter fehlen"
 
-#: routes/reports.py:689 routes/reports.py:699 routes/tools.py:677
+#: routes/reports.py:713 routes/reports.py:723 routes/tools.py:677
 #: routes/tools.py:741 routes/tools.py:794
 msgid "Invalid path"
 msgstr "Ungültiger Pfad"
 
-#: routes/reports.py:706 routes/reports.py:743
+#: routes/reports.py:730 routes/reports.py:767
 #, python-format
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s existiert bereits. Verschiebe es zuerst oder benenne es um."
 
-#: routes/reports.py:714 routes/tools.py:1568
+#: routes/reports.py:738 routes/tools.py:1568
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "Datei nicht gefunden: %(path)s"
 
-#: routes/reports.py:719
+#: routes/reports.py:743
 #, python-format
 msgid "Folder does not exist: %(folder_path)s"
 msgstr "Ordner existiert nicht: %(folder_path)s"
 
-#: routes/reports.py:781
+#: routes/reports.py:805
 #, python-format
 msgid ""
 "Organizing failed (%(reason)s), and these files could not be put back. "
@@ -2378,48 +2380,48 @@ msgstr ""
 "konnten nicht zurückgelegt werden. Sie liegen noch im Ordner %(folder)s: "
 "%(files)s"
 
-#: routes/reports.py:783
+#: routes/reports.py:807
 #, python-format
 msgid "Organizing failed (%(reason)s). Every file was put back where it was."
 msgstr ""
 "Das Organisieren ist fehlgeschlagen (%(reason)s). Jede Datei wurde wieder"
 " an ihren alten Platz zurückgelegt."
 
-#: routes/reports.py:809
+#: routes/reports.py:833
 msgid "Missing game_id or new_name"
 msgstr "game_id oder new_name fehlt"
 
-#: routes/reports.py:825 routes/reports.py:927
+#: routes/reports.py:849 routes/reports.py:951
 msgid "No ROM path set"
 msgstr "Kein ROM-Pfad festgelegt"
 
-#: routes/reports.py:831
+#: routes/reports.py:855
 msgid "This file was renamed after the last scan. Scan again, then rename."
 msgstr ""
 "Diese Datei wurde nach dem letzten Scan umbenannt. Scannen Sie erneut und"
 " benennen Sie sie dann um."
 
-#: routes/reports.py:833
+#: routes/reports.py:857
 msgid "The file already has this name; nothing to rename."
 msgstr "Die Datei hat bereits diesen Namen; es gibt nichts umzubenennen."
 
-#: routes/reports.py:848 routes/reports.py:932
+#: routes/reports.py:872 routes/reports.py:956
 msgid "ROM file not found"
 msgstr "ROM-Datei nicht gefunden"
 
-#: routes/reports.py:940
+#: routes/reports.py:964
 msgid "No scraped title available"
 msgstr "Kein gescrapter Titel verfügbar"
 
-#: routes/reports.py:952
+#: routes/reports.py:976
 msgid "Title is empty after sanitization"
 msgstr "Titel ist nach der Bereinigung leer"
 
-#: routes/reports.py:955
+#: routes/reports.py:979
 msgid "Generated filename contains invalid characters"
 msgstr "Der generierte Dateiname enthält ungültige Zeichen"
 
-#: routes/reports.py:961
+#: routes/reports.py:985
 #, python-format
 msgid ""
 "This game changed since the scan, so its new name would be %(name)s. Scan"
@@ -3695,8 +3697,9 @@ msgstr "ALLE SYSTEME"
 
 #: services/js_i18n_strings.py:776 templates/_settings_tabs/account.html:736
 #: templates/archive_scanner.html:686 templates/list_detail.html:47
-#: templates/multi_disc_organizer.html:180 templates/reports.html:385
-#: templates/reports.html:468 templates/settings.html:3020
+#: templates/multi_disc_organizer.html:180 templates/reports.html:403
+#: templates/reports.html:486 templates/reports.html:547
+#: templates/settings.html:3020
 msgid "Actions"
 msgstr "Aktionen"
 
@@ -3933,7 +3936,7 @@ msgstr "Röhrenbildschirm (CRT)"
 #: templates/museum/_parts/controllers.html:18
 #: templates/museum/_parts/facts_editor.html:16 templates/psn_trophies.html:277
 #: templates/psn_trophies.html:1267 templates/psn_trophy_detail.html:318
-#: templates/reports.html:543 templates/screenshot_dedup.html:276
+#: templates/reports.html:622 templates/screenshot_dedup.html:276
 #: templates/settings_emulators.html:280 templates/tags.html:68
 #: templates/wishlist.html:111
 msgid "Cancel"
@@ -3992,7 +3995,7 @@ msgstr "Fehlende ROMs bereinigen"
 #: templates/duplicate_finder.html:301 templates/game_detail.html:134
 #: templates/game_detail.html:690 templates/local_trophy_detail.html:155
 #: templates/local_trophy_detail.html:379 templates/museum/encyclopedia.html:80
-#: templates/reports.html:305 templates/screenshot_dedup.html:340
+#: templates/reports.html:318 templates/screenshot_dedup.html:340
 #: templates/systems.html:52
 msgid "Clear"
 msgstr "Löschen"
@@ -4069,7 +4072,7 @@ msgstr "Klicken zum Filtern, Umschalt+Klick zum Ausschließen"
 #: templates/compare_games.html:190 templates/controllers.html:267
 #: templates/dashboard.html:33 templates/dashboard.html:41
 #: templates/list_detail.html:91 templates/lists.html:48
-#: templates/reports.html:490 templates/systems.html:124 templates/tags.html:43
+#: templates/reports.html:569 templates/systems.html:124 templates/tags.html:43
 #: templates/tags.html:82 templates/wishlist.html:63
 msgid "Close"
 msgstr "Schließen"
@@ -4399,7 +4402,7 @@ msgstr "Wird erkannt…"
 #: services/js_i18n_strings.py:925 templates/_bulk_scrape_modal.html:72
 #: templates/_macros/library_controls.html:174 templates/psn_trophies.html:227
 #: templates/psn_trophies.html:287 templates/psn_trophies.html:1630
-#: templates/reports.html:547
+#: templates/reports.html:626
 msgid "Done"
 msgstr "Fertig"
 
@@ -4543,9 +4546,9 @@ msgstr "Einträge zusammengeführt."
 #: templates/multi_disc_organizer.html:275
 #: templates/multi_disc_organizer.html:278
 #: templates/multi_disc_organizer.html:351
-#: templates/multi_disc_organizer.html:354 templates/reports.html:1143
-#: templates/reports.html:1146 templates/reports.html:1212
-#: templates/reports.html:1215 templates/rom_tools_settings.html:512
+#: templates/multi_disc_organizer.html:354 templates/reports.html:1313
+#: templates/reports.html:1316 templates/reports.html:1382
+#: templates/reports.html:1385 templates/rom_tools_settings.html:512
 #: templates/rom_tools_settings.html:515 templates/settings.html:2245
 #: templates/settings.html:2399 templates/settings.html:2821
 #: templates/settings.html:2825 templates/settings.html:2844
@@ -4645,7 +4648,7 @@ msgstr "Exklusiv"
 
 #: services/js_i18n_strings.py:971 templates/archive_scanner.html:746
 #: templates/chd_converter.html:221 templates/game_imports.html:698
-#: templates/logs.html:786 templates/reports.html:514
+#: templates/logs.html:786 templates/reports.html:593
 #: templates/wishlist.html:472
 msgid "Failed"
 msgstr "Fehlgeschlagen"
@@ -5108,7 +5111,7 @@ msgstr ""
 "Beim letzten Scrapen wurde nichts Neues gefunden; nach 30 Tagen erneut "
 "angefragt"
 
-#: services/js_i18n_strings.py:1074 templates/reports.html:706
+#: services/js_i18n_strings.py:1074 templates/reports.html:805
 msgid "Just now"
 msgstr "Gerade eben"
 
@@ -6085,8 +6088,8 @@ msgstr "{paths} Pfade durchsucht · {found} Treffer gefunden."
 #: services/js_i18n_strings.py:1282 templates/chd_converter.html:204
 #: templates/chd_verify.html:202 templates/duplicate_finder.html:431
 #: templates/duplicate_finder.html:448 templates/multi_disc_organizer.html:167
-#: templates/multi_disc_organizer.html:225 templates/screenshot_dedup.html:431
-#: templates/settings.html:1588
+#: templates/multi_disc_organizer.html:225 templates/reports.html:845
+#: templates/screenshot_dedup.html:431 templates/settings.html:1588
 msgid "Scanning..."
 msgstr "Wird gescannt..."
 
@@ -6420,7 +6423,7 @@ msgstr "Angehalten."
 
 #: services/js_i18n_strings.py:1350 templates/archive_scanner.html:742
 #: templates/controllers.html:913 templates/controllers.html:1191
-#: templates/reports.html:510 templates/settings.html:3114
+#: templates/reports.html:589 templates/settings.html:3114
 msgid "Success"
 msgstr "Erfolg"
 
@@ -6509,8 +6512,8 @@ msgstr "Wird synchronisiert: {processed} / {total}"
 #: templates/logs.html:731 templates/multi_disc_organizer.html:176
 #: templates/museum/encyclopedia_system.html:4
 #: templates/museum/gallery_system.html:4 templates/museum/hall_system.html:4
-#: templates/reports.html:376 templates/reports.html:453
-#: templates/screenshot_review.html:68
+#: templates/reports.html:394 templates/reports.html:471
+#: templates/reports.html:541 templates/screenshot_review.html:68
 #: templates/steam_achievement_game.html:116 templates/versions_review.html:21
 #: templates/wishlist.html:73 templates/xbox_achievement_game.html:109
 msgid "System"
@@ -6935,8 +6938,8 @@ msgid "Xbox Imports"
 msgstr "Xbox-Importe"
 
 #: services/js_i18n_strings.py:1450 templates/dashboard.html:386
-#: templates/reports.html:465 templates/reports.html:1160
-#: templates/settings.html:1313
+#: templates/reports.html:483 templates/reports.html:659
+#: templates/reports.html:1330 templates/settings.html:1313
 msgid "Year"
 msgstr "Jahr"
 
@@ -7146,49 +7149,49 @@ msgstr "🛑 Server herunterfahren"
 msgid "🧹 Clean Missing ROMs"
 msgstr "🧹 Fehlende ROMs bereinigen"
 
-#: services/js_i18n_strings.py:1584
+#: services/js_i18n_strings.py:1586
 #, python-brace-format
 msgid "Applied {n} update."
 msgid_plural "Applied {n} updates."
 msgstr[0] "{n} Aktualisierung angewendet."
 msgstr[1] "{n} Aktualisierungen angewendet."
 
-#: services/js_i18n_strings.py:1585
+#: services/js_i18n_strings.py:1587
 #, python-brace-format
 msgid "Apply {n} normalization rule?"
 msgid_plural "Apply {n} normalization rules?"
 msgstr[0] "{n} Normalisierungsregel anwenden?"
 msgstr[1] "{n} Normalisierungsregeln anwenden?"
 
-#: services/js_i18n_strings.py:1586
+#: services/js_i18n_strings.py:1588
 #, python-brace-format
 msgid "Cleared RA data for {count} game in {system}"
 msgid_plural "Cleared RA data for {count} games in {system}"
 msgstr[0] "RA-Daten für {count} Spiel in {system} gelöscht"
 msgstr[1] "RA-Daten für {count} Spiele in {system} gelöscht"
 
-#: services/js_i18n_strings.py:1587
+#: services/js_i18n_strings.py:1589
 #, python-brace-format
 msgid "Cleared RA data for {n} game"
 msgid_plural "Cleared RA data for {n} games"
 msgstr[0] "RA-Daten für {n} Spiel gelöscht"
 msgstr[1] "RA-Daten für {n} Spiele gelöscht"
 
-#: services/js_i18n_strings.py:1588
+#: services/js_i18n_strings.py:1590
 #, python-brace-format
 msgid "Cleared scraped data from {count} game."
 msgid_plural "Cleared scraped data from {count} games."
 msgstr[0] "Gescrapte Daten von {count} Spiel gelöscht."
 msgstr[1] "Gescrapte Daten von {count} Spielen gelöscht."
 
-#: services/js_i18n_strings.py:1589
+#: services/js_i18n_strings.py:1591
 #, python-brace-format
 msgid "Cleared your progress for {count} game"
 msgid_plural "Cleared your progress for {count} games"
 msgstr[0] "Dein Fortschritt für {count} Spiel wurde gelöscht"
 msgstr[1] "Dein Fortschritt für {count} Spiele wurde gelöscht"
 
-#: services/js_i18n_strings.py:1590
+#: services/js_i18n_strings.py:1592
 #, python-brace-format
 msgid ""
 "Cleared {count} picture. Run a bulk scrape with Fill Missing to look for "
@@ -7203,112 +7206,112 @@ msgstr[1] ""
 "{count} Bilder entfernt. Starte einen Massen-Scrape mit „Fehlendes "
 "auffüllen“, um echte Cover zu suchen."
 
-#: services/js_i18n_strings.py:1591
+#: services/js_i18n_strings.py:1593
 #, python-brace-format
 msgid "Critic Score ({count} review)"
 msgid_plural "Critic Score ({count} reviews)"
 msgstr[0] "Kritikerwertung ({count} Rezension)"
 msgstr[1] "Kritikerwertung ({count} Rezensionen)"
 
-#: services/js_i18n_strings.py:1592
+#: services/js_i18n_strings.py:1594
 #, python-brace-format
 msgid "Deleted {count} image file."
 msgid_plural "Deleted {count} image files."
 msgstr[0] "{count} Bilddatei gelöscht."
 msgstr[1] "{count} Bilddateien gelöscht."
 
-#: services/js_i18n_strings.py:1593
+#: services/js_i18n_strings.py:1595
 #, python-brace-format
 msgid "Deleted {count} orphaned file."
 msgid_plural "Deleted {count} orphaned files."
 msgstr[0] "{count} verwaiste Datei gelöscht."
 msgstr[1] "{count} verwaiste Dateien gelöscht."
 
-#: services/js_i18n_strings.py:1594
+#: services/js_i18n_strings.py:1596
 #, python-brace-format
 msgid "Downloaded {date}, {n} file"
 msgid_plural "Downloaded {date}, {n} files"
 msgstr[0] "Heruntergeladen am {date}, {n} Datei"
 msgstr[1] "Heruntergeladen am {date}, {n} Dateien"
 
-#: services/js_i18n_strings.py:1595
+#: services/js_i18n_strings.py:1597
 #, python-brace-format
 msgid "Fill {count} game with AI? Your AI provider charges for it."
 msgid_plural "Fill {count} games with AI? Your AI provider charges for each game."
 msgstr[0] "{count} Spiel mit KI auffüllen? Ihr KI-Anbieter berechnet dafür Kosten."
 msgstr[1] "{count} Spiele mit KI auffüllen? Ihr KI-Anbieter berechnet jedes Spiel."
 
-#: services/js_i18n_strings.py:1596
+#: services/js_i18n_strings.py:1598
 #, python-brace-format
 msgid "Fixed {count} region."
 msgid_plural "Fixed {count} regions."
 msgstr[0] "{count} Region korrigiert."
 msgstr[1] "{count} Regionen korrigiert."
 
-#: services/js_i18n_strings.py:1597
+#: services/js_i18n_strings.py:1599
 #, python-brace-format
 msgid "Found the size of {count} game."
 msgid_plural "Found the size of {count} games."
 msgstr[0] "Größe von {count} Spiel ermittelt."
 msgstr[1] "Größe von {count} Spielen ermittelt."
 
-#: services/js_i18n_strings.py:1598
+#: services/js_i18n_strings.py:1600
 #, python-brace-format
 msgid "Found {count} orphaned file ({size} MB)"
 msgid_plural "Found {count} orphaned files ({size} MB)"
 msgstr[0] "{count} verwaiste Datei gefunden ({size} MB)"
 msgstr[1] "{count} verwaiste Dateien gefunden ({size} MB)"
 
-#: services/js_i18n_strings.py:1599
+#: services/js_i18n_strings.py:1601
 #, python-brace-format
 msgid "Found {count} potential bonus disc:"
 msgid_plural "Found {count} potential bonus discs:"
 msgstr[0] "{count} mögliche Bonus-Disc gefunden:"
 msgstr[1] "{count} mögliche Bonus-Discs gefunden:"
 
-#: services/js_i18n_strings.py:1600
+#: services/js_i18n_strings.py:1602
 #, python-brace-format
 msgid "Found {n} game"
 msgid_plural "Found {n} games"
 msgstr[0] "{n} Spiel gefunden"
 msgstr[1] "{n} Spiele gefunden"
 
-#: services/js_i18n_strings.py:1601
+#: services/js_i18n_strings.py:1603
 #, python-brace-format
 msgid "Has {count} bonus disc"
 msgid_plural "Has {count} bonus discs"
 msgstr[0] "Hat {count} Bonus-Disc"
 msgstr[1] "Hat {count} Bonus-Discs"
 
-#: services/js_i18n_strings.py:1602
+#: services/js_i18n_strings.py:1604
 #, python-brace-format
 msgid "Importing {n} game..."
 msgid_plural "Importing {n} games..."
 msgstr[0] "{n} Spiel wird importiert..."
 msgstr[1] "{n} Spiele werden importiert..."
 
-#: services/js_i18n_strings.py:1603
+#: services/js_i18n_strings.py:1605
 #, python-brace-format
 msgid "Installed {n} core."
 msgid_plural "Installed {n} cores."
 msgstr[0] "{n} Core installiert."
 msgstr[1] "{n} Cores installiert."
 
-#: services/js_i18n_strings.py:1604
+#: services/js_i18n_strings.py:1606
 #, python-brace-format
 msgid "Installed {n} core. Failed: {failed}"
 msgid_plural "Installed {n} cores. Failed: {failed}"
 msgstr[0] "{n} Core installiert. Fehlgeschlagen: {failed}"
 msgstr[1] "{n} Cores installiert. Fehlgeschlagen: {failed}"
 
-#: services/js_i18n_strings.py:1605
+#: services/js_i18n_strings.py:1607
 #, python-brace-format
 msgid "Library scan complete! Found {n} new game."
 msgid_plural "Library scan complete! Found {n} new games."
 msgstr[0] "Bibliotheksscan abgeschlossen! {n} neues Spiel gefunden."
 msgstr[1] "Bibliotheksscan abgeschlossen! {n} neue Spiele gefunden."
 
-#: services/js_i18n_strings.py:1606
+#: services/js_i18n_strings.py:1608
 #, python-brace-format
 msgid ""
 "Library scan found {n} new game, but could not finish: {folders}. See the"
@@ -7323,126 +7326,133 @@ msgstr[1] ""
 "Der Bibliotheksscan hat {n} neue Spiele gefunden, konnte aber nicht "
 "abgeschlossen werden: {folders}. Den Grund findest du im Protokoll."
 
-#: services/js_i18n_strings.py:1607
+#: services/js_i18n_strings.py:1609
 #, python-brace-format
 msgid "Linked: {count} bonus disc"
 msgid_plural "Linked: {count} bonus discs"
 msgstr[0] "Verknüpft: {count} Bonus-Disc"
 msgstr[1] "Verknüpft: {count} Bonus-Discs"
 
-#: services/js_i18n_strings.py:1608
+#: services/js_i18n_strings.py:1610
 #, python-brace-format
 msgid "Removed {n} CLZ Import game"
 msgid_plural "Removed {n} CLZ Import games"
 msgstr[0] "{n} CLZ-Import-Spiel entfernt"
 msgstr[1] "{n} CLZ-Import-Spiele entfernt"
 
-#: services/js_i18n_strings.py:1609
+#: services/js_i18n_strings.py:1611
 #, python-brace-format
 msgid "Removed {n} CLZ Import game:"
 msgid_plural "Removed {n} CLZ Import games:"
 msgstr[0] "{n} CLZ-Import-Spiel entfernt:"
 msgstr[1] "{n} CLZ-Import-Spiele entfernt:"
 
-#: services/js_i18n_strings.py:1610
+#: services/js_i18n_strings.py:1612
 #, python-brace-format
 msgid "Removed {n} game with a missing ROM"
 msgid_plural "Removed {n} games with missing ROMs"
 msgstr[0] "{n} Spiel mit fehlender ROM entfernt"
 msgstr[1] "{n} Spiele mit fehlenden ROMs entfernt"
 
-#: services/js_i18n_strings.py:1611
+#: services/js_i18n_strings.py:1613
 #, python-brace-format
 msgid "Removed {n} game:"
 msgid_plural "Removed {n} games:"
 msgstr[0] "{n} Spiel entfernt:"
 msgstr[1] "{n} Spiele entfernt:"
 
-#: services/js_i18n_strings.py:1612
+#: services/js_i18n_strings.py:1614
+#, python-brace-format
+msgid "Renamed {n} file."
+msgid_plural "Renamed {n} files."
+msgstr[0] ""
+msgstr[1] ""
+
+#: services/js_i18n_strings.py:1615
 #, python-brace-format
 msgid "Scraping {n} item in the background."
 msgid_plural "Scraping {n} items in the background."
 msgstr[0] "{n} Eintrag wird im Hintergrund gescrapt."
 msgstr[1] "{n} Einträge werden im Hintergrund gescrapt."
 
-#: services/js_i18n_strings.py:1613
+#: services/js_i18n_strings.py:1616
 #, python-brace-format
 msgid "See {n} result"
 msgid_plural "See all {n} results"
 msgstr[0] "{n} Ergebnis anzeigen"
 msgstr[1] "Alle {n} Ergebnisse anzeigen"
 
-#: services/js_i18n_strings.py:1614
+#: services/js_i18n_strings.py:1617
 #, python-brace-format
 msgid "Selected {count} game across all pages"
 msgid_plural "Selected {count} games across all pages"
 msgstr[0] "{count} Spiel über alle Seiten ausgewählt"
 msgstr[1] "{count} Spiele über alle Seiten ausgewählt"
 
-#: services/js_i18n_strings.py:1615
+#: services/js_i18n_strings.py:1618
 #, python-brace-format
 msgid "Selected {count} unscraped game across all pages"
 msgid_plural "Selected {count} unscraped games across all pages"
 msgstr[0] "{count} nicht gescraptes Spiel über alle Seiten ausgewählt"
 msgstr[1] "{count} nicht gescrapte Spiele über alle Seiten ausgewählt"
 
-#: services/js_i18n_strings.py:1616
+#: services/js_i18n_strings.py:1619
 #, python-brace-format
 msgid "Sent {count} play time to the play time review page."
 msgid_plural "Sent {count} play times to the play time review page."
 msgstr[0] "{count} Spielzeit wurde an die Spielzeit-Prüfseite geschickt."
 msgstr[1] "{count} Spielzeiten wurden an die Spielzeit-Prüfseite geschickt."
 
-#: services/js_i18n_strings.py:1617
+#: services/js_i18n_strings.py:1620
 #, python-brace-format
 msgid "Show {n} older line"
 msgid_plural "Show {n} older lines"
 msgstr[0] "{n} ältere Zeile anzeigen"
 msgstr[1] "{n} ältere Zeilen anzeigen"
 
-#: services/js_i18n_strings.py:1618
+#: services/js_i18n_strings.py:1621
 #, python-brace-format
 msgid "Successfully assigned {count} default controller to a system."
 msgid_plural "Successfully assigned {count} default controllers to systems."
 msgstr[0] "{count} Standard-Controller wurde einem System zugewiesen."
 msgstr[1] "{count} Standard-Controller wurden Systemen zugewiesen."
 
-#: services/js_i18n_strings.py:1619
+#: services/js_i18n_strings.py:1622
 #, python-brace-format
 msgid "Successfully updated {count} game"
 msgid_plural "Successfully updated {count} games"
 msgstr[0] "{count} Spiel erfolgreich aktualisiert"
 msgstr[1] "{count} Spiele erfolgreich aktualisiert"
 
-#: services/js_i18n_strings.py:1620
+#: services/js_i18n_strings.py:1623
 #, python-brace-format
 msgid "Synced {n} day ago"
 msgid_plural "Synced {n} days ago"
 msgstr[0] "Vor {n} Tag synchronisiert"
 msgstr[1] "Vor {n} Tagen synchronisiert"
 
-#: services/js_i18n_strings.py:1621
+#: services/js_i18n_strings.py:1624
 #, python-brace-format
 msgid "Synced {n} game"
 msgid_plural "Synced {n} games"
 msgstr[0] "{n} Spiel synchronisiert"
 msgstr[1] "{n} Spiele synchronisiert"
 
-#: services/js_i18n_strings.py:1622
+#: services/js_i18n_strings.py:1625
 #, python-brace-format
 msgid "Synced {n} hour ago"
 msgid_plural "Synced {n} hours ago"
 msgstr[0] "Vor {n} Stunde synchronisiert"
 msgstr[1] "Vor {n} Stunden synchronisiert"
 
-#: services/js_i18n_strings.py:1623
+#: services/js_i18n_strings.py:1626
 #, python-brace-format
 msgid "Synced {n} minute ago"
 msgid_plural "Synced {n} minutes ago"
 msgstr[0] "Vor {n} Minute synchronisiert"
 msgstr[1] "Vor {n} Minuten synchronisiert"
 
-#: services/js_i18n_strings.py:1624
+#: services/js_i18n_strings.py:1627
 #, python-brace-format
 msgid ""
 "The other {count} queued match is dropped, and that game keeps what it "
@@ -7457,7 +7467,7 @@ msgstr[1] ""
 "Die übrigen {count} Treffer in der Warteschlange werden verworfen, und "
 "diese Spiele behalten ihre bisherigen Werte."
 
-#: services/js_i18n_strings.py:1625
+#: services/js_i18n_strings.py:1628
 #, python-brace-format
 msgid "This will clear scraped data from {count} game (all systems)."
 msgid_plural "This will clear scraped data from {count} games (all systems)."
@@ -7468,7 +7478,7 @@ msgstr[1] ""
 "Dadurch werden die gescrapten Daten von {count} Spielen (alle Systeme) "
 "gelöscht."
 
-#: services/js_i18n_strings.py:1626
+#: services/js_i18n_strings.py:1629
 #, python-brace-format
 msgid "This will clear scraped data from {count} game in {system}."
 msgid_plural "This will clear scraped data from {count} games in {system}."
@@ -7479,7 +7489,7 @@ msgstr[1] ""
 "Dadurch werden die gescrapten Daten von {count} Spielen in {system} "
 "gelöscht."
 
-#: services/js_i18n_strings.py:1627
+#: services/js_i18n_strings.py:1630
 #, python-brace-format
 msgid ""
 "This will clear the play time from {count} game that already has one. A "
@@ -7494,7 +7504,7 @@ msgstr[1] ""
 "Dadurch wird die Spielzeit bei {count} Spielen gelöscht, die bereits eine"
 " haben. Eine Massensuche kann die Zeiten erneut abrufen."
 
-#: services/js_i18n_strings.py:1628
+#: services/js_i18n_strings.py:1631
 #, python-brace-format
 msgid ""
 "Tidied {count} game. Run a bulk scrape with Fill Missing to fill anything"
@@ -7509,7 +7519,7 @@ msgstr[1] ""
 "{count} Spiele bereinigt. Starte einen Massen-Scrape mit „Fehlendes "
 "ergänzen“, um alles noch Leere zu füllen."
 
-#: services/js_i18n_strings.py:1629
+#: services/js_i18n_strings.py:1632
 #, python-brace-format
 msgid ""
 "Tidied {count} game. Run a bulk scrape with Fill Missing to look for "
@@ -7524,14 +7534,14 @@ msgstr[1] ""
 "{count} Spiele bereinigt. Starte einen Massen-Scrape mit „Fehlendes "
 "ergänzen“, um nach genaueren Daten zu suchen."
 
-#: services/js_i18n_strings.py:1630
+#: services/js_i18n_strings.py:1633
 #, python-brace-format
 msgid "Times from IGDB ({count} report)"
 msgid_plural "Times from IGDB ({count} reports)"
 msgstr[0] "Zeiten von IGDB ({count} Meldung)"
 msgstr[1] "Zeiten von IGDB ({count} Meldungen)"
 
-#: services/js_i18n_strings.py:1631
+#: services/js_i18n_strings.py:1634
 #, python-brace-format
 msgid ""
 "Update {count} game?\n"
@@ -7550,91 +7560,91 @@ msgstr[1] ""
 "\n"
 "Felder: {fields}"
 
-#: services/js_i18n_strings.py:1632
+#: services/js_i18n_strings.py:1635
 #, python-brace-format
 msgid "Use {n} spelling?"
 msgid_plural "Use these {n} spellings?"
 msgstr[0] "Diese {n} Schreibweise verwenden?"
 msgstr[1] "Diese {n} Schreibweisen verwenden?"
 
-#: services/js_i18n_strings.py:1633
+#: services/js_i18n_strings.py:1636
 #, python-brace-format
 msgid "User Score ({count} rating)"
 msgid_plural "User Score ({count} ratings)"
 msgstr[0] "Nutzerwertung ({count} Bewertung)"
 msgstr[1] "Nutzerwertung ({count} Bewertungen)"
 
-#: services/js_i18n_strings.py:1634
+#: services/js_i18n_strings.py:1637
 #, python-brace-format
 msgid "{count} Achievement"
 msgid_plural "{count} Achievements"
 msgstr[0] "{count} Erfolg"
 msgstr[1] "{count} Erfolge"
 
-#: services/js_i18n_strings.py:1635
+#: services/js_i18n_strings.py:1638
 #, python-brace-format
 msgid "{count} alt-title match"
 msgid_plural "{count} alt-title matches"
 msgstr[0] "{count} Treffer über Alternativtitel"
 msgstr[1] "{count} Treffer über Alternativtitel"
 
-#: services/js_i18n_strings.py:1636
+#: services/js_i18n_strings.py:1639
 #, python-brace-format
 msgid "{count} app or phone-only title was left out."
 msgid_plural "{count} apps and phone-only titles were left out."
 msgstr[0] "{count} App oder reiner Handy-Titel wurde ausgelassen."
 msgstr[1] "{count} Apps und reine Handy-Titel wurden ausgelassen."
 
-#: services/js_i18n_strings.py:1637
+#: services/js_i18n_strings.py:1640
 #, python-brace-format
 msgid "{count} configured API is offline"
 msgid_plural "{count} configured APIs are offline"
 msgstr[0] "{count} konfigurierte API ist offline"
 msgstr[1] "{count} konfigurierte APIs sind offline"
 
-#: services/js_i18n_strings.py:1638
+#: services/js_i18n_strings.py:1641
 #, python-brace-format
 msgid "{count} day ago"
 msgid_plural "{count} days ago"
 msgstr[0] "vor {count} Tag"
 msgstr[1] "vor {count} Tagen"
 
-#: services/js_i18n_strings.py:1639
+#: services/js_i18n_strings.py:1642
 #, python-brace-format
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} Datei"
 msgstr[1] "{count} Dateien"
 
-#: services/js_i18n_strings.py:1640
+#: services/js_i18n_strings.py:1643
 #, python-brace-format
 msgid "{count} file could not be deleted."
 msgid_plural "{count} files could not be deleted."
 msgstr[0] "{count} Datei konnte nicht gelöscht werden."
 msgstr[1] "{count} Dateien konnten nicht gelöscht werden."
 
-#: services/js_i18n_strings.py:1641
+#: services/js_i18n_strings.py:1644
 #, python-brace-format
 msgid "{count} folder"
 msgid_plural "{count} folders"
 msgstr[0] "{count} Ordner"
 msgstr[1] "{count} Ordner"
 
-#: services/js_i18n_strings.py:1642
+#: services/js_i18n_strings.py:1645
 #, python-brace-format
 msgid "{count} game"
 msgid_plural "{count} games"
 msgstr[0] "{count} Spiel"
 msgstr[1] "{count} Spiele"
 
-#: services/js_i18n_strings.py:1643
+#: services/js_i18n_strings.py:1646
 #, python-brace-format
 msgid "{count} game found"
 msgid_plural "{count} games found"
 msgstr[0] "{count} Spiel gefunden"
 msgstr[1] "{count} Spiele gefunden"
 
-#: services/js_i18n_strings.py:1644
+#: services/js_i18n_strings.py:1647
 #, python-brace-format
 msgid ""
 "{count} game has a region from the AI that its file name contradicts. It "
@@ -7663,14 +7673,14 @@ msgstr[1] ""
 "davon von Hand so korrigiert, dass sie vom Dateinamen abweicht, wird sie "
 "ebenfalls geändert."
 
-#: services/js_i18n_strings.py:1645
+#: services/js_i18n_strings.py:1648
 #, python-brace-format
 msgid "{count} game is listed more than once."
 msgid_plural "{count} games are listed more than once."
 msgstr[0] "{count} Spiel ist mehrfach aufgeführt."
 msgstr[1] "{count} Spiele sind mehrfach aufgeführt."
 
-#: services/js_i18n_strings.py:1646
+#: services/js_i18n_strings.py:1649
 #, python-brace-format
 msgid ""
 "{count} game or wishlist item uses a RAWG picture as its box art. That "
@@ -7701,21 +7711,21 @@ msgstr[1] ""
 "Cover aus anderen Quellen und alle Fanart bleiben erhalten. Starte danach"
 " einen Massen-Scrape mit „Fehlendes auffüllen“, um echte Cover zu suchen."
 
-#: services/js_i18n_strings.py:1647
+#: services/js_i18n_strings.py:1650
 #, python-brace-format
 msgid "{count} game running"
 msgid_plural "{count} games running"
 msgstr[0] "{count} Spiel läuft"
 msgstr[1] "{count} Spiele laufen"
 
-#: services/js_i18n_strings.py:1648
+#: services/js_i18n_strings.py:1651
 #, python-brace-format
 msgid "{count} game waiting"
 msgid_plural "{count} games waiting"
 msgstr[0] "{count} Spiel wartet"
 msgstr[1] "{count} Spiele warten"
 
-#: services/js_i18n_strings.py:1649
+#: services/js_i18n_strings.py:1652
 #, python-brace-format
 msgid "{count} game was skipped because its file is not on disk."
 msgid_plural "{count} games were skipped because their files are not on disk."
@@ -7726,7 +7736,7 @@ msgstr[1] ""
 "{count} Spiele wurden übersprungen, weil ihre Dateien nicht auf dem "
 "Datenträger liegen."
 
-#: services/js_i18n_strings.py:1650
+#: services/js_i18n_strings.py:1653
 #, python-brace-format
 msgid ""
 "{count} game will change.\n"
@@ -7749,7 +7759,7 @@ msgstr[1] ""
 "Ein Datum wie 1. Januar 1987 wird zu 1987. Ein Datum, das kein Scrape "
 "ergänzt hat, bleibt unverändert."
 
-#: services/js_i18n_strings.py:1651
+#: services/js_i18n_strings.py:1654
 #, python-brace-format
 msgid ""
 "{count} game will change.\n"
@@ -7796,35 +7806,35 @@ msgstr[1] ""
 "Starte danach einen Massen-Scrape mit „Fehlendes ergänzen“, um alles noch"
 " Leere zu füllen."
 
-#: services/js_i18n_strings.py:1652
+#: services/js_i18n_strings.py:1655
 #, python-brace-format
 msgid "{count} hour ago"
 msgid_plural "{count} hours ago"
 msgstr[0] "vor {count} Stunde"
 msgstr[1] "vor {count} Stunden"
 
-#: services/js_i18n_strings.py:1653
+#: services/js_i18n_strings.py:1656
 #, python-brace-format
 msgid "{count} imported game has no file, so it has no size."
 msgid_plural "{count} imported games have no file, so they have no size."
 msgstr[0] "{count} importiertes Spiel hat keine Datei und daher keine Größe."
 msgstr[1] "{count} importierte Spiele haben keine Datei und daher keine Größe."
 
-#: services/js_i18n_strings.py:1654
+#: services/js_i18n_strings.py:1657
 #, python-brace-format
 msgid "{count} minute ago"
 msgid_plural "{count} minutes ago"
 msgstr[0] "vor {count} Minute"
 msgstr[1] "vor {count} Minuten"
 
-#: services/js_i18n_strings.py:1655
+#: services/js_i18n_strings.py:1658
 #, python-brace-format
 msgid "{count} reference"
 msgid_plural "{count} references"
 msgstr[0] "{count} Verweis"
 msgstr[1] "{count} Verweise"
 
-#: services/js_i18n_strings.py:1656
+#: services/js_i18n_strings.py:1659
 #, python-brace-format
 msgid "{count} reference in a missing, empty or unreadable folder was preserved."
 msgid_plural "{count} references in missing, empty or unreadable folders were preserved."
@@ -7835,14 +7845,14 @@ msgstr[1] ""
 "{count} Verweise in fehlenden, leeren oder nicht lesbaren Ordnern wurden "
 "beibehalten."
 
-#: services/js_i18n_strings.py:1657
+#: services/js_i18n_strings.py:1660
 #, python-brace-format
 msgid "{count} regional version"
 msgid_plural "{count} regional versions"
 msgstr[0] "{count} regionale Version"
 msgstr[1] "{count} regionale Versionen"
 
-#: services/js_i18n_strings.py:1658
+#: services/js_i18n_strings.py:1661
 #, python-brace-format
 msgid ""
 "{count} saved play time looks like another game. It will go to the review"
@@ -7867,14 +7877,14 @@ msgstr[1] ""
 "\n"
 "Dort behält Genehmigen eine Zeit, und Ablehnen löscht sie."
 
-#: services/js_i18n_strings.py:1659
+#: services/js_i18n_strings.py:1662
 #, python-brace-format
 msgid "{count} screenshot to review."
 msgid_plural "{count} screenshots, most suspicious first."
 msgstr[0] "{count} Screenshot zu prüfen."
 msgstr[1] "{count} Screenshots, die verdächtigsten zuerst."
 
-#: services/js_i18n_strings.py:1660
+#: services/js_i18n_strings.py:1663
 #, python-brace-format
 msgid "{count} suggested group. Untick any game that does not belong, then link."
 msgid_plural "{count} suggested groups. Untick any game that does not belong, then link."
@@ -7885,56 +7895,63 @@ msgstr[1] ""
 "{count} vorgeschlagene Gruppen. Entfernen Sie das Häkchen bei jedem "
 "Spiel, das nicht dazugehört, und verknüpfen Sie dann."
 
-#: services/js_i18n_strings.py:1661
+#: services/js_i18n_strings.py:1664
 #, python-brace-format
 msgid "{n} Player"
 msgid_plural "{n} Players"
 msgstr[0] "{n} Spieler"
 msgstr[1] "{n} Spieler"
 
-#: services/js_i18n_strings.py:1662
+#: services/js_i18n_strings.py:1665
 #, python-brace-format
 msgid "{n} core"
 msgid_plural "{n} cores"
 msgstr[0] "{n} Core"
 msgstr[1] "{n} Cores"
 
-#: services/js_i18n_strings.py:1663
+#: services/js_i18n_strings.py:1666
+#, python-brace-format
+msgid "{n} failed."
+msgid_plural "{n} failed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: services/js_i18n_strings.py:1667
 #, python-brace-format
 msgid "{n} game"
 msgid_plural "{n} games"
 msgstr[0] "{n} Spiel"
 msgstr[1] "{n} Spiele"
 
-#: services/js_i18n_strings.py:1664
+#: services/js_i18n_strings.py:1668
 #, python-brace-format
 msgid "{n} game selected"
 msgid_plural "{n} games selected"
 msgstr[0] "{n} Spiel ausgewählt"
 msgstr[1] "{n} Spiele ausgewählt"
 
-#: services/js_i18n_strings.py:1665
+#: services/js_i18n_strings.py:1669
 #, python-brace-format
 msgid "{n} image downloaded"
 msgid_plural "{n} images downloaded"
 msgstr[0] "{n} Bild heruntergeladen"
 msgstr[1] "{n} Bilder heruntergeladen"
 
-#: services/js_i18n_strings.py:1666
+#: services/js_i18n_strings.py:1670
 #, python-brace-format
 msgid "{n} line"
 msgid_plural "{n} lines"
 msgstr[0] "{n} Zeile"
 msgstr[1] "{n} Zeilen"
 
-#: services/js_i18n_strings.py:1667
+#: services/js_i18n_strings.py:1671
 #, python-brace-format
 msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} Ergebnis"
 msgstr[1] "{n} Ergebnisse"
 
-#: services/js_i18n_strings.py:1668
+#: services/js_i18n_strings.py:1672
 #, python-brace-format
 msgid "{title} ({count} version)"
 msgid_plural "{title} ({count} versions)"
@@ -8432,7 +8449,7 @@ msgid "Bulk Scraping"
 msgstr "Massen-Scraping"
 
 #: templates/_bulk_scrape_modal.html:13 templates/chd_converter.html:163
-#: templates/chd_verify.html:136 templates/reports.html:527
+#: templates/chd_verify.html:136 templates/reports.html:606
 msgid "Preparing..."
 msgstr "Wird vorbereitet..."
 
@@ -9744,7 +9761,7 @@ msgid "ROM files / Total files"
 msgstr "ROM-Dateien / Dateien gesamt"
 
 #: templates/archive_scanner.html:1267 templates/logs.html:796
-#: templates/reports.html:556 templates/settings.html:3034
+#: templates/reports.html:635 templates/settings.html:3034
 msgid "View"
 msgstr "Ansicht"
 
@@ -11254,8 +11271,8 @@ msgstr "Weiterspielen"
 #: templates/_modals/game_edit_modal.html:112 templates/dashboard.html:335
 #: templates/dashboard.html:383 templates/dashboard.html:449
 #: templates/dashboard.html:504 templates/game_detail.html:844
-#: templates/list_detail.html:45 templates/reports.html:1161
-#: templates/settings.html:1352
+#: templates/list_detail.html:45 templates/reports.html:659
+#: templates/reports.html:1331 templates/settings.html:1352
 msgid "Title"
 msgstr "Titel"
 
@@ -11639,7 +11656,7 @@ msgid "Network error. Please try again."
 msgstr "Netzwerkfehler. Bitte versuche es erneut."
 
 #: templates/_macros/nav_tabs.html:65 templates/game_detail.html:21
-#: templates/reports.html:21 templates/reports.html:296
+#: templates/reports.html:34 templates/reports.html:309
 #: templates/rom_tools_hub.html:233
 msgid "ROM Reports"
 msgstr "ROM-Berichte"
@@ -12011,7 +12028,7 @@ msgstr "Originaltitel:"
 msgid "File:"
 msgstr "Datei:"
 
-#: templates/game_detail.html:726 templates/reports.html:557
+#: templates/game_detail.html:726 templates/reports.html:636
 msgid "Rename ROM file"
 msgstr "ROM-Datei umbenennen"
 
@@ -13354,9 +13371,9 @@ msgstr ""
 msgid "Creates an M3U playlist file for ES-DE compatibility"
 msgstr "Erstellt eine M3U-Playlist-Datei für ES-DE-Kompatibilität"
 
-#: templates/multi_disc_organizer.html:141 templates/reports.html:344
-#: templates/reports.html:421 templates/reports.html:498
-#: templates/reports.html:1173
+#: templates/multi_disc_organizer.html:141 templates/reports.html:362
+#: templates/reports.html:439 templates/reports.html:516
+#: templates/reports.html:577 templates/reports.html:1343
 msgid "System:"
 msgstr "System:"
 
@@ -13816,94 +13833,160 @@ msgstr "Verknüpfung des Spiels konnte nicht aufgehoben werden"
 msgid "Missing Region"
 msgstr "Fehlende Region"
 
+#: templates/reports.html:12
+msgid "No Region"
+msgstr ""
+
 #: templates/reports.html:13
 msgid "Missing Year"
 msgstr "Fehlendes Jahr"
+
+#: templates/reports.html:13
+msgid "No Year"
+msgstr ""
 
 #: templates/reports.html:14
 msgid "Missing Publisher"
 msgstr "Fehlender Publisher"
 
+#: templates/reports.html:14
+msgid "No Publisher"
+msgstr ""
+
 #: templates/reports.html:15
 msgid "Invalid Characters"
 msgstr "Ungültige Zeichen"
+
+#: templates/reports.html:15
+msgid "Bad Characters"
+msgstr ""
 
 #: templates/reports.html:16
 msgid "Contains Underscores"
 msgstr "Enthält Unterstriche"
 
+#: templates/reports.html:16
+msgid "Underscore"
+msgstr ""
+
 #: templates/reports.html:17
 msgid "Wrong Brackets"
 msgstr "Falsche Klammern"
+
+#: templates/reports.html:17
+msgid "Brackets"
+msgstr ""
 
 #: templates/reports.html:18
 msgid "Moved Article"
 msgstr "Verschobener Artikel"
 
-#: templates/reports.html:297 templates/rom_tools_hub.html:236
+#: templates/reports.html:18
+msgid "Article"
+msgstr ""
+
+#: templates/reports.html:24
+msgid "Bad dump"
+msgstr ""
+
+#: templates/reports.html:25
+msgid "Overdump"
+msgstr ""
+
+#: templates/reports.html:26
+msgid "Hack"
+msgstr ""
+
+#: templates/reports.html:27
+msgid "Trainer"
+msgstr ""
+
+#: templates/reports.html:28
+msgid "Pirate copy"
+msgstr ""
+
+#: templates/reports.html:29
+msgid "Beta"
+msgstr ""
+
+#: templates/reports.html:30
+msgid "Prototype"
+msgstr ""
+
+#: templates/reports.html:31
+msgid "Demo"
+msgstr ""
+
+#: templates/reports.html:310 templates/rom_tools_hub.html:236
 msgid "Analyze ROM filenames against naming standards and scraped metadata"
 msgstr ""
 "ROM-Dateinamen anhand von Benennungsstandards und gescrapten Metadaten "
 "analysieren"
 
-#: templates/reports.html:302
+#: templates/reports.html:315
 msgid "Last scan:"
 msgstr "Letzter Scan:"
 
-#: templates/reports.html:304
+#: templates/reports.html:317
 msgid "Clear cached results"
 msgstr "Zwischengespeicherte Ergebnisse löschen"
 
-#: templates/reports.html:308
+#: templates/reports.html:321
 msgid "Scan All ROMs"
 msgstr "Alle ROMs scannen"
 
-#: templates/reports.html:317
+#: templates/reports.html:330
 msgid "Non-Standard Names"
 msgstr "Nicht-Standard-Namen"
 
-#: templates/reports.html:322
+#: templates/reports.html:335
 msgid "Name Mismatches"
 msgstr "Namensabweichungen"
 
-#: templates/reports.html:338
+#: templates/reports.html:340
+msgid "Marked Copies"
+msgstr ""
+
+#: templates/reports.html:356
 msgid "Other Issues"
 msgstr "Weitere Probleme"
 
-#: templates/reports.html:350 templates/reports.html:499
+#: templates/reports.html:368 templates/reports.html:578
 msgid "Issue Type:"
 msgstr "Problemtyp:"
 
-#: templates/reports.html:352 templates/reports.html:499
+#: templates/reports.html:370 templates/reports.html:578
 msgid "All Issues"
 msgstr "Alle Probleme"
 
-#: templates/reports.html:359 templates/reports.html:436
+#: templates/reports.html:377 templates/reports.html:454
+#: templates/reports.html:531
 msgid "Search:"
 msgstr "Suche:"
 
-#: templates/reports.html:360
+#: templates/reports.html:378 templates/reports.html:532
 msgid "Search filenames..."
 msgstr "Dateinamen suchen..."
 
-#: templates/reports.html:365 templates/reports.html:442
-#: templates/reports.html:489
+#: templates/reports.html:383 templates/reports.html:460
+#: templates/reports.html:568 templates/reports.html:1447
 msgid "Batch Rename"
 msgstr "Stapelweise umbenennen"
 
-#: templates/reports.html:379 templates/reports.html:456
+#: templates/reports.html:397 templates/reports.html:474
+#: templates/reports.html:544
 msgid "Current Filename"
 msgstr "Aktueller Dateiname"
 
-#: templates/reports.html:381
+#: templates/reports.html:399
 msgid "Issues"
 msgstr "Probleme"
 
-#: templates/reports.html:383
+#: templates/reports.html:401
 msgid "Suggested Name"
 msgstr "Vorgeschlagener Name"
 
-#: templates/reports.html:393
+#: templates/reports.html:411
 msgid ""
 "Click \"Scan All ROMs\" to analyze your ROM collection against the naming"
 " standard."
@@ -13911,41 +13994,41 @@ msgstr ""
 "Klicken Sie auf \"Alle ROMs scannen\", um Ihre ROM-Sammlung anhand des "
 "Benennungsstandards zu analysieren."
 
-#: templates/reports.html:407 templates/reports.html:430
+#: templates/reports.html:425 templates/reports.html:448
 msgid "Title Mismatch"
 msgstr "Titelabweichung"
 
-#: templates/reports.html:411 templates/reports.html:431
+#: templates/reports.html:429 templates/reports.html:449
 msgid "Region Mismatch"
 msgstr "Regionsabweichung"
 
-#: templates/reports.html:415 templates/reports.html:432
+#: templates/reports.html:433 templates/reports.html:450
 msgid "Year Mismatch"
 msgstr "Jahresabweichung"
 
-#: templates/reports.html:427
+#: templates/reports.html:445
 msgid "Mismatch Type:"
 msgstr "Abweichungstyp:"
 
 #: templates/_macros/library_controls.html:40
-#: templates/museum/_parts/filters.html:13 templates/reports.html:429
+#: templates/museum/_parts/filters.html:13 templates/reports.html:447
 #: templates/systems.html:37
 msgid "All Types"
 msgstr "Alle Typen"
 
-#: templates/reports.html:437
+#: templates/reports.html:455
 msgid "Search..."
 msgstr "Suchen..."
 
-#: templates/reports.html:459
+#: templates/reports.html:477
 msgid "Scraped Title"
 msgstr "Gescrapter Titel"
 
-#: templates/reports.html:467
+#: templates/reports.html:485
 msgid "Mismatch"
 msgstr "Abweichung"
 
-#: templates/reports.html:476
+#: templates/reports.html:494
 msgid ""
 "Click \"Scan All ROMs\" to find filenames that don't match scraped "
 "metadata."
@@ -13953,7 +14036,25 @@ msgstr ""
 "Klicken Sie auf \"Alle ROMs scannen\", um Dateinamen zu finden, die nicht"
 " mit den gescrapten Metadaten übereinstimmen."
 
-#: templates/reports.html:495
+#: templates/reports.html:522
+msgid "Mark:"
+msgstr ""
+
+#: templates/reports.html:524
+msgid "All Marks"
+msgstr ""
+
+#: templates/reports.html:546
+msgid "Marks"
+msgstr ""
+
+#: templates/reports.html:555
+msgid ""
+"Click \"Scan All ROMs\" to list files whose names mark them as a bad "
+"dump, a hack, a beta or a prototype."
+msgstr ""
+
+#: templates/reports.html:574
 msgid ""
 "This will rename <strong id=\"batchTotalCount\">0</strong> ROM files to "
 "their suggested names."
@@ -13961,132 +14062,144 @@ msgstr ""
 "Dadurch werden <strong id=\"batchTotalCount\">0</strong> ROM-Dateien in "
 "ihre vorgeschlagenen Namen umbenannt."
 
-#: templates/reports.html:502
+#: templates/reports.html:581
 msgid "This action cannot be undone. Make sure you have backups."
 msgstr ""
 "Diese Aktion kann nicht rückgängig gemacht werden. Stellen Sie sicher, "
 "dass Sie Sicherungen haben."
 
-#: templates/reports.html:518
+#: templates/reports.html:597
 msgid "Remaining"
 msgstr "Verbleibend"
 
-#: templates/reports.html:534
+#: templates/reports.html:613 templates/reports.html:1622
 msgid "Batch Rename Complete"
 msgstr "Stapelumbenennung abgeschlossen"
 
-#: templates/reports.html:537
+#: templates/reports.html:616
 msgid "These files were not renamed:"
 msgstr "Diese Dateien wurden nicht umbenannt:"
 
-#: templates/reports.html:545
+#: templates/reports.html:624
 msgid "Start Rename"
 msgstr "Umbenennen starten"
 
-#: templates/reports.html:694
+#: templates/reports.html:793
 msgid "Cleared"
 msgstr "Gelöscht"
 
-#: templates/reports.html:694
+#: templates/reports.html:793
 msgid "Scan results have been cleared."
 msgstr "Die Scan-Ergebnisse wurden gelöscht."
 
-#: templates/reports.html:799
+#: templates/reports.html:915
 msgid "Some scan checks encountered errors. Check browser console for details."
 msgstr ""
 "Bei einigen Scan-Prüfungen sind Fehler aufgetreten. Details findest du in"
 " der Browserkonsole."
 
-#: templates/reports.html:981
+#: templates/reports.html:1097
 msgid "No naming issues match the current filter."
 msgstr "Keine Benennungsprobleme entsprechen dem aktuellen Filter."
 
-#: templates/reports.html:982
+#: templates/reports.html:1098
 msgid "No naming issues found! All ROMs follow the naming standard."
 msgstr ""
 "Keine Benennungsprobleme gefunden! Alle ROMs folgen dem "
 "Benennungsstandard."
 
-#: templates/reports.html:1087
+#: templates/reports.html:1203
 msgid "No name mismatches found! All ROM filenames match scraped metadata."
 msgstr ""
 "Keine abweichenden Namen gefunden! Alle ROM-Dateinamen stimmen mit den "
 "gescrapten Metadaten überein."
 
-#: templates/_modals/rename_modal.html:20 templates/reports.html:1129
+#: templates/reports.html:1266
+msgid "No marked copies match the current filter."
+msgstr ""
+
+#: templates/reports.html:1267
+msgid "No marked copies found."
+msgstr ""
+
+#: templates/_modals/rename_modal.html:20 templates/reports.html:1299
 msgid "Rename File"
 msgstr "Datei umbenennen"
 
-#: templates/reports.html:1129
+#: templates/reports.html:1299
 #, python-brace-format
 msgid "Rename ROM file to:<br><code>{name}</code>"
 msgstr "ROM-Datei umbenennen in:<br><code>{name}</code>"
 
-#: templates/reports.html:1140
+#: templates/reports.html:1310
 msgid "Renamed"
 msgstr "Umbenannt"
 
-#: templates/reports.html:1140 templates/reports.html:1204
+#: templates/reports.html:1310 templates/reports.html:1374
 msgid "File renamed successfully."
 msgstr "Datei erfolgreich umbenannt."
 
-#: templates/reports.html:1160 templates/settings.html:1317
+#: templates/reports.html:1330 templates/settings.html:1317
 msgid "System Type"
 msgstr "Systemtyp"
 
-#: templates/reports.html:1160 templates/settings.html:1318
+#: templates/reports.html:1330 templates/settings.html:1318
 msgid "System Name"
 msgstr "Systemname"
 
-#: templates/reports.html:1166
+#: templates/reports.html:1336
 msgid "Cannot Rename"
 msgstr "Umbenennen nicht möglich"
 
-#: templates/reports.html:1166
+#: templates/reports.html:1336
 msgid "No suggested filename available. Please re-scan to refresh the data."
 msgstr ""
 "Kein Dateinamensvorschlag verfügbar. Bitte scanne erneut, um die Daten zu"
 " aktualisieren."
 
-#: templates/reports.html:1179
+#: templates/reports.html:1349
 msgid "Naming convention:"
 msgstr "Namenskonvention:"
 
-#: templates/_modals/rename_modal.html:8 templates/reports.html:1183
+#: templates/_modals/rename_modal.html:8 templates/reports.html:1353
 msgid "Current filename:"
 msgstr "Aktueller Dateiname:"
 
-#: templates/reports.html:1187
+#: templates/reports.html:1357
 msgid "Rename to:"
 msgstr "Umbenennen in:"
 
-#: templates/reports.html:1190
+#: templates/reports.html:1360
 msgid "This will rename the file on disk. Make sure you have backups."
 msgstr ""
 "Dadurch wird die Datei auf dem Datenträger umbenannt. Stelle sicher, dass"
 " du Sicherungen hast."
 
-#: templates/_modals/rename_modal.html:4 templates/reports.html:1193
+#: templates/_modals/rename_modal.html:4 templates/reports.html:1363
 msgid "Rename ROM File"
 msgstr "ROM-Datei umbenennen"
 
-#: templates/reports.html:1318
+#: templates/reports.html:1458
+msgid "Batch Rename Mismatches"
+msgstr ""
+
+#: templates/reports.html:1488
 msgid "No Items"
 msgstr "Keine Einträge"
 
-#: templates/reports.html:1318
+#: templates/reports.html:1488
 msgid "No items with suggested names match your current filters."
 msgstr "Keine Einträge mit Namensvorschlägen entsprechen deinen aktuellen Filtern."
 
-#: templates/reports.html:1348
+#: templates/reports.html:1518
 msgid "Cancel Batch Rename?"
 msgstr "Stapel-Umbenennung abbrechen?"
 
-#: templates/reports.html:1349
+#: templates/reports.html:1519
 msgid "A batch rename is in progress. Are you sure you want to cancel?"
 msgstr "Eine Stapel-Umbenennung läuft gerade. Möchtest du wirklich abbrechen?"
 
-#: templates/reports.html:1396
+#: templates/reports.html:1566
 #, python-brace-format
 msgid "Renaming: {name}"
 msgstr "Umbenennen: {name}"

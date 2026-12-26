@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 16:56+0200\n"
+"POT-Creation-Date: 2026-12-26 17:00+0200\n"
 "PO-Revision-Date: 2026-07-01 09:16+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hant\n"
@@ -227,8 +227,8 @@ msgstr "未找到系統，或該系統沒有包含成就的遊戲"
 #: routes/games.py:1404 routes/games.py:1516 routes/games.py:1557
 #: routes/games_ai.py:43 routes/games_media.py:42 routes/games_media.py:88
 #: routes/games_media.py:160 routes/games_media.py:227
-#: routes/games_media.py:260 routes/launch.py:279 routes/reports.py:819
-#: routes/reports.py:921 routes/trophies.py:1023 services/cheats.py:1082
+#: routes/games_media.py:260 routes/launch.py:279 routes/reports.py:843
+#: routes/reports.py:945 routes/trophies.py:1023 services/cheats.py:1082
 #: services/hltb_service.py:291 services/hltb_service.py:417
 msgid "Game not found"
 msgstr "未找到遊戲"
@@ -307,7 +307,7 @@ msgstr "遊戲描述"
 #: templates/analytics.html:2227 templates/analytics.html:2518
 #: templates/compare_games.html:73 templates/dashboard.html:385
 #: templates/game_detail.html:362 templates/psn_trophy_detail.html:248
-#: templates/reports.html:1160 templates/settings.html:1316
+#: templates/reports.html:1330 templates/settings.html:1316
 #: templates/steam_achievement_game.html:121
 #: templates/xbox_achievement_game.html:114
 msgid "Genre"
@@ -322,7 +322,7 @@ msgstr "類型"
 #: templates/_modals/game_edit_modal.html:173
 #: templates/_settings_tabs/data.html:102 templates/analytics.html:539
 #: templates/analytics.html:2228 templates/compare_games.html:70
-#: templates/game_detail.html:352 templates/reports.html:1160
+#: templates/game_detail.html:352 templates/reports.html:1330
 #: templates/settings.html:1315
 msgid "Developer"
 msgstr "開發商"
@@ -337,7 +337,7 @@ msgstr "開發商"
 #: templates/_settings_tabs/data.html:101 templates/analytics.html:540
 #: templates/analytics.html:2229 templates/compare_games.html:71
 #: templates/game_detail.html:342 templates/game_detail.html:846
-#: templates/reports.html:1160 templates/settings.html:1314
+#: templates/reports.html:1330 templates/settings.html:1314
 msgid "Publisher"
 msgstr "發行商"
 
@@ -377,8 +377,9 @@ msgstr "遊玩模式"
 #: templates/_modals/edit_modal.html:88
 #: templates/_modals/game_edit_modal.html:160 templates/analytics.html:549
 #: templates/analytics.html:2238 templates/compare_games.html:75
-#: templates/game_detail.html:843 templates/reports.html:462
-#: templates/reports.html:1160 templates/settings.html:1312
+#: templates/game_detail.html:843 templates/reports.html:480
+#: templates/reports.html:659 templates/reports.html:1330
+#: templates/settings.html:1312
 msgid "Region"
 msgstr "地區"
 
@@ -668,7 +669,7 @@ msgstr "請求正文必須是 JSON 物件"
 msgid "Missing bonus_id or parent_id"
 msgstr "缺少 bonus_id 或 parent_id"
 
-#: routes/bonus_discs.py:363 routes/reports.py:909
+#: routes/bonus_discs.py:363 routes/reports.py:933
 msgid "Missing game_id"
 msgstr "缺少 game_id"
 
@@ -1663,12 +1664,12 @@ msgstr "AI 抓取模組不可用"
 msgid "No filename provided"
 msgstr "未提供檔名"
 
-#: routes/games_media.py:82 routes/reports.py:812 routes/scrape_logs.py:40
+#: routes/games_media.py:82 routes/reports.py:836 routes/scrape_logs.py:40
 #: routes/settings.py:361
 msgid "Invalid filename"
 msgstr "無效的檔案名稱"
 
-#: routes/games_media.py:90 routes/reports.py:821 routes/reports.py:923
+#: routes/games_media.py:90 routes/reports.py:845 routes/reports.py:947
 msgid "MAME finds a game by its file name, so this file cannot be renamed."
 msgstr "MAME 是靠檔案名稱來找遊戲的,所以這個檔案不能改名。"
 
@@ -1676,27 +1677,27 @@ msgstr "MAME 是靠檔案名稱來找遊戲的,所以這個檔案不能改名。
 msgid "ROM file not found on disk"
 msgstr "磁碟上找不到 ROM 檔案"
 
-#: routes/games_media.py:100 routes/reports.py:852 routes/reports.py:936
+#: routes/games_media.py:100 routes/reports.py:876 routes/reports.py:960
 msgid ""
 "A .cue or .gdi file names this track, so renaming it would break that "
 "disc. Rename the .cue or .gdi file instead."
 msgstr ".cue 或 .gdi 檔案已指定這個音軌的名稱,所以重新命名會讓該光碟無法使用。請改為重新命名 .cue 或 .gdi 檔案。"
 
-#: routes/games_media.py:115 routes/reports.py:861 routes/reports.py:981
+#: routes/games_media.py:115 routes/reports.py:885 routes/reports.py:1005
 msgid "Destination is outside the configured ROM root"
 msgstr "目標位置在已設定的 ROM 根目錄之外"
 
-#: routes/games_media.py:119 routes/reports.py:865
+#: routes/games_media.py:119 routes/reports.py:889
 #, python-format
 msgid "Cannot rename: %(reason)s"
 msgstr "無法重新命名：%(reason)s"
 
-#: routes/games_media.py:124 routes/reports.py:871 routes/reports.py:987
+#: routes/games_media.py:124 routes/reports.py:895 routes/reports.py:1011
 #: services/rom_rename.py:127
 msgid "A file with that name already exists"
 msgstr "已存在同名檔案"
 
-#: routes/games_media.py:127 routes/reports.py:880
+#: routes/games_media.py:127 routes/reports.py:904
 msgid "M3U files must keep the .m3u extension"
 msgstr "M3U 檔案必須保留 .m3u 副檔名"
 
@@ -2225,8 +2226,9 @@ msgstr "%(name)s 將在目前的 RetroAchievements 工作完成後開始。排�
 
 #: routes/ra_sync.py:65 services/js_i18n_strings.py:780
 #: templates/_macros/library_controls.html:31
-#: templates/_settings_tabs/system.html:62 templates/reports.html:346
-#: templates/reports.html:423 templates/reports.html:498
+#: templates/_settings_tabs/system.html:62 templates/reports.html:364
+#: templates/reports.html:441 templates/reports.html:518
+#: templates/reports.html:577
 msgid "All Systems"
 msgstr "所有系統"
 
@@ -2239,102 +2241,102 @@ msgstr "系統 %(name)s 不支援 RetroAchievements"
 msgid "That job is no longer waiting"
 msgstr "該工作已不在等待中"
 
-#: routes/reports.py:544
+#: routes/reports.py:568
 msgid "Unknown system"
 msgstr "未知系統"
 
-#: routes/reports.py:552 routes/reports.py:693
+#: routes/reports.py:576 routes/reports.py:717
 msgid "ROM path not configured. Go to Settings → Paths to set it."
 msgstr "未設定 ROM 路徑。請前往「設定 → 路徑」進行設定。"
 
-#: routes/reports.py:652
+#: routes/reports.py:676
 #, python-format
 msgid "%(sheet)s names no track file, so this game was not organized."
 msgstr "%(sheet)s 未指定任何音軌檔案，因此未整理此遊戲。"
 
-#: routes/reports.py:659
+#: routes/reports.py:683
 #, python-format
 msgid ""
 "%(sheet)s names the track %(track)s, which is not beside it, so this game"
 " was not organized."
 msgstr "%(sheet)s 指定的音軌 %(track)s 不在它旁邊，因此未整理此遊戲。"
 
-#: routes/reports.py:669
+#: routes/reports.py:693
 #, python-format
 msgid ""
 "%(sheet)s also uses %(track)s, so moving it would break that disc. This "
 "game was not organized."
 msgstr "%(sheet)s 也使用 %(track)s，移動它會損壞那張光碟。此遊戲未整理。"
 
-#: routes/reports.py:686
+#: routes/reports.py:710
 msgid "Missing required parameters"
 msgstr "缺少必填參數"
 
-#: routes/reports.py:689 routes/reports.py:699 routes/tools.py:677
+#: routes/reports.py:713 routes/reports.py:723 routes/tools.py:677
 #: routes/tools.py:741 routes/tools.py:794
 msgid "Invalid path"
 msgstr "路徑無效"
 
-#: routes/reports.py:706 routes/reports.py:743
+#: routes/reports.py:730 routes/reports.py:767
 #, python-format
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s 已經存在。請先移動或重新命名它。"
 
-#: routes/reports.py:714 routes/tools.py:1568
+#: routes/reports.py:738 routes/tools.py:1568
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "找不到檔案:%(path)s"
 
-#: routes/reports.py:719
+#: routes/reports.py:743
 #, python-format
 msgid "Folder does not exist: %(folder_path)s"
 msgstr "資料夾不存在：%(folder_path)s"
 
-#: routes/reports.py:781
+#: routes/reports.py:805
 #, python-format
 msgid ""
 "Organizing failed (%(reason)s), and these files could not be put back. "
 "They are still in the folder %(folder)s: %(files)s"
 msgstr "整理失敗（%(reason)s），下列檔案無法放回原處。它們仍在資料夾 %(folder)s 中：%(files)s"
 
-#: routes/reports.py:783
+#: routes/reports.py:807
 #, python-format
 msgid "Organizing failed (%(reason)s). Every file was put back where it was."
 msgstr "整理失敗（%(reason)s）。所有檔案都已放回原處。"
 
-#: routes/reports.py:809
+#: routes/reports.py:833
 msgid "Missing game_id or new_name"
 msgstr "缺少 game_id 或 new_name"
 
-#: routes/reports.py:825 routes/reports.py:927
+#: routes/reports.py:849 routes/reports.py:951
 msgid "No ROM path set"
 msgstr "未設定 ROM 路徑"
 
-#: routes/reports.py:831
+#: routes/reports.py:855
 msgid "This file was renamed after the last scan. Scan again, then rename."
 msgstr "此檔案在上次掃描後已被重新命名。請重新掃描後再重新命名。"
 
-#: routes/reports.py:833
+#: routes/reports.py:857
 msgid "The file already has this name; nothing to rename."
 msgstr "檔案已經是這個名稱,不需要重新命名。"
 
-#: routes/reports.py:848 routes/reports.py:932
+#: routes/reports.py:872 routes/reports.py:956
 msgid "ROM file not found"
 msgstr "未找到 ROM 檔案"
 
-#: routes/reports.py:940
+#: routes/reports.py:964
 msgid "No scraped title available"
 msgstr "沒有可用的抓取標題"
 
-#: routes/reports.py:952
+#: routes/reports.py:976
 msgid "Title is empty after sanitization"
 msgstr "清理後標題為空"
 
-#: routes/reports.py:955
+#: routes/reports.py:979
 msgid "Generated filename contains invalid characters"
 msgstr "產生的檔案名稱包含無效字元"
 
-#: routes/reports.py:961
+#: routes/reports.py:985
 #, python-format
 msgid ""
 "This game changed since the scan, so its new name would be %(name)s. Scan"
@@ -3546,8 +3548,9 @@ msgstr "所有系統"
 
 #: services/js_i18n_strings.py:776 templates/_settings_tabs/account.html:736
 #: templates/archive_scanner.html:686 templates/list_detail.html:47
-#: templates/multi_disc_organizer.html:180 templates/reports.html:385
-#: templates/reports.html:468 templates/settings.html:3020
+#: templates/multi_disc_organizer.html:180 templates/reports.html:403
+#: templates/reports.html:486 templates/reports.html:547
+#: templates/settings.html:3020
 msgid "Actions"
 msgstr "操作"
 
@@ -3776,7 +3779,7 @@ msgstr "CRT 螢幕"
 #: templates/museum/_parts/controllers.html:18
 #: templates/museum/_parts/facts_editor.html:16 templates/psn_trophies.html:277
 #: templates/psn_trophies.html:1267 templates/psn_trophy_detail.html:318
-#: templates/reports.html:543 templates/screenshot_dedup.html:276
+#: templates/reports.html:622 templates/screenshot_dedup.html:276
 #: templates/settings_emulators.html:280 templates/tags.html:68
 #: templates/wishlist.html:111
 msgid "Cancel"
@@ -3835,7 +3838,7 @@ msgstr "清理缺失的 ROM"
 #: templates/duplicate_finder.html:301 templates/game_detail.html:134
 #: templates/game_detail.html:690 templates/local_trophy_detail.html:155
 #: templates/local_trophy_detail.html:379 templates/museum/encyclopedia.html:80
-#: templates/reports.html:305 templates/screenshot_dedup.html:340
+#: templates/reports.html:318 templates/screenshot_dedup.html:340
 #: templates/systems.html:52
 msgid "Clear"
 msgstr "清除"
@@ -3910,7 +3913,7 @@ msgstr "點擊以篩選,Shift+點擊以排除"
 #: templates/compare_games.html:190 templates/controllers.html:267
 #: templates/dashboard.html:33 templates/dashboard.html:41
 #: templates/list_detail.html:91 templates/lists.html:48
-#: templates/reports.html:490 templates/systems.html:124 templates/tags.html:43
+#: templates/reports.html:569 templates/systems.html:124 templates/tags.html:43
 #: templates/tags.html:82 templates/wishlist.html:63
 msgid "Close"
 msgstr "關閉"
@@ -4224,7 +4227,7 @@ msgstr "正在偵測…"
 #: services/js_i18n_strings.py:925 templates/_bulk_scrape_modal.html:72
 #: templates/_macros/library_controls.html:174 templates/psn_trophies.html:227
 #: templates/psn_trophies.html:287 templates/psn_trophies.html:1630
-#: templates/reports.html:547
+#: templates/reports.html:626
 msgid "Done"
 msgstr "完成"
 
@@ -4368,9 +4371,9 @@ msgstr "項目已合併。"
 #: templates/multi_disc_organizer.html:275
 #: templates/multi_disc_organizer.html:278
 #: templates/multi_disc_organizer.html:351
-#: templates/multi_disc_organizer.html:354 templates/reports.html:1143
-#: templates/reports.html:1146 templates/reports.html:1212
-#: templates/reports.html:1215 templates/rom_tools_settings.html:512
+#: templates/multi_disc_organizer.html:354 templates/reports.html:1313
+#: templates/reports.html:1316 templates/reports.html:1382
+#: templates/reports.html:1385 templates/rom_tools_settings.html:512
 #: templates/rom_tools_settings.html:515 templates/settings.html:2245
 #: templates/settings.html:2399 templates/settings.html:2821
 #: templates/settings.html:2825 templates/settings.html:2844
@@ -4470,7 +4473,7 @@ msgstr "獨佔"
 
 #: services/js_i18n_strings.py:971 templates/archive_scanner.html:746
 #: templates/chd_converter.html:221 templates/game_imports.html:698
-#: templates/logs.html:786 templates/reports.html:514
+#: templates/logs.html:786 templates/reports.html:593
 #: templates/wishlist.html:472
 msgid "Failed"
 msgstr "失敗"
@@ -4921,7 +4924,7 @@ msgstr "整數縮放"
 msgid "Its last scrape found nothing new; asked again after 30 days"
 msgstr "上次抓取沒有發現新內容；30 天後再次詢問"
 
-#: services/js_i18n_strings.py:1074 templates/reports.html:706
+#: services/js_i18n_strings.py:1074 templates/reports.html:805
 msgid "Just now"
 msgstr "剛剛"
 
@@ -5858,8 +5861,8 @@ msgstr "已掃描 {paths} 個路徑 · 找到 {found} 個相符項目。"
 #: services/js_i18n_strings.py:1282 templates/chd_converter.html:204
 #: templates/chd_verify.html:202 templates/duplicate_finder.html:431
 #: templates/duplicate_finder.html:448 templates/multi_disc_organizer.html:167
-#: templates/multi_disc_organizer.html:225 templates/screenshot_dedup.html:431
-#: templates/settings.html:1588
+#: templates/multi_disc_organizer.html:225 templates/reports.html:845
+#: templates/screenshot_dedup.html:431 templates/settings.html:1588
 msgid "Scanning..."
 msgstr "正在掃描..."
 
@@ -6179,7 +6182,7 @@ msgstr "已停止。"
 
 #: services/js_i18n_strings.py:1350 templates/archive_scanner.html:742
 #: templates/controllers.html:913 templates/controllers.html:1191
-#: templates/reports.html:510 templates/settings.html:3114
+#: templates/reports.html:589 templates/settings.html:3114
 msgid "Success"
 msgstr "成功"
 
@@ -6262,8 +6265,8 @@ msgstr "同步中：{processed} / {total}"
 #: templates/logs.html:731 templates/multi_disc_organizer.html:176
 #: templates/museum/encyclopedia_system.html:4
 #: templates/museum/gallery_system.html:4 templates/museum/hall_system.html:4
-#: templates/reports.html:376 templates/reports.html:453
-#: templates/screenshot_review.html:68
+#: templates/reports.html:394 templates/reports.html:471
+#: templates/reports.html:541 templates/screenshot_review.html:68
 #: templates/steam_achievement_game.html:116 templates/versions_review.html:21
 #: templates/wishlist.html:73 templates/xbox_achievement_game.html:109
 msgid "System"
@@ -6650,8 +6653,8 @@ msgid "Xbox Imports"
 msgstr "Xbox 匯入"
 
 #: services/js_i18n_strings.py:1450 templates/dashboard.html:386
-#: templates/reports.html:465 templates/reports.html:1160
-#: templates/settings.html:1313
+#: templates/reports.html:483 templates/reports.html:659
+#: templates/reports.html:1330 templates/settings.html:1313
 msgid "Year"
 msgstr "年份"
 
@@ -6854,43 +6857,43 @@ msgstr "🛑 關閉伺服器"
 msgid "🧹 Clean Missing ROMs"
 msgstr "🧹 清理缺失的 ROM"
 
-#: services/js_i18n_strings.py:1584
+#: services/js_i18n_strings.py:1586
 #, python-brace-format
 msgid "Applied {n} update."
 msgid_plural "Applied {n} updates."
 msgstr[0] "已套用 {n} 項更新。"
 
-#: services/js_i18n_strings.py:1585
+#: services/js_i18n_strings.py:1587
 #, python-brace-format
 msgid "Apply {n} normalization rule?"
 msgid_plural "Apply {n} normalization rules?"
 msgstr[0] "套用 {n} 條正規化規則？"
 
-#: services/js_i18n_strings.py:1586
+#: services/js_i18n_strings.py:1588
 #, python-brace-format
 msgid "Cleared RA data for {count} game in {system}"
 msgid_plural "Cleared RA data for {count} games in {system}"
 msgstr[0] "已清除 {system} 中 {count} 個遊戲的 RA 資料"
 
-#: services/js_i18n_strings.py:1587
+#: services/js_i18n_strings.py:1589
 #, python-brace-format
 msgid "Cleared RA data for {n} game"
 msgid_plural "Cleared RA data for {n} games"
 msgstr[0] "已清除 {n} 個遊戲的 RA 資料"
 
-#: services/js_i18n_strings.py:1588
+#: services/js_i18n_strings.py:1590
 #, python-brace-format
 msgid "Cleared scraped data from {count} game."
 msgid_plural "Cleared scraped data from {count} games."
 msgstr[0] "已清除 {count} 個遊戲的抓取資料。"
 
-#: services/js_i18n_strings.py:1589
+#: services/js_i18n_strings.py:1591
 #, python-brace-format
 msgid "Cleared your progress for {count} game"
 msgid_plural "Cleared your progress for {count} games"
 msgstr[0] "已清除你在 {count} 個遊戲中的進度"
 
-#: services/js_i18n_strings.py:1590
+#: services/js_i18n_strings.py:1592
 #, python-brace-format
 msgid ""
 "Cleared {count} picture. Run a bulk scrape with Fill Missing to look for "
@@ -6900,97 +6903,97 @@ msgid_plural ""
 " real covers."
 msgstr[0] "已清除 {count} 張圖片。請用「填補缺漏」執行批次抓取,以尋找真正的封面。"
 
-#: services/js_i18n_strings.py:1591
+#: services/js_i18n_strings.py:1593
 #, python-brace-format
 msgid "Critic Score ({count} review)"
 msgid_plural "Critic Score ({count} reviews)"
 msgstr[0] "媒體評分（{count} 篇評測）"
 
-#: services/js_i18n_strings.py:1592
+#: services/js_i18n_strings.py:1594
 #, python-brace-format
 msgid "Deleted {count} image file."
 msgid_plural "Deleted {count} image files."
 msgstr[0] "已刪除 {count} 個圖片檔案。"
 
-#: services/js_i18n_strings.py:1593
+#: services/js_i18n_strings.py:1595
 #, python-brace-format
 msgid "Deleted {count} orphaned file."
 msgid_plural "Deleted {count} orphaned files."
 msgstr[0] "已刪除 {count} 個孤立檔案。"
 
-#: services/js_i18n_strings.py:1594
+#: services/js_i18n_strings.py:1596
 #, python-brace-format
 msgid "Downloaded {date}, {n} file"
 msgid_plural "Downloaded {date}, {n} files"
 msgstr[0] "已於 {date} 下載，共 {n} 個檔案"
 
-#: services/js_i18n_strings.py:1595
+#: services/js_i18n_strings.py:1597
 #, python-brace-format
 msgid "Fill {count} game with AI? Your AI provider charges for it."
 msgid_plural "Fill {count} games with AI? Your AI provider charges for each game."
 msgstr[0] "用 AI 填充 {count} 個遊戲？你的 AI 服務商按每個遊戲收費。"
 
-#: services/js_i18n_strings.py:1596
+#: services/js_i18n_strings.py:1598
 #, python-brace-format
 msgid "Fixed {count} region."
 msgid_plural "Fixed {count} regions."
 msgstr[0] "已修復 {count} 個地區。"
 
-#: services/js_i18n_strings.py:1597
+#: services/js_i18n_strings.py:1599
 #, python-brace-format
 msgid "Found the size of {count} game."
 msgid_plural "Found the size of {count} games."
 msgstr[0] "已查到 {count} 個遊戲的大小。"
 
-#: services/js_i18n_strings.py:1598
+#: services/js_i18n_strings.py:1600
 #, python-brace-format
 msgid "Found {count} orphaned file ({size} MB)"
 msgid_plural "Found {count} orphaned files ({size} MB)"
 msgstr[0] "找到 {count} 個孤立檔案（{size} MB）"
 
-#: services/js_i18n_strings.py:1599
+#: services/js_i18n_strings.py:1601
 #, python-brace-format
 msgid "Found {count} potential bonus disc:"
 msgid_plural "Found {count} potential bonus discs:"
 msgstr[0] "找到 {count} 張可能的附贈光碟："
 
-#: services/js_i18n_strings.py:1600
+#: services/js_i18n_strings.py:1602
 #, python-brace-format
 msgid "Found {n} game"
 msgid_plural "Found {n} games"
 msgstr[0] "找到 {n} 個遊戲"
 
-#: services/js_i18n_strings.py:1601
+#: services/js_i18n_strings.py:1603
 #, python-brace-format
 msgid "Has {count} bonus disc"
 msgid_plural "Has {count} bonus discs"
 msgstr[0] "有 {count} 張附贈光碟"
 
-#: services/js_i18n_strings.py:1602
+#: services/js_i18n_strings.py:1604
 #, python-brace-format
 msgid "Importing {n} game..."
 msgid_plural "Importing {n} games..."
 msgstr[0] "正在匯入 {n} 款遊戲……"
 
-#: services/js_i18n_strings.py:1603
+#: services/js_i18n_strings.py:1605
 #, python-brace-format
 msgid "Installed {n} core."
 msgid_plural "Installed {n} cores."
 msgstr[0] "已安裝 {n} 個核心。"
 
-#: services/js_i18n_strings.py:1604
+#: services/js_i18n_strings.py:1606
 #, python-brace-format
 msgid "Installed {n} core. Failed: {failed}"
 msgid_plural "Installed {n} cores. Failed: {failed}"
 msgstr[0] "已安裝 {n} 個核心。失敗：{failed}"
 
-#: services/js_i18n_strings.py:1605
+#: services/js_i18n_strings.py:1607
 #, python-brace-format
 msgid "Library scan complete! Found {n} new game."
 msgid_plural "Library scan complete! Found {n} new games."
 msgstr[0] "遊戲庫掃描完成！找到 {n} 個新遊戲。"
 
-#: services/js_i18n_strings.py:1606
+#: services/js_i18n_strings.py:1608
 #, python-brace-format
 msgid ""
 "Library scan found {n} new game, but could not finish: {folders}. See the"
@@ -7000,109 +7003,115 @@ msgid_plural ""
 "the log for why."
 msgstr[0] "遊戲庫掃描發現了 {n} 個新遊戲，但未能完成：{folders}。原因請查看記錄。"
 
-#: services/js_i18n_strings.py:1607
+#: services/js_i18n_strings.py:1609
 #, python-brace-format
 msgid "Linked: {count} bonus disc"
 msgid_plural "Linked: {count} bonus discs"
 msgstr[0] "已連結：{count} 張附贈光碟"
 
-#: services/js_i18n_strings.py:1608
+#: services/js_i18n_strings.py:1610
 #, python-brace-format
 msgid "Removed {n} CLZ Import game"
 msgid_plural "Removed {n} CLZ Import games"
 msgstr[0] "已移除 {n} 個 CLZ 匯入遊戲"
 
-#: services/js_i18n_strings.py:1609
+#: services/js_i18n_strings.py:1611
 #, python-brace-format
 msgid "Removed {n} CLZ Import game:"
 msgid_plural "Removed {n} CLZ Import games:"
 msgstr[0] "已移除 {n} 個 CLZ 匯入遊戲："
 
-#: services/js_i18n_strings.py:1610
+#: services/js_i18n_strings.py:1612
 #, python-brace-format
 msgid "Removed {n} game with a missing ROM"
 msgid_plural "Removed {n} games with missing ROMs"
 msgstr[0] "已移除 {n} 個缺失 ROM 的遊戲"
 
-#: services/js_i18n_strings.py:1611
+#: services/js_i18n_strings.py:1613
 #, python-brace-format
 msgid "Removed {n} game:"
 msgid_plural "Removed {n} games:"
 msgstr[0] "已移除 {n} 個遊戲："
 
-#: services/js_i18n_strings.py:1612
+#: services/js_i18n_strings.py:1614
+#, python-brace-format
+msgid "Renamed {n} file."
+msgid_plural "Renamed {n} files."
+msgstr[0] ""
+
+#: services/js_i18n_strings.py:1615
 #, python-brace-format
 msgid "Scraping {n} item in the background."
 msgid_plural "Scraping {n} items in the background."
 msgstr[0] "正在背景抓取 {n} 個項目。"
 
-#: services/js_i18n_strings.py:1613
+#: services/js_i18n_strings.py:1616
 #, python-brace-format
 msgid "See {n} result"
 msgid_plural "See all {n} results"
 msgstr[0] "查看全部 {n} 個結果"
 
-#: services/js_i18n_strings.py:1614
+#: services/js_i18n_strings.py:1617
 #, python-brace-format
 msgid "Selected {count} game across all pages"
 msgid_plural "Selected {count} games across all pages"
 msgstr[0] "已跨所有頁面選擇 {count} 個遊戲"
 
-#: services/js_i18n_strings.py:1615
+#: services/js_i18n_strings.py:1618
 #, python-brace-format
 msgid "Selected {count} unscraped game across all pages"
 msgid_plural "Selected {count} unscraped games across all pages"
 msgstr[0] "已選擇所有頁面中 {count} 個未抓取的遊戲"
 
-#: services/js_i18n_strings.py:1616
+#: services/js_i18n_strings.py:1619
 #, python-brace-format
 msgid "Sent {count} play time to the play time review page."
 msgid_plural "Sent {count} play times to the play time review page."
 msgstr[0] "已向遊玩時長審核頁面傳送 {count} 筆遊玩時長。"
 
-#: services/js_i18n_strings.py:1617
+#: services/js_i18n_strings.py:1620
 #, python-brace-format
 msgid "Show {n} older line"
 msgid_plural "Show {n} older lines"
 msgstr[0] "顯示更早的 {n} 行"
 
-#: services/js_i18n_strings.py:1618
+#: services/js_i18n_strings.py:1621
 #, python-brace-format
 msgid "Successfully assigned {count} default controller to a system."
 msgid_plural "Successfully assigned {count} default controllers to systems."
 msgstr[0] "已成功為系統指派 {count} 個預設手把。"
 
-#: services/js_i18n_strings.py:1619
+#: services/js_i18n_strings.py:1622
 #, python-brace-format
 msgid "Successfully updated {count} game"
 msgid_plural "Successfully updated {count} games"
 msgstr[0] "已成功更新 {count} 個遊戲"
 
-#: services/js_i18n_strings.py:1620
+#: services/js_i18n_strings.py:1623
 #, python-brace-format
 msgid "Synced {n} day ago"
 msgid_plural "Synced {n} days ago"
 msgstr[0] "{n} 天前已同步"
 
-#: services/js_i18n_strings.py:1621
+#: services/js_i18n_strings.py:1624
 #, python-brace-format
 msgid "Synced {n} game"
 msgid_plural "Synced {n} games"
 msgstr[0] "已同步 {n} 款遊戲"
 
-#: services/js_i18n_strings.py:1622
+#: services/js_i18n_strings.py:1625
 #, python-brace-format
 msgid "Synced {n} hour ago"
 msgid_plural "Synced {n} hours ago"
 msgstr[0] "{n} 小時前已同步"
 
-#: services/js_i18n_strings.py:1623
+#: services/js_i18n_strings.py:1626
 #, python-brace-format
 msgid "Synced {n} minute ago"
 msgid_plural "Synced {n} minutes ago"
 msgstr[0] "{n} 分鐘前已同步"
 
-#: services/js_i18n_strings.py:1624
+#: services/js_i18n_strings.py:1627
 #, python-brace-format
 msgid ""
 "The other {count} queued match is dropped, and that game keeps what it "
@@ -7112,19 +7121,19 @@ msgid_plural ""
 "they have."
 msgstr[0] "其餘 {count} 項排隊中的配對將被捨棄,這些遊戲會保留原有的內容。"
 
-#: services/js_i18n_strings.py:1625
+#: services/js_i18n_strings.py:1628
 #, python-brace-format
 msgid "This will clear scraped data from {count} game (all systems)."
 msgid_plural "This will clear scraped data from {count} games (all systems)."
 msgstr[0] "這將清除 {count} 個遊戲（所有系統）的抓取資料。"
 
-#: services/js_i18n_strings.py:1626
+#: services/js_i18n_strings.py:1629
 #, python-brace-format
 msgid "This will clear scraped data from {count} game in {system}."
 msgid_plural "This will clear scraped data from {count} games in {system}."
 msgstr[0] "這將清除 {system} 中 {count} 個遊戲的抓取資料。"
 
-#: services/js_i18n_strings.py:1627
+#: services/js_i18n_strings.py:1630
 #, python-brace-format
 msgid ""
 "This will clear the play time from {count} game that already has one. A "
@@ -7134,7 +7143,7 @@ msgid_plural ""
 " bulk lookup can fetch the times again."
 msgstr[0] "這會清除 {count} 款已有遊玩時間的遊戲的時間。之後可用批次查詢再次取得。"
 
-#: services/js_i18n_strings.py:1628
+#: services/js_i18n_strings.py:1631
 #, python-brace-format
 msgid ""
 "Tidied {count} game. Run a bulk scrape with Fill Missing to fill anything"
@@ -7144,7 +7153,7 @@ msgid_plural ""
 "anything left empty."
 msgstr[0] "已整理 {count} 個遊戲。請執行「填補缺漏」的批次抓取,補上仍然空白的內容。"
 
-#: services/js_i18n_strings.py:1629
+#: services/js_i18n_strings.py:1632
 #, python-brace-format
 msgid ""
 "Tidied {count} game. Run a bulk scrape with Fill Missing to look for "
@@ -7154,13 +7163,13 @@ msgid_plural ""
 "fuller dates."
 msgstr[0] "已整理 {count} 個遊戲。請執行「填補缺漏」的批次抓取,尋找更完整的日期。"
 
-#: services/js_i18n_strings.py:1630
+#: services/js_i18n_strings.py:1633
 #, python-brace-format
 msgid "Times from IGDB ({count} report)"
 msgid_plural "Times from IGDB ({count} reports)"
 msgstr[0] "來自 IGDB 的時長（{count} 份報告）"
 
-#: services/js_i18n_strings.py:1631
+#: services/js_i18n_strings.py:1634
 #, python-brace-format
 msgid ""
 "Update {count} game?\n"
@@ -7175,79 +7184,79 @@ msgstr[0] ""
 "\n"
 "欄位：{fields}"
 
-#: services/js_i18n_strings.py:1632
+#: services/js_i18n_strings.py:1635
 #, python-brace-format
 msgid "Use {n} spelling?"
 msgid_plural "Use these {n} spellings?"
 msgstr[0] "使用這 {n} 個寫法嗎？"
 
-#: services/js_i18n_strings.py:1633
+#: services/js_i18n_strings.py:1636
 #, python-brace-format
 msgid "User Score ({count} rating)"
 msgid_plural "User Score ({count} ratings)"
 msgstr[0] "使用者評分（{count} 個評分）"
 
-#: services/js_i18n_strings.py:1634
+#: services/js_i18n_strings.py:1637
 #, python-brace-format
 msgid "{count} Achievement"
 msgid_plural "{count} Achievements"
 msgstr[0] "{count} 項成就"
 
-#: services/js_i18n_strings.py:1635
+#: services/js_i18n_strings.py:1638
 #, python-brace-format
 msgid "{count} alt-title match"
 msgid_plural "{count} alt-title matches"
 msgstr[0] "{count} 個別名標題符合"
 
-#: services/js_i18n_strings.py:1636
+#: services/js_i18n_strings.py:1639
 #, python-brace-format
 msgid "{count} app or phone-only title was left out."
 msgid_plural "{count} apps and phone-only titles were left out."
 msgstr[0] "已排除 {count} 個應用程式和僅限手機的項目。"
 
-#: services/js_i18n_strings.py:1637
+#: services/js_i18n_strings.py:1640
 #, python-brace-format
 msgid "{count} configured API is offline"
 msgid_plural "{count} configured APIs are offline"
 msgstr[0] "有 {count} 個已設定的 API 處於離線狀態"
 
-#: services/js_i18n_strings.py:1638
+#: services/js_i18n_strings.py:1641
 #, python-brace-format
 msgid "{count} day ago"
 msgid_plural "{count} days ago"
 msgstr[0] "{count} 天前"
 
-#: services/js_i18n_strings.py:1639
+#: services/js_i18n_strings.py:1642
 #, python-brace-format
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} 個檔案"
 
-#: services/js_i18n_strings.py:1640
+#: services/js_i18n_strings.py:1643
 #, python-brace-format
 msgid "{count} file could not be deleted."
 msgid_plural "{count} files could not be deleted."
 msgstr[0] "有 {count} 個檔案無法刪除。"
 
-#: services/js_i18n_strings.py:1641
+#: services/js_i18n_strings.py:1644
 #, python-brace-format
 msgid "{count} folder"
 msgid_plural "{count} folders"
 msgstr[0] "{count} 個資料夾"
 
-#: services/js_i18n_strings.py:1642
+#: services/js_i18n_strings.py:1645
 #, python-brace-format
 msgid "{count} game"
 msgid_plural "{count} games"
 msgstr[0] "{count} 個遊戲"
 
-#: services/js_i18n_strings.py:1643
+#: services/js_i18n_strings.py:1646
 #, python-brace-format
 msgid "{count} game found"
 msgid_plural "{count} games found"
 msgstr[0] "找到 {count} 個遊戲"
 
-#: services/js_i18n_strings.py:1644
+#: services/js_i18n_strings.py:1647
 #, python-brace-format
 msgid ""
 "{count} game has a region from the AI that its file name contradicts. It "
@@ -7266,13 +7275,13 @@ msgstr[0] ""
 "\n"
 "只有 AI 填入的地區會被更改。若你曾手動把其中某個地區改成與檔名不同,它也會被更改。"
 
-#: services/js_i18n_strings.py:1645
+#: services/js_i18n_strings.py:1648
 #, python-brace-format
 msgid "{count} game is listed more than once."
 msgid_plural "{count} games are listed more than once."
 msgstr[0] "有 {count} 個遊戲被重複列出。"
 
-#: services/js_i18n_strings.py:1646
+#: services/js_i18n_strings.py:1649
 #, python-brace-format
 msgid ""
 "{count} game or wishlist item uses a RAWG picture as its box art. That "
@@ -7293,25 +7302,25 @@ msgstr[0] ""
 "\n"
 "來自其他來源的封面和所有同人圖都會保留。之後請用「填補缺漏」執行批次抓取,以尋找真正的封面。"
 
-#: services/js_i18n_strings.py:1647
+#: services/js_i18n_strings.py:1650
 #, python-brace-format
 msgid "{count} game running"
 msgid_plural "{count} games running"
 msgstr[0] "{count} 個遊戲正在執行"
 
-#: services/js_i18n_strings.py:1648
+#: services/js_i18n_strings.py:1651
 #, python-brace-format
 msgid "{count} game waiting"
 msgid_plural "{count} games waiting"
 msgstr[0] "{count} 款遊戲等待中"
 
-#: services/js_i18n_strings.py:1649
+#: services/js_i18n_strings.py:1652
 #, python-brace-format
 msgid "{count} game was skipped because its file is not on disk."
 msgid_plural "{count} games were skipped because their files are not on disk."
 msgstr[0] "有 {count} 個遊戲被略過，因為它們的檔案不在磁碟上。"
 
-#: services/js_i18n_strings.py:1650
+#: services/js_i18n_strings.py:1653
 #, python-brace-format
 msgid ""
 "{count} game will change.\n"
@@ -7328,7 +7337,7 @@ msgstr[0] ""
 "\n"
 "像 1987 年 1 月 1 日這樣的日期會變成 1987 年。尚未被任何抓取補上的日期會維持原樣。"
 
-#: services/js_i18n_strings.py:1651
+#: services/js_i18n_strings.py:1654
 #, python-brace-format
 msgid ""
 "{count} game will change.\n"
@@ -7360,43 +7369,43 @@ msgstr[0] ""
 "\n"
 "完成後,請執行「填補缺漏」的批次抓取,補上仍然空白的內容。"
 
-#: services/js_i18n_strings.py:1652
+#: services/js_i18n_strings.py:1655
 #, python-brace-format
 msgid "{count} hour ago"
 msgid_plural "{count} hours ago"
 msgstr[0] "{count} 小時前"
 
-#: services/js_i18n_strings.py:1653
+#: services/js_i18n_strings.py:1656
 #, python-brace-format
 msgid "{count} imported game has no file, so it has no size."
 msgid_plural "{count} imported games have no file, so they have no size."
 msgstr[0] "有 {count} 個已匯入的遊戲沒有檔案，因此沒有大小。"
 
-#: services/js_i18n_strings.py:1654
+#: services/js_i18n_strings.py:1657
 #, python-brace-format
 msgid "{count} minute ago"
 msgid_plural "{count} minutes ago"
 msgstr[0] "{count} 分鐘前"
 
-#: services/js_i18n_strings.py:1655
+#: services/js_i18n_strings.py:1658
 #, python-brace-format
 msgid "{count} reference"
 msgid_plural "{count} references"
 msgstr[0] "{count} 筆參照"
 
-#: services/js_i18n_strings.py:1656
+#: services/js_i18n_strings.py:1659
 #, python-brace-format
 msgid "{count} reference in a missing, empty or unreadable folder was preserved."
 msgid_plural "{count} references in missing, empty or unreadable folders were preserved."
 msgstr[0] "已保留 {count} 筆位於遺失、空白或無法讀取的資料夾中的參照。"
 
-#: services/js_i18n_strings.py:1657
+#: services/js_i18n_strings.py:1660
 #, python-brace-format
 msgid "{count} regional version"
 msgid_plural "{count} regional versions"
 msgstr[0] "{count} 個地區版本"
 
-#: services/js_i18n_strings.py:1658
+#: services/js_i18n_strings.py:1661
 #, python-brace-format
 msgid ""
 "{count} saved play time looks like another game. It will go to the review"
@@ -7413,61 +7422,67 @@ msgstr[0] ""
 "\n"
 "在審核頁面,按「核准」會保留時間,按「拒絕」會清除時間。"
 
-#: services/js_i18n_strings.py:1659
+#: services/js_i18n_strings.py:1662
 #, python-brace-format
 msgid "{count} screenshot to review."
 msgid_plural "{count} screenshots, most suspicious first."
 msgstr[0] "{count} 張螢幕截圖,最可疑的排在最前。"
 
-#: services/js_i18n_strings.py:1660
+#: services/js_i18n_strings.py:1663
 #, python-brace-format
 msgid "{count} suggested group. Untick any game that does not belong, then link."
 msgid_plural "{count} suggested groups. Untick any game that does not belong, then link."
 msgstr[0] "{count} 個建議分組。取消勾選不屬於該組的遊戲，然後連結。"
 
-#: services/js_i18n_strings.py:1661
+#: services/js_i18n_strings.py:1664
 #, python-brace-format
 msgid "{n} Player"
 msgid_plural "{n} Players"
 msgstr[0] "{n} 位玩家"
 
-#: services/js_i18n_strings.py:1662
+#: services/js_i18n_strings.py:1665
 #, python-brace-format
 msgid "{n} core"
 msgid_plural "{n} cores"
 msgstr[0] "{n} 個核心"
 
-#: services/js_i18n_strings.py:1663
+#: services/js_i18n_strings.py:1666
+#, python-brace-format
+msgid "{n} failed."
+msgid_plural "{n} failed."
+msgstr[0] ""
+
+#: services/js_i18n_strings.py:1667
 #, python-brace-format
 msgid "{n} game"
 msgid_plural "{n} games"
 msgstr[0] "{n} 個遊戲"
 
-#: services/js_i18n_strings.py:1664
+#: services/js_i18n_strings.py:1668
 #, python-brace-format
 msgid "{n} game selected"
 msgid_plural "{n} games selected"
 msgstr[0] "已選擇 {n} 款遊戲"
 
-#: services/js_i18n_strings.py:1665
+#: services/js_i18n_strings.py:1669
 #, python-brace-format
 msgid "{n} image downloaded"
 msgid_plural "{n} images downloaded"
 msgstr[0] "已下載 {n} 張圖片"
 
-#: services/js_i18n_strings.py:1666
+#: services/js_i18n_strings.py:1670
 #, python-brace-format
 msgid "{n} line"
 msgid_plural "{n} lines"
 msgstr[0] "{n} 行"
 
-#: services/js_i18n_strings.py:1667
+#: services/js_i18n_strings.py:1671
 #, python-brace-format
 msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "{n} 個結果"
 
-#: services/js_i18n_strings.py:1668
+#: services/js_i18n_strings.py:1672
 #, python-brace-format
 msgid "{title} ({count} version)"
 msgid_plural "{title} ({count} versions)"
@@ -7910,7 +7925,7 @@ msgid "Bulk Scraping"
 msgstr "批次抓取"
 
 #: templates/_bulk_scrape_modal.html:13 templates/chd_converter.html:163
-#: templates/chd_verify.html:136 templates/reports.html:527
+#: templates/chd_verify.html:136 templates/reports.html:606
 msgid "Preparing..."
 msgstr "準備中……"
 
@@ -9180,7 +9195,7 @@ msgid "ROM files / Total files"
 msgstr "ROM 檔案 / 檔案總數"
 
 #: templates/archive_scanner.html:1267 templates/logs.html:796
-#: templates/reports.html:556 templates/settings.html:3034
+#: templates/reports.html:635 templates/settings.html:3034
 msgid "View"
 msgstr "查看"
 
@@ -10646,8 +10661,8 @@ msgstr "繼續遊玩"
 #: templates/_modals/game_edit_modal.html:112 templates/dashboard.html:335
 #: templates/dashboard.html:383 templates/dashboard.html:449
 #: templates/dashboard.html:504 templates/game_detail.html:844
-#: templates/list_detail.html:45 templates/reports.html:1161
-#: templates/settings.html:1352
+#: templates/list_detail.html:45 templates/reports.html:659
+#: templates/reports.html:1331 templates/settings.html:1352
 msgid "Title"
 msgstr "標題"
 
@@ -11015,7 +11030,7 @@ msgid "Network error. Please try again."
 msgstr "網路錯誤,請再試一次。"
 
 #: templates/_macros/nav_tabs.html:65 templates/game_detail.html:21
-#: templates/reports.html:21 templates/reports.html:296
+#: templates/reports.html:34 templates/reports.html:309
 #: templates/rom_tools_hub.html:233
 msgid "ROM Reports"
 msgstr "ROM 報告"
@@ -11375,7 +11390,7 @@ msgstr "原始標題："
 msgid "File:"
 msgstr "檔案："
 
-#: templates/game_detail.html:726 templates/reports.html:557
+#: templates/game_detail.html:726 templates/reports.html:636
 msgid "Rename ROM file"
 msgstr "重新命名 ROM 檔案"
 
@@ -12665,9 +12680,9 @@ msgstr "新增 <code>noload.txt</code> 檔案以防止 ES-DE 掃描單獨的光�
 msgid "Creates an M3U playlist file for ES-DE compatibility"
 msgstr "建立 M3U 播放清單檔案以相容 ES-DE"
 
-#: templates/multi_disc_organizer.html:141 templates/reports.html:344
-#: templates/reports.html:421 templates/reports.html:498
-#: templates/reports.html:1173
+#: templates/multi_disc_organizer.html:141 templates/reports.html:362
+#: templates/reports.html:439 templates/reports.html:516
+#: templates/reports.html:577 templates/reports.html:1343
 msgid "System:"
 msgstr "系統："
 
@@ -13112,257 +13127,353 @@ msgstr "無法取消連結遊戲"
 msgid "Missing Region"
 msgstr "缺失地區"
 
+#: templates/reports.html:12
+msgid "No Region"
+msgstr ""
+
 #: templates/reports.html:13
 msgid "Missing Year"
 msgstr "缺少年份"
+
+#: templates/reports.html:13
+msgid "No Year"
+msgstr ""
 
 #: templates/reports.html:14
 msgid "Missing Publisher"
 msgstr "缺少發行商"
 
+#: templates/reports.html:14
+msgid "No Publisher"
+msgstr ""
+
 #: templates/reports.html:15
 msgid "Invalid Characters"
 msgstr "無效字元"
+
+#: templates/reports.html:15
+msgid "Bad Characters"
+msgstr ""
 
 #: templates/reports.html:16
 msgid "Contains Underscores"
 msgstr "包含底線"
 
+#: templates/reports.html:16
+msgid "Underscore"
+msgstr ""
+
 #: templates/reports.html:17
 msgid "Wrong Brackets"
 msgstr "括號錯誤"
+
+#: templates/reports.html:17
+msgid "Brackets"
+msgstr ""
 
 #: templates/reports.html:18
 msgid "Moved Article"
 msgstr "冠詞移位"
 
-#: templates/reports.html:297 templates/rom_tools_hub.html:236
+#: templates/reports.html:18
+msgid "Article"
+msgstr ""
+
+#: templates/reports.html:24
+msgid "Bad dump"
+msgstr ""
+
+#: templates/reports.html:25
+msgid "Overdump"
+msgstr ""
+
+#: templates/reports.html:26
+msgid "Hack"
+msgstr ""
+
+#: templates/reports.html:27
+msgid "Trainer"
+msgstr ""
+
+#: templates/reports.html:28
+msgid "Pirate copy"
+msgstr ""
+
+#: templates/reports.html:29
+msgid "Beta"
+msgstr ""
+
+#: templates/reports.html:30
+msgid "Prototype"
+msgstr ""
+
+#: templates/reports.html:31
+msgid "Demo"
+msgstr ""
+
+#: templates/reports.html:310 templates/rom_tools_hub.html:236
 msgid "Analyze ROM filenames against naming standards and scraped metadata"
 msgstr "對照命名規範和已抓取的中繼資料分析 ROM 檔案名稱"
 
-#: templates/reports.html:302
+#: templates/reports.html:315
 msgid "Last scan:"
 msgstr "上次掃描："
 
-#: templates/reports.html:304
+#: templates/reports.html:317
 msgid "Clear cached results"
 msgstr "清除快取結果"
 
-#: templates/reports.html:308
+#: templates/reports.html:321
 msgid "Scan All ROMs"
 msgstr "掃描全部 ROM"
 
-#: templates/reports.html:317
+#: templates/reports.html:330
 msgid "Non-Standard Names"
 msgstr "非標準名稱"
 
-#: templates/reports.html:322
+#: templates/reports.html:335
 msgid "Name Mismatches"
 msgstr "名稱不符"
 
-#: templates/reports.html:338
+#: templates/reports.html:340
+msgid "Marked Copies"
+msgstr ""
+
+#: templates/reports.html:356
 msgid "Other Issues"
 msgstr "其他問題"
 
-#: templates/reports.html:350 templates/reports.html:499
+#: templates/reports.html:368 templates/reports.html:578
 msgid "Issue Type:"
 msgstr "問題類型："
 
-#: templates/reports.html:352 templates/reports.html:499
+#: templates/reports.html:370 templates/reports.html:578
 msgid "All Issues"
 msgstr "所有問題"
 
-#: templates/reports.html:359 templates/reports.html:436
+#: templates/reports.html:377 templates/reports.html:454
+#: templates/reports.html:531
 msgid "Search:"
 msgstr "搜尋："
 
-#: templates/reports.html:360
+#: templates/reports.html:378 templates/reports.html:532
 msgid "Search filenames..."
 msgstr "搜尋檔案名稱…"
 
-#: templates/reports.html:365 templates/reports.html:442
-#: templates/reports.html:489
+#: templates/reports.html:383 templates/reports.html:460
+#: templates/reports.html:568 templates/reports.html:1447
 msgid "Batch Rename"
 msgstr "批次重新命名"
 
-#: templates/reports.html:379 templates/reports.html:456
+#: templates/reports.html:397 templates/reports.html:474
+#: templates/reports.html:544
 msgid "Current Filename"
 msgstr "目前檔案名稱"
 
-#: templates/reports.html:381
+#: templates/reports.html:399
 msgid "Issues"
 msgstr "問題"
 
-#: templates/reports.html:383
+#: templates/reports.html:401
 msgid "Suggested Name"
 msgstr "建議名稱"
 
-#: templates/reports.html:393
+#: templates/reports.html:411
 msgid ""
 "Click \"Scan All ROMs\" to analyze your ROM collection against the naming"
 " standard."
 msgstr "點擊「掃描所有 ROM」，以按命名標準分析你的 ROM 收藏。"
 
-#: templates/reports.html:407 templates/reports.html:430
+#: templates/reports.html:425 templates/reports.html:448
 msgid "Title Mismatch"
 msgstr "標題不匹配"
 
-#: templates/reports.html:411 templates/reports.html:431
+#: templates/reports.html:429 templates/reports.html:449
 msgid "Region Mismatch"
 msgstr "地區不匹配"
 
-#: templates/reports.html:415 templates/reports.html:432
+#: templates/reports.html:433 templates/reports.html:450
 msgid "Year Mismatch"
 msgstr "年份不符"
 
-#: templates/reports.html:427
+#: templates/reports.html:445
 msgid "Mismatch Type:"
 msgstr "不比對類型："
 
 #: templates/_macros/library_controls.html:40
-#: templates/museum/_parts/filters.html:13 templates/reports.html:429
+#: templates/museum/_parts/filters.html:13 templates/reports.html:447
 #: templates/systems.html:37
 msgid "All Types"
 msgstr "所有類型"
 
-#: templates/reports.html:437
+#: templates/reports.html:455
 msgid "Search..."
 msgstr "搜尋…"
 
-#: templates/reports.html:459
+#: templates/reports.html:477
 msgid "Scraped Title"
 msgstr "抓取的標題"
 
-#: templates/reports.html:467
+#: templates/reports.html:485
 msgid "Mismatch"
 msgstr "不匹配"
 
-#: templates/reports.html:476
+#: templates/reports.html:494
 msgid ""
 "Click \"Scan All ROMs\" to find filenames that don't match scraped "
 "metadata."
 msgstr "點擊「掃描所有 ROM」以查找與已抓取中繼資料不匹配的檔案名稱。"
 
-#: templates/reports.html:495
+#: templates/reports.html:522
+msgid "Mark:"
+msgstr ""
+
+#: templates/reports.html:524
+msgid "All Marks"
+msgstr ""
+
+#: templates/reports.html:546
+msgid "Marks"
+msgstr ""
+
+#: templates/reports.html:555
+msgid ""
+"Click \"Scan All ROMs\" to list files whose names mark them as a bad "
+"dump, a hack, a beta or a prototype."
+msgstr ""
+
+#: templates/reports.html:574
 msgid ""
 "This will rename <strong id=\"batchTotalCount\">0</strong> ROM files to "
 "their suggested names."
 msgstr "這將把 <strong id=\"batchTotalCount\">0</strong> 個 ROM 檔案重新命名為其建議名稱。"
 
-#: templates/reports.html:502
+#: templates/reports.html:581
 msgid "This action cannot be undone. Make sure you have backups."
 msgstr "此操作無法復原。請確保你已備份。"
 
-#: templates/reports.html:518
+#: templates/reports.html:597
 msgid "Remaining"
 msgstr "剩餘"
 
-#: templates/reports.html:534
+#: templates/reports.html:613 templates/reports.html:1622
 msgid "Batch Rename Complete"
 msgstr "批次重新命名完成"
 
-#: templates/reports.html:537
+#: templates/reports.html:616
 msgid "These files were not renamed:"
 msgstr "以下檔案未被重新命名："
 
-#: templates/reports.html:545
+#: templates/reports.html:624
 msgid "Start Rename"
 msgstr "開始重新命名"
 
-#: templates/reports.html:694
+#: templates/reports.html:793
 msgid "Cleared"
 msgstr "已清除"
 
-#: templates/reports.html:694
+#: templates/reports.html:793
 msgid "Scan results have been cleared."
 msgstr "掃描結果已清除。"
 
-#: templates/reports.html:799
+#: templates/reports.html:915
 msgid "Some scan checks encountered errors. Check browser console for details."
 msgstr "部分掃描檢查發生錯誤。詳情請查看瀏覽器主控台。"
 
-#: templates/reports.html:981
+#: templates/reports.html:1097
 msgid "No naming issues match the current filter."
 msgstr "沒有符合目前篩選條件的命名問題。"
 
-#: templates/reports.html:982
+#: templates/reports.html:1098
 msgid "No naming issues found! All ROMs follow the naming standard."
 msgstr "找不到命名問題!所有 ROM 都符合命名標準。"
 
-#: templates/reports.html:1087
+#: templates/reports.html:1203
 msgid "No name mismatches found! All ROM filenames match scraped metadata."
 msgstr "未發現名稱不符！所有 ROM 檔名都與抓取的中繼資料一致。"
 
-#: templates/_modals/rename_modal.html:20 templates/reports.html:1129
+#: templates/reports.html:1266
+msgid "No marked copies match the current filter."
+msgstr ""
+
+#: templates/reports.html:1267
+msgid "No marked copies found."
+msgstr ""
+
+#: templates/_modals/rename_modal.html:20 templates/reports.html:1299
 msgid "Rename File"
 msgstr "重新命名檔案"
 
-#: templates/reports.html:1129
+#: templates/reports.html:1299
 #, python-brace-format
 msgid "Rename ROM file to:<br><code>{name}</code>"
 msgstr "將 ROM 檔案重新命名為:<br><code>{name}</code>"
 
-#: templates/reports.html:1140
+#: templates/reports.html:1310
 msgid "Renamed"
 msgstr "已重新命名"
 
-#: templates/reports.html:1140 templates/reports.html:1204
+#: templates/reports.html:1310 templates/reports.html:1374
 msgid "File renamed successfully."
 msgstr "檔案已成功重新命名。"
 
-#: templates/reports.html:1160 templates/settings.html:1317
+#: templates/reports.html:1330 templates/settings.html:1317
 msgid "System Type"
 msgstr "系統類型"
 
-#: templates/reports.html:1160 templates/settings.html:1318
+#: templates/reports.html:1330 templates/settings.html:1318
 msgid "System Name"
 msgstr "系統名稱"
 
-#: templates/reports.html:1166
+#: templates/reports.html:1336
 msgid "Cannot Rename"
 msgstr "無法重新命名"
 
-#: templates/reports.html:1166
+#: templates/reports.html:1336
 msgid "No suggested filename available. Please re-scan to refresh the data."
 msgstr "沒有建議的檔名。請重新掃描以更新資料。"
 
-#: templates/reports.html:1179
+#: templates/reports.html:1349
 msgid "Naming convention:"
 msgstr "命名規則:"
 
-#: templates/_modals/rename_modal.html:8 templates/reports.html:1183
+#: templates/_modals/rename_modal.html:8 templates/reports.html:1353
 msgid "Current filename:"
 msgstr "目前檔案名稱："
 
-#: templates/reports.html:1187
+#: templates/reports.html:1357
 msgid "Rename to:"
 msgstr "重新命名為:"
 
-#: templates/reports.html:1190
+#: templates/reports.html:1360
 msgid "This will rename the file on disk. Make sure you have backups."
 msgstr "這會重新命名磁碟上的檔案。請確認已有備份。"
 
-#: templates/_modals/rename_modal.html:4 templates/reports.html:1193
+#: templates/_modals/rename_modal.html:4 templates/reports.html:1363
 msgid "Rename ROM File"
 msgstr "重新命名 ROM 檔案"
 
-#: templates/reports.html:1318
+#: templates/reports.html:1458
+msgid "Batch Rename Mismatches"
+msgstr ""
+
+#: templates/reports.html:1488
 msgid "No Items"
 msgstr "沒有項目"
 
-#: templates/reports.html:1318
+#: templates/reports.html:1488
 msgid "No items with suggested names match your current filters."
 msgstr "沒有符合目前篩選條件且有建議名稱的項目。"
 
-#: templates/reports.html:1348
+#: templates/reports.html:1518
 msgid "Cancel Batch Rename?"
 msgstr "要取消批次重新命名嗎?"
 
-#: templates/reports.html:1349
+#: templates/reports.html:1519
 msgid "A batch rename is in progress. Are you sure you want to cancel?"
 msgstr "批次重新命名正在進行中。確定要取消嗎?"
 
-#: templates/reports.html:1396
+#: templates/reports.html:1566
 #, python-brace-format
 msgid "Renaming: {name}"
 msgstr "正在重新命名：{name}"

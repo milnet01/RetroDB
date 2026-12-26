@@ -140,6 +140,11 @@
     z-index: 100;
 }
 
+/* Under a pinned tool strip a second pinned strip would cover it. */
+.tool-tabs ~ .report-tabs {
+    position: static;
+}
+
 .report-tab {
     flex: 1 1 auto;
     display: flex;

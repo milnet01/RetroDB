@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 16:56+0200\n"
+"POT-Creation-Date: 2026-12-26 17:00+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: xh\n"
@@ -236,8 +236,8 @@ msgstr "Isistim ayifunyanwanga okanye ayinamidlalo eneempumelelo"
 #: routes/games.py:1404 routes/games.py:1516 routes/games.py:1557
 #: routes/games_ai.py:43 routes/games_media.py:42 routes/games_media.py:88
 #: routes/games_media.py:160 routes/games_media.py:227
-#: routes/games_media.py:260 routes/launch.py:279 routes/reports.py:819
-#: routes/reports.py:921 routes/trophies.py:1023 services/cheats.py:1082
+#: routes/games_media.py:260 routes/launch.py:279 routes/reports.py:843
+#: routes/reports.py:945 routes/trophies.py:1023 services/cheats.py:1082
 #: services/hltb_service.py:291 services/hltb_service.py:417
 msgid "Game not found"
 msgstr "Umdlalo awufunyanwanga"
@@ -316,7 +316,7 @@ msgstr "Inkcazo Yomdlalo"
 #: templates/analytics.html:2227 templates/analytics.html:2518
 #: templates/compare_games.html:73 templates/dashboard.html:385
 #: templates/game_detail.html:362 templates/psn_trophy_detail.html:248
-#: templates/reports.html:1160 templates/settings.html:1316
+#: templates/reports.html:1330 templates/settings.html:1316
 #: templates/steam_achievement_game.html:121
 #: templates/xbox_achievement_game.html:114
 msgid "Genre"
@@ -331,7 +331,7 @@ msgstr "Uhlobo"
 #: templates/_modals/game_edit_modal.html:173
 #: templates/_settings_tabs/data.html:102 templates/analytics.html:539
 #: templates/analytics.html:2228 templates/compare_games.html:70
-#: templates/game_detail.html:352 templates/reports.html:1160
+#: templates/game_detail.html:352 templates/reports.html:1330
 #: templates/settings.html:1315
 msgid "Developer"
 msgstr "Umphuhlisi"
@@ -346,7 +346,7 @@ msgstr "Umphuhlisi"
 #: templates/_settings_tabs/data.html:101 templates/analytics.html:540
 #: templates/analytics.html:2229 templates/compare_games.html:71
 #: templates/game_detail.html:342 templates/game_detail.html:846
-#: templates/reports.html:1160 templates/settings.html:1314
+#: templates/reports.html:1330 templates/settings.html:1314
 msgid "Publisher"
 msgstr "Umpapashi"
 
@@ -386,8 +386,9 @@ msgstr "Iimowudi Zokudlala"
 #: templates/_modals/edit_modal.html:88
 #: templates/_modals/game_edit_modal.html:160 templates/analytics.html:549
 #: templates/analytics.html:2238 templates/compare_games.html:75
-#: templates/game_detail.html:843 templates/reports.html:462
-#: templates/reports.html:1160 templates/settings.html:1312
+#: templates/game_detail.html:843 templates/reports.html:480
+#: templates/reports.html:659 templates/reports.html:1330
+#: templates/settings.html:1312
 msgid "Region"
 msgstr "Ummandla"
 
@@ -683,7 +684,7 @@ msgstr "Umzimba wesicelo kufuneka ube yinto ye-JSON"
 msgid "Missing bonus_id or parent_id"
 msgstr "Kulahleke i-bonus_id okanye i-parent_id"
 
-#: routes/bonus_discs.py:363 routes/reports.py:909
+#: routes/bonus_discs.py:363 routes/reports.py:933
 msgid "Missing game_id"
 msgstr "Kulahleke i-game_id"
 
@@ -1702,12 +1703,12 @@ msgstr "Imodyuli ye-AI scraper ayifumaneki"
 msgid "No filename provided"
 msgstr "Akukho gama lefayile linikeziweyo"
 
-#: routes/games_media.py:82 routes/reports.py:812 routes/scrape_logs.py:40
+#: routes/games_media.py:82 routes/reports.py:836 routes/scrape_logs.py:40
 #: routes/settings.py:361
 msgid "Invalid filename"
 msgstr "Igama lefayile elingasebenziyo"
 
-#: routes/games_media.py:90 routes/reports.py:821 routes/reports.py:923
+#: routes/games_media.py:90 routes/reports.py:845 routes/reports.py:947
 msgid "MAME finds a game by its file name, so this file cannot be renamed."
 msgstr ""
 "I-MAME ifumana umdlalo ngegama lefayile yawo, ngoko le fayile "
@@ -1717,7 +1718,7 @@ msgstr ""
 msgid "ROM file not found on disk"
 msgstr "Ifayile ye-ROM ayifumanekanga kwidiski"
 
-#: routes/games_media.py:100 routes/reports.py:852 routes/reports.py:936
+#: routes/games_media.py:100 routes/reports.py:876 routes/reports.py:960
 msgid ""
 "A .cue or .gdi file names this track, so renaming it would break that "
 "disc. Rename the .cue or .gdi file instead."
@@ -1726,21 +1727,21 @@ msgstr ""
 " igama kuya kuyonakalisa leya diski. Qamba ngokutsha igama lefayile "
 "ye-.cue okanye ye-.gdi endaweni yoko."
 
-#: routes/games_media.py:115 routes/reports.py:861 routes/reports.py:981
+#: routes/games_media.py:115 routes/reports.py:885 routes/reports.py:1005
 msgid "Destination is outside the configured ROM root"
 msgstr "Indawo eyiyeyo ingaphandle kwengcambu yeROM emiselweyo"
 
-#: routes/games_media.py:119 routes/reports.py:865
+#: routes/games_media.py:119 routes/reports.py:889
 #, python-format
 msgid "Cannot rename: %(reason)s"
 msgstr "Ayikwazi ukuthiya ngokutsha: %(reason)s"
 
-#: routes/games_media.py:124 routes/reports.py:871 routes/reports.py:987
+#: routes/games_media.py:124 routes/reports.py:895 routes/reports.py:1011
 #: services/rom_rename.py:127
 msgid "A file with that name already exists"
 msgstr "Ifayile enelo gama sele ikhona"
 
-#: routes/games_media.py:127 routes/reports.py:880
+#: routes/games_media.py:127 routes/reports.py:904
 msgid "M3U files must keep the .m3u extension"
 msgstr "Iifayile zeM3U kufuneka zigcine isandiso se-.m3u"
 
@@ -2287,8 +2288,9 @@ msgstr ""
 
 #: routes/ra_sync.py:65 services/js_i18n_strings.py:780
 #: templates/_macros/library_controls.html:31
-#: templates/_settings_tabs/system.html:62 templates/reports.html:346
-#: templates/reports.html:423 templates/reports.html:498
+#: templates/_settings_tabs/system.html:62 templates/reports.html:364
+#: templates/reports.html:441 templates/reports.html:518
+#: templates/reports.html:577
 msgid "All Systems"
 msgstr "Zonke iiSistim"
 
@@ -2301,20 +2303,20 @@ msgstr "Isistim %(name)s ayixhasi iRetroAchievements"
 msgid "That job is no longer waiting"
 msgstr "Loo msebenzi awusalindile"
 
-#: routes/reports.py:544
+#: routes/reports.py:568
 msgid "Unknown system"
 msgstr "Isistim engaziwayo"
 
-#: routes/reports.py:552 routes/reports.py:693
+#: routes/reports.py:576 routes/reports.py:717
 msgid "ROM path not configured. Go to Settings → Paths to set it."
 msgstr "Indlela yeROM ayimiselwanga. Yiya kwiiSethingi → Iindlela ukuze uyimisele."
 
-#: routes/reports.py:652
+#: routes/reports.py:676
 #, python-format
 msgid "%(sheet)s names no track file, so this game was not organized."
 msgstr "%(sheet)s ayibaluli fayile yethrekhi, ngoko lo mdlalo awuhlelwanga."
 
-#: routes/reports.py:659
+#: routes/reports.py:683
 #, python-format
 msgid ""
 "%(sheet)s names the track %(track)s, which is not beside it, so this game"
@@ -2323,7 +2325,7 @@ msgstr ""
 "%(sheet)s ibalula ithrekhi %(track)s, engekhoyo ecaleni kwayo, ngoko lo "
 "mdlalo awuhlelwanga."
 
-#: routes/reports.py:669
+#: routes/reports.py:693
 #, python-format
 msgid ""
 "%(sheet)s also uses %(track)s, so moving it would break that disc. This "
@@ -2332,31 +2334,31 @@ msgstr ""
 "%(sheet)s nayo isebenzisa %(track)s, ngoko ukuyisusa kunokuyonakalisa loo"
 " diski. Lo mdlalo awuhlelwanga."
 
-#: routes/reports.py:686
+#: routes/reports.py:710
 msgid "Missing required parameters"
 msgstr "Kulahleke iiparamitha ezifunekayo"
 
-#: routes/reports.py:689 routes/reports.py:699 routes/tools.py:677
+#: routes/reports.py:713 routes/reports.py:723 routes/tools.py:677
 #: routes/tools.py:741 routes/tools.py:794
 msgid "Invalid path"
 msgstr "Indlela engasebenziyo"
 
-#: routes/reports.py:706 routes/reports.py:743
+#: routes/reports.py:730 routes/reports.py:767
 #, python-format
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s sele ikhona. Yihambise okanye uyiqambe ngokutsha igama kuqala."
 
-#: routes/reports.py:714 routes/tools.py:1568
+#: routes/reports.py:738 routes/tools.py:1568
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "Ifayile ayifunyenwanga: %(path)s"
 
-#: routes/reports.py:719
+#: routes/reports.py:743
 #, python-format
 msgid "Folder does not exist: %(folder_path)s"
 msgstr "Ifolda ayikho: %(folder_path)s"
 
-#: routes/reports.py:781
+#: routes/reports.py:805
 #, python-format
 msgid ""
 "Organizing failed (%(reason)s), and these files could not be put back. "
@@ -2365,46 +2367,46 @@ msgstr ""
 "Ukuhlela kusilele (%(reason)s), kwaye ezi fayile azikwazanga kubuyiselwa."
 " Zisekho kwifolda %(folder)s: %(files)s"
 
-#: routes/reports.py:783
+#: routes/reports.py:807
 #, python-format
 msgid "Organizing failed (%(reason)s). Every file was put back where it was."
 msgstr "Ukuhlela kusilele (%(reason)s). Zonke iifayile zibuyiselwe apho zazikhona."
 
-#: routes/reports.py:809
+#: routes/reports.py:833
 msgid "Missing game_id or new_name"
 msgstr "Kulahleke i-game_id okanye i-new_name"
 
-#: routes/reports.py:825 routes/reports.py:927
+#: routes/reports.py:849 routes/reports.py:951
 msgid "No ROM path set"
 msgstr "Akukho ndlela yeROM emiselweyo"
 
-#: routes/reports.py:831
+#: routes/reports.py:855
 msgid "This file was renamed after the last scan. Scan again, then rename."
 msgstr ""
 "Le fayile inikwe igama elitsha emva kokuskena kokugqibela. Skena "
 "kwakhona, uze uyinike igama elitsha."
 
-#: routes/reports.py:833
+#: routes/reports.py:857
 msgid "The file already has this name; nothing to rename."
 msgstr "Ifayile sele inalo eli gama; akukho nto ifuna ukuthiywa kwakhona."
 
-#: routes/reports.py:848 routes/reports.py:932
+#: routes/reports.py:872 routes/reports.py:956
 msgid "ROM file not found"
 msgstr "Ifayile yeROM ayifunyanwanga"
 
-#: routes/reports.py:940
+#: routes/reports.py:964
 msgid "No scraped title available"
 msgstr "Akukho sihloko sikhutshiweyo sifumanekayo"
 
-#: routes/reports.py:952
+#: routes/reports.py:976
 msgid "Title is empty after sanitization"
 msgstr "Isihloko asinanto emva kococeko"
 
-#: routes/reports.py:955
+#: routes/reports.py:979
 msgid "Generated filename contains invalid characters"
 msgstr "Igama lefayile eliveliswe liqulethe abalinganiso abangasebenziyo"
 
-#: routes/reports.py:961
+#: routes/reports.py:985
 #, python-format
 msgid ""
 "This game changed since the scan, so its new name would be %(name)s. Scan"
@@ -3662,8 +3664,9 @@ msgstr "ZONKE IISISTIM"
 
 #: services/js_i18n_strings.py:776 templates/_settings_tabs/account.html:736
 #: templates/archive_scanner.html:686 templates/list_detail.html:47
-#: templates/multi_disc_organizer.html:180 templates/reports.html:385
-#: templates/reports.html:468 templates/settings.html:3020
+#: templates/multi_disc_organizer.html:180 templates/reports.html:403
+#: templates/reports.html:486 templates/reports.html:547
+#: templates/settings.html:3020
 msgid "Actions"
 msgstr "Izenzo"
 
@@ -3898,7 +3901,7 @@ msgstr "Isikrini se-CRT"
 #: templates/museum/_parts/controllers.html:18
 #: templates/museum/_parts/facts_editor.html:16 templates/psn_trophies.html:277
 #: templates/psn_trophies.html:1267 templates/psn_trophy_detail.html:318
-#: templates/reports.html:543 templates/screenshot_dedup.html:276
+#: templates/reports.html:622 templates/screenshot_dedup.html:276
 #: templates/settings_emulators.html:280 templates/tags.html:68
 #: templates/wishlist.html:111
 msgid "Cancel"
@@ -3957,7 +3960,7 @@ msgstr "Coca iiROM Ezilahlekileyo"
 #: templates/duplicate_finder.html:301 templates/game_detail.html:134
 #: templates/game_detail.html:690 templates/local_trophy_detail.html:155
 #: templates/local_trophy_detail.html:379 templates/museum/encyclopedia.html:80
-#: templates/reports.html:305 templates/screenshot_dedup.html:340
+#: templates/reports.html:318 templates/screenshot_dedup.html:340
 #: templates/systems.html:52
 msgid "Clear"
 msgstr "Sula"
@@ -4034,7 +4037,7 @@ msgstr "Cofa ukuze uhluze, Shift+cofa ukuze ukhuphe"
 #: templates/compare_games.html:190 templates/controllers.html:267
 #: templates/dashboard.html:33 templates/dashboard.html:41
 #: templates/list_detail.html:91 templates/lists.html:48
-#: templates/reports.html:490 templates/systems.html:124 templates/tags.html:43
+#: templates/reports.html:569 templates/systems.html:124 templates/tags.html:43
 #: templates/tags.html:82 templates/wishlist.html:63
 msgid "Close"
 msgstr "Vala"
@@ -4361,7 +4364,7 @@ msgstr "Iyabhaqa…"
 #: services/js_i18n_strings.py:925 templates/_bulk_scrape_modal.html:72
 #: templates/_macros/library_controls.html:174 templates/psn_trophies.html:227
 #: templates/psn_trophies.html:287 templates/psn_trophies.html:1630
-#: templates/reports.html:547
+#: templates/reports.html:626
 msgid "Done"
 msgstr "Kwenziwe"
 
@@ -4505,9 +4508,9 @@ msgstr "Iingeniso zidityaniswe."
 #: templates/multi_disc_organizer.html:275
 #: templates/multi_disc_organizer.html:278
 #: templates/multi_disc_organizer.html:351
-#: templates/multi_disc_organizer.html:354 templates/reports.html:1143
-#: templates/reports.html:1146 templates/reports.html:1212
-#: templates/reports.html:1215 templates/rom_tools_settings.html:512
+#: templates/multi_disc_organizer.html:354 templates/reports.html:1313
+#: templates/reports.html:1316 templates/reports.html:1382
+#: templates/reports.html:1385 templates/rom_tools_settings.html:512
 #: templates/rom_tools_settings.html:515 templates/settings.html:2245
 #: templates/settings.html:2399 templates/settings.html:2821
 #: templates/settings.html:2825 templates/settings.html:2844
@@ -4607,7 +4610,7 @@ msgstr "Ekhethekileyo"
 
 #: services/js_i18n_strings.py:971 templates/archive_scanner.html:746
 #: templates/chd_converter.html:221 templates/game_imports.html:698
-#: templates/logs.html:786 templates/reports.html:514
+#: templates/logs.html:786 templates/reports.html:593
 #: templates/wishlist.html:472
 msgid "Failed"
 msgstr "Kwehlulekile"
@@ -5070,7 +5073,7 @@ msgstr ""
 "Ukukhupha kwayo kokugqibela akufumananga nto intsha; kubuzwa kwakhona "
 "emva kweentsuku ezingama-30"
 
-#: services/js_i18n_strings.py:1074 templates/reports.html:706
+#: services/js_i18n_strings.py:1074 templates/reports.html:805
 msgid "Just now"
 msgstr "Ngoku nje"
 
@@ -6050,8 +6053,8 @@ msgstr ""
 #: services/js_i18n_strings.py:1282 templates/chd_converter.html:204
 #: templates/chd_verify.html:202 templates/duplicate_finder.html:431
 #: templates/duplicate_finder.html:448 templates/multi_disc_organizer.html:167
-#: templates/multi_disc_organizer.html:225 templates/screenshot_dedup.html:431
-#: templates/settings.html:1588
+#: templates/multi_disc_organizer.html:225 templates/reports.html:845
+#: templates/screenshot_dedup.html:431 templates/settings.html:1588
 msgid "Scanning..."
 msgstr "Iyaskena..."
 
@@ -6384,7 +6387,7 @@ msgstr "Kumisiwe."
 
 #: services/js_i18n_strings.py:1350 templates/archive_scanner.html:742
 #: templates/controllers.html:913 templates/controllers.html:1191
-#: templates/reports.html:510 templates/settings.html:3114
+#: templates/reports.html:589 templates/settings.html:3114
 msgid "Success"
 msgstr "Impumelelo"
 
@@ -6473,8 +6476,8 @@ msgstr "Iyalungelelanisa: {processed} / {total}"
 #: templates/logs.html:731 templates/multi_disc_organizer.html:176
 #: templates/museum/encyclopedia_system.html:4
 #: templates/museum/gallery_system.html:4 templates/museum/hall_system.html:4
-#: templates/reports.html:376 templates/reports.html:453
-#: templates/screenshot_review.html:68
+#: templates/reports.html:394 templates/reports.html:471
+#: templates/reports.html:541 templates/screenshot_review.html:68
 #: templates/steam_achievement_game.html:116 templates/versions_review.html:21
 #: templates/wishlist.html:73 templates/xbox_achievement_game.html:109
 msgid "System"
@@ -6892,8 +6895,8 @@ msgid "Xbox Imports"
 msgstr "Ii-Xbox Import"
 
 #: services/js_i18n_strings.py:1450 templates/dashboard.html:386
-#: templates/reports.html:465 templates/reports.html:1160
-#: templates/settings.html:1313
+#: templates/reports.html:483 templates/reports.html:659
+#: templates/reports.html:1330 templates/settings.html:1313
 msgid "Year"
 msgstr "Unyaka"
 
@@ -7102,49 +7105,49 @@ msgstr "🛑 Cima Iseva"
 msgid "🧹 Clean Missing ROMs"
 msgstr "🧹 Coca iiROM Ezilahlekileyo"
 
-#: services/js_i18n_strings.py:1584
+#: services/js_i18n_strings.py:1586
 #, python-brace-format
 msgid "Applied {n} update."
 msgid_plural "Applied {n} updates."
 msgstr[0] "Kufakwe uhlaziyo olu-{n}."
 msgstr[1] "Kufakwe uhlaziyo olu-{n}."
 
-#: services/js_i18n_strings.py:1585
+#: services/js_i18n_strings.py:1587
 #, python-brace-format
 msgid "Apply {n} normalization rule?"
 msgid_plural "Apply {n} normalization rules?"
 msgstr[0] "Faka umgaqo wokulungelelanisa ongu-{n}?"
 msgstr[1] "Faka imigaqo yokulungelelanisa engu-{n}?"
 
-#: services/js_i18n_strings.py:1586
+#: services/js_i18n_strings.py:1588
 #, python-brace-format
 msgid "Cleared RA data for {count} game in {system}"
 msgid_plural "Cleared RA data for {count} games in {system}"
 msgstr[0] "Kusulwe idatha yeRA yomdlalo ongu-{count} kwi-{system}"
 msgstr[1] "Kusulwe idatha yeRA yemidlalo engu-{count} kwi-{system}"
 
-#: services/js_i18n_strings.py:1587
+#: services/js_i18n_strings.py:1589
 #, python-brace-format
 msgid "Cleared RA data for {n} game"
 msgid_plural "Cleared RA data for {n} games"
 msgstr[0] "Kusulwe idatha yeRA yomdlalo ongu-{n}"
 msgstr[1] "Kusulwe idatha yeRA yemidlalo engu-{n}"
 
-#: services/js_i18n_strings.py:1588
+#: services/js_i18n_strings.py:1590
 #, python-brace-format
 msgid "Cleared scraped data from {count} game."
 msgid_plural "Cleared scraped data from {count} games."
 msgstr[0] "Kusulwe idatha ekhutshiweyo kumdlalo ongu-{count}."
 msgstr[1] "Kusulwe idatha ekhutshiweyo kwimidlalo engu-{count}."
 
-#: services/js_i18n_strings.py:1589
+#: services/js_i18n_strings.py:1591
 #, python-brace-format
 msgid "Cleared your progress for {count} game"
 msgid_plural "Cleared your progress for {count} games"
 msgstr[0] "Inkqubela yakho icinyiwe kumdlalo ongu-{count}"
 msgstr[1] "Inkqubela yakho icinyiwe kwimidlalo e-{count}"
 
-#: services/js_i18n_strings.py:1590
+#: services/js_i18n_strings.py:1592
 #, python-brace-format
 msgid ""
 "Cleared {count} picture. Run a bulk scrape with Fill Missing to look for "
@@ -7159,35 +7162,35 @@ msgstr[1] ""
 "Kusulwe imifanekiso engu-{count}. Qhuba ukukhupha ngobuninzi nge-Fill "
 "Missing ukufuna iikhava zokwenene."
 
-#: services/js_i18n_strings.py:1591
+#: services/js_i18n_strings.py:1593
 #, python-brace-format
 msgid "Critic Score ({count} review)"
 msgid_plural "Critic Score ({count} reviews)"
 msgstr[0] "Amanqaku abagxeki (uphononongo olu-{count})"
 msgstr[1] "Amanqaku abagxeki (uphononongo olu-{count})"
 
-#: services/js_i18n_strings.py:1592
+#: services/js_i18n_strings.py:1594
 #, python-brace-format
 msgid "Deleted {count} image file."
 msgid_plural "Deleted {count} image files."
 msgstr[0] "Kucinywe ifayile yomfanekiso engu-{count}."
 msgstr[1] "Kucinywe iifayile zemifanekiso ezingu-{count}."
 
-#: services/js_i18n_strings.py:1593
+#: services/js_i18n_strings.py:1595
 #, python-brace-format
 msgid "Deleted {count} orphaned file."
 msgid_plural "Deleted {count} orphaned files."
 msgstr[0] "Kucinywe ifayile engenamnini engu-{count}."
 msgstr[1] "Kucinywe iifayile ezingenabanini ezingu-{count}."
 
-#: services/js_i18n_strings.py:1594
+#: services/js_i18n_strings.py:1596
 #, python-brace-format
 msgid "Downloaded {date}, {n} file"
 msgid_plural "Downloaded {date}, {n} files"
 msgstr[0] "Kukhutshelwe ngo-{date}, ifayile engu-{n}"
 msgstr[1] "Kukhutshelwe ngo-{date}, iifayile ezingu-{n}"
 
-#: services/js_i18n_strings.py:1595
+#: services/js_i18n_strings.py:1597
 #, python-brace-format
 msgid "Fill {count} game with AI? Your AI provider charges for it."
 msgid_plural "Fill {count} games with AI? Your AI provider charges for each game."
@@ -7198,77 +7201,77 @@ msgstr[1] ""
 "Zalisa imidlalo eyi-{count} nge-AI? Umboneleli wakho we-AI uhlawulisa "
 "umdlalo ngamnye."
 
-#: services/js_i18n_strings.py:1596
+#: services/js_i18n_strings.py:1598
 #, python-brace-format
 msgid "Fixed {count} region."
 msgid_plural "Fixed {count} regions."
 msgstr[0] "Kulungisiwe ummandla ongu-{count}."
 msgstr[1] "Kulungisiwe iimmandla ezingu-{count}."
 
-#: services/js_i18n_strings.py:1597
+#: services/js_i18n_strings.py:1599
 #, python-brace-format
 msgid "Found the size of {count} game."
 msgid_plural "Found the size of {count} games."
 msgstr[0] "Kufunyenwe ubungakanani bomdlalo ongu-{count}."
 msgstr[1] "Kufunyenwe ubungakanani bemidlalo engu-{count}."
 
-#: services/js_i18n_strings.py:1598
+#: services/js_i18n_strings.py:1600
 #, python-brace-format
 msgid "Found {count} orphaned file ({size} MB)"
 msgid_plural "Found {count} orphaned files ({size} MB)"
 msgstr[0] "Kufunyenwe ifayile engenamnini engu-{count} ({size} MB)"
 msgstr[1] "Kufunyenwe iifayile ezingenabanini ezingu-{count} ({size} MB)"
 
-#: services/js_i18n_strings.py:1599
+#: services/js_i18n_strings.py:1601
 #, python-brace-format
 msgid "Found {count} potential bonus disc:"
 msgid_plural "Found {count} potential bonus discs:"
 msgstr[0] "Kufunyenwe idiski yebhonasi enokwenzeka engu-{count}:"
 msgstr[1] "Kufunyenwe iidiski zebhonasi ezinokwenzeka ezingu-{count}:"
 
-#: services/js_i18n_strings.py:1600
+#: services/js_i18n_strings.py:1602
 #, python-brace-format
 msgid "Found {n} game"
 msgid_plural "Found {n} games"
 msgstr[0] "Kufunyenwe umdlalo ongu-{n}"
 msgstr[1] "Kufunyenwe imidlalo engu-{n}"
 
-#: services/js_i18n_strings.py:1601
+#: services/js_i18n_strings.py:1603
 #, python-brace-format
 msgid "Has {count} bonus disc"
 msgid_plural "Has {count} bonus discs"
 msgstr[0] "Inediski yebhonasi engu-{count}"
 msgstr[1] "Inamadiski ebhonasi ayi-{count}"
 
-#: services/js_i18n_strings.py:1602
+#: services/js_i18n_strings.py:1604
 #, python-brace-format
 msgid "Importing {n} game..."
 msgid_plural "Importing {n} games..."
 msgstr[0] "Kungeniswa umdlalo o-{n}..."
 msgstr[1] "Kungeniswa imidlalo e-{n}..."
 
-#: services/js_i18n_strings.py:1603
+#: services/js_i18n_strings.py:1605
 #, python-brace-format
 msgid "Installed {n} core."
 msgid_plural "Installed {n} cores."
 msgstr[0] "Kufakwe i-core engu-{n}."
 msgstr[1] "Kufakwe ii-core eziyi-{n}."
 
-#: services/js_i18n_strings.py:1604
+#: services/js_i18n_strings.py:1606
 #, python-brace-format
 msgid "Installed {n} core. Failed: {failed}"
 msgid_plural "Installed {n} cores. Failed: {failed}"
 msgstr[0] "Kufakwe i-core engu-{n}. Zisilele: {failed}"
 msgstr[1] "Kufakwe ii-core eziyi-{n}. Zisilele: {failed}"
 
-#: services/js_i18n_strings.py:1605
+#: services/js_i18n_strings.py:1607
 #, python-brace-format
 msgid "Library scan complete! Found {n} new game."
 msgid_plural "Library scan complete! Found {n} new games."
 msgstr[0] "Ukuskenwa kwethala kugqityiwe! Kufunyenwe umdlalo omtsha ongu-{n}."
 msgstr[1] "Ukuskenwa kwethala kugqityiwe! Kufunyenwe imidlalo emitsha engu-{n}."
 
-#: services/js_i18n_strings.py:1606
+#: services/js_i18n_strings.py:1608
 #, python-brace-format
 msgid ""
 "Library scan found {n} new game, but could not finish: {folders}. See the"
@@ -7283,70 +7286,77 @@ msgstr[1] ""
 "Ukuskena ithala kufumene imidlalo emitsha engu-{n}, kodwa akwenzekanga "
 "ukugqiba: {folders}. Jonga ilogu ukuze uyazi isizathu."
 
-#: services/js_i18n_strings.py:1607
+#: services/js_i18n_strings.py:1609
 #, python-brace-format
 msgid "Linked: {count} bonus disc"
 msgid_plural "Linked: {count} bonus discs"
 msgstr[0] "Kuqhagamshelwe: idiski yebhonasi engu-{count}"
 msgstr[1] "Kuqhagamshelwe: iidiski zebhonasi ezingu-{count}"
 
-#: services/js_i18n_strings.py:1608
+#: services/js_i18n_strings.py:1610
 #, python-brace-format
 msgid "Removed {n} CLZ Import game"
 msgid_plural "Removed {n} CLZ Import games"
 msgstr[0] "Kususwe umdlalo we-CLZ Import ongu-{n}"
 msgstr[1] "Kususwe imidlalo ye-CLZ Import engu-{n}"
 
-#: services/js_i18n_strings.py:1609
+#: services/js_i18n_strings.py:1611
 #, python-brace-format
 msgid "Removed {n} CLZ Import game:"
 msgid_plural "Removed {n} CLZ Import games:"
 msgstr[0] "Kususwe umdlalo we-CLZ Import ongu-{n}:"
 msgstr[1] "Kususwe imidlalo ye-CLZ Import engu-{n}:"
 
-#: services/js_i18n_strings.py:1610
+#: services/js_i18n_strings.py:1612
 #, python-brace-format
 msgid "Removed {n} game with a missing ROM"
 msgid_plural "Removed {n} games with missing ROMs"
 msgstr[0] "Kususwe umdlalo ongu-{n} oneROM elahlekileyo"
 msgstr[1] "Kususwe imidlalo engu-{n} eneeROM ezilahlekileyo"
 
-#: services/js_i18n_strings.py:1611
+#: services/js_i18n_strings.py:1613
 #, python-brace-format
 msgid "Removed {n} game:"
 msgid_plural "Removed {n} games:"
 msgstr[0] "Kususwe umdlalo ongu-{n}:"
 msgstr[1] "Kususwe imidlalo engu-{n}:"
 
-#: services/js_i18n_strings.py:1612
+#: services/js_i18n_strings.py:1614
+#, python-brace-format
+msgid "Renamed {n} file."
+msgid_plural "Renamed {n} files."
+msgstr[0] ""
+msgstr[1] ""
+
+#: services/js_i18n_strings.py:1615
 #, python-brace-format
 msgid "Scraping {n} item in the background."
 msgid_plural "Scraping {n} items in the background."
 msgstr[0] "Ikhupha into engu-{n} ngasemva."
 msgstr[1] "Ikhupha izinto ezingu-{n} ngasemva."
 
-#: services/js_i18n_strings.py:1613
+#: services/js_i18n_strings.py:1616
 #, python-brace-format
 msgid "See {n} result"
 msgid_plural "See all {n} results"
 msgstr[0] "Bona isiphumo esingu-{n}"
 msgstr[1] "Bona zonke iziphumo ezingu-{n}"
 
-#: services/js_i18n_strings.py:1614
+#: services/js_i18n_strings.py:1617
 #, python-brace-format
 msgid "Selected {count} game across all pages"
 msgid_plural "Selected {count} games across all pages"
 msgstr[0] "Kukhethwe umdlalo ongu-{count} kuwo onke amaphepha"
 msgstr[1] "Kukhethwe imidlalo engu-{count} kuwo onke amaphepha"
 
-#: services/js_i18n_strings.py:1615
+#: services/js_i18n_strings.py:1618
 #, python-brace-format
 msgid "Selected {count} unscraped game across all pages"
 msgid_plural "Selected {count} unscraped games across all pages"
 msgstr[0] "Kukhethwe umdlalo ongu-{count} ongakhutshwanga kuwo onke amaphepha"
 msgstr[1] "Kukhethwe imidlalo engu-{count} engakhutshwanga kuwo onke amaphepha"
 
-#: services/js_i18n_strings.py:1616
+#: services/js_i18n_strings.py:1619
 #, python-brace-format
 msgid "Sent {count} play time to the play time review page."
 msgid_plural "Sent {count} play times to the play time review page."
@@ -7357,14 +7367,14 @@ msgstr[1] ""
 "Amaxesha okudlala athunyelwe kwiphepha lokuphonononga ixesha lokudlala: "
 "{count}."
 
-#: services/js_i18n_strings.py:1617
+#: services/js_i18n_strings.py:1620
 #, python-brace-format
 msgid "Show {n} older line"
 msgid_plural "Show {n} older lines"
 msgstr[0] "Bonisa umgca omdala ongu-{n}"
 msgstr[1] "Bonisa imigca emidala eyi-{n}"
 
-#: services/js_i18n_strings.py:1618
+#: services/js_i18n_strings.py:1621
 #, python-brace-format
 msgid "Successfully assigned {count} default controller to a system."
 msgid_plural "Successfully assigned {count} default controllers to systems."
@@ -7373,42 +7383,42 @@ msgstr[1] ""
 "Kwabelwe ngempumelelo iikhontrola ezingagqibekanga ezingu-{count} "
 "kwiisistim."
 
-#: services/js_i18n_strings.py:1619
+#: services/js_i18n_strings.py:1622
 #, python-brace-format
 msgid "Successfully updated {count} game"
 msgid_plural "Successfully updated {count} games"
 msgstr[0] "Kuhlaziywe ngempumelelo umdlalo ongu-{count}"
 msgstr[1] "Kuhlaziywe ngempumelelo imidlalo engu-{count}"
 
-#: services/js_i18n_strings.py:1620
+#: services/js_i18n_strings.py:1623
 #, python-brace-format
 msgid "Synced {n} day ago"
 msgid_plural "Synced {n} days ago"
 msgstr[0] "Kulungelelaniswe kwiintsuku eziyi-{n} ezidlulileyo"
 msgstr[1] "Kulungelelaniswe kwiintsuku eziyi-{n} ezidlulileyo"
 
-#: services/js_i18n_strings.py:1621
+#: services/js_i18n_strings.py:1624
 #, python-brace-format
 msgid "Synced {n} game"
 msgid_plural "Synced {n} games"
 msgstr[0] "Kulungelelaniswe umdlalo o-{n}"
 msgstr[1] "Kulungelelaniswe imidlalo e-{n}"
 
-#: services/js_i18n_strings.py:1622
+#: services/js_i18n_strings.py:1625
 #, python-brace-format
 msgid "Synced {n} hour ago"
 msgid_plural "Synced {n} hours ago"
 msgstr[0] "Kulungelelaniswe kwiyure eyi-{n} edlulileyo"
 msgstr[1] "Kulungelelaniswe kwiiyure eziyi-{n} ezidlulileyo"
 
-#: services/js_i18n_strings.py:1623
+#: services/js_i18n_strings.py:1626
 #, python-brace-format
 msgid "Synced {n} minute ago"
 msgid_plural "Synced {n} minutes ago"
 msgstr[0] "Kulungelelaniswe kumzuzu o-{n} odlulileyo"
 msgstr[1] "Kulungelelaniswe kwimizuzu eyi-{n} edlulileyo"
 
-#: services/js_i18n_strings.py:1624
+#: services/js_i18n_strings.py:1627
 #, python-brace-format
 msgid ""
 "The other {count} queued match is dropped, and that game keeps what it "
@@ -7423,7 +7433,7 @@ msgstr[1] ""
 "Ezinye iimeyitshi ezi-{count} ezilindileyo ziyasuswa, kwaye leyo midlalo "
 "igcina eyinayo."
 
-#: services/js_i18n_strings.py:1625
+#: services/js_i18n_strings.py:1628
 #, python-brace-format
 msgid "This will clear scraped data from {count} game (all systems)."
 msgid_plural "This will clear scraped data from {count} games (all systems)."
@@ -7434,14 +7444,14 @@ msgstr[1] ""
 "Oku kuza kusula idatha ekhutshiweyo kwimidlalo engu-{count} (zonke "
 "iisistim)."
 
-#: services/js_i18n_strings.py:1626
+#: services/js_i18n_strings.py:1629
 #, python-brace-format
 msgid "This will clear scraped data from {count} game in {system}."
 msgid_plural "This will clear scraped data from {count} games in {system}."
 msgstr[0] "Oku kuza kusula idatha ekhutshiweyo kumdlalo ongu-{count} kwi-{system}."
 msgstr[1] "Oku kuza kusula idatha ekhutshiweyo kwimidlalo engu-{count} kwi-{system}."
 
-#: services/js_i18n_strings.py:1627
+#: services/js_i18n_strings.py:1630
 #, python-brace-format
 msgid ""
 "This will clear the play time from {count} game that already has one. A "
@@ -7456,7 +7466,7 @@ msgstr[1] ""
 "Oku kuya kucima ixesha lokudlala kwimidlalo e-{count} esele inalo. "
 "Ukukhangela ngobuninzi kunganika amaxesha kwakhona."
 
-#: services/js_i18n_strings.py:1628
+#: services/js_i18n_strings.py:1631
 #, python-brace-format
 msgid ""
 "Tidied {count} game. Run a bulk scrape with Fill Missing to fill anything"
@@ -7471,7 +7481,7 @@ msgstr[1] ""
 "Kulungisiwe imidlalo emi-{count}. Qhuba ukukhupha ngobuninzi kunye neFill"
 " Missing ukuze uzalise nantoni na eseleyo ingenanto."
 
-#: services/js_i18n_strings.py:1629
+#: services/js_i18n_strings.py:1632
 #, python-brace-format
 msgid ""
 "Tidied {count} game. Run a bulk scrape with Fill Missing to look for "
@@ -7486,14 +7496,14 @@ msgstr[1] ""
 "Kulungisiwe imidlalo emi-{count}. Qhuba ukukhupha ngobuninzi kunye neFill"
 " Missing ukuze ufune imihla epheleleyo."
 
-#: services/js_i18n_strings.py:1630
+#: services/js_i18n_strings.py:1633
 #, python-brace-format
 msgid "Times from IGDB ({count} report)"
 msgid_plural "Times from IGDB ({count} reports)"
 msgstr[0] "Amaxesha avela kwi-IGDB (iingxelo: {count})"
 msgstr[1] "Amaxesha avela kwi-IGDB (iingxelo: {count})"
 
-#: services/js_i18n_strings.py:1631
+#: services/js_i18n_strings.py:1634
 #, python-brace-format
 msgid ""
 "Update {count} game?\n"
@@ -7512,91 +7522,91 @@ msgstr[1] ""
 "\n"
 "Iintsimi: {fields}"
 
-#: services/js_i18n_strings.py:1632
+#: services/js_i18n_strings.py:1635
 #, python-brace-format
 msgid "Use {n} spelling?"
 msgid_plural "Use these {n} spellings?"
 msgstr[0] "Sebenzisa olu pelo lungu-{n}?"
 msgstr[1] "Sebenzisa olu pelo lungu-{n}?"
 
-#: services/js_i18n_strings.py:1633
+#: services/js_i18n_strings.py:1636
 #, python-brace-format
 msgid "User Score ({count} rating)"
 msgid_plural "User Score ({count} ratings)"
 msgstr[0] "Amanqaku abasebenzisi (amanqaku angu-{count})"
 msgstr[1] "Amanqaku abasebenzisi (amanqaku angu-{count})"
 
-#: services/js_i18n_strings.py:1634
+#: services/js_i18n_strings.py:1637
 #, python-brace-format
 msgid "{count} Achievement"
 msgid_plural "{count} Achievements"
 msgstr[0] "Impumelelo engu-{count}"
 msgstr[1] "Iimpumelelo ezingu-{count}"
 
-#: services/js_i18n_strings.py:1635
+#: services/js_i18n_strings.py:1638
 #, python-brace-format
 msgid "{count} alt-title match"
 msgid_plural "{count} alt-title matches"
 msgstr[0] "{count} yokudibana ngesihloko esinye"
 msgstr[1] "{count} zokudibana ngesihloko esinye"
 
-#: services/js_i18n_strings.py:1636
+#: services/js_i18n_strings.py:1639
 #, python-brace-format
 msgid "{count} app or phone-only title was left out."
 msgid_plural "{count} apps and phone-only titles were left out."
 msgstr[0] "Ii-app nezihloko zefowuni kuphela ezishiyiweyo: {count}."
 msgstr[1] "Ii-app nezihloko zefowuni kuphela ezishiyiweyo: {count}."
 
-#: services/js_i18n_strings.py:1637
+#: services/js_i18n_strings.py:1640
 #, python-brace-format
 msgid "{count} configured API is offline"
 msgid_plural "{count} configured APIs are offline"
 msgstr[0] "I-API engu-{count} emiselweyo ayikho kwi-intanethi"
 msgstr[1] "Ii-API ezingu-{count} ezimiselweyo azikho kwi-intanethi"
 
-#: services/js_i18n_strings.py:1638
+#: services/js_i18n_strings.py:1641
 #, python-brace-format
 msgid "{count} day ago"
 msgid_plural "{count} days ago"
 msgstr[0] "Usuku olungu-{count} oludlulileyo"
 msgstr[1] "Iintsuku ezi-{count} ezidlulileyo"
 
-#: services/js_i18n_strings.py:1639
+#: services/js_i18n_strings.py:1642
 #, python-brace-format
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "Ifayile engu-{count}"
 msgstr[1] "Iifayile ezi-{count}"
 
-#: services/js_i18n_strings.py:1640
+#: services/js_i18n_strings.py:1643
 #, python-brace-format
 msgid "{count} file could not be deleted."
 msgid_plural "{count} files could not be deleted."
 msgstr[0] "Ifayile engu-{count} ayikwazanga ukucinywa."
 msgstr[1] "Iifayile ezingu-{count} azikwazanga ukucinywa."
 
-#: services/js_i18n_strings.py:1641
+#: services/js_i18n_strings.py:1644
 #, python-brace-format
 msgid "{count} folder"
 msgid_plural "{count} folders"
 msgstr[0] "Ifolda engu-{count}"
 msgstr[1] "Iifolda ezi-{count}"
 
-#: services/js_i18n_strings.py:1642
+#: services/js_i18n_strings.py:1645
 #, python-brace-format
 msgid "{count} game"
 msgid_plural "{count} games"
 msgstr[0] "Umdlalo ongu-{count}"
 msgstr[1] "Imidlalo emi-{count}"
 
-#: services/js_i18n_strings.py:1643
+#: services/js_i18n_strings.py:1646
 #, python-brace-format
 msgid "{count} game found"
 msgid_plural "{count} games found"
 msgstr[0] "Kufunyenwe umdlalo ongu-{count}"
 msgstr[1] "Kufunyenwe imidlalo engu-{count}"
 
-#: services/js_i18n_strings.py:1644
+#: services/js_i18n_strings.py:1647
 #, python-brace-format
 msgid ""
 "{count} game has a region from the AI that its file name contradicts. It "
@@ -7623,14 +7633,14 @@ msgstr[1] ""
 "Kutshintshwa kuphela iimmandla ezizaliswe yi-AI. Ukuba omnye wazo "
 "wawulungise ngesandla wahluke kwigama lefayile, naye uyatshintsha."
 
-#: services/js_i18n_strings.py:1645
+#: services/js_i18n_strings.py:1648
 #, python-brace-format
 msgid "{count} game is listed more than once."
 msgid_plural "{count} games are listed more than once."
 msgstr[0] "Umdlalo ongu-{count} udweliswe ngaphezu kwekanye."
 msgstr[1] "Imidlalo emi-{count} idweliswe ngaphezu kwekanye."
 
-#: services/js_i18n_strings.py:1646
+#: services/js_i18n_strings.py:1649
 #, python-brace-format
 msgid ""
 "{count} game or wishlist item uses a RAWG picture as its box art. That "
@@ -7663,28 +7673,28 @@ msgstr[1] ""
 "koko, qhuba ukukhupha ngobuninzi nge-Fill Missing ukufuna iikhava "
 "zokwenene."
 
-#: services/js_i18n_strings.py:1647
+#: services/js_i18n_strings.py:1650
 #, python-brace-format
 msgid "{count} game running"
 msgid_plural "{count} games running"
 msgstr[0] "Umdlalo ongu-{count} uyaqhuba"
 msgstr[1] "Imidlalo eyi-{count} iyaqhuba"
 
-#: services/js_i18n_strings.py:1648
+#: services/js_i18n_strings.py:1651
 #, python-brace-format
 msgid "{count} game waiting"
 msgid_plural "{count} games waiting"
 msgstr[0] "Umdlalo ongu-{count} ulindile"
 msgstr[1] "Imidlalo emi-{count} ilindile"
 
-#: services/js_i18n_strings.py:1649
+#: services/js_i18n_strings.py:1652
 #, python-brace-format
 msgid "{count} game was skipped because its file is not on disk."
 msgid_plural "{count} games were skipped because their files are not on disk."
 msgstr[0] "Umdlalo ongu-{count} utsitsiwe kuba ifayile yawo ayikho kwidiski."
 msgstr[1] "Imidlalo engu-{count} itsitsiwe kuba iifayile zayo azikho kwidiski."
 
-#: services/js_i18n_strings.py:1650
+#: services/js_i18n_strings.py:1653
 #, python-brace-format
 msgid ""
 "{count} game will change.\n"
@@ -7707,7 +7717,7 @@ msgstr[1] ""
 "Umhla onje ngowe-1 kweyoMqungu 1987 uba yi-1987. Umhla ongazaliswanga "
 "kukukhupha uhlala injalo."
 
-#: services/js_i18n_strings.py:1651
+#: services/js_i18n_strings.py:1654
 #, python-brace-format
 msgid ""
 "{count} game will change.\n"
@@ -7754,35 +7764,35 @@ msgstr[1] ""
 "Emva koko, qhuba ukukhupha ngobuninzi kunye neFill Missing ukuze uzalise "
 "nantoni na eseleyo ingenanto."
 
-#: services/js_i18n_strings.py:1652
+#: services/js_i18n_strings.py:1655
 #, python-brace-format
 msgid "{count} hour ago"
 msgid_plural "{count} hours ago"
 msgstr[0] "Iyure engu-{count} edlulileyo"
 msgstr[1] "Iiyure ezi-{count} ezidlulileyo"
 
-#: services/js_i18n_strings.py:1653
+#: services/js_i18n_strings.py:1656
 #, python-brace-format
 msgid "{count} imported game has no file, so it has no size."
 msgid_plural "{count} imported games have no file, so they have no size."
 msgstr[0] "Umdlalo ongenisiweyo ongu-{count} awunafayile, ngoko awunabungakanani."
 msgstr[1] "Imidlalo engenisiweyo engu-{count} ayinafayile, ngoko ayinabungakanani."
 
-#: services/js_i18n_strings.py:1654
+#: services/js_i18n_strings.py:1657
 #, python-brace-format
 msgid "{count} minute ago"
 msgid_plural "{count} minutes ago"
 msgstr[0] "Umzuzu ongu-{count} odlulileyo"
 msgstr[1] "Imizuzu emi-{count} edlulileyo"
 
-#: services/js_i18n_strings.py:1655
+#: services/js_i18n_strings.py:1658
 #, python-brace-format
 msgid "{count} reference"
 msgid_plural "{count} references"
 msgstr[0] "Imbekiselo engu-{count}"
 msgstr[1] "Iimbekiselo ezingu-{count}"
 
-#: services/js_i18n_strings.py:1656
+#: services/js_i18n_strings.py:1659
 #, python-brace-format
 msgid "{count} reference in a missing, empty or unreadable folder was preserved."
 msgid_plural "{count} references in missing, empty or unreadable folders were preserved."
@@ -7793,14 +7803,14 @@ msgstr[1] ""
 "Iimbekiselo ezingu-{count} ezikwiifolda ezingekhoyo, ezingenanto okanye "
 "ezingafundekiyo zigciniwe."
 
-#: services/js_i18n_strings.py:1657
+#: services/js_i18n_strings.py:1660
 #, python-brace-format
 msgid "{count} regional version"
 msgid_plural "{count} regional versions"
 msgstr[0] "Inguqulelo yommandla engu-{count}"
 msgstr[1] "Iinguqulelo zemimandla ezi-{count}"
 
-#: services/js_i18n_strings.py:1658
+#: services/js_i18n_strings.py:1661
 #, python-brace-format
 msgid ""
 "{count} saved play time looks like another game. It will go to the review"
@@ -7825,14 +7835,14 @@ msgstr[1] ""
 "\n"
 "Apho, Vuma igcina ixesha kwaye Gatya liyalicima."
 
-#: services/js_i18n_strings.py:1659
+#: services/js_i18n_strings.py:1662
 #, python-brace-format
 msgid "{count} screenshot to review."
 msgid_plural "{count} screenshots, most suspicious first."
 msgstr[0] "I-Screenshot engu-{count} ekufuneka ihlolwe."
 msgstr[1] "Ii-Screenshot ezi-{count}, ezingathandabuzekiyo kakhulu kuqala."
 
-#: services/js_i18n_strings.py:1660
+#: services/js_i18n_strings.py:1663
 #, python-brace-format
 msgid "{count} suggested group. Untick any game that does not belong, then link."
 msgid_plural "{count} suggested groups. Untick any game that does not belong, then link."
@@ -7843,56 +7853,63 @@ msgstr[1] ""
 "Amaqela acetyisiweyo ali-{count}. Susa uphawu kuwo nawuphi na umdlalo "
 "ongangeneliyo, uze uxhume."
 
-#: services/js_i18n_strings.py:1661
+#: services/js_i18n_strings.py:1664
 #, python-brace-format
 msgid "{n} Player"
 msgid_plural "{n} Players"
 msgstr[0] "Umdlali ongu-{n}"
 msgstr[1] "Abadlali abangu-{n}"
 
-#: services/js_i18n_strings.py:1662
+#: services/js_i18n_strings.py:1665
 #, python-brace-format
 msgid "{n} core"
 msgid_plural "{n} cores"
 msgstr[0] "i-core engu-{n}"
 msgstr[1] "ii-core eziyi-{n}"
 
-#: services/js_i18n_strings.py:1663
+#: services/js_i18n_strings.py:1666
+#, python-brace-format
+msgid "{n} failed."
+msgid_plural "{n} failed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: services/js_i18n_strings.py:1667
 #, python-brace-format
 msgid "{n} game"
 msgid_plural "{n} games"
 msgstr[0] "umdlalo ongu-{n}"
 msgstr[1] "imidlalo engu-{n}"
 
-#: services/js_i18n_strings.py:1664
+#: services/js_i18n_strings.py:1668
 #, python-brace-format
 msgid "{n} game selected"
 msgid_plural "{n} games selected"
 msgstr[0] "Umdlalo o-{n} ukhethiwe"
 msgstr[1] "Imidlalo e-{n} ikhethiwe"
 
-#: services/js_i18n_strings.py:1665
+#: services/js_i18n_strings.py:1669
 #, python-brace-format
 msgid "{n} image downloaded"
 msgid_plural "{n} images downloaded"
 msgstr[0] "Umfanekiso o-{n} ukhutshelwe"
 msgstr[1] "Imifanekiso e-{n} ikhutshelwe"
 
-#: services/js_i18n_strings.py:1666
+#: services/js_i18n_strings.py:1670
 #, python-brace-format
 msgid "{n} line"
 msgid_plural "{n} lines"
 msgstr[0] "umgca ongu-{n}"
 msgstr[1] "imigca engu-{n}"
 
-#: services/js_i18n_strings.py:1667
+#: services/js_i18n_strings.py:1671
 #, python-brace-format
 msgid "{n} result"
 msgid_plural "{n} results"
 msgstr[0] "isiphumo esingu-{n}"
 msgstr[1] "iziphumo ezingu-{n}"
 
-#: services/js_i18n_strings.py:1668
+#: services/js_i18n_strings.py:1672
 #, python-brace-format
 msgid "{title} ({count} version)"
 msgid_plural "{title} ({count} versions)"
@@ -8376,7 +8393,7 @@ msgid "Bulk Scraping"
 msgstr "Ukukhupha okuninzi"
 
 #: templates/_bulk_scrape_modal.html:13 templates/chd_converter.html:163
-#: templates/chd_verify.html:136 templates/reports.html:527
+#: templates/chd_verify.html:136 templates/reports.html:606
 msgid "Preparing..."
 msgstr "Iyalungiselela..."
 
@@ -9685,7 +9702,7 @@ msgid "ROM files / Total files"
 msgstr "Iifayile zeROM / Iifayile zizonke"
 
 #: templates/archive_scanner.html:1267 templates/logs.html:796
-#: templates/reports.html:556 templates/settings.html:3034
+#: templates/reports.html:635 templates/settings.html:3034
 msgid "View"
 msgstr "Bona"
 
@@ -11186,8 +11203,8 @@ msgstr "Qhubeka Udlala"
 #: templates/_modals/game_edit_modal.html:112 templates/dashboard.html:335
 #: templates/dashboard.html:383 templates/dashboard.html:449
 #: templates/dashboard.html:504 templates/game_detail.html:844
-#: templates/list_detail.html:45 templates/reports.html:1161
-#: templates/settings.html:1352
+#: templates/list_detail.html:45 templates/reports.html:659
+#: templates/reports.html:1331 templates/settings.html:1352
 msgid "Title"
 msgstr "Isihloko"
 
@@ -11573,7 +11590,7 @@ msgid "Network error. Please try again."
 msgstr "Impazamo yenethiwekhi. Nceda uzame kwakhona."
 
 #: templates/_macros/nav_tabs.html:65 templates/game_detail.html:21
-#: templates/reports.html:21 templates/reports.html:296
+#: templates/reports.html:34 templates/reports.html:309
 #: templates/rom_tools_hub.html:233
 msgid "ROM Reports"
 msgstr "Iingxelo zeROM"
@@ -11941,7 +11958,7 @@ msgstr "Isihloko Soqobo:"
 msgid "File:"
 msgstr "Ifayile:"
 
-#: templates/game_detail.html:726 templates/reports.html:557
+#: templates/game_detail.html:726 templates/reports.html:636
 msgid "Rename ROM file"
 msgstr "Nika ifayile yeROM igama elitsha"
 
@@ -13274,9 +13291,9 @@ msgstr ""
 msgid "Creates an M3U playlist file for ES-DE compatibility"
 msgstr "Yenza ifayile ye-M3U playlist ukuze ihambelane neES-DE"
 
-#: templates/multi_disc_organizer.html:141 templates/reports.html:344
-#: templates/reports.html:421 templates/reports.html:498
-#: templates/reports.html:1173
+#: templates/multi_disc_organizer.html:141 templates/reports.html:362
+#: templates/reports.html:439 templates/reports.html:516
+#: templates/reports.html:577 templates/reports.html:1343
 msgid "System:"
 msgstr "Isistim:"
 
@@ -13732,94 +13749,160 @@ msgstr "Ayiphumelelanga ukukhupha unxibelelwano lomdlalo"
 msgid "Missing Region"
 msgstr "Ummandla Olahlekileyo"
 
+#: templates/reports.html:12
+msgid "No Region"
+msgstr ""
+
 #: templates/reports.html:13
 msgid "Missing Year"
 msgstr "Unyaka Olahlekileyo"
+
+#: templates/reports.html:13
+msgid "No Year"
+msgstr ""
 
 #: templates/reports.html:14
 msgid "Missing Publisher"
 msgstr "Umpapashi Olahlekileyo"
 
+#: templates/reports.html:14
+msgid "No Publisher"
+msgstr ""
+
 #: templates/reports.html:15
 msgid "Invalid Characters"
 msgstr "Iimpawu ezingavumelekanga"
+
+#: templates/reports.html:15
+msgid "Bad Characters"
+msgstr ""
 
 #: templates/reports.html:16
 msgid "Contains Underscores"
 msgstr "Iqulethe Ii-underscore"
 
+#: templates/reports.html:16
+msgid "Underscore"
+msgstr ""
+
 #: templates/reports.html:17
 msgid "Wrong Brackets"
 msgstr "Izibiyeli Ezingachanekanga"
+
+#: templates/reports.html:17
+msgid "Brackets"
+msgstr ""
 
 #: templates/reports.html:18
 msgid "Moved Article"
 msgstr "Inqaku Elihambisweyo"
 
-#: templates/reports.html:297 templates/rom_tools_hub.html:236
+#: templates/reports.html:18
+msgid "Article"
+msgstr ""
+
+#: templates/reports.html:24
+msgid "Bad dump"
+msgstr ""
+
+#: templates/reports.html:25
+msgid "Overdump"
+msgstr ""
+
+#: templates/reports.html:26
+msgid "Hack"
+msgstr ""
+
+#: templates/reports.html:27
+msgid "Trainer"
+msgstr ""
+
+#: templates/reports.html:28
+msgid "Pirate copy"
+msgstr ""
+
+#: templates/reports.html:29
+msgid "Beta"
+msgstr ""
+
+#: templates/reports.html:30
+msgid "Prototype"
+msgstr ""
+
+#: templates/reports.html:31
+msgid "Demo"
+msgstr ""
+
+#: templates/reports.html:310 templates/rom_tools_hub.html:236
 msgid "Analyze ROM filenames against naming standards and scraped metadata"
 msgstr ""
 "Hlalutya amagama eefayile zeROM ngokuchasene nemigangatho yokubiza igama "
 "nemetadata ekhutshiweyo"
 
-#: templates/reports.html:302
+#: templates/reports.html:315
 msgid "Last scan:"
 msgstr "Ukuskena kokugqibela:"
 
-#: templates/reports.html:304
+#: templates/reports.html:317
 msgid "Clear cached results"
 msgstr "Sula iziphumo ezigcinwe kwikheshe"
 
-#: templates/reports.html:308
+#: templates/reports.html:321
 msgid "Scan All ROMs"
 msgstr "Skena Zonke iiROM"
 
-#: templates/reports.html:317
+#: templates/reports.html:330
 msgid "Non-Standard Names"
 msgstr "Amagama Angahambelaniyo Nemigangatho"
 
-#: templates/reports.html:322
+#: templates/reports.html:335
 msgid "Name Mismatches"
 msgstr "Amagama Angahambelaniyo"
 
-#: templates/reports.html:338
+#: templates/reports.html:340
+msgid "Marked Copies"
+msgstr ""
+
+#: templates/reports.html:356
 msgid "Other Issues"
 msgstr "Ezinye Iingxaki"
 
-#: templates/reports.html:350 templates/reports.html:499
+#: templates/reports.html:368 templates/reports.html:578
 msgid "Issue Type:"
 msgstr "Uhlobo Lwengxaki:"
 
-#: templates/reports.html:352 templates/reports.html:499
+#: templates/reports.html:370 templates/reports.html:578
 msgid "All Issues"
 msgstr "Zonke Iingxaki"
 
-#: templates/reports.html:359 templates/reports.html:436
+#: templates/reports.html:377 templates/reports.html:454
+#: templates/reports.html:531
 msgid "Search:"
 msgstr "Khangela:"
 
-#: templates/reports.html:360
+#: templates/reports.html:378 templates/reports.html:532
 msgid "Search filenames..."
 msgstr "Khangela amagama eefayile..."
 
-#: templates/reports.html:365 templates/reports.html:442
-#: templates/reports.html:489
+#: templates/reports.html:383 templates/reports.html:460
+#: templates/reports.html:568 templates/reports.html:1447
 msgid "Batch Rename"
 msgstr "Ukunika Amagama Amatsha Ngokweqela"
 
-#: templates/reports.html:379 templates/reports.html:456
+#: templates/reports.html:397 templates/reports.html:474
+#: templates/reports.html:544
 msgid "Current Filename"
 msgstr "Igama Lefayile Langoku"
 
-#: templates/reports.html:381
+#: templates/reports.html:399
 msgid "Issues"
 msgstr "Iingxaki"
 
-#: templates/reports.html:383
+#: templates/reports.html:401
 msgid "Suggested Name"
 msgstr "Igama Elicetyisiweyo"
 
-#: templates/reports.html:393
+#: templates/reports.html:411
 msgid ""
 "Click \"Scan All ROMs\" to analyze your ROM collection against the naming"
 " standard."
@@ -13827,41 +13910,41 @@ msgstr ""
 "Cofa \"Scan All ROMs\" ukuze uhlalutye ingqokelela yakho yeROM "
 "ngokuchasene nomgangatho wokubiza igama."
 
-#: templates/reports.html:407 templates/reports.html:430
+#: templates/reports.html:425 templates/reports.html:448
 msgid "Title Mismatch"
 msgstr "Isihloko Esingahambelaniyo"
 
-#: templates/reports.html:411 templates/reports.html:431
+#: templates/reports.html:429 templates/reports.html:449
 msgid "Region Mismatch"
 msgstr "Ummandla Ongahambelaniyo"
 
-#: templates/reports.html:415 templates/reports.html:432
+#: templates/reports.html:433 templates/reports.html:450
 msgid "Year Mismatch"
 msgstr "Unyaka Ongahambelaniyo"
 
-#: templates/reports.html:427
+#: templates/reports.html:445
 msgid "Mismatch Type:"
 msgstr "Uhlobo Lokungahambelani:"
 
 #: templates/_macros/library_controls.html:40
-#: templates/museum/_parts/filters.html:13 templates/reports.html:429
+#: templates/museum/_parts/filters.html:13 templates/reports.html:447
 #: templates/systems.html:37
 msgid "All Types"
 msgstr "Zonke Iintlobo"
 
-#: templates/reports.html:437
+#: templates/reports.html:455
 msgid "Search..."
 msgstr "Khangela..."
 
-#: templates/reports.html:459
+#: templates/reports.html:477
 msgid "Scraped Title"
 msgstr "Isihloko Esikhutshiweyo"
 
-#: templates/reports.html:467
+#: templates/reports.html:485
 msgid "Mismatch"
 msgstr "Ukungahambelani"
 
-#: templates/reports.html:476
+#: templates/reports.html:494
 msgid ""
 "Click \"Scan All ROMs\" to find filenames that don't match scraped "
 "metadata."
@@ -13869,7 +13952,25 @@ msgstr ""
 "Cofa \"Scan All ROMs\" ukuze ufumane amagama eefayile angahambelaniyo "
 "nemetadata ekhutshiweyo."
 
-#: templates/reports.html:495
+#: templates/reports.html:522
+msgid "Mark:"
+msgstr ""
+
+#: templates/reports.html:524
+msgid "All Marks"
+msgstr ""
+
+#: templates/reports.html:546
+msgid "Marks"
+msgstr ""
+
+#: templates/reports.html:555
+msgid ""
+"Click \"Scan All ROMs\" to list files whose names mark them as a bad "
+"dump, a hack, a beta or a prototype."
+msgstr ""
+
+#: templates/reports.html:574
 msgid ""
 "This will rename <strong id=\"batchTotalCount\">0</strong> ROM files to "
 "their suggested names."
@@ -13877,130 +13978,142 @@ msgstr ""
 "Oku kuya kunika iifayile zeROM ezingu-<strong "
 "id=\"batchTotalCount\">0</strong> amagama azo acetyisiweyo."
 
-#: templates/reports.html:502
+#: templates/reports.html:581
 msgid "This action cannot be undone. Make sure you have backups."
 msgstr "Le nyathelo alinako ukubuyiselwa. Qinisekisa ukuba unogcino."
 
-#: templates/reports.html:518
+#: templates/reports.html:597
 msgid "Remaining"
 msgstr "Eseleyo"
 
-#: templates/reports.html:534
+#: templates/reports.html:613 templates/reports.html:1622
 msgid "Batch Rename Complete"
 msgstr "Ukunika Amagama Amatsha Ngokweqela Kugqityiwe"
 
-#: templates/reports.html:537
+#: templates/reports.html:616
 msgid "These files were not renamed:"
 msgstr "Ezi fayile azinikwanga magama matsha:"
 
-#: templates/reports.html:545
+#: templates/reports.html:624
 msgid "Start Rename"
 msgstr "Qala Ukunika Igama Elitsha"
 
-#: templates/reports.html:694
+#: templates/reports.html:793
 msgid "Cleared"
 msgstr "Kucociwe"
 
-#: templates/reports.html:694
+#: templates/reports.html:793
 msgid "Scan results have been cleared."
 msgstr "Iziphumo zokuskena zicociwe."
 
-#: templates/reports.html:799
+#: templates/reports.html:915
 msgid "Some scan checks encountered errors. Check browser console for details."
 msgstr ""
 "Ezinye iitshekhi zokuskena zihlangabezane neempazamo. Jonga ikhonsoli "
 "yebrawuza ukuze ufumane iinkcukacha."
 
-#: templates/reports.html:981
+#: templates/reports.html:1097
 msgid "No naming issues match the current filter."
 msgstr "Akukho ngxaki zokuthiya amagama ezifana nesihluzi samanje."
 
-#: templates/reports.html:982
+#: templates/reports.html:1098
 msgid "No naming issues found! All ROMs follow the naming standard."
 msgstr ""
 "Akukho ngxaki zokuthiya amagama zifunyenweyo! Zonke ii-ROM zilandela "
 "umgangatho wokuthiya amagama."
 
-#: templates/reports.html:1087
+#: templates/reports.html:1203
 msgid "No name mismatches found! All ROM filenames match scraped metadata."
 msgstr ""
 "Akukho kungahambelani kwamagama kufunyenweyo! Onke amagama eefayile ze-"
 "ROM ahambelana nemethadatha ekhutshiweyo."
 
-#: templates/_modals/rename_modal.html:20 templates/reports.html:1129
+#: templates/reports.html:1266
+msgid "No marked copies match the current filter."
+msgstr ""
+
+#: templates/reports.html:1267
+msgid "No marked copies found."
+msgstr ""
+
+#: templates/_modals/rename_modal.html:20 templates/reports.html:1299
 msgid "Rename File"
 msgstr "Nika Ifayile Igama Elitsha"
 
-#: templates/reports.html:1129
+#: templates/reports.html:1299
 #, python-brace-format
 msgid "Rename ROM file to:<br><code>{name}</code>"
 msgstr "Biza kwakhona ifayile ye-ROM ibe:<br><code>{name}</code>"
 
-#: templates/reports.html:1140
+#: templates/reports.html:1310
 msgid "Renamed"
 msgstr "Iphinde yabizwa"
 
-#: templates/reports.html:1140 templates/reports.html:1204
+#: templates/reports.html:1310 templates/reports.html:1374
 msgid "File renamed successfully."
 msgstr "Ifayile iphinde yabizwa ngempumelelo."
 
-#: templates/reports.html:1160 templates/settings.html:1317
+#: templates/reports.html:1330 templates/settings.html:1317
 msgid "System Type"
 msgstr "Uhlobo Lwesistim"
 
-#: templates/reports.html:1160 templates/settings.html:1318
+#: templates/reports.html:1330 templates/settings.html:1318
 msgid "System Name"
 msgstr "Igama Lesistim"
 
-#: templates/reports.html:1166
+#: templates/reports.html:1336
 msgid "Cannot Rename"
 msgstr "Ayinakuthiywa ngokutsha"
 
-#: templates/reports.html:1166
+#: templates/reports.html:1336
 msgid "No suggested filename available. Please re-scan to refresh the data."
 msgstr ""
 "Akukho gama lefayile elicetyiswayo. Nceda uskene kwakhona ukuze uvuselele"
 " idatha."
 
-#: templates/reports.html:1179
+#: templates/reports.html:1349
 msgid "Naming convention:"
 msgstr "Umgaqo wokubiza:"
 
-#: templates/_modals/rename_modal.html:8 templates/reports.html:1183
+#: templates/_modals/rename_modal.html:8 templates/reports.html:1353
 msgid "Current filename:"
 msgstr "Igama lefayile langoku:"
 
-#: templates/reports.html:1187
+#: templates/reports.html:1357
 msgid "Rename to:"
 msgstr "Biza kwakhona ibe:"
 
-#: templates/reports.html:1190
+#: templates/reports.html:1360
 msgid "This will rename the file on disk. Make sure you have backups."
 msgstr "Oku kuya kuphinda kubize ifayile kwidiski. Qinisekisa ukuba unayo iUgcino."
 
-#: templates/_modals/rename_modal.html:4 templates/reports.html:1193
+#: templates/_modals/rename_modal.html:4 templates/reports.html:1363
 msgid "Rename ROM File"
 msgstr "Nika Ifayile yeROM Igama Elitsha"
 
-#: templates/reports.html:1318
+#: templates/reports.html:1458
+msgid "Batch Rename Mismatches"
+msgstr ""
+
+#: templates/reports.html:1488
 msgid "No Items"
 msgstr "Akukho Zinto"
 
-#: templates/reports.html:1318
+#: templates/reports.html:1488
 msgid "No items with suggested names match your current filters."
 msgstr "Akukho zinto zinamagama acetyiswayo zihambelana neefilitha zakho zangoku."
 
-#: templates/reports.html:1348
+#: templates/reports.html:1518
 msgid "Cancel Batch Rename?"
 msgstr "Rhoxisa Ukubiza Kwakhona Ngobuninzi?"
 
-#: templates/reports.html:1349
+#: templates/reports.html:1519
 msgid "A batch rename is in progress. Are you sure you want to cancel?"
 msgstr ""
 "Ukubiza kwakhona ngobuninzi kuyaqhubeka. Uqinisekile ukuba ufuna "
 "ukurhoxisa?"
 
-#: templates/reports.html:1396
+#: templates/reports.html:1566
 #, python-brace-format
 msgid "Renaming: {name}"
 msgstr "Kunikwa igama elitsha: {name}"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 16:56+0200\n"
+"POT-Creation-Date: 2026-12-26 17:00+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: uk\n"
@@ -234,8 +234,8 @@ msgstr "Систему не знайдено або вона не має іго�
 #: routes/games.py:1404 routes/games.py:1516 routes/games.py:1557
 #: routes/games_ai.py:43 routes/games_media.py:42 routes/games_media.py:88
 #: routes/games_media.py:160 routes/games_media.py:227
-#: routes/games_media.py:260 routes/launch.py:279 routes/reports.py:819
-#: routes/reports.py:921 routes/trophies.py:1023 services/cheats.py:1082
+#: routes/games_media.py:260 routes/launch.py:279 routes/reports.py:843
+#: routes/reports.py:945 routes/trophies.py:1023 services/cheats.py:1082
 #: services/hltb_service.py:291 services/hltb_service.py:417
 msgid "Game not found"
 msgstr "Гру не знайдено"
@@ -314,7 +314,7 @@ msgstr "Опис гри"
 #: templates/analytics.html:2227 templates/analytics.html:2518
 #: templates/compare_games.html:73 templates/dashboard.html:385
 #: templates/game_detail.html:362 templates/psn_trophy_detail.html:248
-#: templates/reports.html:1160 templates/settings.html:1316
+#: templates/reports.html:1330 templates/settings.html:1316
 #: templates/steam_achievement_game.html:121
 #: templates/xbox_achievement_game.html:114
 msgid "Genre"
@@ -329,7 +329,7 @@ msgstr "Жанр"
 #: templates/_modals/game_edit_modal.html:173
 #: templates/_settings_tabs/data.html:102 templates/analytics.html:539
 #: templates/analytics.html:2228 templates/compare_games.html:70
-#: templates/game_detail.html:352 templates/reports.html:1160
+#: templates/game_detail.html:352 templates/reports.html:1330
 #: templates/settings.html:1315
 msgid "Developer"
 msgstr "Розробник"
@@ -344,7 +344,7 @@ msgstr "Розробник"
 #: templates/_settings_tabs/data.html:101 templates/analytics.html:540
 #: templates/analytics.html:2229 templates/compare_games.html:71
 #: templates/game_detail.html:342 templates/game_detail.html:846
-#: templates/reports.html:1160 templates/settings.html:1314
+#: templates/reports.html:1330 templates/settings.html:1314
 msgid "Publisher"
 msgstr "Видавець"
 
@@ -384,8 +384,9 @@ msgstr "Режими гри"
 #: templates/_modals/edit_modal.html:88
 #: templates/_modals/game_edit_modal.html:160 templates/analytics.html:549
 #: templates/analytics.html:2238 templates/compare_games.html:75
-#: templates/game_detail.html:843 templates/reports.html:462
-#: templates/reports.html:1160 templates/settings.html:1312
+#: templates/game_detail.html:843 templates/reports.html:480
+#: templates/reports.html:659 templates/reports.html:1330
+#: templates/settings.html:1312
 msgid "Region"
 msgstr "Регіон"
 
@@ -679,7 +680,7 @@ msgstr "Тіло запиту має бути об'єктом JSON"
 msgid "Missing bonus_id or parent_id"
 msgstr "Відсутній bonus_id або parent_id"
 
-#: routes/bonus_discs.py:363 routes/reports.py:909
+#: routes/bonus_discs.py:363 routes/reports.py:933
 msgid "Missing game_id"
 msgstr "Відсутній game_id"
 
@@ -1694,12 +1695,12 @@ msgstr "Модуль скрапера ШІ недоступний"
 msgid "No filename provided"
 msgstr "Не надано ім'я файлу"
 
-#: routes/games_media.py:82 routes/reports.py:812 routes/scrape_logs.py:40
+#: routes/games_media.py:82 routes/reports.py:836 routes/scrape_logs.py:40
 #: routes/settings.py:361
 msgid "Invalid filename"
 msgstr "Недійсне ім'я файлу"
 
-#: routes/games_media.py:90 routes/reports.py:821 routes/reports.py:923
+#: routes/games_media.py:90 routes/reports.py:845 routes/reports.py:947
 msgid "MAME finds a game by its file name, so this file cannot be renamed."
 msgstr "MAME шукає гру за назвою файлу, тому цей файл не можна перейменувати."
 
@@ -1707,7 +1708,7 @@ msgstr "MAME шукає гру за назвою файлу, тому цей ф�
 msgid "ROM file not found on disk"
 msgstr "ROM-файл не знайдено на диску"
 
-#: routes/games_media.py:100 routes/reports.py:852 routes/reports.py:936
+#: routes/games_media.py:100 routes/reports.py:876 routes/reports.py:960
 msgid ""
 "A .cue or .gdi file names this track, so renaming it would break that "
 "disc. Rename the .cue or .gdi file instead."
@@ -1715,21 +1716,21 @@ msgstr ""
 "Цей трек указано у файлі .cue або .gdi, тому після перейменування диск "
 "перестане працювати. Перейменуйте натомість файл .cue або .gdi."
 
-#: routes/games_media.py:115 routes/reports.py:861 routes/reports.py:981
+#: routes/games_media.py:115 routes/reports.py:885 routes/reports.py:1005
 msgid "Destination is outside the configured ROM root"
 msgstr "Місце призначення поза межами налаштованого кореневого каталогу ROM"
 
-#: routes/games_media.py:119 routes/reports.py:865
+#: routes/games_media.py:119 routes/reports.py:889
 #, python-format
 msgid "Cannot rename: %(reason)s"
 msgstr "Не вдалося перейменувати: %(reason)s"
 
-#: routes/games_media.py:124 routes/reports.py:871 routes/reports.py:987
+#: routes/games_media.py:124 routes/reports.py:895 routes/reports.py:1011
 #: services/rom_rename.py:127
 msgid "A file with that name already exists"
 msgstr "Файл з такою назвою вже існує"
 
-#: routes/games_media.py:127 routes/reports.py:880
+#: routes/games_media.py:127 routes/reports.py:904
 msgid "M3U files must keep the .m3u extension"
 msgstr "Файли M3U мають зберігати розширення .m3u"
 
@@ -2272,8 +2273,9 @@ msgstr ""
 
 #: routes/ra_sync.py:65 services/js_i18n_strings.py:780
 #: templates/_macros/library_controls.html:31
-#: templates/_settings_tabs/system.html:62 templates/reports.html:346
-#: templates/reports.html:423 templates/reports.html:498
+#: templates/_settings_tabs/system.html:62 templates/reports.html:364
+#: templates/reports.html:441 templates/reports.html:518
+#: templates/reports.html:577
 msgid "All Systems"
 msgstr "Усі системи"
 
@@ -2286,22 +2288,22 @@ msgstr "Система %(name)s не підтримує RetroAchievements"
 msgid "That job is no longer waiting"
 msgstr "Це завдання більше не очікує"
 
-#: routes/reports.py:544
+#: routes/reports.py:568
 msgid "Unknown system"
 msgstr "Невідома система"
 
-#: routes/reports.py:552 routes/reports.py:693
+#: routes/reports.py:576 routes/reports.py:717
 msgid "ROM path not configured. Go to Settings → Paths to set it."
 msgstr ""
 "Шлях до ROM не налаштовано. Перейдіть у «Налаштування → Шляхи», щоб "
 "встановити його."
 
-#: routes/reports.py:652
+#: routes/reports.py:676
 #, python-format
 msgid "%(sheet)s names no track file, so this game was not organized."
 msgstr "У %(sheet)s не вказано жодного файлу доріжки, тому цю гру не впорядковано."
 
-#: routes/reports.py:659
+#: routes/reports.py:683
 #, python-format
 msgid ""
 "%(sheet)s names the track %(track)s, which is not beside it, so this game"
@@ -2310,7 +2312,7 @@ msgstr ""
 "У %(sheet)s вказано доріжку %(track)s, якої немає поруч, тому цю гру не "
 "впорядковано."
 
-#: routes/reports.py:669
+#: routes/reports.py:693
 #, python-format
 msgid ""
 "%(sheet)s also uses %(track)s, so moving it would break that disc. This "
@@ -2319,31 +2321,31 @@ msgstr ""
 "%(sheet)s також використовує %(track)s, тому переміщення зламало б той "
 "диск. Цю гру не впорядковано."
 
-#: routes/reports.py:686
+#: routes/reports.py:710
 msgid "Missing required parameters"
 msgstr "Відсутні обов'язкові параметри"
 
-#: routes/reports.py:689 routes/reports.py:699 routes/tools.py:677
+#: routes/reports.py:713 routes/reports.py:723 routes/tools.py:677
 #: routes/tools.py:741 routes/tools.py:794
 msgid "Invalid path"
 msgstr "Недійсний шлях"
 
-#: routes/reports.py:706 routes/reports.py:743
+#: routes/reports.py:730 routes/reports.py:767
 #, python-format
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s уже існує. Спершу перемістіть або перейменуйте його."
 
-#: routes/reports.py:714 routes/tools.py:1568
+#: routes/reports.py:738 routes/tools.py:1568
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "Файл не знайдено: %(path)s"
 
-#: routes/reports.py:719
+#: routes/reports.py:743
 #, python-format
 msgid "Folder does not exist: %(folder_path)s"
 msgstr "Папка не існує: %(folder_path)s"
 
-#: routes/reports.py:781
+#: routes/reports.py:805
 #, python-format
 msgid ""
 "Organizing failed (%(reason)s), and these files could not be put back. "
@@ -2352,48 +2354,48 @@ msgstr ""
 "Не вдалося впорядкувати (%(reason)s), і ці файли не вдалося повернути на "
 "місце. Вони досі в папці %(folder)s: %(files)s"
 
-#: routes/reports.py:783
+#: routes/reports.py:807
 #, python-format
 msgid "Organizing failed (%(reason)s). Every file was put back where it was."
 msgstr ""
 "Не вдалося впорядкувати (%(reason)s). Усі файли повернуто на попереднє "
 "місце."
 
-#: routes/reports.py:809
+#: routes/reports.py:833
 msgid "Missing game_id or new_name"
 msgstr "Відсутній game_id або new_name"
 
-#: routes/reports.py:825 routes/reports.py:927
+#: routes/reports.py:849 routes/reports.py:951
 msgid "No ROM path set"
 msgstr "Шлях до ROM не встановлено"
 
-#: routes/reports.py:831
+#: routes/reports.py:855
 msgid "This file was renamed after the last scan. Scan again, then rename."
 msgstr ""
 "Цей файл було перейменовано після останнього сканування. Проскануйте ще "
 "раз, а потім перейменуйте."
 
-#: routes/reports.py:833
+#: routes/reports.py:857
 msgid "The file already has this name; nothing to rename."
 msgstr "Файл уже має цю назву; перейменовувати нічого."
 
-#: routes/reports.py:848 routes/reports.py:932
+#: routes/reports.py:872 routes/reports.py:956
 msgid "ROM file not found"
 msgstr "Файл ROM не знайдено"
 
-#: routes/reports.py:940
+#: routes/reports.py:964
 msgid "No scraped title available"
 msgstr "Немає отриманої скрапером назви"
 
-#: routes/reports.py:952
+#: routes/reports.py:976
 msgid "Title is empty after sanitization"
 msgstr "Назва порожня після очищення"
 
-#: routes/reports.py:955
+#: routes/reports.py:979
 msgid "Generated filename contains invalid characters"
 msgstr "Згенероване ім'я файлу містить недійсні символи"
 
-#: routes/reports.py:961
+#: routes/reports.py:985
 #, python-format
 msgid ""
 "This game changed since the scan, so its new name would be %(name)s. Scan"
@@ -3639,8 +3641,9 @@ msgstr "ВСІ СИСТЕМИ"
 
 #: services/js_i18n_strings.py:776 templates/_settings_tabs/account.html:736
 #: templates/archive_scanner.html:686 templates/list_detail.html:47
-#: templates/multi_disc_organizer.html:180 templates/reports.html:385
-#: templates/reports.html:468 templates/settings.html:3020
+#: templates/multi_disc_organizer.html:180 templates/reports.html:403
+#: templates/reports.html:486 templates/reports.html:547
+#: templates/settings.html:3020
 msgid "Actions"
 msgstr "Дії"
 
@@ -3875,7 +3878,7 @@ msgstr "CRT-екран"
 #: templates/museum/_parts/controllers.html:18
 #: templates/museum/_parts/facts_editor.html:16 templates/psn_trophies.html:277
 #: templates/psn_trophies.html:1267 templates/psn_trophy_detail.html:318
-#: templates/reports.html:543 templates/screenshot_dedup.html:276
+#: templates/reports.html:622 templates/screenshot_dedup.html:276
 #: templates/settings_emulators.html:280 templates/tags.html:68
 #: templates/wishlist.html:111
 msgid "Cancel"
@@ -3934,7 +3937,7 @@ msgstr "Очистити відсутні ROM"
 #: templates/duplicate_finder.html:301 templates/game_detail.html:134
 #: templates/game_detail.html:690 templates/local_trophy_detail.html:155
 #: templates/local_trophy_detail.html:379 templates/museum/encyclopedia.html:80
-#: templates/reports.html:305 templates/screenshot_dedup.html:340
+#: templates/reports.html:318 templates/screenshot_dedup.html:340
 #: templates/systems.html:52
 msgid "Clear"
 msgstr "Очистити"
@@ -4011,7 +4014,7 @@ msgstr "Натисніть, щоб відфільтрувати, Shift+клік,
 #: templates/compare_games.html:190 templates/controllers.html:267
 #: templates/dashboard.html:33 templates/dashboard.html:41
 #: templates/list_detail.html:91 templates/lists.html:48
-#: templates/reports.html:490 templates/systems.html:124 templates/tags.html:43
+#: templates/reports.html:569 templates/systems.html:124 templates/tags.html:43
 #: templates/tags.html:82 templates/wishlist.html:63
 msgid "Close"
 msgstr "Закрити"
@@ -4334,7 +4337,7 @@ msgstr "Визначення…"
 #: services/js_i18n_strings.py:925 templates/_bulk_scrape_modal.html:72
 #: templates/_macros/library_controls.html:174 templates/psn_trophies.html:227
 #: templates/psn_trophies.html:287 templates/psn_trophies.html:1630
-#: templates/reports.html:547
+#: templates/reports.html:626
 msgid "Done"
 msgstr "Готово"
 
@@ -4478,9 +4481,9 @@ msgstr "Записи об'єднано."
 #: templates/multi_disc_organizer.html:275
 #: templates/multi_disc_organizer.html:278
 #: templates/multi_disc_organizer.html:351
-#: templates/multi_disc_organizer.html:354 templates/reports.html:1143
-#: templates/reports.html:1146 templates/reports.html:1212
-#: templates/reports.html:1215 templates/rom_tools_settings.html:512
+#: templates/multi_disc_organizer.html:354 templates/reports.html:1313
+#: templates/reports.html:1316 templates/reports.html:1382
+#: templates/reports.html:1385 templates/rom_tools_settings.html:512
 #: templates/rom_tools_settings.html:515 templates/settings.html:2245
 #: templates/settings.html:2399 templates/settings.html:2821
 #: templates/settings.html:2825 templates/settings.html:2844
@@ -4580,7 +4583,7 @@ msgstr "Ексклюзив"
 
 #: services/js_i18n_strings.py:971 templates/archive_scanner.html:746
 #: templates/chd_converter.html:221 templates/game_imports.html:698
-#: templates/logs.html:786 templates/reports.html:514
+#: templates/logs.html:786 templates/reports.html:593
 #: templates/wishlist.html:472
 msgid "Failed"
 msgstr "Невдало"
@@ -5037,7 +5040,7 @@ msgstr "Цілочисельне масштабування"
 msgid "Its last scrape found nothing new; asked again after 30 days"
 msgstr "Останній скрапінг не знайшов нічого нового; повторний запит через 30 днів"
 
-#: services/js_i18n_strings.py:1074 templates/reports.html:706
+#: services/js_i18n_strings.py:1074 templates/reports.html:805
 msgid "Just now"
 msgstr "Щойно"
 
@@ -6009,8 +6012,8 @@ msgstr "Проскановано шляхів: {paths} · знайдено зб�
 #: services/js_i18n_strings.py:1282 templates/chd_converter.html:204
 #: templates/chd_verify.html:202 templates/duplicate_finder.html:431
 #: templates/duplicate_finder.html:448 templates/multi_disc_organizer.html:167
-#: templates/multi_disc_organizer.html:225 templates/screenshot_dedup.html:431
-#: templates/settings.html:1588
+#: templates/multi_disc_organizer.html:225 templates/reports.html:845
+#: templates/screenshot_dedup.html:431 templates/settings.html:1588
 msgid "Scanning..."
 msgstr "Сканування..."
 
@@ -6341,7 +6344,7 @@ msgstr "Зупинено."
 
 #: services/js_i18n_strings.py:1350 templates/archive_scanner.html:742
 #: templates/controllers.html:913 templates/controllers.html:1191
-#: templates/reports.html:510 templates/settings.html:3114
+#: templates/reports.html:589 templates/settings.html:3114
 msgid "Success"
 msgstr "Успішно"
 
@@ -6426,8 +6429,8 @@ msgstr "Синхронізація: {processed} / {total}"
 #: templates/logs.html:731 templates/multi_disc_organizer.html:176
 #: templates/museum/encyclopedia_system.html:4
 #: templates/museum/gallery_system.html:4 templates/museum/hall_system.html:4
-#: templates/reports.html:376 templates/reports.html:453
-#: templates/screenshot_review.html:68
+#: templates/reports.html:394 templates/reports.html:471
+#: templates/reports.html:541 templates/screenshot_review.html:68
 #: templates/steam_achievement_game.html:116 templates/versions_review.html:21
 #: templates/wishlist.html:73 templates/xbox_achievement_game.html:109
 msgid "System"
@@ -6837,8 +6840,8 @@ msgid "Xbox Imports"
 msgstr "Імпорти Xbox"
 
 #: services/js_i18n_strings.py:1450 templates/dashboard.html:386
-#: templates/reports.html:465 templates/reports.html:1160
-#: templates/settings.html:1313
+#: templates/reports.html:483 templates/reports.html:659
+#: templates/reports.html:1330 templates/settings.html:1313
 msgid "Year"
 msgstr "Рік"
 
@@ -7047,7 +7050,7 @@ msgstr "🛑 Вимкнути сервер"
 msgid "🧹 Clean Missing ROMs"
 msgstr "🧹 Очистити відсутні ROM"
 
-#: services/js_i18n_strings.py:1584
+#: services/js_i18n_strings.py:1586
 #, python-brace-format
 msgid "Applied {n} update."
 msgid_plural "Applied {n} updates."
@@ -7055,7 +7058,7 @@ msgstr[0] "Застосовано {n} оновлення."
 msgstr[1] "Застосовано {n} оновлення."
 msgstr[2] "Застосовано {n} оновлень."
 
-#: services/js_i18n_strings.py:1585
+#: services/js_i18n_strings.py:1587
 #, python-brace-format
 msgid "Apply {n} normalization rule?"
 msgid_plural "Apply {n} normalization rules?"
@@ -7063,7 +7066,7 @@ msgstr[0] "Застосувати {n} правило нормалізації?"
 msgstr[1] "Застосувати {n} правила нормалізації?"
 msgstr[2] "Застосувати {n} правил нормалізації?"
 
-#: services/js_i18n_strings.py:1586
+#: services/js_i18n_strings.py:1588
 #, python-brace-format
 msgid "Cleared RA data for {count} game in {system}"
 msgid_plural "Cleared RA data for {count} games in {system}"
@@ -7071,7 +7074,7 @@ msgstr[0] "Очищено дані RA для {count} гри у {system}"
 msgstr[1] "Очищено дані RA для {count} ігор у {system}"
 msgstr[2] "Очищено дані RA для {count} ігор у {system}"
 
-#: services/js_i18n_strings.py:1587
+#: services/js_i18n_strings.py:1589
 #, python-brace-format
 msgid "Cleared RA data for {n} game"
 msgid_plural "Cleared RA data for {n} games"
@@ -7079,7 +7082,7 @@ msgstr[0] "Очищено дані RA для {n} гри"
 msgstr[1] "Очищено дані RA для {n} ігор"
 msgstr[2] "Очищено дані RA для {n} ігор"
 
-#: services/js_i18n_strings.py:1588
+#: services/js_i18n_strings.py:1590
 #, python-brace-format
 msgid "Cleared scraped data from {count} game."
 msgid_plural "Cleared scraped data from {count} games."
@@ -7087,7 +7090,7 @@ msgstr[0] "Дані скрапінгу очищено в {count} гри."
 msgstr[1] "Дані скрапінгу очищено в {count} ігор."
 msgstr[2] "Дані скрапінгу очищено в {count} ігор."
 
-#: services/js_i18n_strings.py:1589
+#: services/js_i18n_strings.py:1591
 #, python-brace-format
 msgid "Cleared your progress for {count} game"
 msgid_plural "Cleared your progress for {count} games"
@@ -7095,7 +7098,7 @@ msgstr[0] "Ваш прогрес очищено для ігор: {count}"
 msgstr[1] "Ваш прогрес очищено для ігор: {count}"
 msgstr[2] "Ваш прогрес очищено для ігор: {count}"
 
-#: services/js_i18n_strings.py:1590
+#: services/js_i18n_strings.py:1592
 #, python-brace-format
 msgid ""
 "Cleared {count} picture. Run a bulk scrape with Fill Missing to look for "
@@ -7113,7 +7116,7 @@ msgstr[2] ""
 "Очищено зображень: {count}. Запустіть масовий скрап із Заповнити "
 "відсутнє, щоб знайти справжні обкладинки."
 
-#: services/js_i18n_strings.py:1591
+#: services/js_i18n_strings.py:1593
 #, python-brace-format
 msgid "Critic Score ({count} review)"
 msgid_plural "Critic Score ({count} reviews)"
@@ -7121,7 +7124,7 @@ msgstr[0] "Оцінка критиків (рецензій: {count})"
 msgstr[1] "Оцінка критиків (рецензій: {count})"
 msgstr[2] "Оцінка критиків (рецензій: {count})"
 
-#: services/js_i18n_strings.py:1592
+#: services/js_i18n_strings.py:1594
 #, python-brace-format
 msgid "Deleted {count} image file."
 msgid_plural "Deleted {count} image files."
@@ -7129,7 +7132,7 @@ msgstr[0] "Видалено файлів зображень: {count}."
 msgstr[1] "Видалено файлів зображень: {count}."
 msgstr[2] "Видалено файлів зображень: {count}."
 
-#: services/js_i18n_strings.py:1593
+#: services/js_i18n_strings.py:1595
 #, python-brace-format
 msgid "Deleted {count} orphaned file."
 msgid_plural "Deleted {count} orphaned files."
@@ -7137,7 +7140,7 @@ msgstr[0] "Видалено осиротілих файлів: {count}."
 msgstr[1] "Видалено осиротілих файлів: {count}."
 msgstr[2] "Видалено осиротілих файлів: {count}."
 
-#: services/js_i18n_strings.py:1594
+#: services/js_i18n_strings.py:1596
 #, python-brace-format
 msgid "Downloaded {date}, {n} file"
 msgid_plural "Downloaded {date}, {n} files"
@@ -7145,7 +7148,7 @@ msgstr[0] "Завантажено {date}, файлів: {n}"
 msgstr[1] "Завантажено {date}, файлів: {n}"
 msgstr[2] "Завантажено {date}, файлів: {n}"
 
-#: services/js_i18n_strings.py:1595
+#: services/js_i18n_strings.py:1597
 #, python-brace-format
 msgid "Fill {count} game with AI? Your AI provider charges for it."
 msgid_plural "Fill {count} games with AI? Your AI provider charges for each game."
@@ -7159,7 +7162,7 @@ msgstr[2] ""
 "Заповнити з ШІ ігри ({count})? Ваш постачальник ШІ бере плату за кожну "
 "гру."
 
-#: services/js_i18n_strings.py:1596
+#: services/js_i18n_strings.py:1598
 #, python-brace-format
 msgid "Fixed {count} region."
 msgid_plural "Fixed {count} regions."
@@ -7167,7 +7170,7 @@ msgstr[0] "Виправлено регіонів: {count}."
 msgstr[1] "Виправлено регіонів: {count}."
 msgstr[2] "Виправлено регіонів: {count}."
 
-#: services/js_i18n_strings.py:1597
+#: services/js_i18n_strings.py:1599
 #, python-brace-format
 msgid "Found the size of {count} game."
 msgid_plural "Found the size of {count} games."
@@ -7175,7 +7178,7 @@ msgstr[0] "Визначено розмір {count} гри."
 msgstr[1] "Визначено розмір {count} ігор."
 msgstr[2] "Визначено розмір {count} ігор."
 
-#: services/js_i18n_strings.py:1598
+#: services/js_i18n_strings.py:1600
 #, python-brace-format
 msgid "Found {count} orphaned file ({size} MB)"
 msgid_plural "Found {count} orphaned files ({size} MB)"
@@ -7183,7 +7186,7 @@ msgstr[0] "Знайдено осиротілих файлів: {count} ({size} M
 msgstr[1] "Знайдено осиротілих файлів: {count} ({size} MB)"
 msgstr[2] "Знайдено осиротілих файлів: {count} ({size} MB)"
 
-#: services/js_i18n_strings.py:1599
+#: services/js_i18n_strings.py:1601
 #, python-brace-format
 msgid "Found {count} potential bonus disc:"
 msgid_plural "Found {count} potential bonus discs:"
@@ -7191,7 +7194,7 @@ msgstr[0] "Знайдено {count} можливий бонусний диск:"
 msgstr[1] "Знайдено {count} можливі бонусні диски:"
 msgstr[2] "Знайдено {count} можливих бонусних дисків:"
 
-#: services/js_i18n_strings.py:1600
+#: services/js_i18n_strings.py:1602
 #, python-brace-format
 msgid "Found {n} game"
 msgid_plural "Found {n} games"
@@ -7199,7 +7202,7 @@ msgstr[0] "Знайдено ігор: {n}"
 msgstr[1] "Знайдено ігор: {n}"
 msgstr[2] "Знайдено ігор: {n}"
 
-#: services/js_i18n_strings.py:1601
+#: services/js_i18n_strings.py:1603
 #, python-brace-format
 msgid "Has {count} bonus disc"
 msgid_plural "Has {count} bonus discs"
@@ -7207,7 +7210,7 @@ msgstr[0] "Має бонусних дисків: {count}"
 msgstr[1] "Має бонусних дисків: {count}"
 msgstr[2] "Має бонусних дисків: {count}"
 
-#: services/js_i18n_strings.py:1602
+#: services/js_i18n_strings.py:1604
 #, python-brace-format
 msgid "Importing {n} game..."
 msgid_plural "Importing {n} games..."
@@ -7215,7 +7218,7 @@ msgstr[0] "Імпорт {n} гри..."
 msgstr[1] "Імпорт {n} ігор..."
 msgstr[2] "Імпорт {n} ігор..."
 
-#: services/js_i18n_strings.py:1603
+#: services/js_i18n_strings.py:1605
 #, python-brace-format
 msgid "Installed {n} core."
 msgid_plural "Installed {n} cores."
@@ -7223,7 +7226,7 @@ msgstr[0] "Встановлено ядер: {n}."
 msgstr[1] "Встановлено ядер: {n}."
 msgstr[2] "Встановлено ядер: {n}."
 
-#: services/js_i18n_strings.py:1604
+#: services/js_i18n_strings.py:1606
 #, python-brace-format
 msgid "Installed {n} core. Failed: {failed}"
 msgid_plural "Installed {n} cores. Failed: {failed}"
@@ -7231,7 +7234,7 @@ msgstr[0] "Встановлено ядер: {n}. Не вдалося: {failed}"
 msgstr[1] "Встановлено ядер: {n}. Не вдалося: {failed}"
 msgstr[2] "Встановлено ядер: {n}. Не вдалося: {failed}"
 
-#: services/js_i18n_strings.py:1605
+#: services/js_i18n_strings.py:1607
 #, python-brace-format
 msgid "Library scan complete! Found {n} new game."
 msgid_plural "Library scan complete! Found {n} new games."
@@ -7239,7 +7242,7 @@ msgstr[0] "Сканування бібліотеки завершено! Зна�
 msgstr[1] "Сканування бібліотеки завершено! Знайдено {n} нові гри."
 msgstr[2] "Сканування бібліотеки завершено! Знайдено {n} нових ігор."
 
-#: services/js_i18n_strings.py:1606
+#: services/js_i18n_strings.py:1608
 #, python-brace-format
 msgid ""
 "Library scan found {n} new game, but could not finish: {folders}. See the"
@@ -7257,7 +7260,7 @@ msgstr[2] ""
 "Сканування бібліотеки знайшло нових ігор: {n}, але не змогло завершитися:"
 " {folders}. Причину дивіться в журналі."
 
-#: services/js_i18n_strings.py:1607
+#: services/js_i18n_strings.py:1609
 #, python-brace-format
 msgid "Linked: {count} bonus disc"
 msgid_plural "Linked: {count} bonus discs"
@@ -7265,7 +7268,7 @@ msgstr[0] "Пов'язано {count} бонусний диск"
 msgstr[1] "Пов'язано {count} бонусні диски"
 msgstr[2] "Пов'язано {count} бонусних дисків"
 
-#: services/js_i18n_strings.py:1608
+#: services/js_i18n_strings.py:1610
 #, python-brace-format
 msgid "Removed {n} CLZ Import game"
 msgid_plural "Removed {n} CLZ Import games"
@@ -7273,7 +7276,7 @@ msgstr[0] "Видалено {n} гру імпорту CLZ"
 msgstr[1] "Видалено {n} гри імпорту CLZ"
 msgstr[2] "Видалено {n} ігор імпорту CLZ"
 
-#: services/js_i18n_strings.py:1609
+#: services/js_i18n_strings.py:1611
 #, python-brace-format
 msgid "Removed {n} CLZ Import game:"
 msgid_plural "Removed {n} CLZ Import games:"
@@ -7281,7 +7284,7 @@ msgstr[0] "Видалено {n} гру імпорту CLZ:"
 msgstr[1] "Видалено {n} гри імпорту CLZ:"
 msgstr[2] "Видалено {n} ігор імпорту CLZ:"
 
-#: services/js_i18n_strings.py:1610
+#: services/js_i18n_strings.py:1612
 #, python-brace-format
 msgid "Removed {n} game with a missing ROM"
 msgid_plural "Removed {n} games with missing ROMs"
@@ -7289,7 +7292,7 @@ msgstr[0] "Видалено {n} гру з відсутнім ROM"
 msgstr[1] "Видалено {n} гри з відсутніми ROM"
 msgstr[2] "Видалено {n} ігор з відсутніми ROM"
 
-#: services/js_i18n_strings.py:1611
+#: services/js_i18n_strings.py:1613
 #, python-brace-format
 msgid "Removed {n} game:"
 msgid_plural "Removed {n} games:"
@@ -7297,7 +7300,15 @@ msgstr[0] "Видалено {n} гру:"
 msgstr[1] "Видалено {n} гри:"
 msgstr[2] "Видалено {n} ігор:"
 
-#: services/js_i18n_strings.py:1612
+#: services/js_i18n_strings.py:1614
+#, python-brace-format
+msgid "Renamed {n} file."
+msgid_plural "Renamed {n} files."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: services/js_i18n_strings.py:1615
 #, python-brace-format
 msgid "Scraping {n} item in the background."
 msgid_plural "Scraping {n} items in the background."
@@ -7305,7 +7316,7 @@ msgstr[0] "Скрапінг {n} елемента у фоновому режим�
 msgstr[1] "Скрапінг {n} елементів у фоновому режимі."
 msgstr[2] "Скрапінг {n} елементів у фоновому режимі."
 
-#: services/js_i18n_strings.py:1613
+#: services/js_i18n_strings.py:1616
 #, python-brace-format
 msgid "See {n} result"
 msgid_plural "See all {n} results"
@@ -7313,7 +7324,7 @@ msgstr[0] "Показати {n} результат"
 msgstr[1] "Показати всі результати ({n})"
 msgstr[2] "Показати всі результати ({n})"
 
-#: services/js_i18n_strings.py:1614
+#: services/js_i18n_strings.py:1617
 #, python-brace-format
 msgid "Selected {count} game across all pages"
 msgid_plural "Selected {count} games across all pages"
@@ -7321,7 +7332,7 @@ msgstr[0] "Вибрано {count} гру на всіх сторінках"
 msgstr[1] "Вибрано {count} гри на всіх сторінках"
 msgstr[2] "Вибрано {count} ігор на всіх сторінках"
 
-#: services/js_i18n_strings.py:1615
+#: services/js_i18n_strings.py:1618
 #, python-brace-format
 msgid "Selected {count} unscraped game across all pages"
 msgid_plural "Selected {count} unscraped games across all pages"
@@ -7329,7 +7340,7 @@ msgstr[0] "Вибрано {count} необроблену гру на всіх с
 msgstr[1] "Вибрано {count} необроблені гри на всіх сторінках"
 msgstr[2] "Вибрано {count} необроблених ігор на всіх сторінках"
 
-#: services/js_i18n_strings.py:1616
+#: services/js_i18n_strings.py:1619
 #, python-brace-format
 msgid "Sent {count} play time to the play time review page."
 msgid_plural "Sent {count} play times to the play time review page."
@@ -7337,7 +7348,7 @@ msgstr[0] "Надіслано часів гри на сторінку перев
 msgstr[1] "Надіслано часів гри на сторінку перевірки часу гри: {count}."
 msgstr[2] "Надіслано часів гри на сторінку перевірки часу гри: {count}."
 
-#: services/js_i18n_strings.py:1617
+#: services/js_i18n_strings.py:1620
 #, python-brace-format
 msgid "Show {n} older line"
 msgid_plural "Show {n} older lines"
@@ -7345,7 +7356,7 @@ msgstr[0] "Показати старіші рядки: {n}"
 msgstr[1] "Показати старіші рядки: {n}"
 msgstr[2] "Показати старіші рядки: {n}"
 
-#: services/js_i18n_strings.py:1618
+#: services/js_i18n_strings.py:1621
 #, python-brace-format
 msgid "Successfully assigned {count} default controller to a system."
 msgid_plural "Successfully assigned {count} default controllers to systems."
@@ -7353,7 +7364,7 @@ msgstr[0] "Успішно призначено {count} контролер за �
 msgstr[1] "Успішно призначено {count} контролери за замовчуванням для систем."
 msgstr[2] "Успішно призначено {count} контролерів за замовчуванням для систем."
 
-#: services/js_i18n_strings.py:1619
+#: services/js_i18n_strings.py:1622
 #, python-brace-format
 msgid "Successfully updated {count} game"
 msgid_plural "Successfully updated {count} games"
@@ -7361,7 +7372,7 @@ msgstr[0] "Успішно оновлено {count} гру"
 msgstr[1] "Успішно оновлено {count} гри"
 msgstr[2] "Успішно оновлено {count} ігор"
 
-#: services/js_i18n_strings.py:1620
+#: services/js_i18n_strings.py:1623
 #, python-brace-format
 msgid "Synced {n} day ago"
 msgid_plural "Synced {n} days ago"
@@ -7369,7 +7380,7 @@ msgstr[0] "Синхронізовано {n} день тому"
 msgstr[1] "Синхронізовано {n} дні тому"
 msgstr[2] "Синхронізовано {n} днів тому"
 
-#: services/js_i18n_strings.py:1621
+#: services/js_i18n_strings.py:1624
 #, python-brace-format
 msgid "Synced {n} game"
 msgid_plural "Synced {n} games"
@@ -7377,7 +7388,7 @@ msgstr[0] "Синхронізовано {n} гру"
 msgstr[1] "Синхронізовано {n} гри"
 msgstr[2] "Синхронізовано {n} ігор"
 
-#: services/js_i18n_strings.py:1622
+#: services/js_i18n_strings.py:1625
 #, python-brace-format
 msgid "Synced {n} hour ago"
 msgid_plural "Synced {n} hours ago"
@@ -7385,7 +7396,7 @@ msgstr[0] "Синхронізовано {n} годину тому"
 msgstr[1] "Синхронізовано {n} години тому"
 msgstr[2] "Синхронізовано {n} годин тому"
 
-#: services/js_i18n_strings.py:1623
+#: services/js_i18n_strings.py:1626
 #, python-brace-format
 msgid "Synced {n} minute ago"
 msgid_plural "Synced {n} minutes ago"
@@ -7393,7 +7404,7 @@ msgstr[0] "Синхронізовано {n} хвилину тому"
 msgstr[1] "Синхронізовано {n} хвилини тому"
 msgstr[2] "Синхронізовано {n} хвилин тому"
 
-#: services/js_i18n_strings.py:1624
+#: services/js_i18n_strings.py:1627
 #, python-brace-format
 msgid ""
 "The other {count} queued match is dropped, and that game keeps what it "
@@ -7411,7 +7422,7 @@ msgstr[2] ""
 "Решта зіставлень у черзі ({count}) буде скасована, а ці ігри залишать "
 "наявні дані."
 
-#: services/js_i18n_strings.py:1625
+#: services/js_i18n_strings.py:1628
 #, python-brace-format
 msgid "This will clear scraped data from {count} game (all systems)."
 msgid_plural "This will clear scraped data from {count} games (all systems)."
@@ -7419,7 +7430,7 @@ msgstr[0] "Буде очищено дані скрапінгу в {count} гри
 msgstr[1] "Буде очищено дані скрапінгу в {count} ігор (усі системи)."
 msgstr[2] "Буде очищено дані скрапінгу в {count} ігор (усі системи)."
 
-#: services/js_i18n_strings.py:1626
+#: services/js_i18n_strings.py:1629
 #, python-brace-format
 msgid "This will clear scraped data from {count} game in {system}."
 msgid_plural "This will clear scraped data from {count} games in {system}."
@@ -7427,7 +7438,7 @@ msgstr[0] "Буде очищено дані скрапінгу в {count} гри
 msgstr[1] "Буде очищено дані скрапінгу в {count} ігор у системі {system}."
 msgstr[2] "Буде очищено дані скрапінгу в {count} ігор у системі {system}."
 
-#: services/js_i18n_strings.py:1627
+#: services/js_i18n_strings.py:1630
 #, python-brace-format
 msgid ""
 "This will clear the play time from {count} game that already has one. A "
@@ -7445,7 +7456,7 @@ msgstr[2] ""
 "Це очистить час проходження в {count} ігор, які його вже мають. Масовий "
 "пошук зможе отримати час знову."
 
-#: services/js_i18n_strings.py:1628
+#: services/js_i18n_strings.py:1631
 #, python-brace-format
 msgid ""
 "Tidied {count} game. Run a bulk scrape with Fill Missing to fill anything"
@@ -7463,7 +7474,7 @@ msgstr[2] ""
 "Упорядковано ігор: {count}. Запустіть масовий скрап із Fill Missing, щоб "
 "заповнити решту порожніх полів."
 
-#: services/js_i18n_strings.py:1629
+#: services/js_i18n_strings.py:1632
 #, python-brace-format
 msgid ""
 "Tidied {count} game. Run a bulk scrape with Fill Missing to look for "
@@ -7481,7 +7492,7 @@ msgstr[2] ""
 "Упорядковано ігор: {count}. Запустіть масовий скрап із Fill Missing, щоб "
 "пошукати повніші дати."
 
-#: services/js_i18n_strings.py:1630
+#: services/js_i18n_strings.py:1633
 #, python-brace-format
 msgid "Times from IGDB ({count} report)"
 msgid_plural "Times from IGDB ({count} reports)"
@@ -7489,7 +7500,7 @@ msgstr[0] "Часи з IGDB (звітів: {count})"
 msgstr[1] "Часи з IGDB (звітів: {count})"
 msgstr[2] "Часи з IGDB (звітів: {count})"
 
-#: services/js_i18n_strings.py:1631
+#: services/js_i18n_strings.py:1634
 #, python-brace-format
 msgid ""
 "Update {count} game?\n"
@@ -7512,7 +7523,7 @@ msgstr[2] ""
 "\n"
 "Поля: {fields}"
 
-#: services/js_i18n_strings.py:1632
+#: services/js_i18n_strings.py:1635
 #, python-brace-format
 msgid "Use {n} spelling?"
 msgid_plural "Use these {n} spellings?"
@@ -7520,7 +7531,7 @@ msgstr[0] "Використати ці варіанти написання ({n})
 msgstr[1] "Використати ці варіанти написання ({n})?"
 msgstr[2] "Використати ці варіанти написання ({n})?"
 
-#: services/js_i18n_strings.py:1633
+#: services/js_i18n_strings.py:1636
 #, python-brace-format
 msgid "User Score ({count} rating)"
 msgid_plural "User Score ({count} ratings)"
@@ -7528,7 +7539,7 @@ msgstr[0] "Оцінка гравців (оцінок: {count})"
 msgstr[1] "Оцінка гравців (оцінок: {count})"
 msgstr[2] "Оцінка гравців (оцінок: {count})"
 
-#: services/js_i18n_strings.py:1634
+#: services/js_i18n_strings.py:1637
 #, python-brace-format
 msgid "{count} Achievement"
 msgid_plural "{count} Achievements"
@@ -7536,7 +7547,7 @@ msgstr[0] "{count} досягнення"
 msgstr[1] "{count} досягнення"
 msgstr[2] "{count} досягнень"
 
-#: services/js_i18n_strings.py:1635
+#: services/js_i18n_strings.py:1638
 #, python-brace-format
 msgid "{count} alt-title match"
 msgid_plural "{count} alt-title matches"
@@ -7544,7 +7555,7 @@ msgstr[0] "Збігів за альтернативною назвою: {count}"
 msgstr[1] "Збігів за альтернативною назвою: {count}"
 msgstr[2] "Збігів за альтернативною назвою: {count}"
 
-#: services/js_i18n_strings.py:1636
+#: services/js_i18n_strings.py:1639
 #, python-brace-format
 msgid "{count} app or phone-only title was left out."
 msgid_plural "{count} apps and phone-only titles were left out."
@@ -7552,7 +7563,7 @@ msgstr[0] "Застосунки й назви лише для телефона �
 msgstr[1] "Застосунки й назви лише для телефона не включено: {count}."
 msgstr[2] "Застосунки й назви лише для телефона не включено: {count}."
 
-#: services/js_i18n_strings.py:1637
+#: services/js_i18n_strings.py:1640
 #, python-brace-format
 msgid "{count} configured API is offline"
 msgid_plural "{count} configured APIs are offline"
@@ -7560,7 +7571,7 @@ msgstr[0] "Налаштованих API офлайн: {count}"
 msgstr[1] "Налаштованих API офлайн: {count}"
 msgstr[2] "Налаштованих API офлайн: {count}"
 
-#: services/js_i18n_strings.py:1638
+#: services/js_i18n_strings.py:1641
 #, python-brace-format
 msgid "{count} day ago"
 msgid_plural "{count} days ago"
@@ -7568,7 +7579,7 @@ msgstr[0] "{count} дн. тому"
 msgstr[1] "{count} дн. тому"
 msgstr[2] "{count} дн. тому"
 
-#: services/js_i18n_strings.py:1639
+#: services/js_i18n_strings.py:1642
 #, python-brace-format
 msgid "{count} file"
 msgid_plural "{count} files"
@@ -7576,7 +7587,7 @@ msgstr[0] "Файлів: {count}"
 msgstr[1] "Файлів: {count}"
 msgstr[2] "Файлів: {count}"
 
-#: services/js_i18n_strings.py:1640
+#: services/js_i18n_strings.py:1643
 #, python-brace-format
 msgid "{count} file could not be deleted."
 msgid_plural "{count} files could not be deleted."
@@ -7584,7 +7595,7 @@ msgstr[0] "Не вдалося видалити файлів: {count}."
 msgstr[1] "Не вдалося видалити файлів: {count}."
 msgstr[2] "Не вдалося видалити файлів: {count}."
 
-#: services/js_i18n_strings.py:1641
+#: services/js_i18n_strings.py:1644
 #, python-brace-format
 msgid "{count} folder"
 msgid_plural "{count} folders"
@@ -7592,7 +7603,7 @@ msgstr[0] "Тек: {count}"
 msgstr[1] "Тек: {count}"
 msgstr[2] "Тек: {count}"
 
-#: services/js_i18n_strings.py:1642
+#: services/js_i18n_strings.py:1645
 #, python-brace-format
 msgid "{count} game"
 msgid_plural "{count} games"
@@ -7600,7 +7611,7 @@ msgstr[0] "{count} гра"
 msgstr[1] "{count} гри"
 msgstr[2] "{count} ігор"
 
-#: services/js_i18n_strings.py:1643
+#: services/js_i18n_strings.py:1646
 #, python-brace-format
 msgid "{count} game found"
 msgid_plural "{count} games found"
@@ -7608,7 +7619,7 @@ msgstr[0] "Знайдено {count} гру"
 msgstr[1] "Знайдено {count} гри"
 msgstr[2] "Знайдено {count} ігор"
 
-#: services/js_i18n_strings.py:1644
+#: services/js_i18n_strings.py:1647
 #, python-brace-format
 msgid ""
 "{count} game has a region from the AI that its file name contradicts. It "
@@ -7641,7 +7652,7 @@ msgstr[2] ""
 "Змінюються лише регіони, які заповнив ШІ. Якщо ви вручну виправили такий "
 "регіон так, що він відрізняється від назви файлу, він теж зміниться."
 
-#: services/js_i18n_strings.py:1645
+#: services/js_i18n_strings.py:1648
 #, python-brace-format
 msgid "{count} game is listed more than once."
 msgid_plural "{count} games are listed more than once."
@@ -7649,7 +7660,7 @@ msgstr[0] "Ігор, указаних більше ніж один раз: {coun
 msgstr[1] "Ігор, указаних більше ніж один раз: {count}."
 msgstr[2] "Ігор, указаних більше ніж один раз: {count}."
 
-#: services/js_i18n_strings.py:1646
+#: services/js_i18n_strings.py:1649
 #, python-brace-format
 msgid ""
 "{count} game or wishlist item uses a RAWG picture as its box art. That "
@@ -7690,7 +7701,7 @@ msgstr[2] ""
 "запустіть масовий скрап із Заповнити відсутнє, щоб знайти справжні "
 "обкладинки."
 
-#: services/js_i18n_strings.py:1647
+#: services/js_i18n_strings.py:1650
 #, python-brace-format
 msgid "{count} game running"
 msgid_plural "{count} games running"
@@ -7698,7 +7709,7 @@ msgstr[0] "Запущено ігор: {count}"
 msgstr[1] "Запущено ігор: {count}"
 msgstr[2] "Запущено ігор: {count}"
 
-#: services/js_i18n_strings.py:1648
+#: services/js_i18n_strings.py:1651
 #, python-brace-format
 msgid "{count} game waiting"
 msgid_plural "{count} games waiting"
@@ -7706,7 +7717,7 @@ msgstr[0] "Ігор в очікуванні: {count}"
 msgstr[1] "Ігор в очікуванні: {count}"
 msgstr[2] "Ігор в очікуванні: {count}"
 
-#: services/js_i18n_strings.py:1649
+#: services/js_i18n_strings.py:1652
 #, python-brace-format
 msgid "{count} game was skipped because its file is not on disk."
 msgid_plural "{count} games were skipped because their files are not on disk."
@@ -7714,7 +7725,7 @@ msgstr[0] "Пропущено {count} гру, бо її файлу немає н
 msgstr[1] "Пропущено {count} гри, бо їхніх файлів немає на диску."
 msgstr[2] "Пропущено {count} ігор, бо їхніх файлів немає на диску."
 
-#: services/js_i18n_strings.py:1650
+#: services/js_i18n_strings.py:1653
 #, python-brace-format
 msgid ""
 "{count} game will change.\n"
@@ -7742,7 +7753,7 @@ msgstr[2] ""
 "Дата, як-от 1 січня 1987, стане 1987. Дата, яку не заповнив жоден скрап, "
 "залишиться без змін."
 
-#: services/js_i18n_strings.py:1651
+#: services/js_i18n_strings.py:1654
 #, python-brace-format
 msgid ""
 "{count} game will change.\n"
@@ -7800,7 +7811,7 @@ msgstr[2] ""
 "Після цього запустіть масовий скрап із Fill Missing, щоб заповнити решту "
 "порожніх полів."
 
-#: services/js_i18n_strings.py:1652
+#: services/js_i18n_strings.py:1655
 #, python-brace-format
 msgid "{count} hour ago"
 msgid_plural "{count} hours ago"
@@ -7808,7 +7819,7 @@ msgstr[0] "{count} год тому"
 msgstr[1] "{count} год тому"
 msgstr[2] "{count} год тому"
 
-#: services/js_i18n_strings.py:1653
+#: services/js_i18n_strings.py:1656
 #, python-brace-format
 msgid "{count} imported game has no file, so it has no size."
 msgid_plural "{count} imported games have no file, so they have no size."
@@ -7816,7 +7827,7 @@ msgstr[0] "{count} імпортована гра не має файлу, том�
 msgstr[1] "{count} імпортовані гри не мають файлу, тому не мають розміру."
 msgstr[2] "{count} імпортованих ігор не мають файлу, тому не мають розміру."
 
-#: services/js_i18n_strings.py:1654
+#: services/js_i18n_strings.py:1657
 #, python-brace-format
 msgid "{count} minute ago"
 msgid_plural "{count} minutes ago"
@@ -7824,7 +7835,7 @@ msgstr[0] "{count} хв тому"
 msgstr[1] "{count} хв тому"
 msgstr[2] "{count} хв тому"
 
-#: services/js_i18n_strings.py:1655
+#: services/js_i18n_strings.py:1658
 #, python-brace-format
 msgid "{count} reference"
 msgid_plural "{count} references"
@@ -7832,7 +7843,7 @@ msgstr[0] "{count} посилання"
 msgstr[1] "{count} посилання"
 msgstr[2] "{count} посилань"
 
-#: services/js_i18n_strings.py:1656
+#: services/js_i18n_strings.py:1659
 #, python-brace-format
 msgid "{count} reference in a missing, empty or unreadable folder was preserved."
 msgid_plural "{count} references in missing, empty or unreadable folders were preserved."
@@ -7840,7 +7851,7 @@ msgstr[0] "Збережено {count} посилання у відсутній, 
 msgstr[1] "Збережено {count} посилання у відсутніх, порожніх або нечитабельних теках."
 msgstr[2] "Збережено {count} посилань у відсутніх, порожніх або нечитабельних теках."
 
-#: services/js_i18n_strings.py:1657
+#: services/js_i18n_strings.py:1660
 #, python-brace-format
 msgid "{count} regional version"
 msgid_plural "{count} regional versions"
@@ -7848,7 +7859,7 @@ msgstr[0] "Регіональних версій: {count}"
 msgstr[1] "Регіональних версій: {count}"
 msgstr[2] "Регіональних версій: {count}"
 
-#: services/js_i18n_strings.py:1658
+#: services/js_i18n_strings.py:1661
 #, python-brace-format
 msgid ""
 "{count} saved play time looks like another game. It will go to the review"
@@ -7879,7 +7890,7 @@ msgstr[2] ""
 "\n"
 "Там «Схвалити» залишає час, а «Відхилити» очищає його."
 
-#: services/js_i18n_strings.py:1659
+#: services/js_i18n_strings.py:1662
 #, python-brace-format
 msgid "{count} screenshot to review."
 msgid_plural "{count} screenshots, most suspicious first."
@@ -7887,7 +7898,7 @@ msgstr[0] "Знімків екрана на перевірку: {count}."
 msgstr[1] "Знімків екрана на перевірку: {count}."
 msgstr[2] "Знімків екрана на перевірку: {count}."
 
-#: services/js_i18n_strings.py:1660
+#: services/js_i18n_strings.py:1663
 #, python-brace-format
 msgid "{count} suggested group. Untick any game that does not belong, then link."
 msgid_plural "{count} suggested groups. Untick any game that does not belong, then link."
@@ -7901,7 +7912,7 @@ msgstr[2] ""
 "Запропоновано груп: {count}. Зніміть позначку з ігор, які не підходять, "
 "потім пов'яжіть."
 
-#: services/js_i18n_strings.py:1661
+#: services/js_i18n_strings.py:1664
 #, python-brace-format
 msgid "{n} Player"
 msgid_plural "{n} Players"
@@ -7909,7 +7920,7 @@ msgstr[0] "{n} гравець"
 msgstr[1] "{n} гравці"
 msgstr[2] "{n} гравців"
 
-#: services/js_i18n_strings.py:1662
+#: services/js_i18n_strings.py:1665
 #, python-brace-format
 msgid "{n} core"
 msgid_plural "{n} cores"
@@ -7917,7 +7928,15 @@ msgstr[0] "Ядер: {n}"
 msgstr[1] "Ядер: {n}"
 msgstr[2] "Ядер: {n}"
 
-#: services/js_i18n_strings.py:1663
+#: services/js_i18n_strings.py:1666
+#, python-brace-format
+msgid "{n} failed."
+msgid_plural "{n} failed."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: services/js_i18n_strings.py:1667
 #, python-brace-format
 msgid "{n} game"
 msgid_plural "{n} games"
@@ -7925,7 +7944,7 @@ msgstr[0] "{n} гра"
 msgstr[1] "{n} гри"
 msgstr[2] "{n} ігор"
 
-#: services/js_i18n_strings.py:1664
+#: services/js_i18n_strings.py:1668
 #, python-brace-format
 msgid "{n} game selected"
 msgid_plural "{n} games selected"
@@ -7933,7 +7952,7 @@ msgstr[0] "Вибрано {n} гру"
 msgstr[1] "Вибрано {n} гри"
 msgstr[2] "Вибрано {n} ігор"
 
-#: services/js_i18n_strings.py:1665
+#: services/js_i18n_strings.py:1669
 #, python-brace-format
 msgid "{n} image downloaded"
 msgid_plural "{n} images downloaded"
@@ -7941,7 +7960,7 @@ msgstr[0] "Завантажено {n} зображення"
 msgstr[1] "Завантажено {n} зображення"
 msgstr[2] "Завантажено {n} зображень"
 
-#: services/js_i18n_strings.py:1666
+#: services/js_i18n_strings.py:1670
 #, python-brace-format
 msgid "{n} line"
 msgid_plural "{n} lines"
@@ -7949,7 +7968,7 @@ msgstr[0] "{n} рядок"
 msgstr[1] "{n} рядки"
 msgstr[2] "{n} рядків"
 
-#: services/js_i18n_strings.py:1667
+#: services/js_i18n_strings.py:1671
 #, python-brace-format
 msgid "{n} result"
 msgid_plural "{n} results"
@@ -7957,7 +7976,7 @@ msgstr[0] "Результатів: {n}"
 msgstr[1] "Результатів: {n}"
 msgstr[2] "Результатів: {n}"
 
-#: services/js_i18n_strings.py:1668
+#: services/js_i18n_strings.py:1672
 #, python-brace-format
 msgid "{title} ({count} version)"
 msgid_plural "{title} ({count} versions)"
@@ -8436,7 +8455,7 @@ msgid "Bulk Scraping"
 msgstr "Масовий скрапінг"
 
 #: templates/_bulk_scrape_modal.html:13 templates/chd_converter.html:163
-#: templates/chd_verify.html:136 templates/reports.html:527
+#: templates/chd_verify.html:136 templates/reports.html:606
 msgid "Preparing..."
 msgstr "Підготовка..."
 
@@ -9745,7 +9764,7 @@ msgid "ROM files / Total files"
 msgstr "Файли ROM / Усього файлів"
 
 #: templates/archive_scanner.html:1267 templates/logs.html:796
-#: templates/reports.html:556 templates/settings.html:3034
+#: templates/reports.html:635 templates/settings.html:3034
 msgid "View"
 msgstr "Перегляд"
 
@@ -11242,8 +11261,8 @@ msgstr "Продовжити гру"
 #: templates/_modals/game_edit_modal.html:112 templates/dashboard.html:335
 #: templates/dashboard.html:383 templates/dashboard.html:449
 #: templates/dashboard.html:504 templates/game_detail.html:844
-#: templates/list_detail.html:45 templates/reports.html:1161
-#: templates/settings.html:1352
+#: templates/list_detail.html:45 templates/reports.html:659
+#: templates/reports.html:1331 templates/settings.html:1352
 msgid "Title"
 msgstr "Назва"
 
@@ -11623,7 +11642,7 @@ msgid "Network error. Please try again."
 msgstr "Помилка мережі. Спробуйте ще раз."
 
 #: templates/_macros/nav_tabs.html:65 templates/game_detail.html:21
-#: templates/reports.html:21 templates/reports.html:296
+#: templates/reports.html:34 templates/reports.html:309
 #: templates/rom_tools_hub.html:233
 msgid "ROM Reports"
 msgstr "Звіти ROM"
@@ -11991,7 +12010,7 @@ msgstr "Оригінальна назва:"
 msgid "File:"
 msgstr "Файл:"
 
-#: templates/game_detail.html:726 templates/reports.html:557
+#: templates/game_detail.html:726 templates/reports.html:636
 msgid "Rename ROM file"
 msgstr "Перейменувати файл ROM"
 
@@ -13317,9 +13336,9 @@ msgstr "Додає файл <code>noload.txt</code>, щоб ES-DE не скан�
 msgid "Creates an M3U playlist file for ES-DE compatibility"
 msgstr "Створює файл плейлиста M3U для сумісності з ES-DE"
 
-#: templates/multi_disc_organizer.html:141 templates/reports.html:344
-#: templates/reports.html:421 templates/reports.html:498
-#: templates/reports.html:1173
+#: templates/multi_disc_organizer.html:141 templates/reports.html:362
+#: templates/reports.html:439 templates/reports.html:516
+#: templates/reports.html:577 templates/reports.html:1343
 msgid "System:"
 msgstr "Система:"
 
@@ -13778,94 +13797,160 @@ msgstr "Не вдалося відв’язати гру"
 msgid "Missing Region"
 msgstr "Відсутній регіон"
 
+#: templates/reports.html:12
+msgid "No Region"
+msgstr ""
+
 #: templates/reports.html:13
 msgid "Missing Year"
 msgstr "Відсутній рік"
+
+#: templates/reports.html:13
+msgid "No Year"
+msgstr ""
 
 #: templates/reports.html:14
 msgid "Missing Publisher"
 msgstr "Відсутній видавець"
 
+#: templates/reports.html:14
+msgid "No Publisher"
+msgstr ""
+
 #: templates/reports.html:15
 msgid "Invalid Characters"
 msgstr "Недійсні символи"
+
+#: templates/reports.html:15
+msgid "Bad Characters"
+msgstr ""
 
 #: templates/reports.html:16
 msgid "Contains Underscores"
 msgstr "Містить підкреслення"
 
+#: templates/reports.html:16
+msgid "Underscore"
+msgstr ""
+
 #: templates/reports.html:17
 msgid "Wrong Brackets"
 msgstr "Неправильні дужки"
+
+#: templates/reports.html:17
+msgid "Brackets"
+msgstr ""
 
 #: templates/reports.html:18
 msgid "Moved Article"
 msgstr "Перенесений артикль"
 
-#: templates/reports.html:297 templates/rom_tools_hub.html:236
+#: templates/reports.html:18
+msgid "Article"
+msgstr ""
+
+#: templates/reports.html:24
+msgid "Bad dump"
+msgstr ""
+
+#: templates/reports.html:25
+msgid "Overdump"
+msgstr ""
+
+#: templates/reports.html:26
+msgid "Hack"
+msgstr ""
+
+#: templates/reports.html:27
+msgid "Trainer"
+msgstr ""
+
+#: templates/reports.html:28
+msgid "Pirate copy"
+msgstr ""
+
+#: templates/reports.html:29
+msgid "Beta"
+msgstr ""
+
+#: templates/reports.html:30
+msgid "Prototype"
+msgstr ""
+
+#: templates/reports.html:31
+msgid "Demo"
+msgstr ""
+
+#: templates/reports.html:310 templates/rom_tools_hub.html:236
 msgid "Analyze ROM filenames against naming standards and scraped metadata"
 msgstr ""
 "Аналізуйте імена файлів ROM відповідно до стандартів найменування та "
 "отриманих метаданих"
 
-#: templates/reports.html:302
+#: templates/reports.html:315
 msgid "Last scan:"
 msgstr "Останнє сканування:"
 
-#: templates/reports.html:304
+#: templates/reports.html:317
 msgid "Clear cached results"
 msgstr "Очистити кешовані результати"
 
-#: templates/reports.html:308
+#: templates/reports.html:321
 msgid "Scan All ROMs"
 msgstr "Сканувати всі ROM"
 
-#: templates/reports.html:317
+#: templates/reports.html:330
 msgid "Non-Standard Names"
 msgstr "Нестандартні імена"
 
-#: templates/reports.html:322
+#: templates/reports.html:335
 msgid "Name Mismatches"
 msgstr "Невідповідність імен"
 
-#: templates/reports.html:338
+#: templates/reports.html:340
+msgid "Marked Copies"
+msgstr ""
+
+#: templates/reports.html:356
 msgid "Other Issues"
 msgstr "Інші проблеми"
 
-#: templates/reports.html:350 templates/reports.html:499
+#: templates/reports.html:368 templates/reports.html:578
 msgid "Issue Type:"
 msgstr "Тип проблеми:"
 
-#: templates/reports.html:352 templates/reports.html:499
+#: templates/reports.html:370 templates/reports.html:578
 msgid "All Issues"
 msgstr "Усі проблеми"
 
-#: templates/reports.html:359 templates/reports.html:436
+#: templates/reports.html:377 templates/reports.html:454
+#: templates/reports.html:531
 msgid "Search:"
 msgstr "Пошук:"
 
-#: templates/reports.html:360
+#: templates/reports.html:378 templates/reports.html:532
 msgid "Search filenames..."
 msgstr "Пошук імен файлів..."
 
-#: templates/reports.html:365 templates/reports.html:442
-#: templates/reports.html:489
+#: templates/reports.html:383 templates/reports.html:460
+#: templates/reports.html:568 templates/reports.html:1447
 msgid "Batch Rename"
 msgstr "Пакетне перейменування"
 
-#: templates/reports.html:379 templates/reports.html:456
+#: templates/reports.html:397 templates/reports.html:474
+#: templates/reports.html:544
 msgid "Current Filename"
 msgstr "Поточне ім'я файлу"
 
-#: templates/reports.html:381
+#: templates/reports.html:399
 msgid "Issues"
 msgstr "Проблеми"
 
-#: templates/reports.html:383
+#: templates/reports.html:401
 msgid "Suggested Name"
 msgstr "Запропоноване ім'я"
 
-#: templates/reports.html:393
+#: templates/reports.html:411
 msgid ""
 "Click \"Scan All ROMs\" to analyze your ROM collection against the naming"
 " standard."
@@ -13873,41 +13958,41 @@ msgstr ""
 "Натисніть «Сканувати всі ROM», щоб проаналізувати вашу колекцію ROM за "
 "стандартом найменування."
 
-#: templates/reports.html:407 templates/reports.html:430
+#: templates/reports.html:425 templates/reports.html:448
 msgid "Title Mismatch"
 msgstr "Невідповідність назви"
 
-#: templates/reports.html:411 templates/reports.html:431
+#: templates/reports.html:429 templates/reports.html:449
 msgid "Region Mismatch"
 msgstr "Невідповідність регіону"
 
-#: templates/reports.html:415 templates/reports.html:432
+#: templates/reports.html:433 templates/reports.html:450
 msgid "Year Mismatch"
 msgstr "Невідповідність року"
 
-#: templates/reports.html:427
+#: templates/reports.html:445
 msgid "Mismatch Type:"
 msgstr "Тип невідповідності:"
 
 #: templates/_macros/library_controls.html:40
-#: templates/museum/_parts/filters.html:13 templates/reports.html:429
+#: templates/museum/_parts/filters.html:13 templates/reports.html:447
 #: templates/systems.html:37
 msgid "All Types"
 msgstr "Усі типи"
 
-#: templates/reports.html:437
+#: templates/reports.html:455
 msgid "Search..."
 msgstr "Пошук..."
 
-#: templates/reports.html:459
+#: templates/reports.html:477
 msgid "Scraped Title"
 msgstr "Отримана назва"
 
-#: templates/reports.html:467
+#: templates/reports.html:485
 msgid "Mismatch"
 msgstr "Невідповідність"
 
-#: templates/reports.html:476
+#: templates/reports.html:494
 msgid ""
 "Click \"Scan All ROMs\" to find filenames that don't match scraped "
 "metadata."
@@ -13915,7 +14000,25 @@ msgstr ""
 "Натисніть «Сканувати всі ROM», щоб знайти імена файлів, які не "
 "відповідають отриманим метаданим."
 
-#: templates/reports.html:495
+#: templates/reports.html:522
+msgid "Mark:"
+msgstr ""
+
+#: templates/reports.html:524
+msgid "All Marks"
+msgstr ""
+
+#: templates/reports.html:546
+msgid "Marks"
+msgstr ""
+
+#: templates/reports.html:555
+msgid ""
+"Click \"Scan All ROMs\" to list files whose names mark them as a bad "
+"dump, a hack, a beta or a prototype."
+msgstr ""
+
+#: templates/reports.html:574
 msgid ""
 "This will rename <strong id=\"batchTotalCount\">0</strong> ROM files to "
 "their suggested names."
@@ -13923,124 +14026,136 @@ msgstr ""
 "Це перейменує <strong id=\"batchTotalCount\">0</strong> файлів ROM на "
 "запропоновані імена."
 
-#: templates/reports.html:502
+#: templates/reports.html:581
 msgid "This action cannot be undone. Make sure you have backups."
 msgstr "Цю дію неможливо скасувати. Переконайтеся, що у вас є резервні копії."
 
-#: templates/reports.html:518
+#: templates/reports.html:597
 msgid "Remaining"
 msgstr "Залишилось"
 
-#: templates/reports.html:534
+#: templates/reports.html:613 templates/reports.html:1622
 msgid "Batch Rename Complete"
 msgstr "Пакетне перейменування завершено"
 
-#: templates/reports.html:537
+#: templates/reports.html:616
 msgid "These files were not renamed:"
 msgstr "Ці файли не було перейменовано:"
 
-#: templates/reports.html:545
+#: templates/reports.html:624
 msgid "Start Rename"
 msgstr "Почати перейменування"
 
-#: templates/reports.html:694
+#: templates/reports.html:793
 msgid "Cleared"
 msgstr "Очищено"
 
-#: templates/reports.html:694
+#: templates/reports.html:793
 msgid "Scan results have been cleared."
 msgstr "Результати сканування очищено."
 
-#: templates/reports.html:799
+#: templates/reports.html:915
 msgid "Some scan checks encountered errors. Check browser console for details."
 msgstr ""
 "Під час деяких перевірок сканування сталися помилки. Подробиці дивіться в"
 " консолі браузера."
 
-#: templates/reports.html:981
+#: templates/reports.html:1097
 msgid "No naming issues match the current filter."
 msgstr "Жодна проблема з назвами не відповідає поточному фільтру."
 
-#: templates/reports.html:982
+#: templates/reports.html:1098
 msgid "No naming issues found! All ROMs follow the naming standard."
 msgstr "Проблем із назвами не знайдено! Усі ROM відповідають стандарту іменування."
 
-#: templates/reports.html:1087
+#: templates/reports.html:1203
 msgid "No name mismatches found! All ROM filenames match scraped metadata."
 msgstr ""
 "Розбіжностей у назвах не знайдено! Усі імена файлів ROM відповідають "
 "отриманим метаданим."
 
-#: templates/_modals/rename_modal.html:20 templates/reports.html:1129
+#: templates/reports.html:1266
+msgid "No marked copies match the current filter."
+msgstr ""
+
+#: templates/reports.html:1267
+msgid "No marked copies found."
+msgstr ""
+
+#: templates/_modals/rename_modal.html:20 templates/reports.html:1299
 msgid "Rename File"
 msgstr "Перейменувати файл"
 
-#: templates/reports.html:1129
+#: templates/reports.html:1299
 #, python-brace-format
 msgid "Rename ROM file to:<br><code>{name}</code>"
 msgstr "Перейменувати файл ROM на:<br><code>{name}</code>"
 
-#: templates/reports.html:1140
+#: templates/reports.html:1310
 msgid "Renamed"
 msgstr "Перейменовано"
 
-#: templates/reports.html:1140 templates/reports.html:1204
+#: templates/reports.html:1310 templates/reports.html:1374
 msgid "File renamed successfully."
 msgstr "Файл успішно перейменовано."
 
-#: templates/reports.html:1160 templates/settings.html:1317
+#: templates/reports.html:1330 templates/settings.html:1317
 msgid "System Type"
 msgstr "Тип системи"
 
-#: templates/reports.html:1160 templates/settings.html:1318
+#: templates/reports.html:1330 templates/settings.html:1318
 msgid "System Name"
 msgstr "Назва системи"
 
-#: templates/reports.html:1166
+#: templates/reports.html:1336
 msgid "Cannot Rename"
 msgstr "Неможливо перейменувати"
 
-#: templates/reports.html:1166
+#: templates/reports.html:1336
 msgid "No suggested filename available. Please re-scan to refresh the data."
 msgstr "Немає запропонованої назви файлу. Проскануйте повторно, щоб оновити дані."
 
-#: templates/reports.html:1179
+#: templates/reports.html:1349
 msgid "Naming convention:"
 msgstr "Правила іменування:"
 
-#: templates/_modals/rename_modal.html:8 templates/reports.html:1183
+#: templates/_modals/rename_modal.html:8 templates/reports.html:1353
 msgid "Current filename:"
 msgstr "Поточне ім'я файлу:"
 
-#: templates/reports.html:1187
+#: templates/reports.html:1357
 msgid "Rename to:"
 msgstr "Перейменувати на:"
 
-#: templates/reports.html:1190
+#: templates/reports.html:1360
 msgid "This will rename the file on disk. Make sure you have backups."
 msgstr "Файл буде перейменовано на диску. Переконайтеся, що маєте резервні копії."
 
-#: templates/_modals/rename_modal.html:4 templates/reports.html:1193
+#: templates/_modals/rename_modal.html:4 templates/reports.html:1363
 msgid "Rename ROM File"
 msgstr "Перейменувати файл ROM"
 
-#: templates/reports.html:1318
+#: templates/reports.html:1458
+msgid "Batch Rename Mismatches"
+msgstr ""
+
+#: templates/reports.html:1488
 msgid "No Items"
 msgstr "Немає елементів"
 
-#: templates/reports.html:1318
+#: templates/reports.html:1488
 msgid "No items with suggested names match your current filters."
 msgstr "Жоден елемент із запропонованими назвами не відповідає поточним фільтрам."
 
-#: templates/reports.html:1348
+#: templates/reports.html:1518
 msgid "Cancel Batch Rename?"
 msgstr "Скасувати пакетне перейменування?"
 
-#: templates/reports.html:1349
+#: templates/reports.html:1519
 msgid "A batch rename is in progress. Are you sure you want to cancel?"
 msgstr "Триває пакетне перейменування. Справді скасувати?"
 
-#: templates/reports.html:1396
+#: templates/reports.html:1566
 #, python-brace-format
 msgid "Renaming: {name}"
 msgstr "Перейменування: {name}"
