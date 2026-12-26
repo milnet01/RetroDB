@@ -369,6 +369,7 @@ else:
 _STOP_NAMES = {
     'tgdb': service_limits.THEGAMESDB,
     'mobygames': service_limits.MOBYGAMES,
+    'rawg': service_limits.RAWG,
     'screenscraper': service_limits.SCREENSCRAPER,
 }
 

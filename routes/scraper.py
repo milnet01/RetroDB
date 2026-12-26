@@ -331,10 +331,6 @@ def api_save_api_keys():
     if not ok:
         return error(_('invalid api keys: %(reason)s') % {'reason': reason}, 400)
 
-    # New keys may be what a stopped service was waiting for.
-    service_limits.clear_stops()
-    clear_status_cache()
-
     # Merge, so a key this form does not post (removebg_api_key) survives.
     if not isinstance(existing.get('api_keys'), dict):
         existing['api_keys'] = {}
@@ -343,6 +339,11 @@ def api_save_api_keys():
     # Save to file
     atomic_write_json(SCRAPER_SETTINGS_FILE, existing)
     invalidate_scraper_settings_cache()
+
+    # New keys may be what a stopped service was waiting for. Only once they
+    # are the ones read, or a running scrape stops it again with the old key.
+    service_limits.clear_stops()
+    clear_status_cache()
 
     logger.info("Saved API keys for scrapers")
 
@@ -839,6 +840,8 @@ def _allowance_rawg(api_keys):
     # A lightweight call, to read the rate limit headers.
     try:
         r = requests.get(f'https://api.rawg.io/api/games?key={rawg_key}&page_size=1', timeout=10)
+        if r.status_code != 200:
+            return error(_('RAWG answered HTTP %(code)s') % {'code': r.status_code}, 502)
         headers = r.headers
 
         result = {
@@ -857,14 +860,10 @@ def _allowance_rawg(api_keys):
             result['limit'] = int(limit)
 
         return jsonify(result)
-    except (requests.RequestException, OSError, ValueError):
-        # The call failed: report the static monthly figures.
-        return success(
-            scraper='rawg',
-            limit_type='requests_per_month',
-            limit=20000,
-            reset_date=_next_month_reset(),
-        )
+    except (requests.RequestException, OSError, ValueError) as e:
+        # The type only: a request error's text holds the URL, key included.
+        logger.warning("RAWG allowance check failed: %s", type(e).__name__)
+        return error(_('Could not reach RAWG.'), 502)
 
 
 def _allowance_retroachievements(api_keys):

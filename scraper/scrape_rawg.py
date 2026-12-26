@@ -136,8 +136,10 @@ def _modes_from_tags(tags, one_version):
 
 def _get_api_key():
     """Get the RAWG API key from saved settings, falling back to config.py."""
-    from scraper.scraper_manager import get_api_key
-    return get_api_key('rawg', 'RAWG_API_KEY')
+    import config
+    from scraper.scraper_manager import load_scraper_settings, rawg_key_from
+    return (rawg_key_from(load_scraper_settings().get('api_keys', {}))
+            or getattr(config, 'RAWG_API_KEY', ''))
 
 
 # The free plan allows 20,000 requests a month. A spent month is asked about

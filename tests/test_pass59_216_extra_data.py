@@ -76,7 +76,7 @@ def test_tgdb_alternates_become_other_titles(downloads):  # noqa: F811
 def test_tgdb_asks_for_alternates_and_passes_them_on(monkeypatch):
     sent = {}
 
-    def request(url, params=None, timeout=None):
+    def request(url, params=None, timeout=None, raise_on_outage=False):
         sent.update(params or {})
         return SimpleNamespace(status_code=200, json=lambda: {'code': 200, 'data': {'games': [
             {'game_title': 'Out Run', 'alternates': ['OutRun']}]}, 'include': {}})

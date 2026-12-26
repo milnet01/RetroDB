@@ -18,7 +18,8 @@ from settings_manager import DEFAULT_REGION_OPTIONS
 from services.field_sources import credits as field_credits
 from services.normalization import NAME_FIELDS, canonicalize_metadata, use_library_spellings
 from services.release_dates import year_gap_with_own_region
-from services.game_utils import generate_sort_title, infer_rating_from_content, RATING_SYSTEM_KEYS, RATING_SYSTEMS
+from services.game_utils import (generate_sort_title, infer_rating_from_content, RATING_SYSTEM_KEYS, RATING_SYSTEMS,
+                                 arcade_search_title, is_arcade_set)
 from services.game_metadata_service import cross_map_ratings
 from services.media_cleanup import media_dir_is_healthy
 from services.media_paths import video_dir
@@ -152,13 +153,14 @@ def _pick_best_secondary(candidates, target_title, min_title_score=100):
     best = None
     best_score = -1
     for c in candidates:
-        # Use pre-computed title_score if available (set by bulk scrape builder)
-        score = c.get('title_score')
+        # Scored against the selected game's title. The bulk search's
+        # title_score was taken against the ROM file name, so it stands in
+        # only where there is no name to score.
+        name = c.get('name', '')
+        score = (calculate_title_match_score(name, target_title) if name
+                 else c.get('title_score'))
         if score is None:
-            name = c.get('name', '')
-            if not name:
-                continue
-            score = calculate_title_match_score(name, target_title)
+            continue
         if score > best_score:
             best_score = score
             best = c
@@ -323,6 +325,9 @@ def fetch_igdb_extended(game_id):
 
         return None
 
+    except OSError:
+        # IGDB did not answer: the caller's circuit breaker counts it.
+        raise
     except Exception as e:
         logger.error(f"IGDB extended fetch error: {e}")
         return None
@@ -337,6 +342,9 @@ def fetch_tgdb_extended(game_id):
     try:
         return fetch_tgdb_details(game_id) or None
 
+    except OSError:
+        # TheGamesDB did not answer: the caller's circuit breaker counts it.
+        raise
     except Exception as e:
         logger.error(f"TGDB extended fetch error: {e}")
         return None
@@ -485,6 +493,8 @@ def _build_scrape_history_json(c, db_game_id, primary_source, metadata,
         try:
             existing_history = json.loads(row[0])
         except (ValueError, TypeError):
+            existing_history = []
+        if not isinstance(existing_history, list):
             existing_history = []
 
     history_entry = {
@@ -704,7 +714,11 @@ def _what_to_write(c, metadata, start, db_game_id):
 
 def _left_out(field, metadata, to_write):
     """Did `_what_to_write` hold back a value this scrape found for `field`?"""
-    return metadata.get(field) is not None and field in to_write and to_write[field] is None
+    # One `ratings (...)` credit stands for every rating column.
+    columns = ([RATING_SYSTEMS[k]['db_column'] for k in RATING_SYSTEM_KEYS]
+               if field == 'ratings' else [field])
+    found = [c for c in columns if metadata.get(c) is not None and c in to_write]
+    return bool(found) and all(to_write[c] is None for c in found)
 
 
 def _delete_replaced_art(before, saved, fields):
@@ -931,6 +945,14 @@ def _run_fallbacks(metadata, result, sources_data, game, db_game_id,
     # Fall back to ROM filename only when no metadata title is available.
     selected_title = metadata.get('title') or ''
 
+    # A locked title, and an arcade set's (MAME's own, since its file name
+    # says nothing), are searched as stored.
+    arcade = is_arcade_set(system_folder)
+    if not selected_title and (arcade or game.get('title_locked')):
+        selected_title = game.get('title') or ''
+        if arcade:
+            selected_title = arcade_search_title(selected_title)
+
     if selected_title:
         game_title = selected_title
         logger.info(f"Using selected game title for fallback search: '{game_title}'")
@@ -1115,7 +1137,8 @@ def _fetch_igdb(lookup):
 
 def _fetch_rawg(lookup):
     keys = lookup['api_keys']
-    if not rawg_key_from(keys):
+    import config
+    if not (rawg_key_from(keys) or getattr(config, 'RAWG_API_KEY', '')):
         logger.info("RAWG fallback skipped: missing API key")
         return None
     from scraper.scrape_rawg import search_games as search_rawg, get_game_details as fetch_rawg
@@ -1722,6 +1745,7 @@ def apply_hybrid_metadata(db_game_id, primary_source, primary_id, system_folder,
                         'genre': primary_data.get('genre', ''),
                         'release_date': primary_data.get('release_date', ''),
                         'players': primary_data.get('players', ''),
+                        'rating': primary_data.get('rating', ''),
                         'esde_data': primary_data.get('esde_data', {})
                     }
                 else:
@@ -1950,6 +1974,10 @@ def apply_hybrid_metadata(db_game_id, primary_source, primary_id, system_folder,
 
         # After the steps above, so what they filled is credited (PASS-59-214),
         # and only what the save will write (PASS-59-257).
+        # The write lock is taken before the re-read, so no edit can land
+        # between it and the save and be overwritten.
+        if not conn.in_transaction:
+            c.execute("BEGIN IMMEDIATE")
         to_write = _what_to_write(c, metadata, {**game, **own_clears}, db_game_id)
         result['filled_fields'] = [
             item for item in result['filled_fields']
