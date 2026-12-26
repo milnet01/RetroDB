@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=850 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=874 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -515,6 +515,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
     every source has not been run.
 
   ---
+  2026-12-26: terms read; neither source is built. ArcadeDB asks to be
+  told before an app uses it, and its site licence is non-commercial,
+  which may not fit an app that takes donations. libretro-thumbnails
+  states no licence or terms for apps; an open request asking permission
+  has no reply. Needs the user: write to both, or drop this part.
   **Layman:** Arcade games show their real names and are looked up by them, while their files keep the names MAME needs.
   Kind: implement.
   Lanes: scraper, services.
@@ -12232,6 +12237,17 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: Batch 73 review 2026-12-23.
 
+- ✅ [PASS-59-874] **The push check froze for good on the three-games-at-once tests (test, HIGH).**
+  2026-12-26: the gate hung for 40 minutes in test_pass55_4_overlap. The
+  shared test helper gave three scraper threads one SQLite connection.
+  The app opens one per thread, so bulk scrapes were not affected. Three
+  threads on one connection crash Python within seconds; with one each,
+  16,199 rounds ran clean. pytest now prints every thread and stops when
+  one test runs ten minutes.
+  **Layman:** A test could freeze and hold up every push; it no longer can, and a stuck test now says where.
+  Kind: fix.
+  Source: gate run 2026-12-26.
+
 ## 4.0.x — Fixes and new features for the web version
 
 After 4.0.0 the web version still gets bug fixes and, now and then, a good new feature (user, 2026-11-21), always as 4.0.x: the 4.0 updater treats 4.1.0 and up as the desktop app. Most work after 4.0.0 goes to the desktop app.
@@ -12476,6 +12492,9 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Planned 2026-12-26 (user). Nothing blocks it: ratings are stored,
   play_sessions records time, and game pages and lists share one query
   builder. It stays in 4.0.x, after 4.0.0. First step: the spec.
+  From the 2026-12-26 survey: a switch to hide games with no rating, the
+  limit applied to search, statistics and random pick too (RomM), and a
+  kiosk mode with a code to leave it (ES-DE).
   **Layman:** Parents can limit what a child's account sees and plays: by age rating, hidden games, and play-time limits.
   Kind: feature.
   Source: user-request-2026-12-08.
@@ -13185,6 +13204,222 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: perf.
   Source: measurement-2026-12-26.
 
+- 📋 [PASS-59-851] **Smart lists that fill themselves from saved filters (feature, M).**
+  Seen in the 2026-12-26 survey of similar products: RomM smart collections, Playnite
+  filter presets, Navidrome smart playlists, Calibre virtual libraries.
+  The Library filters exist; saving them does not. A smart list sits
+  beside the hand-made lists, belongs to its user, and is worked out when
+  opened. Must stay quick at 200,000 games.
+  **Layman:** Save a filter, such as unplayed SNES role-playing games, as a list that keeps itself up to date.
+  Kind: feature.
+  Source: user-request-2026-12-26 (survey of similar projects).
+  Priority: 1.
+
+- 📋 [PASS-59-852] **A play history page, with times that can be corrected (feature, M).**
+  Seen in the 2026-12-26 survey of similar products: Playnite GameActivity (sessions by day,
+  week, month and genre); manual play time editing is a voted LaunchBox
+  request. play_sessions already records each launch; only a game total
+  and the last session are used today. Keep hand-typed, launched and
+  Steam time apart, as Grouvee does.
+  **Layman:** See what you played, when and for how long, and fix a time that is wrong or add one by hand.
+  Kind: feature.
+  Source: user-request-2026-12-26 (survey of similar projects).
+  Priority: 1.
+
+- 📋 [PASS-59-853] **A year in review page for each person (feature, S).**
+  Seen in the 2026-12-26 survey of similar products: Backloggd charges for its yearly
+  stats. Built from play history, completion status and achievements, so
+  it follows the play history page above.
+  **Layman:** A yearly summary: games finished, hours played, favourite system, achievements earned.
+  Kind: feature.
+  Source: user-request-2026-12-26 (survey of similar projects).
+  Priority: 3.
+
+- 📋 [PASS-59-854] **How long the backlog would take to clear (feature, S).**
+  Seen in the 2026-12-26 survey of similar products: HowLongToBeat totals a pile at so many
+  hours a day. playtime_estimate and completion status are stored. Show
+  how many games had no play time, so the figure is honest.
+  **Layman:** Say how many hours a week you play, and see how long your unfinished games would take.
+  Kind: feature.
+  Source: user-request-2026-12-26 (survey of similar projects).
+  Priority: 3.
+
+- 📋 [PASS-59-855] **Record the real boxes, cartridges and discs you own (feature, M).**
+  Seen in the 2026-12-26 survey of similar products: CLZ, GameEye and RomM. Per copy: parts
+  present (box, manual, disc or cartridge), condition, price paid and
+  date, sold and for how much. Filter by missing part. A game with no ROM
+  must never be reported as a missing file. Prices from PriceCharting need
+  a paid key, so values are typed by hand. CLZ import could fill it.
+  **Layman:** Note which games you own for real, what is missing, their condition and what you paid.
+  Kind: feature.
+  Source: user-request-2026-12-26 (survey of similar projects).
+  Priority: 2.
+
+- 📋 [PASS-59-856] **Add real games by scanning their barcode with a phone (feature, M).**
+  Seen in the 2026-12-26 survey of similar products: CLZ and RomM 5.3. After the real-copies
+  item. Two things to settle first: browsers allow a live camera only on
+  HTTPS pages, and RetroDB is normally plain HTTP on the home network, so
+  try a photo upload or a USB scanner; and which free source turns a
+  barcode into a game, with its terms.
+  **Layman:** Point your phone at a game box and it is added to your collection.
+  Kind: feature.
+  Source: user-request-2026-12-26 (survey of similar projects).
+  Priority: 3.
+
+- 📋 [PASS-59-857] **Your own notes and guides on a game page (feature, M).**
+  Seen in the 2026-12-26 survey of similar products: RomM walkthroughs with reading progress;
+  Playnite Play Notes. Notes belong to one user. Guides are files the
+  user adds (text or PDF); RetroDB fetches none.
+  **Layman:** Keep private notes on a game and attach a walkthrough that remembers where you stopped.
+  Kind: feature.
+  Source: user-request-2026-12-26 (survey of similar projects).
+  Priority: 2.
+
+- 📋 [PASS-59-858] **RetroAchievements sets Finished and Mastered by itself (feature, S).**
+  Seen in the 2026-12-26 survey of similar products: RetroAchievements defines beaten as all
+  progression achievements and any one win achievement. Fill
+  completion status from it, never over a status set by hand. Its Want to
+  Play list could also fill a list here.
+  **Layman:** Beat or master a game on RetroAchievements and RetroDB marks it for you.
+  Kind: feature.
+  Source: user-request-2026-12-26 (survey of similar projects).
+  Priority: 2.
+
+- 📋 [PASS-59-859] **Export the library to ES-DE, Batocera and Pegasus (feature, M).**
+  Seen in the 2026-12-26 survey of similar products: RomM writes gamelist.xml and Pegasus files.
+  RetroDB reads ES-DE game lists but writes none. Write to a folder the
+  user picks, never over an existing list without a copy. Shares its file
+  naming with PASS-59-348.
+  **Layman:** Use the details and pictures gathered here in other game front ends.
+  Kind: feature.
+  Source: user-request-2026-12-26 (survey of similar projects).
+  Priority: 2.
+
+- 📋 [PASS-59-860] **Play a fan translation or patch without changing the ROM (feature, M).**
+  Seen in the 2026-12-26 survey of similar products: RomM and Igir apply IPS, BPS and similar
+  patches and check the checksum of the base file first. The result joins
+  the library as another version of the game.
+  **Layman:** Add a translation patch to a game; RetroDB makes a patched copy and leaves the original alone.
+  Kind: feature.
+  Source: user-request-2026-12-26 (survey of similar projects).
+  Priority: 3.
+
+- 📋 [PASS-59-861] **A regular health check of the library (feature, M).**
+  Seen in the 2026-12-26 survey of similar products: Immich checks nightly for missing, unknown
+  and changed files. Read-only. A drive that is not mounted must read as
+  offline, never as thousands of missing games. Slow, low priority and
+  resumable for 200,000 games.
+  **Layman:** RetroDB looks for missing, changed or damaged files on a schedule and tells you before you need them.
+  Kind: feature.
+  Source: user-request-2026-12-26 (survey of similar projects).
+  Priority: 2.
+
+- 📋 [PASS-59-862] **Try Hasheous to match games by file fingerprint (research, S).**
+  Seen in the 2026-12-26 survey of similar products: Gaseous matches through Hasheous, which knows
+  No-Intro, Redump and TOSEC fingerprints. Read its terms and limits first,
+  then measure on a scratch copy how many unmatched games it finds.
+  **Layman:** A free service might recognise games from the file itself, without using up scraper limits.
+  Kind: research.
+  Source: user-request-2026-12-26 (survey of similar projects).
+  Priority: 3.
+
+- 📋 [PASS-59-863] **Scans and backups that run by themselves (feature, M).**
+  Neither has a schedule today; both start from a button. An admin picks
+  how often, and how many backups to keep. Never while a game or a long
+  job is running. RomM waits for file copying to settle before it scans.
+  **Layman:** New games appear and backups happen without anyone pressing a button.
+  Kind: feature.
+  Source: Claude suggestion, asked for by the user 2026-12-26.
+  Priority: 1.
+
+- 📋 [PASS-59-864] **Undo the last bulk edit, AI Fill or bulk scrape (feature, L).**
+  Deleted files have the recycle bin; changed details have nothing but a
+  full restore. Keep the old values of each bulk change for some days and
+  put back only fields nobody has changed since. Likely needs a spec: it
+  spans every bulk writer.
+  **Layman:** Changed hundreds of games by mistake? Put them back with one button.
+  Kind: feature.
+  Source: Claude suggestion, asked for by the user 2026-12-26.
+  Priority: 1.
+
+- 📋 [PASS-59-865] **Reading aids: bigger text and descriptions read aloud (accessibility, M).**
+  No text size setting exists. Offer sizes up to about 200%, saved per
+  user, with every page checked for overflow at each. Browsers have a
+  built-in reading voice, so nothing leaves the PC where the voice is a
+  local one; check that per browser.
+  **Layman:** Choose a larger text size for every page, and have a game description read to you.
+  Kind: accessibility.
+  Source: Claude suggestion, asked for by the user 2026-12-26.
+  Priority: 1.
+
+- 📋 [PASS-59-866] **Why will this game not start? One checklist, with fixes (feature, M).**
+  The parts exist apart: BIOS status, core downloads, emulator setup,
+  Broken Discs, Skipped Files. Bring them together on the game page: file
+  there, format readable, BIOS present, core or emulator installed.
+  Batocera lists each missing BIOS with its path and checksum.
+  **Layman:** When a game will not play, one list shows what is wrong and offers the button that fixes it.
+  Kind: feature.
+  Source: Claude suggestion, asked for by the user 2026-12-26.
+  Priority: 1.
+
+- 📋 [PASS-59-867] **Pick something for me tonight (feature, S).**
+  The dashboard has a random game from the whole library. Add time
+  available, players, system, unplayed or unfinished, and suit it to
+  child accounts once PASS-59-685 is in.
+  **Layman:** Say how long you have and how many are playing, and get three games to choose from.
+  Kind: feature.
+  Source: Claude suggestion, asked for by the user 2026-12-26.
+  Priority: 3.
+
+- 📋 [PASS-59-868] **Find any setting by typing its name (ux, S).**
+  Seen in the 2026-12-26 survey of similar products: LaunchBox 14 added a settings search by name
+  and related terms. Settings here span several tabs. Must work in every
+  language. Search Anywhere could show the results too.
+  **Layman:** Type a word such as backup and jump to that setting.
+  Kind: ux.
+  Source: user-request-2026-12-26 (survey of similar projects).
+  Priority: 2.
+
+- 📋 [PASS-59-869] **The household high-score board (feature, S).**
+  A person types a score for a game; the page shows the best by each user.
+  Hand-typed, so it needs no emulator support.
+  **Layman:** Keep the family record for each arcade game, with a photo as proof if you like.
+  Kind: feature.
+  Source: Claude suggestion, asked for by the user 2026-12-26.
+  Priority: 4.
+
+- 📋 [PASS-59-870] **On this day: game anniversaries on the dashboard (feature, S).**
+  release_dates and release_date are stored. Only games with a full date
+  count, not a year alone. A click opens the game or its museum page.
+  **Layman:** The dashboard shows games from your library released on today's date, years ago.
+  Kind: feature.
+  Source: Claude suggestion, asked for by the user 2026-12-26.
+  Priority: 4.
+
+- 💭 [PASS-59-871] **Play games inside the web browser (research, L).**
+  Seen in the 2026-12-26 survey of similar products: RomM uses EmulatorJS and calls it central.
+  For: works on any device at home. Against: a second player to look
+  after, no achievements, weaker on newer consoles, and the desktop and
+  Android apps may cover it. The user decides.
+  **Layman:** Play older games on a phone or another PC straight from the page.
+  Kind: research.
+  Source: user-request-2026-12-26 (survey of similar projects).
+
+- 💭 [PASS-59-872] **Saves that follow you between devices with RetroArch cloud sync (feature, L).**
+  Seen in the 2026-12-26 survey of similar products: RomM lets RetroArch sync straight to the server.
+  After PASS-59-234. A clash must keep both saves, never overwrite. Needs a
+  spec: it lets devices write to the PC. May fit the Android app better.
+  **Layman:** Start a game on the PC and carry on from the same save on a phone or handheld.
+  Kind: feature.
+  Source: user-request-2026-12-26 (survey of similar projects).
+
+- 💭 [PASS-59-873] **A jukebox for game music (feature, L).**
+  Seen in the 2026-12-26 survey of similar products: RomM plays soundtracks, SPC and VGM files
+  included. The user would add the music; RetroDB fetches none.
+  **Layman:** Listen to game soundtracks while you browse.
+  Kind: feature.
+  Source: user-request-2026-12-26 (survey of similar projects).
+
 ## Desktop milestone 1 — browse and play
 
 The first piece of the native app (Rust + Slint): the Library, console and game
@@ -13491,6 +13726,9 @@ Port plan phase 4.
   User decision 2026-12-23: the result shows in both places, ROM Tools
   for the whole library and each game page for its own game. The user
   adds the DAT files.
+  From the 2026-12-26 survey: also list what is missing from a system,
+  with a completion figure (Igir, RomVault), and mark lost or unreleased
+  dumps so they do not count against it.
   **Layman:** Check each ROM is a good copy against the No-Intro and Redump lists.
   Kind: implement.
 
@@ -13508,6 +13746,9 @@ Port plan phase 4.
   ---
   User decision 2026-12-23: RetroArch first, other emulators after.
   Copies go to a folder the user chooses, the last 5 per game.
+  From the 2026-12-26 survey: let the user name a save, preview before
+  restoring, and copy the current save first so a restore can be undone
+  (LaunchBox 13.27, RomM).
   **Layman:** Back up and restore each game's saves.
   Kind: implement.
 
@@ -13611,6 +13852,8 @@ Themes, layouts, plugins and new languages. Port plan phase 5.
   - **Status**: todo.
 
   ---
+  From the 2026-12-26 survey: when idle, show games from the library
+  full screen, and start the one shown with a button (Batocera).
   **Layman:** TV mode: a big-text Library you steer with a game controller.
   Kind: implement.
 
