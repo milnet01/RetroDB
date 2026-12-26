@@ -52,13 +52,9 @@ decoded and saved without its transparent margin (PASS-59-625).
    base_scraper.download_image(url, dest_path)
    metadata_merger._download_and_finalize(url, local_path, type)
               │
-              │  base_scraper.download_image: validate_outbound_url,
-              │    then validate_and_pin_url (HEAD walk, capture IP)
-              │  metadata_merger: ssrf.pinned_get does both per hop
-              │
               ▼
-   pin_host_ip(host, ip)  ──► requests.get(stream=True,
-                                           allow_redirects=False)
+   ssrf.pinned_get: per redirect hop, validate_outbound_url, then
+     pin_host_ip(host, ip)  ──► get(stream=True, allow_redirects=False)
               │
               │   iter_content(8192) → mkstemp(prefix='.dl-',
               │                                suffix='.part', dir=dest_dir)
@@ -201,10 +197,9 @@ A file from a default address must match the SHA-256 Hugging Face publishes
 for it (`_MODEL_DIGESTS`), or it is not saved; a cached default model of the
 wrong size is downloaded again (PASS-59-249). A model at an address set in
 config is not checked.
-Pass 41.14.B routes every URL through
-`services.ssrf.validate_outbound_url(require_https=True)`; Pass 45.2
-also pins the IP via `validate_and_pin_url` + `pin_host_ip` so DNS
-rebinding between validate and GET can't redirect the connect.
+`services.ssrf.pinned_get(require_https=True)` fetches it: every redirect
+hop must be https and is pinned to the address checked, so DNS rebinding
+can't redirect the connect.
 
 **Dispatch**:
 
@@ -745,7 +740,7 @@ is a regression — flag it in code review.
    (`save_upload`) — without going through `_atomic_write_bytes`.
 2. **Every external URL fetch goes through the SSRF gate.** Both
    `validate_outbound_url` on every hop, with `pin_host_ip` on its GET
-   (`ssrf.pinned_get`, or `validate_and_pin_url` before a GET), so
+   (`ssrf.pinned_get`), so
    redirects walk the gate hop-by-hop and DNS rebinding
    between validate and connect can't redirect the connection. Applies
    equally to scraper images, screenshots, fanart, manuals, *and* the

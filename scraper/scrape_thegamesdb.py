@@ -785,7 +785,7 @@ def _download_tgdb_image(db_game_id, image_url, image_type, suffix='', overwrite
 
     Pass 40.7 — delegates the actual fetch to base_scraper.download_image,
     which enforces the SSRF gate (validate_outbound_url +
-    validate_redirect_chain), 50 MB streaming size cap, and partial-file
+    ssrf.pinned_get), 50 MB streaming size cap, and partial-file
     cleanup on overflow.  The previous implementation bypassed all three
     via raw http_get + open().write(response.content), so a crafted TGDB
     response with an image URL redirecting to e.g. 169.254.169.254 (AWS

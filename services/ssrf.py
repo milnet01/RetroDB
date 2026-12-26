@@ -6,10 +6,9 @@
 # downloads, museum proxy, metadata_merger image/video downloads and
 # services/image_utils.py.
 #
-# A safe fetch needs more than validate_outbound_url alone: walk redirects
-# yourself (allow_redirects=False) through validate_and_pin_url, then make the
-# request inside pin_host_ip(host, pinned_ip), so a second DNS lookup cannot
-# point the connection somewhere else (DNS rebinding).
+# A safe fetch needs more than validate_outbound_url alone: use pinned_get,
+# which checks every redirect hop and connects to the address it checked, so a
+# second DNS lookup cannot point the connection elsewhere (DNS rebinding).
 #
 # Why a shared module: every ad-hoc check so far has shipped a slightly
 # different allowlist of schemes and private ranges. This module defines the
@@ -213,36 +212,6 @@ def pin_host_ip(host, ip):
         _pinned.value = previous
 
 
-def validate_and_pin_url(session, url, *, max_redirects=3, timeout=5, require_https=False):
-    """Walk the redirect chain through the SSRF gate, then re-resolve the
-    final URL to capture the IP that the caller will pin via pin_host_ip().
-
-    This is the canonical helper for any outbound GET that needs DNS-rebinding
-    protection (Pass 32.7 / 45.2). Pattern at the call site:
-
-        safe_url, pinned_ip, err = validate_and_pin_url(session, url)
-        if err:
-            return False
-        host = urlparse(safe_url).hostname
-        with pin_host_ip(host, pinned_ip), session.get(safe_url, ...) as r:
-            ...
-
-    Returns:
-        (safe_url, pinned_ip, None) on success
-        (None, None, error_reason) on failure
-    """
-    safe_url, err = validate_redirect_chain(
-        session, url, max_redirects=max_redirects, timeout=timeout,
-        require_https=require_https,
-    )
-    if err:
-        return None, None, err
-    ok, _, ips = validate_outbound_url(safe_url, require_https=require_https)
-    if not ok or not ips:
-        return None, None, 'final URL re-validation failed'
-    return safe_url, ips[0], None
-
-
 class BlockedURL(Exception):
     """An outbound request the SSRF gate refused; str() gives the reason."""
 
@@ -251,11 +220,14 @@ _REDIRECT_CODES = (301, 302, 303, 307, 308)
 
 
 @contextmanager
-def pinned_get(session, url, *, max_redirects=3, timeout=5):
+def pinned_get(session, url, *, max_redirects=3, timeout=5, headers=None,
+               require_https=False):
     """GET `url` streamed, following its redirects with the GET itself.
 
-    One request per hop, where validate_and_pin_url plus a GET costs a HEAD
-    walk and then the GET (PASS-59-412). Each hop is checked by
+    The one way to fetch an address RetroDB was handed (PASS-59-412,
+    PASS-59-698). With `require_https` every hop must be https, not only the
+    last. `headers` go to every hop, so never pass a credential in them. Each
+    hop is checked by
     validate_outbound_url and connects to the address just checked
     (pin_host_ip), so DNS rebinding is refused on every hop. Yields the first
     response that is not a redirect, still pinned while the caller reads it.
@@ -263,15 +235,17 @@ def pinned_get(session, url, *, max_redirects=3, timeout=5):
     than `max_redirects` redirects.
     """
     current = url
+    extra = {'headers': headers} if headers else {}
     for _ in range(max_redirects + 1):
-        ok, reason, ips = validate_outbound_url(current)
+        ok, reason, ips = validate_outbound_url(current, require_https=require_https)
         if not ok:
             raise BlockedURL(reason)
         if not ips:
             raise BlockedURL('no address to pin')
         current = reason  # the URL as checked
         with pin_host_ip(urlparse(current).hostname, ips[0]), \
-                session.get(current, timeout=timeout, stream=True, allow_redirects=False) as r:
+                session.get(current, timeout=timeout, stream=True, allow_redirects=False,
+                            **extra) as r:
             if r.status_code not in _REDIRECT_CODES:
                 yield r
                 return
@@ -281,43 +255,3 @@ def pinned_get(session, url, *, max_redirects=3, timeout=5):
             # A relative Location ("/next") is relative to this hop.
             current = urljoin(current, location)
     raise BlockedURL(f'exceeded {max_redirects} redirects')
-
-
-def validate_redirect_chain(session, start_url, *, max_redirects=3, timeout=5,
-                            require_https=False):
-    """Follow a redirect chain manually, validating each hop.
-
-    Uses `session.head(..., allow_redirects=False)` to peek at every
-    Location header and re-run validate_outbound_url before dereferencing.
-    Returns the final safe URL that the caller can then GET with
-    allow_redirects=False. With require_https every hop must be https, not
-    only the last.
-
-    Returns:
-        (final_url, None) on success
-        (None, error_reason) on failure
-    """
-    current = start_url
-    for _ in range(max_redirects + 1):
-        ok, result, ips = validate_outbound_url(current, require_https=require_https)
-        if not ok:
-            return None, result
-        if not ips:
-            return None, 'no address to pin'
-        current = result  # the URL as checked
-        try:
-            # PASS-49-3 — connect to the address just checked; a second
-            # lookup could be answered with a private one (DNS rebinding).
-            with pin_host_ip(urlparse(current).hostname, ips[0]):
-                head = session.head(current, allow_redirects=False, timeout=timeout)
-        except Exception as e:  # requests may raise many flavors here
-            return None, f'HEAD failed: {e}'
-        if head.status_code in (301, 302, 303, 307, 308):
-            next_url = head.headers.get('Location')
-            if not next_url:
-                return None, 'redirect without Location'
-            # A relative Location ("/next") is relative to this hop.
-            current = urljoin(current, next_url)
-            continue
-        return current, None
-    return None, f'exceeded {max_redirects} redirects'

@@ -59,9 +59,7 @@ class TestScraperDownloadCaps:
         # Pass the SSRF gate without DNS, so the request reaches the cap. A
         # made-up host failed the gate first and the cap never ran (PASS-59-290).
         url = 'https://images.example.com/fake.jpg'
-        monkeypatch.setattr(ssrf, 'validate_outbound_url', lambda u, **k: (True, u, None))
-        monkeypatch.setattr(ssrf, 'validate_and_pin_url',
-                            lambda _s, u, **k: (u, '93.184.216.34', None))
+        monkeypatch.setattr(ssrf, 'validate_outbound_url', lambda u, **k: (True, u, ['93.184.216.34']))
         monkeypatch.setattr(ssrf, 'pin_host_ip', lambda *a: contextlib.nullcontext())
 
         # Fake response that claims 100 MB Content-Length (above 50 MB cap).

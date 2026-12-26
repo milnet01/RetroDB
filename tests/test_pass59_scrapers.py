@@ -173,9 +173,7 @@ def test_download_image_deletes_and_fails_on_finalize_error(tmp_path, monkeypatc
     # DNS ran, and offline the call failed before finalize (PASS-59-290).
     import contextlib
     from services import ssrf
-    monkeypatch.setattr(ssrf, 'validate_outbound_url', lambda u, **k: (True, u, None))
-    monkeypatch.setattr(ssrf, 'validate_and_pin_url',
-                        lambda _s, u, **k: (u, '93.184.216.34', None))
+    monkeypatch.setattr(ssrf, 'validate_outbound_url', lambda u, **k: (True, u, ['93.184.216.34']))
     monkeypatch.setattr(ssrf, 'pin_host_ip', lambda *a: contextlib.nullcontext())
     monkeypatch.setattr(base_scraper._download_session, 'get',
                         lambda *a, **kw: _Resp())

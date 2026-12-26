@@ -372,15 +372,10 @@ class TestPass45_2DnsRebindingPin:
     ``routes/museum.py`` actually wrapped its GETs in it. Every other
     scraper download path called ``validate_outbound_url`` then issued a
     bare GET — between those two calls a hostile DNS record could flip
-    from a public A-record to 127.0.0.1, defeating the SSRF gate. Pass
-    45.2 introduces ``validate_and_pin_url`` and threads ``pin_host_ip``
-    through ``base_scraper.download_image``, ``metadata_merger._download_
-    and_finalize`` / ``_download_ss_media``, and
-    ``services.image_utils._download_model``. (``scrape_screenscraper.
-    download_media`` was also threaded, and was deleted unused in Pass
-    59.25 along with the test that pinned it.)
+    from a public A-record to 127.0.0.1, defeating the SSRF gate. Every
+    download path now goes through ``ssrf.pinned_get`` (PASS-59-698).
 
-    These tests pin the contract by stubbing the redirect-chain validator
+    These tests pin the contract by stubbing the URL validator
     and the outbound HTTP call, then checking that ``socket.getaddrinfo``
     inside the GET resolves through the per-thread pin (i.e. returns the
     pinned IP) rather than falling through to real DNS. We never let the
@@ -429,46 +424,14 @@ class TestPass45_2DnsRebindingPin:
         return fake_get, observed
 
     def _patch_validators(self, monkeypatch, pinned_ip='203.0.113.42'):
-        """Patch validate_redirect_chain + validate_outbound_url so the
-        helpers think every URL is safe and the pinned IP is `pinned_ip`."""
+        """Patch validate_outbound_url so the helpers think every URL is safe and the pinned IP is `pinned_ip`."""
         import services.ssrf as ssrf
-
-        def _fake_chain(session, url, *, max_redirects=3, timeout=5, require_https=False):
-            return url, None
 
         def _fake_validate(url, *, require_https=False):
             return True, url, [pinned_ip]
 
-        monkeypatch.setattr(ssrf, 'validate_redirect_chain', _fake_chain)
         monkeypatch.setattr(ssrf, 'validate_outbound_url', _fake_validate)
         return pinned_ip
-
-    def test_validate_and_pin_url_returns_resolved_ip(self, monkeypatch):
-        """The new helper must surface the IP captured from the final-URL
-        re-resolution so the caller has something to pass to pin_host_ip."""
-        ip = self._patch_validators(monkeypatch, pinned_ip='198.51.100.7')
-        from services.ssrf import validate_and_pin_url
-        safe_url, pinned_ip, err = validate_and_pin_url(
-            object(), 'https://example.com/x', max_redirects=3, timeout=5,
-        )
-        assert err is None
-        assert safe_url == 'https://example.com/x'
-        assert pinned_ip == ip
-
-    def test_validate_and_pin_url_propagates_chain_error(self, monkeypatch):
-        """A redirect-chain rejection must come back as the third tuple
-        element so callers can log/abort without a second probe."""
-        import services.ssrf as ssrf
-
-        monkeypatch.setattr(ssrf, 'validate_redirect_chain',
-                            lambda *a, **kw: (None, 'too many redirects'))
-        from services.ssrf import validate_and_pin_url
-        safe_url, pinned_ip, err = validate_and_pin_url(
-            object(), 'https://example.com/x',
-        )
-        assert safe_url is None
-        assert pinned_ip is None
-        assert err == 'too many redirects'
 
     def test_base_scraper_download_image_pins_ip_for_get(self, tmp_path, monkeypatch):
         """The scraper image-download path must hold a pin_host_ip context

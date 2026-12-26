@@ -90,7 +90,7 @@ class _Session:
 def test_pinned_get_walks_redirects_with_the_get_and_pins_each_hop(monkeypatch):
     ips = {'a.example': '198.51.100.1', 'b.example': '198.51.100.2'}
     monkeypatch.setattr(ssrf, 'validate_outbound_url',
-                        lambda url: (True, url, [ips[url.split('/')[2]]]))
+                        lambda url, **k: (True, url, [ips[url.split('/')[2]]]))
     session = _Session({
         'https://a.example/x': _Reply(302, location='https://b.example/y'),
         'https://b.example/y': _Reply(200, b'body'),

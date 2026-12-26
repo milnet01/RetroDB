@@ -13,7 +13,6 @@ import os
 import re
 import logging
 import requests
-from urllib.parse import urlparse
 
 
 import config
@@ -25,14 +24,6 @@ from services.system_catalog import SYSTEM_SPECS
 from services import hardware_models, museum_views
 
 logger = logging.getLogger(__name__)
-
-
-def _validate_and_pin_image_url(url, max_redirects=3):
-    """SSRF guard: services.ssrf.validate_and_pin_url with this module's
-    `requests` and timeout. Returns (safe_url, pinned_ip, err): check err.
-    """
-    from services.ssrf import validate_and_pin_url
-    return validate_and_pin_url(requests, url, max_redirects=max_redirects, timeout=5)
 
 bp = Blueprint('museum', __name__)
 
@@ -1131,23 +1122,18 @@ def _build_controller_search_queries(controller_name, manufacturer, system_name)
     return queries
 
 
-def _download_image_bytes(safe_url, pinned_ip, max_bytes):
-    """The body of an image URL already vetted by _validate_and_pin_image_url, or None.
+def _download_image_bytes(url, max_bytes):
+    """The body of the image at `url`, or None when the reply is not usable.
 
-    Pass 32.7: the resolved IP is pinned for the duration of the GET so a
-    hostile DNS server can't flip the record between validation and fetch
-    (classic DNS-rebinding SSRF). The body is streamed under a byte budget so
-    a giant one never fills memory. allow_redirects is False because every
-    redirect hop was already vetted. None means no usable reply.
+    pinned_get checks every redirect hop and connects to the address it
+    checked; it raises BlockedURL for a refused one. The body is streamed
+    under a byte budget so a giant one never fills memory.
     """
-    from services.ssrf import pin_host_ip
+    from services.ssrf import pinned_get
     headers = {
         'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
     }
-    with pin_host_ip(urlparse(safe_url).hostname, pinned_ip), requests.get(
-        safe_url, timeout=15, headers=headers,
-        stream=True, allow_redirects=False,
-    ) as resp:
+    with pinned_get(requests, url, timeout=15, headers=headers) as resp:
         if resp.status_code != 200:
             return None
         if not resp.headers.get('Content-Type', '').startswith('image/'):
@@ -1155,7 +1141,7 @@ def _download_image_bytes(safe_url, pinned_ip, max_bytes):
 
         declared = int(resp.headers.get('Content-Length', 0) or 0)
         if declared and declared > max_bytes:
-            logger.warning(f"Museum: response too large ({declared} > {max_bytes}): {safe_url}")
+            logger.warning(f"Museum: response too large ({declared} > {max_bytes}): {url}")
             return None
 
         body = bytearray()
@@ -1164,7 +1150,7 @@ def _download_image_bytes(safe_url, pinned_ip, max_bytes):
                 continue
             body.extend(chunk)
             if len(body) > max_bytes:
-                logger.warning(f"Museum: streaming size exceeded {max_bytes}: {safe_url}")
+                logger.warning(f"Museum: streaming size exceeded {max_bytes}: {url}")
                 return None
         return bytes(body)
 
@@ -1172,21 +1158,17 @@ def _download_image_bytes(safe_url, pinned_ip, max_bytes):
 def _download_first_usable_image(image_urls, controller_name):
     """The bytes of the first candidate that is a real image, 200x200 or larger.
 
-    Pass 25.3 — every candidate URL goes through the SSRF guard: private IP
-    rejection, redirect cap, HEAD/GET both with allow_redirects=False.
+    Every candidate goes through the SSRF guard (_download_image_bytes).
     Returns None when no candidate is usable.
     """
     from PIL import Image
     import io
+    from services.ssrf import BlockedURL
 
     max_bytes = getattr(config, 'MAX_MEDIA_DOWNLOAD_BYTES', 50 * 1024 * 1024)
     for image_url in image_urls:
-        safe_url, pinned_ip, err = _validate_and_pin_image_url(image_url)
-        if err:
-            logger.warning(f"Museum: rejected SSRF candidate {image_url}: {err}")
-            continue
         try:
-            data_bytes = _download_image_bytes(safe_url, pinned_ip, max_bytes)
+            data_bytes = _download_image_bytes(image_url, max_bytes)
             if data_bytes is None or len(data_bytes) < 5000:
                 continue
             # Check actual image dimensions
@@ -1198,6 +1180,8 @@ def _download_first_usable_image(image_urls, controller_name):
                 continue
             logger.info(f"Museum: Downloaded {w}x{h} image for {controller_name}")
             return data_bytes
+        except BlockedURL as e:
+            logger.warning(f"Museum: rejected SSRF candidate {image_url}: {e}")
         except Exception:
             continue
     return None
