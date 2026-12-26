@@ -253,6 +253,21 @@ version group are not reported as duplicates of each other. Paths are
 compared after `os.path.realpath`. The `hash` and `name|hash` modes are
 unchanged: identical bytes are a duplicate whatever the grouping.
 
+### 4.7 The AI summary of differences (PASS-59-107)
+
+An editor can ask the AI how a group's versions differ
+(`version_groups.generate_ai_summary`); every viewer sees the stored answer.
+
+- A field credited to MobyGames in a game's `scrape_history` is blanked
+  before the prompt: its terms forbid feeding its content to an AI
+  (`_without_moby_fields`).
+- The summary is stored with the ids of the versions that were sent, not of
+  whoever is in the group when the answer arrives. Once the group's members
+  differ from that list, the summary is stale and is not shown.
+- A failed AI call stores nothing and leaves the earlier summary.
+
+Pinned by `tests/test_version_ai_summary.py` and `tests/test_batch12_d.py`.
+
 ## 5. Invariants
 
 - **INV-1** — A link of games on two systems, or including a bonus disc,
@@ -393,7 +408,6 @@ checked by hand, desktop and 375 px, per CLAUDE.md.
 
 ## 9. Out of scope
 
-- An AI summary of how versions differ — tracked by PASS-59-107.
 - The RA id as a signal — after PASS-59-110.
 - Analytics, the dashboard and the Systems list keep counting ROMs —
   deferred; not yet queued.

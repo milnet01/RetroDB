@@ -12510,10 +12510,12 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: investigate.
   Source: Batch 12 fixes, 2026-12-09.
 
-- 📋 [PASS-59-702] **The AI version summary contract gets a spec home (doc, LOW).**
+- ✅ [PASS-59-702] **The AI version summary contract gets a spec home (doc, LOW).**
   Blanking MobyGames-credited fields before the prompt and keying the
   summary by the members sent (Batch 12, A16#4, A16#7) are stated in no
   spec; PASS-59-106 lists the AI summary as out of scope (PASS-59-107).
+  Shipped 2026-12-26: `docs/specs/PASS-59-106-regional-versions.md`
+  §4.7.
   **Layman:** The rules for the AI summary of regional versions are written down nowhere yet.
   Kind: doc.
   Source: Batch 12 fixes, 2026-12-09.
