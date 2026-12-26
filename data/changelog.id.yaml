@@ -1,6 +1,18 @@
 - version: 4.0.0
   date: '2026-12-09'
   tags:
+  - type: feature
+    label: "Berkas yang Dilewati bisa mengekstrak arsip yang tidak dibaca sistemnya. Game diletakkan di samping arsip dengan nama yang sama, dan arsip dipindahkan ke Tempat Sampah"
+    en: "Skipped Files can unpack an archive its system does not read. The game goes beside the archive under the same name, and the archive moves to the Recycle Bin"
+  - type: feature
+    label: "Disk Rusak bisa memperbaiki playlist yang berkasnya sudah diganti nama. Nama-nama baru ditampilkan dulu, lalu playlist diarahkan ke nama tersebut"
+    en: "Broken Discs can repair a playlist whose files were renamed. It shows you the new names first, then points the playlist at them"
+  - type: fix
+    label: "Pemindaian pustaka kini menambahkan playlist bila sistemnya bisa membaca semua berkas yang disebutnya, misalnya sisi-sisi kaset game ZX Spectrum, dan Mainkan memulai berkas pertama. Berkas sisa dari Mac dan catatan internal arsip .rar tidak lagi dianggap sebagai game"
+    en: "A library scan now adds a playlist when its system can read every file it names, such as the tape sides of a ZX Spectrum game, and Play starts the first file. Leftover Mac files and a .rar archive's own records are no longer mistaken for games"
+  - type: performance
+    label: "Pustaka yang sangat besar kini jauh lebih cepat. Dengan 200.000 game, Pustaka, halaman konsol, dan Dasbor terbuka dalam waktu kurang dari satu detik setelah kunjungan pertama"
+    en: "Very large libraries are much quicker. With 200,000 games, the Library, console pages and Dashboard open in a fraction of a second after the first visit"
   - type: security
     label: "Akun lebih aman. Kata sandi yang diatur ulang admin tidak bisa lagi tertimpa oleh perubahan yang dibuat pada saat yang sama, dan menonaktifkan akun mengeluarkannya untuk seterusnya, bahkan jika diaktifkan lagi nanti. Masuk yang berhasil tidak lagi menggeser rentang lima menit untuk menghitung kata sandi salah. Hanya editor dan admin yang bisa melanjutkan penyegaran trofi PlayStation atau mencari waktu bermain, dan penonton serta pemain tidak lagi melihat pengaturan Alat ROM, penjelajah foldernya, atau isi arsip"
     en: "Accounts are safer. A password an admin resets can no longer be overwritten by a change made at the same moment, and deactivating an account signs it out for good, even if it is reactivated later. A successful sign-in no longer shifts the five-minute window for counting wrong passwords. Only editors and admins can resume a PlayStation trophy refresh or look up play times, and viewers and players no longer see the ROM Tools settings, its folder browser or what is inside archives"

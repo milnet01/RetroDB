@@ -1,6 +1,18 @@
 - version: 4.0.0
   date: '2026-12-09'
   tags:
+  - type: feature
+    label: "Utelatte filer kan pakke ut et arkiv som systemet ikke leser. Spillet legges ved siden av arkivet med samme navn, og arkivet flyttes til Papirkurv"
+    en: "Skipped Files can unpack an archive its system does not read. The game goes beside the archive under the same name, and the archive moves to the Recycle Bin"
+  - type: feature
+    label: "Ødelagte plater kan reparere en spilleliste der filene har fått nye navn. Den viser deg de nye navnene først, og lar så spillelisten peke til dem"
+    en: "Broken Discs can repair a playlist whose files were renamed. It shows you the new names first, then points the playlist at them"
+  - type: fix
+    label: "En bibliotekskanning legger nå til en spilleliste når systemet kan lese alle filene den navngir, for eksempel kassettsidene til et ZX Spectrum-spill, og Spill starter den første filen. Gjenværende Mac-filer og .rar-arkivets egne oppføringer blir ikke lenger tatt for å være spill"
+    en: "A library scan now adds a playlist when its system can read every file it names, such as the tape sides of a ZX Spectrum game, and Play starts the first file. Leftover Mac files and a .rar archive's own records are no longer mistaken for games"
+  - type: performance
+    label: "Svært store biblioteker er mye raskere. Med 200 000 spill åpnes Bibliotek, konsollsidene og Oversikt på et brøkdels sekund etter første besøk"
+    en: "Very large libraries are much quicker. With 200,000 games, the Library, console pages and Dashboard open in a fraction of a second after the first visit"
   - type: security
     label: "Kontoer er tryggere. Et passord som en administrator tilbakestiller, kan ikke lenger overskrives av en endring gjort i samme øyeblikk, og når en konto deaktiveres, logges den ut for godt, selv om den aktiveres igjen senere. En vellykket innlogging flytter ikke lenger femminuttersvinduet for telling av feil passord. Bare redaktører og administratorer kan gjenoppta en oppdatering av PlayStation-trofeer eller slå opp spilletider, og seere og spillere ser ikke lenger innstillingene for ROM-verktøy, mappevelgeren der eller hva som ligger i arkiver"
     en: "Accounts are safer. A password an admin resets can no longer be overwritten by a change made at the same moment, and deactivating an account signs it out for good, even if it is reactivated later. A successful sign-in no longer shifts the five-minute window for counting wrong passwords. Only editors and admins can resume a PlayStation trophy refresh or look up play times, and viewers and players no longer see the ROM Tools settings, its folder browser or what is inside archives"

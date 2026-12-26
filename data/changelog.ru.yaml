@@ -1,6 +1,18 @@
 - version: 4.0.0
   date: '2026-12-09'
   tags:
+  - type: feature
+    label: "В разделе «Пропущенные файлы» можно распаковать архив, который не читает его система. Игра оказывается рядом с архивом под тем же именем, а архив перемещается в Корзину"
+    en: "Skipped Files can unpack an archive its system does not read. The game goes beside the archive under the same name, and the archive moves to the Recycle Bin"
+  - type: feature
+    label: "В разделе «Повреждённые диски» можно исправить плейлист, файлы которого переименовали. Сначала вам покажут новые имена, а затем плейлист будет направлен на них"
+    en: "Broken Discs can repair a playlist whose files were renamed. It shows you the new names first, then points the playlist at them"
+  - type: fix
+    label: "Сканирование библиотеки теперь добавляет плейлист, если его система может прочитать все названные в нём файлы, например стороны кассет игры для ZX Spectrum, а кнопка «Играть» запускает первый файл. Оставшиеся служебные файлы Mac и внутренние записи архива .rar больше не принимаются за игры"
+    en: "A library scan now adds a playlist when its system can read every file it names, such as the tape sides of a ZX Spectrum game, and Play starts the first file. Leftover Mac files and a .rar archive's own records are no longer mistaken for games"
+  - type: performance
+    label: "Очень большие библиотеки стали работать намного быстрее. При 200 000 игр Библиотека, страницы консолей и Панель управления после первого посещения открываются за доли секунды"
+    en: "Very large libraries are much quicker. With 200,000 games, the Library, console pages and Dashboard open in a fraction of a second after the first visit"
   - type: security
     label: "Учётные записи стали безопаснее. Пароль, сброшенный администратором, больше не может быть перезаписан изменением, сделанным в тот же момент, а отключение учётной записи завершает её вход окончательно, даже если позже её снова включат. Успешный вход больше не сдвигает пятиминутное окно подсчёта неверных паролей. Возобновить обновление трофеев PlayStation или узнать время прохождения могут только редакторы и администраторы, а зрители и игроки больше не видят настройки Инструментов ROM, их обозреватель папок и содержимое архивов"
     en: "Accounts are safer. A password an admin resets can no longer be overwritten by a change made at the same moment, and deactivating an account signs it out for good, even if it is reactivated later. A successful sign-in no longer shifts the five-minute window for counting wrong passwords. Only editors and admins can resume a PlayStation trophy refresh or look up play times, and viewers and players no longer see the ROM Tools settings, its folder browser or what is inside archives"

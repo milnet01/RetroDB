@@ -1,6 +1,18 @@
 - version: 4.0.0
   date: '2026-12-09'
   tags:
+  - type: feature
+    label: "Pominięte pliki potrafią wypakować archiwum, którego jego system nie odczytuje. Gra trafia obok archiwum pod tą samą nazwą, a archiwum do Kosza"
+    en: "Skipped Files can unpack an archive its system does not read. The game goes beside the archive under the same name, and the archive moves to the Recycle Bin"
+  - type: feature
+    label: "Uszkodzone płyty potrafią naprawić playlistę, której plikom zmieniono nazwy. Najpierw pokazują nowe nazwy, a potem kierują na nie playlistę"
+    en: "Broken Discs can repair a playlist whose files were renamed. It shows you the new names first, then points the playlist at them"
+  - type: fix
+    label: "Skanowanie biblioteki dodaje teraz playlistę, gdy jej system potrafi odczytać każdy wymieniony w niej plik, na przykład strony kasety z grą na ZX Spectrum, a przycisk Graj uruchamia pierwszy plik. Pozostałości po plikach z komputera Mac i własne wpisy archiwum .rar nie są już brane za gry"
+    en: "A library scan now adds a playlist when its system can read every file it names, such as the tape sides of a ZX Spectrum game, and Play starts the first file. Leftover Mac files and a .rar archive's own records are no longer mistaken for games"
+  - type: performance
+    label: "Bardzo duże biblioteki działają znacznie szybciej. Przy 200 000 gier Biblioteka, strony konsol i Panel otwierają się po pierwszej wizycie w ułamku sekundy"
+    en: "Very large libraries are much quicker. With 200,000 games, the Library, console pages and Dashboard open in a fraction of a second after the first visit"
   - type: security
     label: "Konta są bezpieczniejsze. Hasło zresetowane przez administratora nie może już zostać nadpisane przez zmianę wykonaną w tym samym momencie, a dezaktywacja konta wylogowuje je na dobre, nawet jeśli później zostanie ponownie włączone. Udane logowanie nie przesuwa już pięciominutowego okna liczenia błędnych haseł. Tylko edytorzy i administratorzy mogą wznawiać odświeżanie trofeów PlayStation i sprawdzać czasy gry, a przeglądający i gracze nie widzą już ustawień Narzędzi ROM, ich przeglądarki folderów ani zawartości archiwów"
     en: "Accounts are safer. A password an admin resets can no longer be overwritten by a change made at the same moment, and deactivating an account signs it out for good, even if it is reactivated later. A successful sign-in no longer shifts the five-minute window for counting wrong passwords. Only editors and admins can resume a PlayStation trophy refresh or look up play times, and viewers and players no longer see the ROM Tools settings, its folder browser or what is inside archives"

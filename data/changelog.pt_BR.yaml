@@ -1,6 +1,18 @@
 - version: 4.0.0
   date: '2026-12-09'
   tags:
+  - type: feature
+    label: "Arquivos Ignorados pode descompactar um arquivo compactado que o seu sistema não lê. O jogo fica ao lado do arquivo compactado com o mesmo nome, e o arquivo compactado vai para a Lixeira"
+    en: "Skipped Files can unpack an archive its system does not read. The game goes beside the archive under the same name, and the archive moves to the Recycle Bin"
+  - type: feature
+    label: "Discos com Defeito pode reparar uma playlist cujos arquivos foram renomeados. Primeiro mostra os novos nomes a você e depois aponta a playlist para eles"
+    en: "Broken Discs can repair a playlist whose files were renamed. It shows you the new names first, then points the playlist at them"
+  - type: fix
+    label: "A verificação da biblioteca agora adiciona uma playlist quando o sistema dela consegue ler todos os arquivos que ela cita, como os lados de fita de um jogo de ZX Spectrum, e Jogar inicia o primeiro arquivo. Arquivos que sobram do Mac e os registros internos de um arquivo .rar não são mais confundidos com jogos"
+    en: "A library scan now adds a playlist when its system can read every file it names, such as the tape sides of a ZX Spectrum game, and Play starts the first file. Leftover Mac files and a .rar archive's own records are no longer mistaken for games"
+  - type: performance
+    label: "Bibliotecas muito grandes estão muito mais rápidas. Com 200.000 jogos, a Biblioteca, as páginas dos consoles e o Painel abrem em uma fração de segundo depois da primeira visita"
+    en: "Very large libraries are much quicker. With 200,000 games, the Library, console pages and Dashboard open in a fraction of a second after the first visit"
   - type: security
     label: "As contas estão mais seguras. Uma senha redefinida por um administrador não pode mais ser sobrescrita por uma alteração feita no mesmo instante, e desativar uma conta encerra a sessão dela de vez, mesmo que seja reativada depois. Um login bem-sucedido não desloca mais a janela de cinco minutos que conta senhas erradas. Só editores e administradores podem retomar uma atualização de troféus do PlayStation ou consultar tempos de jogo, e visualizadores e jogadores não veem mais as configurações das Ferramentas de ROM, seu navegador de pastas nem o que há dentro dos arquivos compactados"
     en: "Accounts are safer. A password an admin resets can no longer be overwritten by a change made at the same moment, and deactivating an account signs it out for good, even if it is reactivated later. A successful sign-in no longer shifts the five-minute window for counting wrong passwords. Only editors and admins can resume a PlayStation trophy refresh or look up play times, and viewers and players no longer see the ROM Tools settings, its folder browser or what is inside archives"

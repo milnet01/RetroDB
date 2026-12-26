@@ -1,6 +1,18 @@
 - version: 4.0.0
   date: '2026-12-09'
   tags:
+  - type: feature
+    label: "“跳过的文件”现在可以解压其系统无法读取的压缩包。游戏以相同名称放在压缩包旁边，压缩包则移到回收站"
+    en: "Skipped Files can unpack an archive its system does not read. The game goes beside the archive under the same name, and the archive moves to the Recycle Bin"
+  - type: feature
+    label: "“损坏的光盘”现在可以修复文件被重命名的播放列表。它会先向你显示新名称，再让播放列表指向它们"
+    en: "Broken Discs can repair a playlist whose files were renamed. It shows you the new names first, then points the playlist at them"
+  - type: fix
+    label: "现在，当系统能读取播放列表列出的每个文件时（例如 ZX Spectrum 游戏的磁带各面），游戏库扫描会添加该播放列表，点击“游玩”会启动第一个文件。残留的 Mac 文件和 .rar 压缩包自身的记录不再被误认为游戏"
+    en: "A library scan now adds a playlist when its system can read every file it names, such as the tape sides of a ZX Spectrum game, and Play starts the first file. Leftover Mac files and a .rar archive's own records are no longer mistaken for games"
+  - type: performance
+    label: "超大型游戏库快了很多。即使有 200,000 款游戏，游戏库、主机页面和仪表盘在首次访问之后也能在不到一秒内打开"
+    en: "Very large libraries are much quicker. With 200,000 games, the Library, console pages and Dashboard open in a fraction of a second after the first visit"
   - type: security
     label: "账户更安全了。管理员重置的密码不会再被同一时刻进行的更改覆盖，停用账户会让它彻底退出登录，即使以后重新启用也一样。成功登录不再移动统计错误密码的五分钟时间段。只有编辑者和管理员能继续 PlayStation 奖杯刷新或查询游玩时长，查看者和玩家不再能看到 ROM 工具设置、它的文件夹浏览器或压缩包里的内容"
     en: "Accounts are safer. A password an admin resets can no longer be overwritten by a change made at the same moment, and deactivating an account signs it out for good, even if it is reactivated later. A successful sign-in no longer shifts the five-minute window for counting wrong passwords. Only editors and admins can resume a PlayStation trophy refresh or look up play times, and viewers and players no longer see the ROM Tools settings, its folder browser or what is inside archives"

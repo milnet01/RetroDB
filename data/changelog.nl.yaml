@@ -1,6 +1,18 @@
 - version: 4.0.0
   date: '2026-12-09'
   tags:
+  - type: feature
+    label: "Overgeslagen bestanden kan een archief uitpakken dat zijn systeem niet leest. Het spel komt onder dezelfde naam naast het archief, en het archief gaat naar de Prullenbak"
+    en: "Skipped Files can unpack an archive its system does not read. The game goes beside the archive under the same name, and the archive moves to the Recycle Bin"
+  - type: feature
+    label: "Kapotte schijven kan een afspeellijst repareren waarvan de bestanden zijn hernoemd. U ziet eerst de nieuwe namen, daarna verwijst de afspeellijst ernaar"
+    en: "Broken Discs can repair a playlist whose files were renamed. It shows you the new names first, then points the playlist at them"
+  - type: fix
+    label: "Een bibliotheekscan voegt nu een afspeellijst toe als het systeem elk bestand erin kan lezen, zoals de cassettekanten van een ZX Spectrum-spel, en Spelen start het eerste bestand. Achtergebleven Mac-bestanden en de eigen records van een .rar-archief worden niet meer voor spellen aangezien"
+    en: "A library scan now adds a playlist when its system can read every file it names, such as the tape sides of a ZX Spectrum game, and Play starts the first file. Leftover Mac files and a .rar archive's own records are no longer mistaken for games"
+  - type: performance
+    label: "Zeer grote bibliotheken zijn veel sneller. Met 200.000 spellen openen de Bibliotheek, de consolepagina's en het Dashboard na het eerste bezoek in een fractie van een seconde"
+    en: "Very large libraries are much quicker. With 200,000 games, the Library, console pages and Dashboard open in a fraction of a second after the first visit"
   - type: security
     label: "Accounts zijn veiliger. Een wachtwoord dat een beheerder opnieuw instelt, kan niet meer worden overschreven door een wijziging op hetzelfde moment, en een account deactiveren meldt het voorgoed af, ook als het later weer wordt geactiveerd. Een geslaagde aanmelding verschuift het venster van vijf minuten voor het tellen van foute wachtwoorden niet meer. Alleen bewerkers en beheerders kunnen het vernieuwen van PlayStation-trofeeën hervatten of speeltijden opzoeken, en kijkers en spelers zien de instellingen van de ROM-tools, de mapkiezer daarvan en de inhoud van archieven niet meer"
     en: "Accounts are safer. A password an admin resets can no longer be overwritten by a change made at the same moment, and deactivating an account signs it out for good, even if it is reactivated later. A successful sign-in no longer shifts the five-minute window for counting wrong passwords. Only editors and admins can resume a PlayStation trophy refresh or look up play times, and viewers and players no longer see the ROM Tools settings, its folder browser or what is inside archives"

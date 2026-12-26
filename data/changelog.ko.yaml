@@ -1,6 +1,18 @@
 - version: 4.0.0
   date: '2026-12-09'
   tags:
+  - type: feature
+    label: "건너뛴 파일에서 시스템이 읽지 못하는 아카이브의 압축을 해제할 수 있습니다. 게임은 아카이브 옆에 같은 이름으로 저장되고, 아카이브는 휴지통으로 이동합니다"
+    en: "Skipped Files can unpack an archive its system does not read. The game goes beside the archive under the same name, and the archive moves to the Recycle Bin"
+  - type: feature
+    label: "손상된 디스크에서 파일 이름이 바뀐 재생 목록을 복구할 수 있습니다. 먼저 새 이름을 보여준 다음 재생 목록이 그 이름을 가리키게 합니다"
+    en: "Broken Discs can repair a playlist whose files were renamed. It shows you the new names first, then points the playlist at them"
+  - type: fix
+    label: "이제 라이브러리 스캔은 ZX Spectrum 게임의 테이프 면들처럼 재생 목록에 적힌 모든 파일을 시스템이 읽을 수 있으면 재생 목록을 추가하며, 실행을 누르면 첫 번째 파일이 시작됩니다. 남아 있는 Mac 파일과 .rar 아카이브 자체의 기록은 더 이상 게임으로 잘못 인식되지 않습니다"
+    en: "A library scan now adds a playlist when its system can read every file it names, such as the tape sides of a ZX Spectrum game, and Play starts the first file. Leftover Mac files and a .rar archive's own records are no longer mistaken for games"
+  - type: performance
+    label: "아주 큰 라이브러리가 훨씬 빨라졌습니다. 게임이 200,000개여도 라이브러리, 콘솔 페이지, 대시보드는 처음 방문한 뒤에는 눈 깜짝할 사이에 열립니다"
+    en: "Very large libraries are much quicker. With 200,000 games, the Library, console pages and Dashboard open in a fraction of a second after the first visit"
   - type: security
     label: "계정이 더 안전해졌습니다. 관리자가 재설정한 비밀번호를 같은 순간에 이루어진 변경이 덮어쓸 수 없게 되었고, 계정을 비활성화하면 나중에 다시 활성화해도 완전히 로그아웃됩니다. 로그인에 성공해도 잘못된 비밀번호를 세는 5분 구간이 더 이상 밀리지 않습니다. PlayStation 트로피 새로 고침 재개와 플레이 시간 조회는 편집자와 관리자만 할 수 있고, 뷰어와 플레이어에게는 ROM 도구 설정, 폴더 탐색기, 아카이브 내용이 더 이상 보이지 않습니다"
     en: "Accounts are safer. A password an admin resets can no longer be overwritten by a change made at the same moment, and deactivating an account signs it out for good, even if it is reactivated later. A successful sign-in no longer shifts the five-minute window for counting wrong passwords. Only editors and admins can resume a PlayStation trophy refresh or look up play times, and viewers and players no longer see the ROM Tools settings, its folder browser or what is inside archives"

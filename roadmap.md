@@ -12564,7 +12564,7 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: investigate.
   Source: Batch 12 fixes, 2026-12-09.
 
-- 📋 [PASS-59-718] **Store the figures pages work out again on every visit, with indexes, so pages load fast at any library size.**
+- 🚧 [PASS-59-718] **Store the figures pages work out again on every visit, with indexes, so pages load fast at any library size.**
   The user's proposal (2026-12-10), after Batch 22 stored games.last_scraped
   (migration 057, kept by triggers) and the dashboard query fell from about
   110 ms to under 0.1 ms on a 12,000-game library. Plan it as a whole: list
@@ -12597,6 +12597,12 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   page. So the plan stands, aimed at these: the Library's count and
   version-group query first (0.63 of its 0.65 s is SQL), then the
   Dashboard's play-time sum, then the tools.
+  Part 1 built 2026-12-26 (migration 061, three covering indexes; page
+  ids picked first; one count query). At 203,218 games: Library 0.88 to
+  0.12 s, a Library page of cards 0.71 to 0.04 s, a search 0.72 to 0.10
+  s, Dashboard 0.72 to 0.11 s, first Analytics 11.5 to 1.6 s. Cost: the
+  database is 14% larger and a scraped game takes about 0.15 ms more to
+  save. Part 2 is the tools.
   **Layman:** Pages that add up or search the whole library each time they open get their answers kept in the database instead, so they stay fast as the library grows.
   Kind: perf.
   Source: user-request-2026-12-10.
@@ -13027,6 +13033,10 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Measured 2026-12-26 at 203,218 games: the game search box answers in
   0.16 s. A Library search takes 0.70 s, but the Library with no search
   takes 0.79 s, so its shared query (PASS-59-718) comes first.
+  After PASS-59-718 part 1 (2026-12-26), at 203,218 games: a Library
+  search takes 0.10 s against 0.04 s for the same page with no search,
+  and the game search box 0.03 s. An index could now save at most about
+  0.06 s.
   **Layman:** Faster title search on very large libraries.
   Kind: implement.
 
@@ -13094,7 +13104,7 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** Look up games by their saved IGDB or ScreenScraper ID instead of searching again.
   Kind: implement.
 
-- 📋 [PASS-59-847] **The scan reads a playlist whose files its system can read (fix, S).**
+- ✅ [PASS-59-847] **The scan reads a playlist whose files its system can read (fix, S).**
   skipped_files lists 21 .m3u files on this library whose system does not
   list .m3u (20 zxspectrum, 1 gba), though every file they name is a type
   the system reads. Make the scan take such a playlist as the game, and
@@ -13106,7 +13116,7 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: fix.
   Source: user-request-2026-12-26.
 
-- 📋 [PASS-59-848] **Broken Discs can repair a playlist whose files were renamed (feature, S).**
+- ✅ [PASS-59-848] **Broken Discs can repair a playlist whose files were renamed (feature, S).**
   Found on Armored Core - Nexus (the folder was renamed) and Forza
   Motorsport 4 (the files were). When the playlist's own folder, or the
   folder of its name, holds as many disc files as the playlist names and
@@ -13116,7 +13126,7 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: feature.
   Source: user-request-2026-12-26.
 
-- 📋 [PASS-59-849] **Skipped Files can unpack an archive its system does not read (feature, M).**
+- ✅ [PASS-59-849] **Skipped Files can unpack an archive its system does not read (feature, M).**
   17 .rar and 4 .7z files here. Unpack through the archive reader ROM Tools
   has, only when the archive holds one file the system reads (a multi-disc
   set needs a playlist); send the archive to the Recycle Bin only after the
