@@ -176,6 +176,7 @@ def setup_not_done(monkeypatch):
     monkeypatch.setitem(app_module.app.config, 'TESTING', True)
     monkeypatch.setattr('app.settings_manager.load_settings', lambda: {})
     monkeypatch.setattr('app._accounts_show_setup_done', lambda: False)  # a fresh install (PASS-59-360)
+    monkeypatch.setattr('app.settings_manager.last_read_failed', lambda: False)
     monkeypatch.setattr(config, 'ROM_PATH', '', raising=False)
     return app_module.app.test_client()
 

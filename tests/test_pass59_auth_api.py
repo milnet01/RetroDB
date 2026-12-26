@@ -234,6 +234,7 @@ def test_deleting_a_user_removes_every_row_they_own(monkeypatch, setup_complete)
 def setup_pending(monkeypatch):
     monkeypatch.setattr('app.settings_manager.load_settings', lambda: {})
     monkeypatch.setattr('app._accounts_show_setup_done', lambda: False)  # a fresh install (PASS-59-360)
+    monkeypatch.setattr('app.settings_manager.last_read_failed', lambda: False)
     monkeypatch.setattr('app.config.ROM_PATH', '', raising=False)
 
 

@@ -108,6 +108,7 @@ def test_setup_and_game_pages_render_in_the_pseudolocale(admin_test_client, monk
         assert f'<html lang="{PSEUDO_LOCALE}' in resp.get_data(as_text=True)
         client, _csrf = admin_test_client(settings={'setup_completed': False})
         monkeypatch.setattr('app._accounts_show_setup_done', lambda: False)  # a fresh install (PASS-59-360)
+        monkeypatch.setattr('app.settings_manager.last_read_failed', lambda: False)
         monkeypatch.setattr(app_module, 'get_user_settings',
                             lambda _uid: {'locale_preference': PSEUDO_LOCALE})
         resp = client.get('/setup')
