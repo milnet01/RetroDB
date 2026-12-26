@@ -213,7 +213,7 @@ def get_match_settings():
     criteria = settings.get('match_criteria', {})
     return {
         'mode': mode if mode in ('score', 'criteria') else 'score',
-        'min_score': int(min_score) if min_score else MIN_MATCH_SCORE,
+        'min_score': int(min_score) if min_score not in (None, '') else MIN_MATCH_SCORE,
         'title_quality': criteria.get('title_quality', DEFAULT_MATCH_CRITERIA['title_quality']),
         'platform_required': criteria.get('platform_required', DEFAULT_MATCH_CRITERIA['platform_required']),
     }

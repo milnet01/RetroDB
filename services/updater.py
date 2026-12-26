@@ -44,6 +44,7 @@ RELEASES_URL = f'https://api.github.com/repos/{RELEASES_REPO}/releases?per_page=
 # installs (PASS-59-271).
 WEB_LAST_LINE = (4, 0)
 DOWNLOAD_PREFIX = f'https://github.com/{RELEASES_REPO}/releases/download/'
+MAX_RELEASE_PAGES = 10
 CHECK_INTERVAL = 24 * 3600
 CHECK_RETRY = 3600          # after a failed check: try again sooner
 MAX_DOWNLOAD = 3 * 1024 ** 3
@@ -206,15 +207,22 @@ def verify_signature(path, bundle_json, version, offline=False) -> None:
     Sigstore signature of the file at `path` by `signer_identity(version)`."""
     try:
         from sigstore.errors import Error as SigstoreError
+        from sigstore.hashes import Hashed
         from sigstore.models import Bundle
         from sigstore.verify import Verifier, policy
+        from sigstore_models.common.v1 import HashAlgorithm
     except ImportError:
         raise UpdateError('the sigstore package is missing, so the download cannot be checked') from None
     identity = policy.Identity(identity=signer_identity(version), issuer=SIGNER_ISSUER)
     try:
         bundle = Bundle.from_json(bundle_json)
+        # The digest, not the bytes: an archive can be larger than memory.
+        digest = hashlib.sha256()
         with open(path, 'rb') as f:
-            Verifier.production(offline=offline).verify_artifact(f.read(), bundle, identity)
+            for chunk in iter(lambda: f.read(_CHUNK), b''):
+                digest.update(chunk)
+        hashed = Hashed(algorithm=HashAlgorithm.SHA2_256, digest=digest.digest())
+        Verifier.production(offline=offline).verify_artifact(hashed, bundle, identity)
     except (SigstoreError, ValueError) as e:
         raise UpdateError(f'the download failed its signature check: {e}') from e
 
@@ -320,6 +328,22 @@ def _newest_by_line(releases) -> tuple:
     return web, desktop
 
 
+def _fetch_releases() -> tuple:
+    """(last response, releases), reading pages until one holds a web
+    release: desktop releases pile up above the web line's fixes."""
+    url, releases, r = RELEASES_URL, [], None
+    for _page in range(MAX_RELEASE_PAGES):
+        r = _http_get(url)
+        if r.status_code != 200:
+            break
+        page = r.json()
+        releases += page if isinstance(page, list) else []
+        url = (getattr(r, 'links', None) or {}).get('next', {}).get('url')
+        if _newest_by_line(releases)[0] or not str(url).startswith('https://api.github.com/'):
+            break
+    return r, releases
+
+
 def check(force=False) -> dict:
     """Ask GitHub for its releases; cached (see _is_fresh)."""
     with _check_lock:
@@ -328,13 +352,13 @@ def check(force=False) -> dict:
             return cached
         data = {'checked_at': time.time(), 'release': None, 'desktop': None, 'error': None}
         try:
-            r = _http_get(RELEASES_URL)
+            r, releases = _fetch_releases()
             if r.status_code == 404:
                 data['error'] = 'no published release'
             elif r.status_code != 200:
                 data['error'] = f'GitHub answered {r.status_code}'
             else:
-                web, desktop = _newest_by_line(r.json())
+                web, desktop = _newest_by_line(releases)
                 if web:
                     data['release'] = _summarise(web)
                 if desktop:
@@ -345,6 +369,10 @@ def check(force=False) -> dict:
         except (requests.RequestException, ValueError) as e:
             data['error'] = 'could not reach GitHub'
             logger.info(f"update check failed: {e}")
+        if data['error'] not in (None, 'no published release'):
+            # A failed check does not forget an update already known.
+            data['release'] = cached.get('release')
+            data['desktop'] = cached.get('desktop')
         _save_check(data)
         return data
 
@@ -661,6 +689,10 @@ def last_result() -> Optional[dict]:
         # outcome file outlives its update until dismissed, and a later
         # download unpacks into these same folders.
         with job._lock:
+            # The helper gave up while this server still runs: without this
+            # the job stays 'installing' and every download answers busy.
+            if job.state == 'installing' and result.get('result') == 'failed':
+                job.reset()
             if job.state not in ('downloading', 'ready', 'installing') \
                     and not updater_apply.pid_alive(helper):
                 shutil.rmtree(_paths()['staging'], ignore_errors=True)

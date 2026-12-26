@@ -236,8 +236,13 @@ def copy_private(src, dst):
         fd = os.open(dst, flags, 0o600)
     except FileExistsError:
         return False
-    with os.fdopen(fd, 'wb') as out, open(src, 'rb') as inp:
-        out.write(inp.read())
+    try:
+        with os.fdopen(fd, 'wb') as out, open(src, 'rb') as inp:
+            out.write(inp.read())
+    except BaseException:
+        # A part-written file would read as "already there" to a later run.
+        os.unlink(dst)
+        raise
     return True
 
 

@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 import config
 import settings_manager
 import log_manager
-from services.api_helpers import handle_api_errors, success, error
+from services.api_helpers import handle_api_errors, json_body, success, error
 from services.formatters import format_size
 from services.database import query, execute, get_db, backup_database, backups_dir
 from services.auth import login_required, admin_required, editor_required
@@ -378,8 +378,12 @@ def api_restore(filename):
                 ).fetchone()[0]
             finally:
                 jobs_conn.close()
-        except Exception:
-            active_jobs = 0  # table absent on a fresh DB → nothing running
+        except sqlite3.OperationalError as e:
+            # Only a missing table (a fresh DB) means nothing is running; any
+            # other error refuses the restore.
+            if 'no such table' not in str(e):
+                raise
+            active_jobs = 0
         if active_jobs:
             return error(
                 _('A background job is running. Wait for it to finish before restoring.'),
@@ -549,7 +553,7 @@ def api_browse_paths():
     """List a folder for a path field's Browse button. Any folder on the
     computer, which is why this is admin-only."""
     from services import path_browser
-    data = request.get_json(silent=True) or {}
+    data = json_body()
     folder = path_browser.start_folder(data.get('path'))
     try:
         return success(**path_browser.list_path(folder, include_files=bool(data.get('files'))))
@@ -623,8 +627,13 @@ def api_update_all_settings():
 def api_reset_settings():
     """Reset all settings to defaults"""
     try:
+        before = settings_manager.load_settings()
         if settings_manager.reset_to_defaults():
-            return success(message='Settings reset to defaults')
+            after = settings_manager.load_settings()
+            changed = [k for k in {*before, *after} if before.get(k) != after.get(k)]
+            _apply_live(changed)
+            return success(message='Settings reset to defaults',
+                           restart_required=settings_manager.requires_restart(changed))
         else:
             return error(_('Failed to reset settings'), 500)
     except Exception:
@@ -694,7 +703,7 @@ def api_normalize_preview(field):
 @handle_api_errors
 def api_normalize_apply():
     """Apply normalization mappings to game data and save custom rules"""
-    data = request.get_json() or {}
+    data = json_body()
     field = data.get('field')
     mappings = data.get('mappings', [])
 
@@ -728,7 +737,7 @@ def api_normalize_spellings(field):
 @handle_api_errors
 def api_normalize_spellings_apply():
     """Write the chosen spelling of each name over its other spellings."""
-    data = request.get_json() or {}
+    data = json_body()
     field = data.get('field')
     spellings = data.get('spellings')
     if field not in NAME_FIELDS:
@@ -753,7 +762,7 @@ def api_normalize_companies(field):
 @handle_api_errors
 def api_normalize_companies_merge():
     """Write the kept company name over the names the user ticked."""
-    data = request.get_json() or {}
+    data = json_body()
     keep = data.get('keep')
     merge = data.get('merge')
     if not isinstance(keep, str) or not keep.strip():

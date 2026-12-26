@@ -509,6 +509,7 @@ def write_manifest(install_dir, files, version):
 # literal, so an update never drops a key kept there.
 USER_CONFIG_KEYS = frozenset({
     'ROM_PATH', 'ESDE_GAMELISTS_PATH', 'ESDE_DOWNLOADED_MEDIA_PATH',
+    'RPCS3_TROPHY_PATH', 'SCREENSCRAPER_USERNAME', 'SCREENSCRAPER_PASSWORD',
     'THEGAMESDB_API_KEY', 'THEGAMESDB_PUBLIC_API_KEY',
     'IGDB_CLIENT_ID', 'IGDB_CLIENT_SECRET', 'RAWG_API_KEY',
     'RETROACHIEVEMENTS_USERNAME', 'RETROACHIEVEMENTS_API_KEY',
@@ -552,8 +553,11 @@ def merged_config(example, old_config, out_path):
     with open(example, encoding='utf-8') as f:
         text = f.read()
     for key, value in _user_config_values(old_config).items():
-        text = re.sub(rf'^({key}[ \t]*=[ \t]*)(?:"[^"\n]*"|\'[^\'\n]*\'|True|False)',
-                      lambda m, v=value: m.group(1) + repr(v), text, count=1, flags=re.M)
+        text, found = re.subn(rf'^({key}[ \t]*=[ \t]*)(?:"[^"\n]*"|\'[^\'\n]*\'|True|False)',
+                              lambda m, v=value: m.group(1) + repr(v), text, count=1, flags=re.M)
+        if not found:
+            # A key the example has no line for is kept at the end.
+            text = f'{text.rstrip(chr(10))}\n{key} = {value!r}\n'
     # It holds API keys: private until it has the old file's mode.
     _create_private(out_path)
     with open(out_path, 'w', encoding='utf-8') as f:
@@ -996,7 +1000,12 @@ def rotate_log(path):
 def apply(plan):
     log = Log(plan.get('log_path') or _default_log_path())
     if plan.get('plan_version') != PLAN_VERSION:
-        log(f"unknown plan version {plan.get('plan_version')}")
+        reason = f"unknown plan version {plan.get('plan_version')}"
+        log(reason)
+        try:
+            write_status(plan, 'failed', reason=reason)
+        except (OSError, KeyError):
+            pass
         if plan.get('pid') is None or wait_for_exit(plan['pid']):
             _restart_old(plan, log)
         return 2
@@ -1084,8 +1093,10 @@ def apply(plan):
         # Only a started new version can have changed the database.
         swap.database = proc is not None
         failed = roll_back(swap, log)
-        _restart_old(plan, log)
+        # Before the old version starts: the open tab reloads as soon as it
+        # answers, and reads the outcome then.
         write_rolled_back(plan, reason, failed)
+        _restart_old(plan, log)
         return 1
 
     if new_files is not None:

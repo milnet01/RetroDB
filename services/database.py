@@ -351,6 +351,29 @@ def backups_dir():
     return os.path.join(os.path.dirname(config.DB_PATH), 'backups')
 
 
+_STALE_PARTIAL_SECONDS = 3600
+
+
+def _remove_stale_partials(directory):
+    """Delete the `.partial` copies a killed process or a power cut left: each
+    is a full database, and nothing else lists or prunes them. A newer one may
+    be another backup still being written."""
+    cutoff = time.time() - _STALE_PARTIAL_SECONDS
+    try:
+        names = os.listdir(directory)
+    except OSError:
+        return
+    for name in names:
+        if not (name.startswith('.') and name.endswith('.partial')):
+            continue
+        path = os.path.join(directory, name)
+        try:
+            if os.path.getmtime(path) < cutoff:
+                os.remove(path)
+        except OSError as e:
+            logger.warning(f"Could not remove the unfinished backup {path}: {e}")
+
+
 def backup_database(src_path, dst_path):
     """
     Create a consistent snapshot of a SQLite database using the online
@@ -380,6 +403,7 @@ def backup_database(src_path, dst_path):
     """
     import tempfile
     directory = os.path.dirname(dst_path) or '.'
+    _remove_stale_partials(directory)
     try:
         fd, tmp_path = tempfile.mkstemp(
             prefix=f".{os.path.basename(dst_path)}.", suffix='.partial', dir=directory)

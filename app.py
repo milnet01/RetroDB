@@ -1061,6 +1061,13 @@ def get_esde_media_path():
     return settings_manager.get_effective_path('esde_downloaded_media_path', getattr(config, 'ESDE_DOWNLOADED_MEDIA_PATH', ''))
 
 
+def _scraper_settings_path():
+    """The install's scraper settings file; a config.py older than the name
+    gets the default."""
+    return getattr(config, 'SCRAPER_SETTINGS_FILE', None) or os.path.join(
+        config.BASE_DIR, 'data', 'scraper_settings.json')
+
+
 def get_rpcs3_trophy_path():
     return settings_manager.get_effective_path('rpcs3_trophy_path', getattr(config, 'RPCS3_TROPHY_PATH', ''))
 
@@ -1385,7 +1392,7 @@ def get_api_status():
 
     # Load scraper settings for API keys
     scraper_settings = {}
-    settings_path = config.SCRAPER_SETTINGS_FILE
+    settings_path = _scraper_settings_path()
     if os.path.exists(settings_path):
         try:
             with open(settings_path, 'r', encoding='utf-8') as f:
@@ -1923,14 +1930,24 @@ def _save_setup_settings(data, setup_paths):
     user_settings = settings_manager.load_settings()
     user_settings.update(setup_paths)
 
-    scraper_path = config.SCRAPER_SETTINGS_FILE
+    scraper_path = _scraper_settings_path()
     scraper_settings = {}
     if os.path.exists(scraper_path):
         try:
             with open(scraper_path, 'r', encoding='utf-8') as f:
                 scraper_settings = json.load(f)
-        except (json.JSONDecodeError, OSError):
-            pass
+            if not isinstance(scraper_settings, dict):
+                raise ValueError('not a JSON object')
+        except (ValueError, OSError) as e:
+            # Kept aside, not written over: it may hold saved keys.
+            scraper_settings = {}
+            kept = f"{scraper_path}.corrupt-{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}"
+            logger.error(f"Unreadable scraper settings ({e}); keeping them as {kept}")
+            try:
+                os.replace(scraper_path, kept)
+            except OSError as move_error:
+                logger.error(f"Could not keep the old scraper settings: {move_error}")
+                return False
 
     api_keys = scraper_settings.get('api_keys', {})
     key_mapping = {
@@ -1964,6 +1981,8 @@ def _save_setup_settings(data, setup_paths):
 
     try:
         atomic_write_json(scraper_path, scraper_settings)
+        from scraper.scraper_manager import invalidate_scraper_settings_cache
+        invalidate_scraper_settings_cache()
     except Exception as e:
         logger.error(f"Error saving scraper settings during setup: {e}")
         if keys_typed:
@@ -2204,6 +2223,8 @@ def _prepare_folders(log_to_files):
         try:
             log_manager.setup_all_logging()
             logger.info("File-based logging initialized")
+            # One file a category a day, so they are pruned at each start.
+            log_manager.clear_old_logs()
         except OSError as e:
             logger.warning(f"File logging is off: {e}")
     if getattr(sys, 'frozen', False):

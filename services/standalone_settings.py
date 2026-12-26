@@ -206,10 +206,16 @@ def read_value(lines, spec) -> Optional[str]:
     return lines[idx].split(':' if kind == 'yaml' else '=', 1)[1].strip()
 
 
+def _eol(lines) -> str:
+    """The line ending the file uses."""
+    return '\r\n' if any(line.endswith('\r\n') for line in lines) else '\n'
+
+
 def write_value(lines, spec, raw) -> list:
     kind, block, key = _where(spec)
     find = _yaml_find if kind == 'yaml' else _ini_find
-    new = f'  {key}: {raw}\n' if kind == 'yaml' else f'{key} = {raw}\n'
+    eol = _eol(lines)
+    new = f'  {key}: {raw}{eol}' if kind == 'yaml' else f'{key} = {raw}{eol}'
     head, idx, insert = find(lines, block, key)
     lines = list(lines)
     if idx is not None:
@@ -218,10 +224,10 @@ def write_value(lines, spec, raw) -> list:
         lines.insert(insert, new)
     else:
         if lines and not lines[-1].endswith('\n'):
-            lines[-1] += '\n'
+            lines[-1] += eol
         if lines and lines[-1].strip() and kind == 'ini':
-            lines.append('\n')
-        lines += [f'{block}:\n' if kind == 'yaml' else f'[{block}]\n', new]
+            lines.append(eol)
+        lines += [f'{block}:{eol}' if kind == 'yaml' else f'[{block}]{eol}', new]
     return lines
 
 
@@ -254,16 +260,17 @@ def write_values(lines, section, key, values) -> list:
     `key = value` line per value, where the first old one was; every other
     line stays."""
     start, end = _ini_section(lines, section)
-    new = [f'{key} = {v}\n' for v in values]
+    eol = _eol(lines)
+    new = [f'{key} = {v}{eol}' for v in values]
     lines = list(lines)
     if start is None:
         if not new:
             return lines
         if lines and not lines[-1].endswith('\n'):
-            lines[-1] += '\n'
+            lines[-1] += eol
         if lines and lines[-1].strip():
-            lines.append('\n')
-        return lines + [f'[{section}]\n'] + new
+            lines.append(eol)
+        return lines + [f'[{section}]{eol}'] + new
     key_re = re.compile(rf'^\s*{re.escape(key)}\s*=')
     old = [i for i in range(start + 1, end) if key_re.match(lines[i])]
     if old:
@@ -274,7 +281,7 @@ def write_values(lines, section, key, values) -> list:
             if lines[i].strip():
                 at = i + 1
     if at == len(lines) and lines and not lines[-1].endswith('\n'):
-        lines[-1] += '\n'
+        lines[-1] += eol
     kept = [ln for i, ln in enumerate(lines) if i not in old]
     return kept[:at] + new + kept[at:]
 
@@ -404,7 +411,9 @@ def _read_lines(path: Path) -> list:
     if not path.exists():
         return []
     # surrogateescape: a file that is not UTF-8 is read, and written back as it was.
-    with open(path, encoding='utf-8', errors='surrogateescape') as f:
+    # newline='': each line keeps its own ending, so a Windows-style file is
+    # written back as it was.
+    with open(path, encoding='utf-8', errors='surrogateescape', newline='') as f:
         return f.readlines()
 
 

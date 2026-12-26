@@ -26,22 +26,34 @@ import time
 import webbrowser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import config  # noqa: E402  (needs ROOT on sys.path first)
+import updater_apply  # noqa: E402  (standard library only)
 from server_port import resolve_server_port  # noqa: E402
 
 PROBE_TIMEOUT = 1.0     # seconds per /health probe
 START_TIMEOUT = 60.0    # seconds to wait for a freshly-started server
 
 
+def urlopen(url, timeout):
+    """urllib's urlopen, never through a proxy: a proxy's error answer would
+    count as a running server."""
+    return updater_apply._NO_PROXY.open(url, timeout=timeout)
+
+
 def server_url() -> str:
     # Same resolution app.py binds with, saved-settings tier included — a
     # probe on a different port than the server uses would see "down", start a
     # second instance, and lose it to EADDRINUSE.
-    return f'http://localhost:{resolve_server_port(default=config.SERVER_PORT, use_saved=True)}'
+    # A server bound to one address (RETRODB_HOST) does not answer on loopback.
+    host = updater_apply.probe_host(config.SERVER_HOST)
+    if host == '127.0.0.1':
+        host = 'localhost'
+    elif ':' in host:
+        host = f'[{host}]'
+    return f'http://{host}:{resolve_server_port(default=config.SERVER_PORT, use_saved=True)}'
 
 
 def is_running() -> bool:

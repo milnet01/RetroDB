@@ -99,6 +99,10 @@ _PSN_TROPHIES_COLUMNS = [
 ]
 
 
+def _has_rows(cursor, table):
+    return cursor.execute(f"SELECT 1 FROM {table} LIMIT 1").fetchone() is not None
+
+
 def _create_psn_games_fresh(cursor):
     ddl = f"""
         CREATE TABLE psn_games (
@@ -230,10 +234,9 @@ def apply(conn):
         )
     else:
         # Legacy install — rebuild to add user_id and change UNIQUE.
-        if admin_id is None:
-            # A legacy install with rows but no admin user is impossible under
-            # the normal ensure_user_tables() init path, but refuse the
-            # rebuild rather than silently leaving rows with a NULL owner.
+        if admin_id is None and _has_rows(cursor, 'psn_games'):
+            # Refused rather than leaving rows with a NULL owner. An empty
+            # table has nothing to own, so it is rebuilt without an admin.
             raise RuntimeError(
                 "Migration 007: legacy psn_games table exists but no admin user "
                 "is available to backfill ownership. Create an admin user first."
@@ -260,7 +263,7 @@ def apply(conn):
             "CREATE INDEX IF NOT EXISTS idx_psn_trophies_game ON psn_trophies(psn_game_id)"
         )
     else:
-        if admin_id is None:
+        if admin_id is None and _has_rows(cursor, 'psn_trophies'):
             raise RuntimeError(
                 "Migration 007: legacy psn_trophies table exists but no admin "
                 "user is available to backfill ownership."

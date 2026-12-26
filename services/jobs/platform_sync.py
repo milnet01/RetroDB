@@ -45,7 +45,8 @@ def _shared_steam_credentials():
     """(key, id) from the install-wide scraper settings file, or ('', '')."""
     import os, json
     import config
-    settings_file = config.SCRAPER_SETTINGS_FILE
+    settings_file = getattr(config, 'SCRAPER_SETTINGS_FILE', None) or os.path.join(
+        config.BASE_DIR, 'data', 'scraper_settings.json')
     try:
         if os.path.exists(settings_file):
             with open(settings_file, 'r') as f:

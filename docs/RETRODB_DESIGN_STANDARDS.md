@@ -1387,9 +1387,9 @@ old `_migrate_*` pattern and now sit at `user_version = 0` with the
 schema already in its post-migration state.
 
 - Tables: `CREATE TABLE IF NOT EXISTS`.
-- Columns: wrap `ALTER TABLE ADD COLUMN` in `try / except
-  sqlite3.OperationalError: pass` (SQLite has no `ADD COLUMN IF NOT
-  EXISTS`).
+- Columns: use `_add_column_if_missing` from
+  `services/migrations/_helpers.py` (SQLite has no `ADD COLUMN IF NOT
+  EXISTS`); see `docs/specs/migrations.md` §10.
 - Indexes: `CREATE INDEX IF NOT EXISTS`.
 - Data updates: write `WHERE` clauses that no-op on already-converted
   rows (e.g. `WHERE pegi_rating = '12'` rather than blind `UPDATE …`).
