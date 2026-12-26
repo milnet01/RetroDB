@@ -1747,7 +1747,7 @@
         setOpen(tween ? 1 - tween.to[0] : open < 0.5 ? 1 : 0);
     }
 
-    // The strip of the inside's scans, built once per page; thumbnails load
+    // The strip of the inside's scans, built again when they change; thumbnails load
     // only when the strip first shows.
     function buildStrip() {
         strip.replaceChildren();
@@ -1795,6 +1795,13 @@
     // a removal, so the zoom follows without a reload.
     function setRecord(value) {
         record = value || null;
+    }
+
+    // game-box-scans.js hands over the inside's pictures after an editor
+    // adds or removes one.
+    function setScans(value) {
+        scans = value || [];
+        if (openButton) buildStrip();
     }
 
     function onResize() {
@@ -1903,7 +1910,7 @@
         if (typeof ResizeObserver === 'function') new ResizeObserver(debounce(onResize, 150)).observe(stage);
     }
 
-    window.BoxViewer = {show, setRecord, boxPatches, caseKind, splitShell, insideParts};
+    window.BoxViewer = {show, setRecord, setScans, boxPatches, caseKind, splitShell, insideParts};
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);

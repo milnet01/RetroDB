@@ -4,7 +4,8 @@
 # Every scan of one real release of a game, kept in games.box_scans for the 3D
 # box (PASS-59-326) and the open box (PASS-59-325). One key per source:
 # MobyGames' cover group, and the disc or cartridge picture of ScreenScraper or
-# ES-DE where no source has one yet (PASS-59-328). Files live in
+# ES-DE where no source has one yet (PASS-59-328), and `user` for pictures an
+# editor added (PASS-59-341), which no scrape writes. Files live in
 # <IMAGE_PATH>/box_scans/, named
 # <game_id>_<kind>_<n>_<token>.webp. A scrape writes the record
 # (metadata_merger.apply_mobygames_to_metadata); this module chooses the cover
@@ -16,6 +17,7 @@ import io
 import json
 import logging
 import os
+import secrets
 
 import config
 from services.atomic_io import atomic_write_bytes
@@ -102,9 +104,16 @@ def _scan_path(name):
     return safe_file_path(scans_dir(), name)
 
 
-# Sources in the order the open box takes their pictures: MobyGames' scans are
-# of one real release, so its disc wins over a picture from another source.
-SOURCES = ('mobygames', 'screenscraper', 'esde')
+# The entry an editor's own pictures are kept under, and the kinds one may add.
+OWN = 'user'
+OWN_KINDS = ('inside', 'media', 'manual')
+# An added picture's longest edge: a phone photo is larger than any texture needs.
+_OWN_EDGE = 4096
+
+# Sources in the order the open box takes their pictures: the editor's own
+# first, then MobyGames, whose scans are of one real release, so its disc wins
+# over a picture from another source.
+SOURCES = (OWN, 'mobygames', 'screenscraper', 'esde')
 
 
 def _record(value):
@@ -117,8 +126,8 @@ def _record(value):
 
 
 def _sourced_items(value):
-    """(source, item) for every item of a stored record, MobyGames' first,
-    then each other source in SOURCES order, then any unknown one."""
+    """(source, item) for every item of a stored record, in SOURCES order,
+    then any unknown source's."""
     record = _record(value)
     order = sorted(record, key=lambda k: SOURCES.index(k) if k in SOURCES else len(SOURCES))
     return [(key, i) for key in order if isinstance(record[key], dict)
@@ -443,15 +452,18 @@ INSIDE_KINDS = ('media', 'manual', 'inside', 'extras', 'other')
 
 
 def scans_for(game_row):
-    """The scans the open box shows, MobyGames' first, as
+    """The scans the open box shows, in SOURCES order, as
     [{kind, caption, url, width, height}], only those whose file is on disk."""
     try:
         value = game_row['box_scans']
     except (KeyError, IndexError):  # a row without the column
         return []
-    found, media_from = [], None
+    found, media_from, own_kinds = [], None, set()
     for source, item in _sourced_items(value):
         if item.get('kind') not in INSIDE_KINDS:
+            continue
+        # An editor's own picture stands instead of the scraped ones.
+        if source != OWN and item['kind'] in own_kinds:
             continue
         # One disc: from the first source that has one on disk.
         if item['kind'] == 'media' and media_from not in (None, source):
@@ -459,6 +471,8 @@ def scans_for(game_row):
         path = _scan_path(item.get('file'))
         if path is None or not os.path.isfile(path):
             continue
+        if source == OWN:
+            own_kinds.add(item['kind'])
         width, height = item.get('width'), item.get('height')
         if item['kind'] == 'media':
             media_from = source
@@ -473,6 +487,89 @@ def scans_for(game_row):
                       'url': f"images/box_scans/{item['file']}",
                       'width': width, 'height': height})
     return found
+
+
+class OwnScanError(Exception):
+    """An editor's picture that was not stored; `code` says why."""
+
+    def __init__(self, code):
+        super().__init__(code)
+        self.code = code
+
+
+def own_kinds_of(value):
+    """The kinds an editor has added a picture for."""
+    return [i.get('kind') for source, i in _sourced_items(value) if source == OWN]
+
+
+def _own_picture(raw):
+    """An uploaded picture as WebP bytes and its size, turned upright."""
+    from PIL import Image, ImageOps
+    try:
+        with Image.open(io.BytesIO(raw), formats=ALLOWED_IMAGE_FORMATS) as opened:
+            image = ImageOps.exif_transpose(opened)
+            image = image.convert('RGBA' if image.has_transparency_data else 'RGB')
+        image.thumbnail((_OWN_EDGE, _OWN_EDGE))
+        data = io.BytesIO()
+        image.save(data, 'WEBP', quality=90)
+    except Exception as e:  # noqa: BLE001 - whatever Pillow cannot read
+        logger.warning(f'Added box picture unreadable: {e}')
+        raise OwnScanError('bad_image') from e
+    return data.getvalue(), image.size
+
+
+def _store_own(game_id, kind, raw):
+    """Save an uploaded picture's file; its record item."""
+    data, (width, height) = _own_picture(raw)
+    name = f'{game_id}_{kind}_0_{secrets.token_hex(3)}.webp'
+    path = os.path.join(scans_dir(), name)
+    os.makedirs(scans_dir(), exist_ok=True)
+    atomic_write_bytes(path, data)
+    if kind == 'media':
+        cut_out(path)
+    return {'kind': kind, 'caption': None, 'file': name, 'width': width, 'height': height}
+
+
+def _with_own(value, kind, item):
+    """The stored record with `item` as the editor's only picture of
+    `kind`, or with none when `item` is None; None for an empty record."""
+    record = _record(value)
+    entry = record.get(OWN)
+    before = entry.get('items') or [] if isinstance(entry, dict) else []
+    items = [i for i in before if i.get('kind') != kind] + ([item] if item else [])
+    record.pop(OWN, None)
+    if items:
+        record.setdefault('version', VERSION)
+        record[OWN] = {'items': items}
+    return json.dumps(record) if any(isinstance(v, dict) for v in record.values()) else None
+
+
+def set_own(game_id, kind, raw=None):
+    """Store `raw` as the editor's own picture of `kind`, in place of an
+    earlier one, or remove that one when `raw` is None. Returns the new
+    record; raises OwnScanError."""
+    from services.database import get_db_with_context, query
+    if kind not in OWN_KINDS:
+        raise OwnScanError('bad_kind')
+    if not query("SELECT 1 FROM games WHERE id = ?", (game_id,), one=True):
+        raise OwnScanError('not_found')
+    item = None if raw is None else _store_own(game_id, kind, raw)
+    # Written only over the record that was read, so a scrape saved meanwhile
+    # is not undone; then it is read again.
+    while True:
+        row = query("SELECT box_scans FROM games WHERE id = ?", (game_id,), one=True)
+        if row is None:
+            _delete_files([item['file']] if item else [])
+            raise OwnScanError('not_found')
+        old = row['box_scans']
+        new = _with_own(old, kind, item)
+        with get_db_with_context() as conn:
+            written = conn.execute("UPDATE games SET box_scans = ? WHERE id = ? AND box_scans IS ?",
+                                   (new, game_id, old)).rowcount
+        if written:
+            break
+    delete_scans(old, keep=set(file_names(new)))
+    return new
 
 
 def delete_scans_of(row):

@@ -201,6 +201,30 @@ def api_box_scan_thumb(name):
     return send_file(path, mimetype='image/webp', max_age=300)
 
 
+@bp.route('/api/games/<int:game_id>/box-scans/<kind>', methods=['POST', 'DELETE'])
+@editor_required
+@handle_api_errors
+def api_own_box_scan(game_id, kind):
+    """Add, replace or remove the editor's own picture of what is inside the
+    game's box (PASS-59-341)."""
+    from services import box_scans
+    from services.game_media_service import MAX_IMAGE_SIZE
+    raw = None
+    if request.method == 'POST':
+        upload = request.files.get('file')
+        raw = upload.read(MAX_IMAGE_SIZE + 1) if upload else b''
+        if len(raw) > MAX_IMAGE_SIZE:
+            return error(_('A picture is larger than 10 MB.'), 400)
+    try:
+        value = box_scans.set_own(game_id, kind, raw)
+    except box_scans.OwnScanError as e:
+        if e.code == 'bad_image':
+            return error(_('A picture is not a readable image.'), 400)
+        return error(_('Game not found'), 404)
+    return success({'box_scans': box_scans.scans_for({'box_scans': value}),
+                    'own_kinds': box_scans.own_kinds_of(value)})
+
+
 @bp.route('/api/upscale-queue/status', methods=['GET'])
 @login_required
 @handle_api_errors

@@ -180,6 +180,10 @@ and `games.box_scans TEXT` (NULL = none). The record:
   a `media` item (PASS-59-328). The open box shows one disc: from
   `mobygames` if its file is on disk, else the next source in
   `box_scans.SOURCES`.
+- `user` holds an editor's own pictures (PASS-59-341), at most one each of
+  `inside`, `media` and `manual`, added from the edit modal. Each shows
+  instead of every scraped picture of its kind. No scrape writes the key;
+  Clear Scraped Data removes it with the rest, as it does custom art.
 - `kind` comes from the image's `type.name`: Front Cover `front`,
   Back Cover `back`, Spine/Sides `spine`, Media `media`, Manual
   `manual`, Inside Cover `inside`, Full Cover `full`, Extras `extras`,

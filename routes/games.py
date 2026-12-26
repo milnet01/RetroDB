@@ -39,7 +39,7 @@ from services.game_query import (
 from services.analytics import invalidate_analytics_cache
 from services.normalization import split_names
 from services.box_faces import faces_for
-from services.box_scans import scans_for
+from services.box_scans import own_kinds_of, scans_for
 from services.release_dates import display_release_dates
 from services.launch_resolver import (has_achievements, keyboard_core, launch_checker,
                                      launch_emulator_name, rom_launch_problem,
@@ -956,7 +956,9 @@ def game_detail(game_id):
                              # PASS-59-329 — the cases the Edit window offers.
                              box_case_options=_box_case_options(game),
                              # PASS-59-325 — what the open box shows inside.
-                             box_scans=scans_for(game))
+                             box_scans=scans_for(game),
+                             # PASS-59-341 — the kinds an editor added a picture of.
+                             own_box_scans=own_kinds_of(game['box_scans']))
     except Exception as e:
         logger.error(f"Game detail error: {e}", exc_info=True)
         abort(500)
