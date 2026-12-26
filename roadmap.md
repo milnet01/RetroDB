@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=845 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=846 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -11666,14 +11666,17 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: feature.
   Source: ROM Tools feature review 2026-12-21 (user approved).
 
-- 📋 [PASS-59-767] **Wrong-folder finder lists ROM files in the wrong system folder or of a type the system does not use (feature, MEDIUM).**
+- ✅ [PASS-59-767] **Wrong-folder finder lists ROM files in the wrong system folder or of a type the system does not use (feature, MEDIUM).**
   Report only. Reuse rom_type_problem; list files the library scan skipped. Later step: header sniffing (NES, Mega Drive, Game Boy, N64) to name the right system.
+  Skipped Files tab in ROM Reports (services/rom_folder_check.py).
+  Naming the right system from a file header is a separate item.
   **Layman:** Shows ROM files RetroDB cannot see because they are in the wrong folder or are the wrong type.
   Kind: feature.
   Source: ROM Tools feature review 2026-12-21 (user approved).
 
-- 📋 [PASS-59-768] **Broken disc files report: lone .bin, missing tracks, playlists naming missing discs (feature, LOW).**
+- ✅ [PASS-59-768] **Broken disc files report: lone .bin, missing tracks, playlists naming missing discs (feature, LOW).**
   Report only, reusing the cue/gdi track helpers in scraper/rom_tools.py; also empty game folders.
+  Broken Discs tab in ROM Reports (services/rom_folder_check.py).
   **Layman:** Finds disc files that would quietly stop a game starting.
   Kind: feature.
   Source: ROM Tools feature review 2026-12-21 (user approved).
@@ -12952,6 +12955,14 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: review-fix.
   Source: review-code 2026-12-23, checked against the code 2026-12-24.
   Priority: 3.
+
+- 💭 [PASS-59-846] **Skipped Files reads a file header to name the right system (feature, LOW).**
+  NES, Mega Drive, Game Boy and N64 files start with a known mark. Would also find
+  files whose type the wrong system accepts, such as a Game Boy file in the
+  Game Boy Color folder, which the type check cannot see.
+  **Layman:** RetroDB could look inside a misplaced game file to say which console it belongs to.
+  Kind: feature.
+  Source: Later step of PASS-59-767, 2026-12-26.
 
 ## Desktop milestone 1 — browse and play
 
