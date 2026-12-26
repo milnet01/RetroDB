@@ -239,7 +239,7 @@ DIMENSION_ALIASES = {
 }
 
 # Aliases for rating values AI may return in non-canonical form
-RATING_ALIASES = {
+RATING_ALIASES: dict[str, dict[str, str | None]] = {
     # None means "no rating": the AI answer is dropped. Only "rating pending"
     # is RP.
     'esrb_rating': {

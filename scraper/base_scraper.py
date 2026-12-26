@@ -60,7 +60,8 @@ _RETRYABLE_5XX = (500, 502, 503, 504)
 
 # The screenshot addresses a download refused for the game's system during one
 # metadata_merger._download_screenshots_parallel call (PASS-59-412).
-_refused_screenshots = contextvars.ContextVar('refused_screenshots', default=None)
+_refused_screenshots: contextvars.ContextVar[list[str | None] | None] = contextvars.ContextVar(
+    'refused_screenshots', default=None)
 
 
 def _backoff_delay(attempt):
