@@ -1439,9 +1439,28 @@ function renderListTable(tab, items) {
             <td>${item.kinds.map(k => `<span class="issue-badge name-mismatch">${escapeHtml(LIST_KINDS[tab][k] || k)}</span>`).join(' ')}</td>
             ${item.game_id ? `<td class="action-cell">
                 <button type="button" class="action-btn" data-on-click="viewGame" data-args="${actionArgs(item.game_id)}" title="${escapeHtml(VIEW_LABEL)}" aria-label="${escapeHtml(VIEW_LABEL)}">👁️</button>
-            </td>` : `<td>${escapeHtml(item.details || '')}</td>`}
+            </td>` : `<td>${escapeHtml(item.details || '')}${CAN_RENAME && item.repair ? `
+                <button type="button" class="btn btn-sm btn-secondary" data-on-click="repairPlaylist" data-args="${actionArgs(tab, item.system, item.filename)}" aria-label="${escapeHtml({{ _('Repair {name}')|tojson }}.replace('{name}', () => item.filename))}">🔧 ${escapeHtml({{ _('Repair')|tojson }})}</button>` : ''}</td>`}
         </tr>
     `).join('');
+}
+
+// Point a playlist at its renamed files, once the user agrees to their names
+function repairPlaylist(tab, system, filename) {
+    const row = LISTS[tab].rows.find(item => item.system === system && item.filename === filename);
+    if (!row) return;
+    const message = {{ _('Point this playlist at these files?')|tojson }} + '\n\n' + row.repair.join('\n');
+    showConfirm({{ _('Repair')|tojson }}, message, async () => {
+        try {
+            await API.post('/api/reports/repair-playlist', { system, filename, repair: row.repair });
+            LISTS[tab].rows = LISTS[tab].rows.filter(item => item !== row);
+            updateListResults(tab);
+            saveScanResults();
+            showNotification({{ _('Playlist repaired.')|tojson }}, 'success');
+        } catch (e) {
+            showNotification(e.message, 'error');
+        }
+    });
 }
 
 // Disk space per system, and the totals above it

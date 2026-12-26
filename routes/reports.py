@@ -16,8 +16,8 @@ import config
 
 # Import services layer
 from services.database import query, execute
-from services.disc_files import (SHEETS, disc_order, named_tracks, playlists_naming,
-                                 sheet_tracks, sheets_naming, tracks_in, write_new_playlist)
+from services.disc_files import (SHEETS, disc_order, named_tracks, playlist_repair, playlists_naming,
+                                 repair_playlist, sheet_tracks, sheets_naming, tracks_in, write_new_playlist)
 from services.game_cleanup import VIRTUAL_ROM_PREFIXES
 from services.game_utils import (ARCADE_SET_FOLDERS, DISC_SYSTEM_FOLDERS, REGION_WORDS, copy_marks, get_system_type, is_arcade_set, suggested_filename)
 from services.api_helpers import handle_api_errors, success, error
@@ -443,14 +443,28 @@ def _rom_folder_missing():
     return error(_('ROM folder not found. Check the drive is connected, or set it in Settings → Paths.'), 400)
 
 
+def _new_discs(pairs):
+    """The file names a playlist repair would put in, as the page shows them."""
+    return [os.path.basename(new) for new in pairs.values()]
+
+
 def _folder_report(check):
-    """One disk check's problems as rows for the page."""
+    """One disk check's problems as rows for the page. A playlist whose
+    renamed files were found has `repair`, their names (PASS-59-848)."""
     refused = _rom_folder_missing()
     if refused is not None:
         return refused
-    return success(rows=[
-        {'system': p['system'], 'filename': p['filename'] or 'systeminfo.txt',
-         'kinds': [p['kind']], 'details': _problem_details(p)} for p in check(_get_rom_path())])
+    rows = []
+    for p in check(_get_rom_path()):
+        row = {'system': p['system'], 'filename': p['filename'] or 'systeminfo.txt',
+               'kinds': [p['kind']], 'details': _problem_details(p)}
+        if p['kind'] == 'missing-disc':
+            repair = _new_discs(playlist_repair(
+                os.path.join(_get_rom_path(), p['system'], p['filename'])))
+            if repair:
+                row['repair'] = repair
+        rows.append(row)
+    return success(rows=rows)
 
 
 @reports_bp.route('/api/reports/skipped-files')
@@ -467,6 +481,31 @@ def api_reports_skipped_files():
 def api_reports_broken_discs():
     """Disc files that would stop a game starting (PASS-59-768)."""
     return _folder_report(broken_discs)
+
+
+@reports_bp.route('/api/reports/repair-playlist', methods=['POST'])
+@editor_required
+@handle_api_errors
+def api_reports_repair_playlist():
+    """Point a playlist at its renamed files (PASS-59-848). Body {system,
+    filename, repair}: `repair` is the names the user agreed to, so files that
+    changed since the scan are refused rather than written."""
+    data = request.get_json(silent=True) or {}
+    system, filename = data.get('system'), data.get('filename')
+    if not (isinstance(system, str) and isinstance(filename, str)
+            and filename.lower().endswith('.m3u')):
+        return error(_('Invalid filename'), 400)
+    refused = _rom_folder_missing()
+    if refused is not None:
+        return refused
+    m3u = safe_path(os.path.join(_get_rom_path(), system, filename), _get_rom_path())
+    if m3u is None or not os.path.isfile(m3u):
+        return error(_('ROM file not found'), 404)
+    pairs = playlist_repair(str(m3u))
+    if not pairs or _new_discs(pairs) != data.get('repair'):
+        return error(_('The files changed after the last scan. Scan again.'), 409)
+    repair_playlist(str(m3u), pairs)
+    return success()
 
 
 @reports_bp.route('/api/reports/storage')

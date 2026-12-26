@@ -195,6 +195,16 @@ An entry past its days is deleted when RetroDB starts and when the page opens.
 With `recycle_days` at 0 a tool deletes at once, and what the bin still holds
 keeps the default days. Screenshots never go to the bin.
 
+### 4.9 Playlist repair
+
+ROM Reports' Broken Discs offers Repair for a `.m3u` whose files or folder were
+renamed (PASS-59-848, `disc_files.playlist_repair`). It looks in the folder
+that shares the playlist's name, then in the folders the playlist names, and
+pairs the files by name, else by disc number where both sides hold the same
+numbers. Any doubt, and no repair is offered. Only the playlist's lines change.
+`/api/reports/repair-playlist` takes an editor, and refuses when the files
+differ from the names the page showed.
+
 ## 5. Invariants
 
 - **INV-1** — Every endpoint that deletes, moves, rewrites or runs `chdman` on

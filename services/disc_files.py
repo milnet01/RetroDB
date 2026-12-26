@@ -232,17 +232,87 @@ def repoint_playlists(old, new):
                     continue
                 previous = disc
             out.append(line)
-        # Write beside it and swap, so a failed write leaves the old list.
-        tmp = m3u + '.retrodb-tmp'
-        try:
-            with open(tmp, 'w', encoding='utf-8', errors='surrogateescape',
-                      newline='') as f:
-                f.write(''.join(out))
-            shutil.copymode(m3u, tmp)
-            os.replace(tmp, m3u)
-        finally:
-            if os.path.exists(tmp):
-                os.remove(tmp)
+        _replace_playlist(m3u, ''.join(out))
+
+
+def _replace_playlist(m3u, text):
+    """Write beside it and swap, so a failed write leaves the old list."""
+    tmp = m3u + '.retrodb-tmp'
+    try:
+        with open(tmp, 'w', encoding='utf-8', errors='surrogateescape',
+                  newline='') as f:
+            f.write(text)
+        shutil.copymode(m3u, tmp)
+        os.replace(tmp, m3u)
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+
+
+# "(Disc 2)", or "(2 Install Disc)" as some sets name it.
+_DISC_NUMBERS = (re.compile(r'\((?:dis[ck]|cd)\s*(\d+)', re.IGNORECASE),
+                 re.compile(r'\((\d+)\s+[a-z]', re.IGNORECASE))
+
+
+def _disc_number(path):
+    name = os.path.basename(path)
+    found = next(filter(None, (p.search(name) for p in _DISC_NUMBERS)), None)
+    return int(found.group(1)) if found else None
+
+
+def _pair_discs(missing, files):
+    """{missing path: the file it must be now}, by name, else by disc number
+    where both sides hold the same numbers once each; {} when unsure."""
+    by_name = {os.path.basename(f).lower(): f for f in files}
+    pairs = {m: by_name.get(os.path.basename(m).lower()) for m in missing}
+    if all(pairs.values()):
+        return pairs
+    if len(missing) != len(files):
+        return {}
+    old = {_disc_number(m): m for m in missing}
+    new = {_disc_number(f): f for f in files}
+    if None in old or len(old) != len(missing) or old.keys() != new.keys():
+        return {}
+    return {old[n]: new[n] for n in old}
+
+
+def playlist_repair(m3u):
+    """{missing disc path: the file that holds it now} for a playlist whose
+    files or folder were renamed, or {} when that is not certain
+    (PASS-59-848). Looks in the folder that shares the playlist's name, then
+    in the folders the playlist names."""
+    discs = list(dict.fromkeys(playlist_discs(m3u)))
+    missing = [d for d in discs if not os.path.exists(d)]
+    if not missing:
+        return {}
+    home = os.path.dirname(m3u)
+    listed = {os.path.realpath(d) for d in discs}
+    types = {os.path.splitext(d)[1].lower() for d in missing}
+    for folder in dict.fromkeys([os.path.splitext(m3u)[0], *map(os.path.dirname, missing)]):
+        if os.path.realpath(folder) == os.path.realpath(home) or not _inside(folder, home):
+            continue
+        files = [f for f in _files_with(folder, types)
+                 if os.path.realpath(f) not in listed and not os.path.basename(f).startswith('._')]
+        pairs = _pair_discs(missing, files)
+        if pairs:
+            return pairs
+    return {}
+
+
+def repair_playlist(m3u, pairs):
+    """Rewrite a playlist's lines for the discs in `pairs` (playlist_repair)."""
+    text = _read(m3u)
+    if text is None:
+        raise OSError(f'{m3u} could not be read')
+    folder = os.path.dirname(m3u)
+    out = []
+    for line in text.splitlines(keepends=True):
+        entry = playlist_entry(line)
+        new = pairs.get(os.path.join(folder, entry)) if entry else None
+        if new:
+            line = os.path.relpath(new, folder).replace(os.sep, '/') + line[len(line.rstrip('\r\n')):]
+        out.append(line)
+    _replace_playlist(m3u, ''.join(out))
 
 
 def rename_disc(old, new):
