@@ -107,8 +107,9 @@ retrodb.example.com {
 frontend retrodb_https
     bind :443 ssl crt /etc/haproxy/retrodb.pem
     http-request set-header X-Forwarded-Proto https
-    # `option forwardfor` adds X-Forwarded-For from the real peer IP and
-    # silently overrides any client-supplied value.
+    # `option forwardfor` only adds a header, so delete the client's own first.
+    http-request del-header X-Forwarded-For
+    http-request del-header X-Forwarded-Host
     option forwardfor
     default_backend retrodb_app
 

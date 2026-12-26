@@ -235,7 +235,8 @@ def test_screenscraper_passwords_are_masked():
     ('bulk_scrape', {'system_id': 3}, 'editor', True),
     ('ra_refresh', {'system_id': None}, 'editor', False),     # admin-only job
     ('psn_refresh', {'user_id': 1}, 'player', False),         # someone else's job
-    ('psn_refresh', {'user_id': 2}, 'player', True),          # the caller's own
+    ('psn_refresh', {'user_id': 2}, 'editor', True),          # the caller's own
+    ('psn_refresh', {'user_id': 2}, 'player', False),         # editor job
 ])
 def test_dismiss_job_needs_the_resume_rights(admin_test_client, monkeypatch,
                                              job_type, params, role, allowed):
