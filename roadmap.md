@@ -13142,7 +13142,7 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: feature.
   Source: user-request-2026-12-26.
 
-- 📋 [PASS-59-850] **Fix Box and Manual Regions sends every changed game at once (perf, S).**
+- ✅ [PASS-59-850] **Fix Box and Manual Regions sends every changed game at once (perf, S).**
   At 203,218 games, 118,881 of them changed, the page is 20 MB and takes 4 to 5 s to build, and a browser must draw a card for each. Send a console's cards when its section is opened, and open sections by default only while the list is short. Found while finishing PASS-59-718.
   **Layman:** In a very large library, the page that lists the games whose box or manual changed opens one console at a time instead of loading everything.
   Kind: perf.
