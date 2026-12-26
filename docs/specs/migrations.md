@@ -375,6 +375,10 @@ Notes:
   that may have unrelated dangling refs. Every landed table-rebuild migration
   (007 / 008 / 009 / 011) follows this — grep `foreign_key_check` across
   `services/migrations/scripts/` to confirm.
+- **A table other tables reference** (a parent) needs more than this recipe:
+  dropping it fails the commit, or deletes the child rows where the key
+  cascades. Copy the child rows aside with no foreign keys first and fill them
+  back afterwards, as migrations 039 and 007 do.
 - The orphan-pruning INNER JOIN doubles as a "retroactive CASCADE." Document
   it in the migration header so reviewers understand the row-count delta.
 
@@ -382,7 +386,7 @@ Notes:
 
 ## 10. Worked example — migration 012 (multi-emulator launch)
 
-Migration 012 is the most recent and most representative migration: it adds
+Migration 012 is a representative migration: it adds
 new tables, indexes, and additive override columns on an existing table, with
 FK relationships from day one. Use it as a reference for any "new feature
 needs new tables + ties into existing data" migration.
@@ -446,7 +450,8 @@ Reference: roadmap Pass 44.
    FK count matches, target column already present), `return` early. This
    protects against the legacy install whose pre-versioned schema already
    carries the change (§25.2).
-6. **For table rebuilds**: follow §9 exactly. `defer_foreign_keys = ON`, build
+6. **For table rebuilds**: follow §9 exactly; for a table others reference,
+   read its parent-table note (migration 039). `defer_foreign_keys = ON`, build
    `<table>_new`, INNER JOIN parents to drop orphans, swap with `ALTER TABLE
    RENAME`, recreate indexes, scoped `foreign_key_check` before returning.
 7. **Append to `MIGRATIONS`** in `services/migrations/__init__.py` — last line
@@ -544,7 +549,7 @@ your migration — not in the runner.
 | 009 | `009_achievement_tables_user_id.py` | Add `user_id` to `game_achievement_progress`, `steam_achievements`, `xbox_achievements`. | Pass 31.2. Rebuilds all three tables to add `user_id` (backfilled to the admin). If `user_id` already exists, it only creates the indexes. |
 | 010 | `010_user_game_views.py` | Create `user_game_views` (per-user recently-viewed timestamps). | Pass 41.9. `games.last_viewed` becomes vestigial — kept, no longer written. |
 | 011 | `011_user_game_views_cascade_fk.py` | Rebuild `user_game_views` with `ON DELETE CASCADE` FKs. | Pass 45.15. Canonical CASCADE-FK rebuild example (§9). |
-| 012 | `012_emulators.py` | Create `emulators` + `system_emulators`; add `emulator_override_id` / `launch_args_override` to `games`. | Pass 44. Reference for the "new tables + additive columns" shape (§10), with two pre-Pass-42.2 caveats: it carries an inline `_add_column_if_missing` instead of importing the strict helper, and it calls `conn.commit()` mid-`apply()`. Don't copy either pattern into new migrations. Seed data loads separately from `data/emulator_seeds.json`. |
+| 012 | `012_emulators.py` | Create `emulators` + `system_emulators`; add `emulator_override_id` / `launch_args_override` to `games`. | Pass 44. Reference for the "new tables + additive columns" shape (§10), with two pre-Pass-42.2 caveats: its index block relies on `IF NOT EXISTS` alone, and it calls `conn.commit()` mid-`apply()`. Don't copy either pattern into new migrations. Seed data loads separately from `data/emulator_seeds.json`. |
 | 013 | `013_fresh_install_schema_backfill.py` | Backfill additive columns a fresh install's baseline `CREATE TABLE` may lag behind. | Pass 45.x. Idempotent `PRAGMA table_info` guard per column. |
 | 014 | `014_games_china_rating.py` | Add `games.china_rating` (9th rating board — China CADPA age reminder). | Pass 51.2. Plain additive ALTER; population via the normal cross-map / AI-fill path (§10). |
 | 015 | `015_ingest_legacy_platform_tokens.py` | Ingest legacy `psn_tokens.json` / `xbox_tokens.json` from the DB's directory or its sibling `data/`. | Pass 59.44. `INSERT OR IGNORE`, so a token saved since wins. Renames each ingested file to `*.migrated-015` rather than deleting it, so a rolled-back transaction loses nothing. |

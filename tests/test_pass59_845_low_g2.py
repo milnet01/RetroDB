@@ -365,3 +365,41 @@ def test_the_release_refuses_a_tag_that_is_not_the_app_version(tmp_path):
     assert run('v4.0.1') != 0
 
 
+# ---- migration 007, backup leftovers -----------------------------------------
+
+def _psn_007():
+    spec = importlib.util.spec_from_file_location(
+        'm007', ROOT / 'services' / 'migrations' / 'scripts' / '007_psn_user_id.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_migration_007_passes_an_empty_legacy_table_without_an_admin():
+    conn = sqlite3.connect(':memory:')
+    conn.execute('CREATE TABLE games (id INTEGER PRIMARY KEY)')
+    conn.execute('CREATE TABLE users (id INTEGER PRIMARY KEY, role TEXT)')
+    conn.execute('CREATE TABLE psn_games (id INTEGER PRIMARY KEY, npwr_id TEXT UNIQUE)')
+    conn.execute('CREATE TABLE psn_trophies (id INTEGER PRIMARY KEY, '
+                 'psn_game_id INTEGER, trophy_id INTEGER)')
+
+    _psn_007().apply(conn)
+
+    assert 'user_id' in [r[1] for r in conn.execute('PRAGMA table_info(psn_games)')]
+    assert 'user_id' in [r[1] for r in conn.execute('PRAGMA table_info(psn_trophies)')]
+
+
+def test_a_new_backup_removes_old_partial_files(tmp_path):
+    from services.database import backup_database
+    src = tmp_path / 'live.db'
+    sqlite3.connect(src).close()
+    old = tmp_path / '.roms_backup_1.db.abc.partial'
+    fresh = tmp_path / '.roms_backup_2.db.def.partial'
+    old.write_text('left by a power cut')
+    fresh.write_text('another backup still writing')
+    os.utime(old, (time.time() - 7200,) * 2)
+
+    backup_database(str(src), str(tmp_path / 'roms_backup_3.db'))
+
+    assert not old.exists()
+    assert fresh.exists()
