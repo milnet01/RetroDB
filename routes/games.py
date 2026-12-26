@@ -5,7 +5,9 @@
 # =============================================================================
 
 from flask import Blueprint, render_template, request, jsonify, redirect, url_for, flash, g, make_response, abort
+from flask.typing import ResponseReturnValue
 from flask_babel import get_locale, gettext as _, ngettext
+from werkzeug.datastructures import FileStorage
 from scraper.service_limits import AI_SOURCES
 from services.service_stop_text import stop_sentences
 import hashlib
@@ -13,7 +15,10 @@ import os
 from collections import Counter
 import json
 import logging
+import sqlite3
+from collections.abc import Iterable
 from datetime import datetime, timezone
+from typing import Any
 
 import config
 import settings_manager
@@ -86,7 +91,7 @@ logger = logging.getLogger(__name__)
 
 bp = Blueprint('games', __name__)
 
-def _flash_picture_refused(files):
+def _flash_picture_refused(files: list[FileStorage]) -> None:
     """Say why a chosen picture was not saved: too large, or no picture."""
     limit = game_media_service.MAX_IMAGE_SIZE
     if any(f.stream.seek(0, 2) > limit for f in files):
@@ -95,17 +100,17 @@ def _flash_picture_refused(files):
         flash(_('Invalid image file'), "error")
 
 
-def _as_stored(value):
+def _as_stored(value: object) -> str:
     """A column value for comparing: NULL and '' are one."""
     return '' if value is None else str(value)
 
 
-def _as_posted(value):
+def _as_posted(value: object) -> str:
     """A form value for comparing: browsers send a textarea's lines as CRLF."""
     return str(value).replace('\r\n', '\n').strip()
 
 
-def _edit_loaded_from_form():
+def _edit_loaded_from_form() -> dict[str, Any]:
     """The text values the edit window was opened with, {} when not sent."""
     try:
         loaded = json.loads(request.form.get('edit_loaded') or '{}')
@@ -133,7 +138,7 @@ try:
     from scraper.scraper_manager import scraper_manager
     search_games = scraper_manager.search_games
 except ImportError:
-    def search_games(*args, **kwargs):
+    def search_games(*args: Any, **kwargs: Any) -> list[dict[str, Any]]:
         return []
 
 
@@ -151,14 +156,14 @@ _LIST_COUNTS_SQL = f"""
 """
 
 
-def _select_all_cap():
+def _select_all_cap() -> int:
     """Most ids Select all and Previous / Next read (Pass 25.8)."""
     return 20 * int(getattr(config, 'MAX_LIST_ROWS', 500))
 
 
 @bp.route('/games')
 @login_required
-def all_games():
+def all_games() -> str:
     """All games listing page — lightweight shell, data loaded via /api/games"""
     try:
         systems = query(f"""
@@ -197,7 +202,7 @@ def all_games():
         abort(500)
 
 
-def _add_can_launch(games, rows):
+def _add_can_launch(games: list[dict[str, Any]], rows: list[dict[str, Any]]) -> None:
     """PASS-59-91 §4.5 — mark each card the caller can start from the list:
     they hold the launch permission, the game's emulator mapping resolves, and
     its ROM passes the launch's own file checks. `games` and `rows` are
@@ -213,13 +218,13 @@ def _add_can_launch(games, rows):
             and not rom_problem(row['rom_path']))
 
 
-def _filter_params(extra=()):
+def _filter_params(extra: tuple[str, ...] = ()) -> dict[str, Any]:
     """The Library's filters from the query string, shared by /api/games
     and /api/games/ids. A multi-value field (PASS-53-11) arrives as a
     repeated param, ?genre=A&genre=B, and becomes a list."""
     single = ('system', 'system_type', 'rating', 'source', 'search', 'letter',
               'show_bonus', 'ra_only', 'not_rating', *extra)
-    params = {k: request.args.get(k) for k in single if request.args.get(k)}
+    params: dict[str, Any] = {k: request.args.get(k) for k in single if request.args.get(k)}
     for field in MULTI_FILTER_FIELDS:
         for key in (field, f'not_{field}'):
             values = [v for v in request.args.getlist(key) if v]
@@ -237,7 +242,7 @@ def _filter_params(extra=()):
 @bp.route('/api/games')
 @login_required
 @handle_api_errors
-def api_games():
+def api_games() -> ResponseReturnValue:
     """Paginated games API for the all-games page"""
     # Floor page at 1: a 0/negative page makes offset = (page-1)*per_page
     # negative, which SQLite clamps to 0 but leaves total_pages/has_more math
@@ -289,7 +294,7 @@ def api_games():
 @bp.route('/api/games/ids')
 @login_required
 @handle_api_errors
-def api_games_ids():
+def api_games_ids() -> ResponseReturnValue:
     """Lightweight endpoint returning only IDs matching current filters (for bulk select)."""
     params = _filter_params()
     ids_sql, ids_vals = _build_games_query(params, ids_only=True)
@@ -309,7 +314,7 @@ def api_games_ids():
 @bp.route('/api/games/neighbors')
 @login_required
 @handle_api_errors
-def api_games_neighbors():
+def api_games_neighbors() -> ResponseReturnValue:
     """The games before and after `id` in a Library or console list, under
     that list's filters and sort (the same params as /api/games), for the
     game page's Previous / Next links. A version the list folds into its
@@ -339,7 +344,7 @@ def api_games_neighbors():
     if index is None:
         return success(found=False, total=len(ids))
 
-    def _neighbor(i):
+    def _neighbor(i: int) -> dict[str, Any] | None:
         if not 0 <= i < len(ids):
             return None
         row = query("SELECT id, title FROM games WHERE id = ?", (ids[i],), one=True)
@@ -352,7 +357,7 @@ def api_games_neighbors():
 @bp.route('/api/games/card-data')
 @login_required
 @handle_api_errors
-def api_games_card_data():
+def api_games_card_data() -> ResponseReturnValue:
     """Get card-compatible game data for specific game IDs (for live card refresh)."""
     ids_param = request.args.get('ids', '')
     if not ids_param:
@@ -395,17 +400,17 @@ def api_games_card_data():
     return resp
 
 
-def _unreadable_date_message():
+def _unreadable_date_message() -> str:
     """Why an edit with an unreadable release date was not saved."""
     return _("Not saved: the release date could not be read. "
              "Write it as YYYY-MM-DD, YYYY-MM or YYYY.")
 
 
-def _posted_edit(game):
+def _posted_edit(game: dict[str, Any]) -> dict[str, str]:
     """The edit form's fields as normalize_game_edit takes them. A field the
     form did not send keeps its stored value; it was blanked before
     (PASS-59-242)."""
-    def stored(key):
+    def stored(key: str) -> str:
         value = game[key] if key in game.keys() else None
         return '' if value is None else str(value)
 
@@ -425,7 +430,7 @@ def _posted_edit(game):
     return payload
 
 
-def _edited_text(game, payload, normalized):
+def _edited_text(game: dict[str, Any], payload: dict[str, str], normalized: dict[str, Any]) -> dict[str, Any]:
     """{column: value} of the form's EDITABLE_FIELDS."""
     values = {k: normalized.get(k) or '' for k in EDITABLE_FIELDS}
     values['title'] = values['title'] or game['title']
@@ -438,7 +443,7 @@ def _edited_text(game, payload, normalized):
     return values
 
 
-def _edited_box_case(game):
+def _edited_box_case(game: dict[str, Any]) -> str:
     """The 3D box's case (PASS-59-329); '' lets the builder choose. A form
     without the list keeps the stored one."""
     from services.box3d import build as box_build
@@ -449,7 +454,7 @@ def _edited_box_case(game):
     return game['box_case'] or ''
 
 
-def _edited_launch(game, normalized):
+def _edited_launch(game: dict[str, Any], normalized: dict[str, Any]) -> dict[str, Any]:
     """{column: value} of the Launch section. A game with no ROM file to play
     has no such section, and keeps what it has (PASS-59-149)."""
     values = {k: game[k] for k in ('emulator_override_id', 'launch_args_override')}
@@ -486,11 +491,11 @@ class _MediaEdit:
     upscale: an upload was small and waits for the background upscaler.
     """
 
-    def __init__(self, game):
+    def __init__(self, game: dict[str, Any]) -> None:
         self.game_id = game['id']
         self.values = {column: game[column] or ''
                        for column in (*(c for c, _prefix in _EDIT_PICTURES), 'screenshots', 'video')}
-        self.dropped = []
+        self.dropped: list[tuple[str, str]] = []
         self.upscale = False
         for column in (*(c for c, _prefix in _EDIT_PICTURES), 'video'):
             self._remove_if_ticked(column)
@@ -499,12 +504,12 @@ class _MediaEdit:
         self._take_video()
         self._take_screenshots()
 
-    def _remove_if_ticked(self, column):
+    def _remove_if_ticked(self, column: str) -> None:
         if request.form.get(f'remove_{column}') == '1' and self.values[column]:
             self.dropped.append((self.values[column], column))
             self.values[column] = ''
 
-    def _take_picture(self, column, prefix):
+    def _take_picture(self, column: str, prefix: str) -> None:
         """Uploads go through the scraper's image pipeline (format, size,
         responsive variants), except that a small one is left for the
         background upscaler, which the game is listed for after the save."""
@@ -521,7 +526,7 @@ class _MediaEdit:
             self.dropped.append((self.values[column], column))
         self.values[column] = uploaded
 
-    def _take_video(self):
+    def _take_video(self) -> None:
         chosen = request.files.get('custom_video')
         uploaded = save_upload(chosen, video_dir(), self.game_id, 'custom', ALLOWED_VIDEO_EXT)
         if uploaded:
@@ -533,8 +538,8 @@ class _MediaEdit:
                     "of up to %(mb)s MB.",
                     mb=config.MAX_VIDEO_SIZE // (1024 * 1024)), "error")
 
-    def _take_screenshots(self):
-        def count(names):
+    def _take_screenshots(self) -> None:
+        def count(names: str) -> int:
             return len([s for s in names.split(',') if s.strip()])
 
         before = self.values['screenshots']
@@ -549,7 +554,7 @@ class _MediaEdit:
                     "already has: %(count)s", count=duplicates), "warning")
         self.values['screenshots'] = after
 
-    def delete_dropped(self):
+    def delete_dropped(self) -> None:
         """Delete the dropped files. One another game or a wishlist item also
         names stays (PASS-59-303, PASS-59-370)."""
         if not self.dropped:
@@ -562,7 +567,7 @@ class _MediaEdit:
                 remove_media_file(filename, media_type)
 
 
-def _write_changed_columns(conn, game, values):
+def _write_changed_columns(conn: sqlite3.Connection, game: dict[str, Any], values: dict[str, Any]) -> None:
     """Write only the columns this save changes: the rest may have been filled
     since the game was read, while the uploads were being processed. The
     callers' column names are literals, never input."""
@@ -574,14 +579,14 @@ def _write_changed_columns(conn, game, values):
                      (*changed.values(), game['id']))
 
 
-def _typed_values(payload, normalized):
+def _typed_values(payload: dict[str, Any], normalized: dict[str, Any]) -> dict[str, Any]:
     """payload without the ratings sent blank that the cross-map then filled:
     nobody typed what they hold now, so they are not credited (PASS-59-257)."""
     return {k: v for k, v in payload.items()
             if not (k in RATING_COLUMNS and not str(v or '').strip() and normalized.get(k))}
 
 
-def _save_form_edit(game):
+def _save_form_edit(game: dict[str, Any]) -> bool:
     """Save the game page's edit form. False, with nothing written or
     uploaded, when its release date cannot be read.
 
@@ -636,7 +641,7 @@ def _save_form_edit(game):
 
 @bp.route('/game/<int:game_id>', methods=['GET', 'POST'])
 @login_required
-def game_detail(game_id):
+def game_detail(game_id: int) -> ResponseReturnValue:
     """Individual game detail and scraping page"""
     # Refused before the try below, which turns every error into a 500.
     if request.method == 'POST':
@@ -652,7 +657,8 @@ def game_detail(game_id):
             abort(403)
 
     try:
-        game = load_game(game_id)
+        # The row, then from below the template's GameObj.
+        game: Any = load_game(game_id)
 
         if not game:
             flash(_("Game not found"), "error")
@@ -772,12 +778,12 @@ def game_detail(game_id):
         # The page's code and template read a field as game.x, game['x'] or
         # game.get('x'); a missing field reads as None rather than raising.
         class GameObj:
-            def __init__(self, d):
+            def __init__(self, d: dict[str, Any]) -> None:
                 for k, v in d.items():
                     setattr(self, k, v)
-            def __getitem__(self, key):
+            def __getitem__(self, key: str) -> Any:
                 return getattr(self, key, None)
-            def get(self, key, default=None):
+            def get(self, key: str, default: Any = None) -> Any:
                 return getattr(self, key, default)
 
         game = GameObj(game_dict)
@@ -960,7 +966,7 @@ def game_detail(game_id):
 
 @bp.route('/api/game/<int:game_id>/detail')
 @login_required
-def api_game_detail(game_id):
+def api_game_detail(game_id: int) -> ResponseReturnValue:
     """Get game detail for modal display"""
     game = load_game(game_id)
 
@@ -1079,7 +1085,7 @@ def api_game_detail(game_id):
 @bp.route('/api/game/<int:game_id>/apply-metadata', methods=['POST'])
 @editor_required
 @handle_api_errors
-def api_game_apply_metadata(game_id):
+def api_game_apply_metadata(game_id: int) -> ResponseReturnValue:
     """Start the Search Metadata apply in the background (PASS-59-108).
 
     Returns a task id; the page polls api_apply_metadata_progress for the
@@ -1118,7 +1124,7 @@ def api_game_apply_metadata(game_id):
 @bp.route('/api/apply-metadata/<task_id>')
 @editor_required
 @handle_api_errors
-def api_apply_metadata_progress(task_id):
+def api_apply_metadata_progress(task_id: str) -> ResponseReturnValue:
     """Progress of one background apply: percent, current step, finished."""
     task = apply_progress.get(task_id)
     if not task:
@@ -1144,13 +1150,13 @@ def api_apply_metadata_progress(task_id):
     return jsonify({'success': True, **snap})
 
 
-def _box_case_options(game):
+def _box_case_options(game: Any) -> list[str]:
     """The cases the Edit window lists for the game's built 3D box."""
     from services.box3d import build as box_build
     return box_build.case_choices(game['system_folder'])
 
 
-def _log_game_edit(game_id, title, fields):
+def _log_game_edit(game_id: int, title: str, fields: Iterable[str]) -> None:
     """One `game_edit` log line for every metadata edit, form or JSON (Pass
     34.7), so "who changed this game?" has an answer. Field names only: the
     values stay out of the log, to keep personal data out and lines short."""
@@ -1163,7 +1169,7 @@ def _log_game_edit(game_id, title, fields):
 MAX_LOADED_PLAYTIME_LEN = 2000
 
 
-def _save_typed_play_times(game_id, boxes):
+def _save_typed_play_times(game_id: int, boxes: dict[str, Any]) -> str | None:
     """Store the play times typed into an edit window's three boxes.
 
     boxes holds main, extra, complete (the box texts) and loaded (the stored
@@ -1188,7 +1194,7 @@ def _save_typed_play_times(game_id, boxes):
     return None
 
 
-def _note_hand_edits(game_id, new_values, conn=None):
+def _note_hand_edits(game_id: int, new_values: dict[str, Any], conn: sqlite3.Connection | None = None) -> None:
     """Credit a person for the marked fields this edit changes, so a corrected
     AI rating stops showing as a guess (PASS-59-211). Pass `conn` to write
     inside the caller's transaction.
@@ -1216,7 +1222,7 @@ def _note_hand_edits(game_id, new_values, conn=None):
 @bp.route('/api/game/<int:game_id>/edit', methods=['POST'])
 @editor_required
 @handle_api_errors
-def api_game_edit(game_id):
+def api_game_edit(game_id: int) -> ResponseReturnValue:
     """Save game edits from modal"""
     data = json_body()
 
@@ -1300,7 +1306,7 @@ def api_game_edit(game_id):
 @bp.route('/api/games/bulk-edit', methods=['POST'])
 @editor_required
 @handle_api_errors
-def api_games_bulk_edit():
+def api_games_bulk_edit() -> ResponseReturnValue:
     """Bulk edit multiple games at once"""
     data = json_body()
     game_ids = data.get('game_ids', [])
@@ -1399,7 +1405,7 @@ def api_games_bulk_edit():
         cursor = conn.cursor()
         # What each game's appends will store, worked out first: only a game
         # one changes is written and credited.
-        appended = {}
+        appended: dict[int, dict[str, str]] = {}
         placeholders = ','.join('?' for _ in game_ids)
         for field, new_value in append_fields.items():
             safe_field = safe_column(field, bulk_allowed_fields)
@@ -1495,7 +1501,7 @@ def api_games_bulk_edit():
 @bp.route('/api/game/<int:game_id>/completion', methods=['POST'])
 @permission_required('track_progress')
 @handle_api_errors
-def api_update_completion(game_id):
+def api_update_completion(game_id: int) -> ResponseReturnValue:
     """Set the signed-in person's own completion status (PASS-59-332):
     a self-tracking action, so 'track_progress' is enough."""
     # Not json_body(): an unreadable body must not count as "not started".
@@ -1516,7 +1522,7 @@ def api_update_completion(game_id):
 @bp.route('/api/game/<int:game_id>/play-question', methods=['GET', 'POST'])
 @permission_required('track_progress')
 @handle_api_errors
-def api_play_question(game_id):
+def api_play_question(game_id: int) -> ResponseReturnValue:
     """The one-click question after a long session that showed no sign of
     play (PASS-59-332 §4.4). GET: is it waiting, and the session's minutes.
     POST {answer: true|false}: answer it once."""
@@ -1533,7 +1539,7 @@ def api_play_question(game_id):
 @bp.route('/api/game/<int:game_id>/track-view', methods=['POST'])
 @permission_required('track_progress')
 @handle_api_errors
-def api_track_view(game_id):
+def api_track_view(game_id: int) -> ResponseReturnValue:
     """Track that a game was viewed (for recently viewed).
 
     Pass 41.9 — write into per-user `user_game_views` table (migration 010)
@@ -1561,7 +1567,7 @@ def api_track_view(game_id):
 @bp.route('/api/filter-games')
 @login_required
 @handle_api_errors
-def api_filter_games():
+def api_filter_games() -> ResponseReturnValue:
     """Filter games by genre, publisher, developer, franchise, or player mode"""
     filter_type = request.args.get('type', '')
     filter_value = request.args.get('value', '')
@@ -1600,6 +1606,7 @@ def api_filter_games():
     # buckets also match by player count; every other value matches whole, as
     # the Library's modes filter does.
     if filter_type == 'modes' and filter_value.lower() == 'single':
+        match_values: list[str]
         match, match_values = f"(g.{column} LIKE '%Single%' OR g.players = 1)", []
     elif filter_type == 'modes' and filter_value.lower() == 'multi':
         match, match_values = f"(g.{column} LIKE '%Multi%' OR g.players > 1)", []
