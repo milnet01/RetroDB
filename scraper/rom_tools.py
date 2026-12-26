@@ -1041,14 +1041,15 @@ class ArchiveScanner:
             return {"success": False, "error": self._unlisted_reason(path)}
         return {"success": True, "files": files}
 
-    def _unlisted_reason(self, archive_path: Path) -> str:
+    def _unlisted_reason(self, archive_path: Path, damaged: str | None = None) -> str:
         """Why _list_members gave None: the program that lists this type is not
-        installed (Python itself lists a .zip), or the archive is damaged."""
+        installed (Python itself lists a .zip), or the archive is damaged,
+        which `damaged` words when it is given."""
         ext = self._get_extension(archive_path)
         program = self.ARCHIVE_TEST_COMMANDS[ext][0]
         if ext != ".zip" and shutil.which(program) is None:
             return _missing_program(program)
-        return _("The archive could not be read")
+        return damaged or _("The archive could not be read")
 
     def _list_members(self, archive_path: Path) -> list[dict[str, Any]] | None:
         """The files in an archive (no folders), each {name, size} and
@@ -1097,14 +1098,11 @@ class ArchiveScanner:
             return {"success": False,
                     "error": _("A name with * or ? cannot be removed from a .7z safely")}
 
-        program = "zip" if ext == ".zip" else "7z"
-        if shutil.which(program) is None:
-            return {"success": False, "error": _missing_program(program)}
-
         # Get current contents before deletion for verification
         listed = self._list_archive_contents(path)
         if listed is None:
-            return {"success": False, "error": _("The archive could not be read; nothing removed")}
+            return {"success": False, "error": self._unlisted_reason(
+                path, _("The archive could not be read; nothing removed"))}
         contents_before = set(listed)
         logger.debug(f"Archive contains {len(contents_before)} files before deletion")
         
@@ -1137,8 +1135,12 @@ class ArchiveScanner:
             
             logger.info(f"Executing command: {cmd[0]} {cmd[1]} ... ({len(files_to_remove)} files)")
             logger.debug(f"Full command: {cmd}")
-            result = subprocess.run(cmd, capture_output=True, encoding='utf-8', errors='replace', timeout=120, env=host_env())
-            
+            try:
+                result = subprocess.run(cmd, capture_output=True, encoding='utf-8', errors='replace',
+                                        timeout=120, env=host_env())
+            except FileNotFoundError:
+                return {"success": False, "error": _missing_program(cmd[0])}
+
             logger.info(f"Command return code: {result.returncode}")
             if result.stdout:
                 logger.debug(f"Command stdout: {result.stdout[:500]}")

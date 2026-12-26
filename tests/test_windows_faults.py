@@ -149,12 +149,14 @@ def test_a_missing_unzip_is_named(tmp_path, no_programs, scanner):
     assert sorted(p.name for p in tmp_path.iterdir()) == ['One.zip', 'Pair.zip', 'no programs']
 
 
-def test_a_missing_zip_is_named_before_anything_is_copied(tmp_path, no_programs, scanner):
+def test_a_missing_zip_is_named_and_the_kept_copy_is_let_go(tmp_path, no_programs, scanner):
     archive = _zip(tmp_path / 'G.zip', 'G.nds', 'readme.txt')
-    copies = []
-    reply = scanner.remove_files_from_archive(archive, ['readme.txt'], keep_copy=copies.append)
+    settled = []
+    reply = scanner.remove_files_from_archive(
+        archive, ['readme.txt'], keep_copy=lambda path: lambda: settled.append(path))
     assert reply['success'] is False and 'zip is not installed' in reply['error']
-    assert copies == []
+    assert settled == [archive]
+    assert sorted(p.name for p in tmp_path.iterdir()) == ['G.zip', 'no programs']
 
 
 @pytest.mark.parametrize('ext, program', [('.7z', '7z'), ('.rar', 'unrar')])
