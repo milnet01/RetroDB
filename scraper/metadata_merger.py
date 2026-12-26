@@ -306,6 +306,13 @@ def _run_parallel(jobs, workers, thread_name):
         return [fut.result() for fut in futures]
 
 
+def _fetch_together(media_jobs):
+    """Run {field: job}, a few at a time, as {field: the job's result}. For
+    the pictures of one source that is not ScreenScraper, whose own limit
+    applies (_screenscraper_workers)."""
+    return dict(zip(media_jobs, _run_parallel(list(media_jobs.values()), _MEDIA_PARALLEL, 'media')))
+
+
 def _judged_screenshots(db_game_id, listed):
     """The game's screenshot addresses already fetched or judged, by
     screenshot_url_key. None are used while the game lists no screenshot: a
@@ -643,24 +650,23 @@ def apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result, fill_only=Fa
                     metadata['pegi_rating'] = f"PEGI {numbers[0]}"
                     result['filled_fields'].append('pegi_rating (TGDB)')
 
-    # Download boxart (only if not already present — never replace existing)
-    if not metadata['boxart']:
-        boxart_url = tgdb_data.get('boxart_url')
-        if boxart_url:
-            filename = download_tgdb_image(db_game_id, boxart_url, 'boxart', overwrite=media_force)
-            if filename:
-                metadata['boxart'] = filename
+    # Pictures: only a field still empty is fetched, and never replaced. All
+    # but the screenshots download together (PASS-59-699).
+    media_jobs = {}
+    for field, url, suffix in (
+            ('boxart', tgdb_data.get('boxart_url'), ''),
+            ('boxart_back', tgdb_data.get('boxart_back_url'), '_back'),
+            ('fanart', next(iter(tgdb_data.get('fanart_urls') or []), None), '_fanart'),
+            ('game_logo', next(iter(tgdb_data.get('logo_urls') or []), None), '_logo')):
+        if url and _wants(metadata, field):
+            media_jobs[field] = lambda u=url, f=field, s=suffix: download_tgdb_image(
+                db_game_id, u, f, suffix=s, overwrite=media_force)
+    for field, filename in _fetch_together(media_jobs).items():
+        if filename:
+            metadata[field] = filename
+            if field == 'boxart':
                 metadata['_boxart_source'] = 'tgdb'
-                result['filled_fields'].append('boxart (TGDB)')
-
-    # Back of the box (only if not already present)
-    if _wants(metadata, 'boxart_back'):
-        back_url = tgdb_data.get('boxart_back_url')
-        if back_url:
-            filename = download_tgdb_image(db_game_id, back_url, 'boxart_back', suffix='_back', overwrite=media_force)
-            if filename:
-                metadata['boxart_back'] = filename
-                result['filled_fields'].append('boxart_back (TGDB)')
+            result['filled_fields'].append(f'{field} (TGDB)')
 
     # Download screenshots (append to existing instead of replacing)
     ss_urls = tgdb_data.get('screenshot_urls', [])
@@ -686,24 +692,6 @@ def apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result, fill_only=Fa
             all_screenshots = existing_screenshots + new_screenshots
             metadata['screenshots'] = ','.join(all_screenshots)
             result['filled_fields'].append(f'screenshots +{len(new_screenshots)} (TGDB)')
-
-    # Download fanart (only if not already present)
-    if not metadata['fanart']:
-        fanart_urls = tgdb_data.get('fanart_urls', [])
-        if fanart_urls:
-            filename = download_tgdb_image(db_game_id, fanart_urls[0], 'fanart', suffix='_fanart', overwrite=media_force)
-            if filename:
-                metadata['fanart'] = filename
-                result['filled_fields'].append('fanart (TGDB)')
-
-    # Logo (only if not already present)
-    if _wants(metadata, 'game_logo'):
-        logo_urls = tgdb_data.get('logo_urls', [])
-        if logo_urls:
-            filename = download_tgdb_image(db_game_id, logo_urls[0], 'game_logo', suffix='_logo', overwrite=media_force)
-            if filename:
-                metadata['game_logo'] = filename
-                result['filled_fields'].append('game_logo (TGDB)')
 
 
 # =============================================================================
@@ -967,19 +955,43 @@ def apply_igdb_to_metadata(metadata, igdb_data, db_game_id, result, fill_only=Fa
             metadata[field] = mapped
             result['filled_fields'].append(f'{field} (IGDB)')
 
-    # Download cover (only if not already present)
-    if not metadata['boxart']:
-        cover = igdb_data.get('cover')
-        if isinstance(cover, dict) and cover.get('url'):
-            url = cover['url'].replace('t_thumb', 't_cover_big')
-            if not url.startswith('http'):
-                url = f"https:{url}"
-            filename = f"{db_game_id}_igdb{preferred_image_extension('boxart', '.jpg')}"
-            local_path = os.path.join(IMAGE_PATH, 'boxart', filename)
-            if _download_and_finalize(url, local_path, 'boxart', timeout=10):
-                metadata['boxart'] = filename
+    # Pictures: only a field still empty is fetched. All but the screenshots
+    # download together (PASS-59-699).
+    cover = igdb_data.get('cover')
+    cover_url = cover.get('url') if isinstance(cover, dict) else None
+    # Fanart and logo come from the artworks list, told apart by artwork_type
+    artworks = [a for a in _igdb_objects(igdb_data.get('artworks')) if a.get('url')]
+    fanart = next((a for a in artworks
+                   if a.get('artwork_type') not in _IGDB_NOT_FANART), None)
+    logo = next((a for kind in _IGDB_LOGO_TYPES for a in artworks
+                 if a.get('artwork_type') == kind), None)
+    media_jobs = {}
+
+    def _igdb_job(field, folder, url, name, default_ext, timeout):
+        if not url.startswith('http'):
+            url = f"https:{url}"
+        filename = f"{db_game_id}_{name}{preferred_image_extension(field, default_ext)}"
+        local_path = os.path.join(IMAGE_PATH, folder, filename)
+        media_jobs[field] = lambda: (
+            filename if _download_and_finalize(url, local_path, field, timeout=timeout) else None)
+
+    if cover_url and not metadata['boxart']:
+        _igdb_job('boxart', 'boxart', cover_url.replace('t_thumb', 't_cover_big'),
+                  'igdb', '.jpg', 10)
+    if fanart and not metadata['fanart']:
+        _igdb_job('fanart', 'fanart', fanart['url'].replace('t_thumb', 't_1080p'),
+                  'igdb_fanart', '.jpg', 15)
+    if logo and _wants(metadata, 'game_logo'):
+        # .png at its own size: the .jpg address drops the clear background
+        _igdb_job('game_logo', 'game_logos',
+                  os.path.splitext(logo['url'].replace('t_thumb', 't_original'))[0] + '.png',
+                  'igdb_logo', '.png', 15)
+    for field, filename in _fetch_together(media_jobs).items():
+        if filename:
+            metadata[field] = filename
+            if field == 'boxart':
                 metadata['_boxart_source'] = 'igdb'
-                result['filled_fields'].append('boxart (IGDB)')
+            result['filled_fields'].append(f'{field} (IGDB)')
 
     # Download screenshots (append to existing)
     screenshots = _igdb_objects(igdb_data.get('screenshots'))
@@ -1006,34 +1018,6 @@ def apply_igdb_to_metadata(metadata, igdb_data, db_game_id, result, fill_only=Fa
             all_screenshots = existing_screenshots + new_ss_files
             metadata['screenshots'] = ','.join(all_screenshots)
             result['filled_fields'].append(f'screenshots +{len(new_ss_files)} (IGDB)')
-
-    # Fanart and logo come from the artworks list, told apart by artwork_type
-    artworks = [a for a in _igdb_objects(igdb_data.get('artworks')) if a.get('url')]
-    if not metadata['fanart']:
-        fanart = next((a for a in artworks
-                       if a.get('artwork_type') not in _IGDB_NOT_FANART), None)
-        if fanart:
-            url = fanart['url'].replace('t_thumb', 't_1080p')
-            if not url.startswith('http'):
-                url = f"https:{url}"
-            filename = f"{db_game_id}_igdb_fanart{preferred_image_extension('fanart', '.jpg')}"
-            local_path = os.path.join(IMAGE_PATH, 'fanart', filename)
-            if _download_and_finalize(url, local_path, 'fanart', timeout=15):
-                metadata['fanart'] = filename
-                result['filled_fields'].append('fanart (IGDB)')
-    if _wants(metadata, 'game_logo'):
-        logo = next((a for kind in _IGDB_LOGO_TYPES for a in artworks
-                     if a.get('artwork_type') == kind), None)
-        if logo:
-            # .png at its own size: the .jpg address drops the clear background
-            url = os.path.splitext(logo['url'].replace('t_thumb', 't_original'))[0] + '.png'
-            if not url.startswith('http'):
-                url = f"https:{url}"
-            filename = f"{db_game_id}_igdb_logo{preferred_image_extension('game_logo', '.png')}"
-            local_path = os.path.join(IMAGE_PATH, 'game_logos', filename)
-            if _download_and_finalize(url, local_path, 'game_logo', timeout=15):
-                metadata['game_logo'] = filename
-                result['filled_fields'].append('game_logo (IGDB)')
 
     # Extended data
     if igdb_data.get('_extended'):
@@ -1336,16 +1320,20 @@ def apply_mobygames_to_metadata(metadata, moby_data, db_game_id, result, fill_on
               or not box_scans.has_source(metadata.get('box_scans'), 'mobygames'))
     group = (_group_like_3d_box(db_game_id, groups, metadata.get('boxart_3d')) if wanted
              else groups[0] if groups else None)
-    for field, type_name, folder in (('boxart', 'Front Cover', 'boxart'),
-                                     ('boxart_back', 'Back Cover', 'boxart_back')):
+    media_jobs = {}
+    for field, type_name in (('boxart', 'Front Cover'), ('boxart_back', 'Back Cover')):
         url = _moby_cover(group, type_name)
         if url and not metadata.get(field):
             filename = f"{db_game_id}_moby_{field}{preferred_image_extension(field, _url_ext(url, 'jpg'))}"
-            if _download_and_finalize(url, os.path.join(IMAGE_PATH, folder, filename), field, timeout=15):
-                metadata[field] = filename
-                result['filled_fields'].append(f'{field} ({label})')
-                if field == 'boxart':
-                    metadata['_boxart_source'] = 'mobygames'
+            path = os.path.join(IMAGE_PATH, field, filename)
+            media_jobs[field] = lambda u=url, p=path, f=field, n=filename: (
+                n if _download_and_finalize(u, p, f, timeout=15) else None)
+    for field, filename in _fetch_together(media_jobs).items():
+        if filename:
+            metadata[field] = filename
+            result['filled_fields'].append(f'{field} ({label})')
+            if field == 'boxart':
+                metadata['_boxart_source'] = 'mobygames'
     if group and not box_scans.has_source(metadata.get('box_scans'), 'mobygames'):
         record = _download_box_scans(db_game_id, group)
         if record:
@@ -1440,19 +1428,19 @@ def apply_steam_to_metadata(metadata, details, app_id, db_game_id, result, media
         if board in _STEAM_RATING_BOARDS:
             fill(_STEAM_RATING_BOARDS[board], _steam_rating(board, rating))
 
-    if not metadata['boxart']:
-        filename = f"{db_game_id}_steam_boxart{preferred_image_extension('boxart', '.jpg')}"
-        if _download_first(box_art_urls(app_id), 'boxart', filename, 'boxart'):
-            fill('boxart', filename)
-    if not metadata['fanart']:
-        filename = f"{db_game_id}_steam_fanart{preferred_image_extension('fanart', '.jpg')}"
-        if _download_first(fanart_urls(app_id, details), 'fanart', filename, 'fanart'):
-            fill('fanart', filename)
-    if _wants(metadata, 'game_logo'):
-        filename = f"{db_game_id}_steam_logo{preferred_image_extension('game_logo', '.png')}"
-        if _download_first(logo_urls(app_id), 'game_logos', filename, 'game_logo'):
-            metadata['game_logo'] = filename
-            result['filled_fields'].append('game_logo (Steam)')
+    media_jobs = {}
+    for field, name, folder, urls, default_ext in (
+            ('boxart', 'boxart', 'boxart', box_art_urls(app_id), '.jpg'),
+            ('fanart', 'fanart', 'fanart', fanart_urls(app_id, details), '.jpg'),
+            ('game_logo', 'logo', 'game_logos', logo_urls(app_id), '.png')):
+        if _wants(metadata, field):
+            filename = f"{db_game_id}_steam_{name}{preferred_image_extension(field, default_ext)}"
+            media_jobs[field] = lambda u=urls, d=folder, n=filename, f=field: (
+                n if _download_first(u, d, n, f) else None)
+    for field, filename in _fetch_together(media_jobs).items():
+        if filename:
+            metadata[field] = filename
+            result['filled_fields'].append(f'{field} (Steam)')
 
     urls = [s.get('path_full') for s in details.get('screenshots') or []]
     urls = [url for url in urls if url][:_STEAM_SCREENSHOTS]

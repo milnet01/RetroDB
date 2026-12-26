@@ -14,7 +14,7 @@ def test_full_rescrape_asks_tgdb_to_replace_its_pictures(monkeypatch):
     for force in (False, True):
         calls.clear()
         metadata_merger.apply_tgdb_to_metadata(
-            defaultdict(lambda: None), {'boxart_url': 'https://cdn.thegamesdb.net/a.jpg'},
+            defaultdict(lambda: None, boxart=None), {'boxart_url': 'https://cdn.thegamesdb.net/a.jpg'},
             1, defaultdict(list), media_force=force)
         assert calls and all(c.get('overwrite') is force for c in calls)
 
