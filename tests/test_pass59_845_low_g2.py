@@ -96,6 +96,32 @@ def test_start_up_prunes_old_logs(monkeypatch):
     assert calls == [()]
 
 
+# ---- emulator settings files -------------------------------------------------
+
+@pytest.mark.parametrize('spec, before, after', [
+    ({'section': 'EmuCore', 'key': 'Scale'},
+     b'[EmuCore]\r\nScale = 1\r\nOther = 2\r\n',
+     b'[EmuCore]\r\nScale = 3\r\nOther = 2\r\n'),
+    ({'path': ['Video', 'Scale']},
+     b'Video:\r\n  Aspect: 16:9\r\n',
+     b'Video:\r\n  Aspect: 16:9\r\n  Scale: 3\r\n'),
+])
+def test_a_windows_style_file_keeps_its_line_endings(tmp_path, spec, before, after):
+    from services import standalone_settings as ss
+    path = tmp_path / 'emu.cfg'
+    path.write_bytes(before)
+
+    ss.write_lines(path, ss.write_value(ss._read_lines(path), spec, '3'))
+
+    assert path.read_bytes() == after
+
+
+def test_a_new_repeated_key_block_keeps_crlf():
+    from services import standalone_settings as ss
+    lines = ss.write_values(['[A]\r\n', 'x = 1'], 'Cheats', 'Enable', ['One'])
+    assert ''.join(lines) == '[A]\r\nx = 1\r\n\r\n[Cheats]\r\nEnable = One\r\n'
+
+
 # ---- setup, scraper settings -------------------------------------------------
 
 @pytest.fixture
