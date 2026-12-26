@@ -37,6 +37,7 @@ PLATFORM_MAP = {
     'nes': 49,            # NES
     'famicom': 49,
     'snes': 79,           # SNES
+    'snesna': 79,
     'sfc': 79,
     'superfamicom': 79,
     'n64': 83,            # Nintendo 64
@@ -68,13 +69,19 @@ PLATFORM_MAP = {
     # Sega
     'genesis': 167,       # Sega Genesis/Mega Drive
     'megadrive': 167,
+    'megadrivejp': 167,
     'mastersystem': 74,   # Sega Master System
     'sms': 74,
     'segacd': 119,        # Sega CD
     'megacd': 119,
+    'megacdjp': 119,
+    'mark3': 74,          # Sega Mark III
     'sega32x': 117,       # Sega 32X
     '32x': 117,
+    'sega32xjp': 117,
+    'sega32xna': 117,
     'saturn': 107,        # Sega Saturn
+    'saturnjp': 107,
     'dreamcast': 106,     # Sega Dreamcast
     'dc': 106,
     'gamegear': 77,       # Sega Game Gear
@@ -83,6 +90,7 @@ PLATFORM_MAP = {
     # Other
     'neogeo': 12,         # Neo Geo
     'neogeocd': 12,
+    'neogeocdjp': 12,
     'atari2600': 23,      # Atari 2600
     'atari5200': 31,      # Atari 5200
     'atari7800': 28,      # Atari 7800
@@ -97,6 +105,8 @@ PLATFORM_MAP = {
     'apple2': 41,         # Apple II
     'macintosh': 55,      # Classic Macintosh
     'amiga': 166,         # Commodore / Amiga
+    'amiga600': 166,
+    'amiga1200': 166,
 
     # Microsoft
     'xbox': 80,           # Xbox

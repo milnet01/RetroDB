@@ -64,7 +64,9 @@ PLATFORM_MAP = {
     'psx': 6, 'ps2': 7, 'ps3': 81, 'ps4': 141, 'ps5': 288, 'psp': 46, 'psvita': 105,
     # Sega
     'genesis': 16, 'megadrive': 16, 'megadrivejp': 16, 'mastersystem': 26,
-    'segacd': 20, 'sega32x': 21, 'sega32xjp': 21, 'sega32xna': 21,
+    'mark3': 26, 'segacd': 20, 'megacd': 20, 'megacdjp': 20,
+    'sega32x': 21, 'sega32xjp': 21, 'sega32xna': 21, 'snesna': 15,
+    'amiga600': 19, 'amiga1200': 19,
     'saturn': 23, 'saturnjp': 23, 'dreamcast': 8, 'gamegear': 25,
     'sg-1000': 114, 'sc-3000': 114,
     # NEC
@@ -101,6 +103,7 @@ _RECORD_SECONDS = 600
 _RECORD_LIMIT = 200
 _records = {}
 _records_lock = threading.Lock()
+_one_at_a_time = threading.Lock()
 
 
 def _get_api_key():
@@ -153,20 +156,23 @@ def _request(params, include=INCLUDE, timeout=60, raise_on_outage=False):
     if not key:
         logger.info('MobyGames: no API key saved')
         return None
-    if not service_limits.wait_for_turn(service_limits.MOBYGAMES):
-        return None
-    # No retries: a 429 retry would wait up to a minute, where read_limits
-    # already says how long to wait.
-    response = http_get(BASE_URL, params={**params, 'include': include, 'api_key': key},
-                        timeout=timeout, retries=0, max_bytes=_MAX_BYTES)
-    if response is None or response.status_code >= 500:
-        service_limits.stop(service_limits.MOBYGAMES, _UNAVAILABLE_SECONDS,
-                            service_limits.UNAVAILABLE)
-        if raise_on_outage:
-            raise SourceDown('MobyGames did not answer' if response is None
-                             else f'MobyGames server error {response.status_code}')
-        return None
-    read_limits(response)
+    # One request at a time: the gap is counted from each reply's arrival, so
+    # no turn may be handed out while one is still on its way.
+    with _one_at_a_time:
+        if not service_limits.wait_for_turn(service_limits.MOBYGAMES):
+            return None
+        # No retries: a 429 retry would wait up to a minute, where read_limits
+        # already says how long to wait.
+        response = http_get(BASE_URL, params={**params, 'include': include, 'api_key': key},
+                            timeout=timeout, retries=0, max_bytes=_MAX_BYTES)
+        if response is None or response.status_code >= 500:
+            service_limits.stop(service_limits.MOBYGAMES, _UNAVAILABLE_SECONDS,
+                                service_limits.UNAVAILABLE)
+            if raise_on_outage:
+                raise SourceDown('MobyGames did not answer' if response is None
+                                 else f'MobyGames server error {response.status_code}')
+            return None
+        read_limits(response)
     if response.status_code != 200:
         logger.warning(f'MobyGames request failed: {response.status_code}')
         return None

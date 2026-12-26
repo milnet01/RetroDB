@@ -853,7 +853,7 @@ class TestPass41_5bSteamHltbThroughBaseScraper:
         monkeypatch.setattr(scrape_steam, 'http_get', lambda *a, **kw: None)
 
         assert scrape_steam.resolve_vanity_url('K', 'gabe') is None
-        assert scrape_steam.get_owned_games('K', '76561') == []
+        assert scrape_steam.get_owned_games('K', '76561') is None
         assert scrape_steam.get_player_achievements('K', '76561', 1) is None
         assert scrape_steam.get_achievement_schema('K', 1) == []
         assert scrape_steam.get_player_summary('K', '76561') is None

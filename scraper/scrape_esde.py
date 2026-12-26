@@ -745,11 +745,19 @@ def copy_esde_media(db_game_id, game_data, system_folder=None, existing=None):
             src = (_resolve_media_path(esde_data.get('physicalmedia', ''), *where)
                    or _find_media_by_rom_name(downloaded_media_base, names, 'physicalmedia'))
             cap = getattr(config, 'MAX_MEDIA_DOWNLOAD_BYTES', 50 * 1024 * 1024)
+            name = dest = None
             if src and os.path.getsize(src) <= cap:
                 import secrets
+                from scraper.base_scraper import downloaded_media_ok
                 from services.image_utils import finalize_downloaded_image
                 name = box_scans.media_name(db_game_id, secrets.token_hex(3))
                 dest = os.path.join(box_scans.scans_dir(), name)
+                # A gamelist can name any file, a ROM included.
+                if not (_esde_ext_allowed('box_scans', os.path.splitext(src)[1].lower())
+                        and downloaded_media_ok(src, dest)):
+                    logger.warning(f"  Not copying physical media: {src} is not a picture")
+                    name = None
+            if name:
                 os.makedirs(box_scans.scans_dir(), exist_ok=True)
                 try:
                     atomic_copy(src, dest)

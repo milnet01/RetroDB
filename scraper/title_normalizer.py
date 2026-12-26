@@ -15,15 +15,27 @@ import re
 import unicodedata
 
 from scraper.base_scraper import normalize_roman_numerals
+from services.game_utils import TRADEMARK_RE
 
 logger = logging.getLogger(__name__)
 
 
 def without_accents(title):
-    """The title with its accents dropped: "Ghost of Yōtei" is "Ghost of Yotei"."""
-    title = unicodedata.normalize('NFKD', title or '')
-    return unicodedata.normalize(
-        'NFC', ''.join(c for c in title if not unicodedata.combining(c)))
+    """The title with its accents dropped: "Ghost of Yōtei" is "Ghost of Yotei".
+
+    Only marks on Latin letters are accents; Japanese voicing marks stay (ガ is
+    not カ). Trademark signs go first, or ™ would become the letters "TM"."""
+    title = unicodedata.normalize('NFKD', TRADEMARK_RE.sub('', title or ''))
+    kept, accent = [], True
+    for c in title:
+        if not unicodedata.combining(c):
+            # A mark on anything but another script's letter is an accent,
+            # the lone "´" (a space and a mark) included.
+            accent = not c.isalpha() or unicodedata.name(c, '').startswith('LATIN')
+        elif accent:
+            continue
+        kept.append(c)
+    return unicodedata.normalize('NFC', ''.join(kept))
 
 
 def retry_without_accents(search):
@@ -112,6 +124,7 @@ def normalize_for_matching(title):
     - Drops every apostrophe variant in APOSTROPHES, so a possessive keeps its
       s ("Assassin's" -> "assassins"); this is the one apostrophe rule, and
       match_scorer relies on it.
+    - Reads "&" as "and".
     - Replaces colons, dashes, and slashes with spaces.
     - Collapses whitespace.
     - Converts Roman numerals (II → 2, VII → 7) so "Rick Dangerous II" matches
@@ -121,6 +134,7 @@ def normalize_for_matching(title):
         return ''
     lower = title.lower()
     lower = _ANY_APOSTROPHE.sub('', lower)
+    lower = lower.replace('&', ' and ')
     lower = _PUNCT_TO_SPACE.sub(' ', lower)
     lower = _WHITESPACE.sub(' ', lower).strip()
     return normalize_roman_numerals(lower)

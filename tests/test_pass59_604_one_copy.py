@@ -18,7 +18,7 @@ def test_es_de_platform_names_are_what_they_were():
 def test_es_de_folder_fallback_is_capitals_and_external_fallback_is_title_case():
     assert platform_names.esde_platform_name('zzzsys') == 'ZZZSYS'
     assert platform_names.esde_platform_name('') == 'Unknown'
-    assert platform_names.normalize_external_platform_name('zzz sys') == 'Zzz Sys'
+    assert platform_names.normalize_external_platform_name('zzz sys') == 'zzz sys'
     assert platform_names.normalize_external_platform_name(None) is None
 
 

@@ -4,6 +4,7 @@ A scrape stores a platform's display name. Two vocabularies feed it: ES-DE
 folder names (psx, sfc, gbc) and the names other sources return (Sony
 PlayStation, Mega Drive/Genesis).
 """
+from scraper.field_vocabulary import PLATFORM_ALIASES
 from services.game_utils import PLATFORM_NAME_MAP
 
 # ES-DE folder names the shared table (services.game_utils.PLATFORM_NAME_MAP)
@@ -213,5 +214,8 @@ def normalize_external_platform_name(platform_name):
     if clean_name in FOLDER_PLATFORM_NAMES:
         return FOLDER_PLATFORM_NAMES[clean_name]
     
-    # Return original with title case if no match
-    return platform_name.title()
+    if clean_name in PLATFORM_ALIASES:
+        return PLATFORM_ALIASES[clean_name]
+
+    # An unknown name keeps the source's own capitals
+    return platform_name
