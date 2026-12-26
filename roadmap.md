@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=849 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=850 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -12564,7 +12564,7 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: investigate.
   Source: Batch 12 fixes, 2026-12-09.
 
-- 🚧 [PASS-59-718] **Store the figures pages work out again on every visit, with indexes, so pages load fast at any library size.**
+- ✅ [PASS-59-718] **Store the figures pages work out again on every visit, with indexes, so pages load fast at any library size.**
   The user's proposal (2026-12-10), after Batch 22 stored games.last_scraped
   (migration 057, kept by triggers) and the dashboard query fell from about
   110 ms to under 0.1 ms on a 12,000-game library. Plan it as a whole: list
@@ -12603,6 +12603,11 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   s, Dashboard 0.72 to 0.11 s, first Analytics 11.5 to 1.6 s. Cost: the
   database is 14% larger and a scraped game takes about 0.15 ms more to
   save. Part 2 is the tools.
+  Part 2 built 2026-12-26, the tools: version suggestions 11 to 5 s,
+  bonus-disc detection 5.4 to 2.8 s, release-date preview 4.9 to 1.5 s,
+  stored play times 8.3 to 6 s, at 203,218 games. Answers compared
+  equal. Nothing is stored that has to be kept right: indexes and less
+  repeated work were enough. Left over: PASS-59-850.
   **Layman:** Pages that add up or search the whole library each time they open get their answers kept in the database instead, so they stay fast as the library grows.
   Kind: perf.
   Source: user-request-2026-12-10.
@@ -13136,6 +13141,12 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** One button unpacks a .rar or .7z that the console cannot read, so the game appears in the library.
   Kind: feature.
   Source: user-request-2026-12-26.
+
+- 📋 [PASS-59-850] **Fix Box and Manual Regions sends every changed game at once (perf, S).**
+  At 203,218 games, 118,881 of them changed, the page is 20 MB and takes 4 to 5 s to build, and a browser must draw a card for each. Send a console's cards when its section is opened, and open sections by default only while the list is short. Found while finishing PASS-59-718.
+  **Layman:** In a very large library, the page that lists the games whose box or manual changed opens one console at a time instead of loading everything.
+  Kind: perf.
+  Source: measurement-2026-12-26.
 
 ## Desktop milestone 1 — browse and play
 
