@@ -32,7 +32,8 @@ from services.game_utils import DISC_SYSTEM_FOLDERS
 from services.api_helpers import handle_api_errors, success, error
 from services.auth import login_required, admin_required, editor_required
 from services.media_cleanup import screenshot_used_elsewhere
-from services.security import safe_path
+from services.rom_scanner import accepted_types
+from services.security import safe_filename, safe_path
 from PIL.Image import DecompressionBombError
 
 from scraper.image_dedup import compute_dhash
@@ -828,6 +829,33 @@ def api_archive_scanner_create_m3u():
 
     return jsonify(result)
 
+
+
+@tools_bp.route('/api/rom-tools/unpack-game', methods=['POST'])
+@admin_required
+@handle_api_errors
+def api_unpack_game():
+    """Unpack an archive that Skipped Files lists, whose system cannot read it
+    (PASS-59-849). Body {system, filename}, as the report's row has them."""
+    from scraper.rom_tools import ArchiveScanner
+
+    data = request.get_json(silent=True) or {}
+    system, filename = data.get('system'), data.get('filename')
+    if not (isinstance(system, str) and isinstance(filename, str)
+            and safe_filename(system) and safe_filename(filename)):
+        return error(_('Invalid filename'), 400)
+    root = _get_rom_path()
+    archive = safe_path(os.path.join(root, system, filename), root)
+    if archive is None or not os.path.isfile(archive):
+        return error(_('File not found'), 404)
+    accepted = accepted_types(system, os.path.join(root, system))
+    kind = os.path.splitext(filename)[1].lower()
+    if kind not in ArchiveScanner.ARCHIVE_TEST_COMMANDS or kind in accepted:
+        return error(_('Unsupported archive type: %(type)s', type=kind), 400)
+    result = ArchiveScanner(_rom_tools_config()).unpack_game(archive, accepted, _discard('unpack'))
+    if not result.pop('success'):
+        return error(result['error'], 409)
+    return success(**result)
 
 
 @tools_bp.route('/api/rom-tools/archive-scanner/batch-create-m3u', methods=['POST'])

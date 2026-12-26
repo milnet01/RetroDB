@@ -10,14 +10,8 @@ import os
 from scraper.scan_roms import is_folder_game
 from services.disc_files import SHEETS, named_tracks, playlist_discs, sheet_tracks, tracks_in
 from services.game_utils import DISC_SYSTEM_FOLDERS
-from services.rom_scanner import NOT_SYSTEM_FOLDERS, lists_rom, parse_systeminfo
+from services.rom_scanner import NOT_GAMES, NOT_SYSTEM_FOLDERS, lists_rom, parse_systeminfo
 
-# Files people keep beside their games that were never games themselves.
-_NOT_GAMES = frozenset((
-    '.txt', '.nfo', '.diz', '.md', '.pdf', '.doc', '.htm', '.html', '.url', '.xml', '.json',
-    '.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.mp4', '.mp3',
-    '.sav', '.srm', '.state', '.auto', '.mcr', '.mcd', '.cht', '.ips', '.bps', '.ups',
-    '.md5', '.sha1', '.sfv', '.log', '.ini', '.cfg', '.db', '.bak', '.lpl', '.retrodb-tmp'))
 _NOT_GAME_FOLDERS = frozenset((
     'media', 'images', 'videos', 'manuals', 'saves', 'states', 'screenshots', 'bios', 'cheats'))
 
@@ -84,7 +78,7 @@ def skipped_files(rom_root):
         is_ps3 = folder.lower() == 'ps3'
         accepted = {'.iso'} if is_ps3 else listed[folder]  # as scan_roms reads PS3
         if not accepted:
-            if any(_ext(f) not in _NOT_GAMES for f in files):
+            if any(_ext(f) not in NOT_GAMES for f in files):
                 problems.append({'system': folder, 'filename': '', 'kind': 'no-list', 'items': []})
             continue
         used = _in_use(path, files)
@@ -92,7 +86,7 @@ def skipped_files(rom_root):
             ext = _ext(name)
             full = os.path.join(path, name)
             readable = ext in accepted if is_ps3 else lists_rom(full, accepted)
-            if readable or ext in _NOT_GAMES or os.path.realpath(full) in used:
+            if readable or ext in NOT_GAMES or os.path.realpath(full) in used:
                 continue
             problems.append({
                 'system': folder, 'filename': name, 'kind': 'wrong-type', 'accepted': sorted(accepted - {'.'}),
@@ -101,7 +95,7 @@ def skipped_files(rom_root):
             if name.lower() in _NOT_GAME_FOLDERS or (is_ps3 and is_folder_game(name)):
                 continue
             inside = [f for f in _files_under(os.path.join(path, name))
-                      if _ext(f) in accepted and _ext(f) not in _NOT_GAMES]
+                      if _ext(f) in accepted and _ext(f) not in NOT_GAMES]
             if inside and not any(os.path.realpath(f) in used for f in inside):
                 problems.append({'system': folder, 'filename': name + '/', 'kind': 'subfolder',
                                  'items': sorted(os.path.basename(f) for f in inside)})

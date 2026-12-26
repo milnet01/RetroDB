@@ -27,6 +27,13 @@ class RomPathNotConfigured(RuntimeError):
 # Folders under the ROM root the library scan never reads as a system.
 NOT_SYSTEM_FOLDERS = ('downloads', 'themes', 'roms')
 
+# Files people keep beside their games that were never games themselves.
+NOT_GAMES = frozenset((
+    '.txt', '.nfo', '.diz', '.md', '.pdf', '.doc', '.htm', '.html', '.url', '.xml', '.json',
+    '.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.mp4', '.mp3',
+    '.sav', '.srm', '.state', '.auto', '.mcr', '.mcd', '.cht', '.ips', '.bps', '.ups',
+    '.md5', '.sha1', '.sfv', '.log', '.ini', '.cfg', '.db', '.bak', '.lpl', '.retrodb-tmp'))
+
 
 def parse_systeminfo(system_path):
     """Parse ES-DE systeminfo.txt for supported file extensions."""
@@ -56,6 +63,12 @@ def parse_systeminfo(system_path):
                         extensions.add(ext.lower())
 
     return extensions
+
+
+def accepted_types(folder, system_path):
+    """The file types the scan reads in a system folder; a PS3 folder's
+    `.iso` files whatever its list says, as scan_roms reads it."""
+    return {'.iso'} if folder.lower() == 'ps3' else parse_systeminfo(system_path)
 
 
 def lists_rom(path, extensions):

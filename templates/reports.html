@@ -768,6 +768,7 @@ const STORAGE_KEY = 'retrodb_rom_reports';
 const FILTERS_KEY = 'retrodb_reports_filters';
 // Rename endpoints are editor-only; viewers get no rename controls.
 const CAN_RENAME = {{ _can_rename|tojson }};
+const CAN_UNPACK = {{ (current_user is not none and current_user.role == 'admin')|tojson }};
 const CACHE_VERSION = 4;  // Bump when data shape changes (4: marked copies)
 const ISSUE_TYPES = {{ issue_types|tojson }};  // [key, label, badge, box]
 const ISSUE_BADGES = Object.fromEntries(ISSUE_TYPES.map(([key, , badge]) => [key, badge]));
@@ -1439,10 +1440,53 @@ function renderListTable(tab, items) {
             <td>${item.kinds.map(k => `<span class="issue-badge name-mismatch">${escapeHtml(LIST_KINDS[tab][k] || k)}</span>`).join(' ')}</td>
             ${item.game_id ? `<td class="action-cell">
                 <button type="button" class="action-btn" data-on-click="viewGame" data-args="${actionArgs(item.game_id)}" title="${escapeHtml(VIEW_LABEL)}" aria-label="${escapeHtml(VIEW_LABEL)}">👁️</button>
-            </td>` : `<td>${escapeHtml(item.details || '')}${CAN_RENAME && item.repair ? `
-                <button type="button" class="btn btn-sm btn-secondary" data-on-click="repairPlaylist" data-args="${actionArgs(tab, item.system, item.filename)}" aria-label="${escapeHtml({{ _('Repair {name}')|tojson }}.replace('{name}', () => item.filename))}">🔧 ${escapeHtml({{ _('Repair')|tojson }})}</button>` : ''}</td>`}
+            </td>` : `<td>${escapeHtml(item.details || '')}${fixButton(tab, item)}</td>`}
         </tr>
     `).join('');
+}
+
+// The button that fixes a row's file, or ''
+function fixButton(tab, item) {
+    // Each action is written out in full: base.html allows only names it finds in the source.
+    const button = (action, icon, label, named) => `
+                <button type="button" class="btn btn-sm btn-secondary" ${action} data-args="${actionArgs(tab, item.system, item.filename, '$this')}" aria-label="${escapeHtml(named.replace('{name}', () => item.filename))}">${icon} ${escapeHtml(label)}</button>`;
+    if (CAN_RENAME && item.repair) return button('data-on-click="repairPlaylist"', '🔧', {{ _('Repair')|tojson }}, {{ _('Repair {name}')|tojson }});
+    if (CAN_UNPACK && item.archive) return button('data-on-click="unpackArchive"', '📦', {{ _('Unpack')|tojson }}, {{ _('Unpack {name}')|tojson }});
+    return '';
+}
+
+// Take a fixed row off its list
+function dropListRow(tab, row) {
+    LISTS[tab].rows = LISTS[tab].rows.filter(item => item !== row);
+    updateListResults(tab);
+    saveScanResults();
+}
+
+// Unpack an archive its system cannot read, once the user agrees
+function unpackArchive(tab, system, filename, button) {
+    const row = LISTS[tab].rows.find(item => item.system === system && item.filename === filename);
+    if (!row) return;
+    const message = filename + '\n\n' + {{ _('Unpack the game in this archive? It goes beside the archive and keeps its name. A big game can take a few minutes.')|tojson }}
+        + '\n\n' + {{ (_('The archive then moves to the recycle bin.') if recycle_days else _('The archive is then deleted for good.'))|tojson }};
+    showConfirm({{ _('Unpack')|tojson }}, message, async () => {
+        const restoreButton = setButtonBusy(button, {{ _('Unpacking...')|tojson }});
+        try {
+            // Not API.post: its time limit is shorter than a big archive takes.
+            const response = await fetch('/api/rom-tools/unpack-game', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ system, filename })
+            });
+            const data = await response.json();
+            if (!data.success) throw new Error(data.error);
+            dropListRow(tab, row);
+            showNotification(({{ _('Unpacked {name}. Scan your library to add it.')|tojson }}).replace('{name}', () => data.filename)
+                + (data.archive_kept ? ' ' + {{ _('The archive could not be moved, so it is still there.')|tojson }} : ''),
+                data.archive_kept ? 'warning' : 'success');
+        } catch (e) {
+            restoreButton();
+            showNotification(e.message, 'error');
+        }
+    });
 }
 
 // Point a playlist at its renamed files, once the user agrees to their names
@@ -1453,9 +1497,7 @@ function repairPlaylist(tab, system, filename) {
     showConfirm({{ _('Repair')|tojson }}, message, async () => {
         try {
             await API.post('/api/reports/repair-playlist', { system, filename, repair: row.repair });
-            LISTS[tab].rows = LISTS[tab].rows.filter(item => item !== row);
-            updateListResults(tab);
-            saveScanResults();
+            dropListRow(tab, row);
             showNotification({{ _('Playlist repaired.')|tojson }}, 'success');
         } catch (e) {
             showNotification(e.message, 'error');

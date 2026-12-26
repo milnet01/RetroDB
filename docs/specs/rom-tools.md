@@ -67,6 +67,7 @@ The 2026-09-01 review found defects in ROM Tools that could only be phrased as
 | Remove files from archive | (archive scanner) | Deletes named members from a `.zip` (`zip -d`) or `.7z` (`7z d`). `.rar` is refused. |
 | Clean archive | (archive scanner) | Deletes every member whose basename matches the saved unwanted patterns. |
 | Create M3U / batch | (archive scanner) | Extracts a multi-file archive into a sibling folder, writes `noload.txt` and a sibling `.m3u`, and optionally moves the archive to the staging folder. The page calls `create-m3u` once per archive; nothing in the UI calls `batch-create-m3u`. |
+| Unpack | ROM Reports' Skipped Files | Unpacks an archive its system cannot read when it holds exactly one game the system reads, beside the archive and under its name, then sends the archive to the recycle bin. A different file already there under that name stops it; the same game already there sends only the archive (`unpack_game`, PASS-59-849). |
 | CHD converter | `/tools/chd-converter` | Runs `chdman` on `.iso`, `.cue` and `.gdi` files (`createdvd` for a PS2 or PSP `.iso`, else `createcd`); a `.mds` is listed but never converted. Optionally deletes the source. Turns a CHD back into its disc files too (`extractcd`, `extractdvd`). |
 | CHD verify | `/tools/chd-verify` | Runs `chdman verify`. Changes nothing. |
 | Duplicate finder | `/tools/duplicate-finder` | Groups ROM files by hash, name or both; the delete call removes the files the user picked. |
@@ -120,7 +121,7 @@ Decorators are from `services/auth.py`.
 |---|---|
 | `login_required` | Every other `/tools/*` page; `/api/rom-tools/status`; `GET /api/rom-tools/task/<id>` |
 | `editor_required` | Task cancel, pause and resume, with the handler refusing an editor who did not start the task; `GET /api/rom-tools/settings`, `/api/rom-tools/browse-folders` and `/api/rom-tools/archive-scanner/contents`; the scan endpoints: archive scanner, CHD converter, CHD verify, duplicate finder, screenshot dedup, screenshot review; the pages `/tools/settings`, `/tools/archive-scanner`, `chd-converter`, `chd-verify`, `duplicate-finder`, `screenshot-dedup` and `screenshot-review` |
-| `admin_required` | Archive `remove-files`, `clean`, `create-m3u`, `batch-create-m3u`; `chd-converter/convert`; `chd-converter/extract`; `chd-verify/verify`; `duplicate-finder/delete`; `screenshot-dedup/delete`; the page `/tools/recycle-bin` and its `/api/rom-tools/recycle-bin` list, `restore`, `delete` and `empty` |
+| `admin_required` | `unpack-game`; Archive `remove-files`, `clean`, `create-m3u`, `batch-create-m3u`; `chd-converter/convert`; `chd-converter/extract`; `chd-verify/verify`; `duplicate-finder/delete`; `screenshot-dedup/delete`; the page `/tools/recycle-bin` and its `/api/rom-tools/recycle-bin` list, `restore`, `delete` and `empty` |
 | admin, checked in the handler | `POST /api/rom-tools/settings` |
 
 CHD verify writes nothing, yet is admin-only (Pass 41.10.B). A check passes

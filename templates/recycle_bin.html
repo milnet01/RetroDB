@@ -26,7 +26,7 @@
 <div id="panel-bin">
     <p class="text-muted">
         {% if days %}
-        {% trans count=days %}Files ROM Tools deletes wait here for {{ count }} day, then they are deleted for good. They use disk space until then. Files the CHD Converter, the Duplicate Finder and the Archive Scanner delete come here; screenshots do not.{% pluralize %}Files ROM Tools deletes wait here for {{ count }} days, then they are deleted for good. They use disk space until then. Files the CHD Converter, the Duplicate Finder and the Archive Scanner delete come here; screenshots do not.{% endtrans %}
+        {% trans count=days %}Files ROM Tools deletes wait here for {{ count }} day, then they are deleted for good. They use disk space until then. Files the CHD Converter, the Duplicate Finder and the Archive Scanner delete come here, and archives you unpack from Skipped Files; screenshots do not.{% pluralize %}Files ROM Tools deletes wait here for {{ count }} days, then they are deleted for good. They use disk space until then. Files the CHD Converter, the Duplicate Finder and the Archive Scanner delete come here, and archives you unpack from Skipped Files; screenshots do not.{% endtrans %}
         {% else %}
         {{ _('The recycle bin is off, so files ROM Tools deletes are gone at once.') }}
         {% endif %}
@@ -61,6 +61,7 @@ const TOOL_NAMES = {
     archive: {{ _('Archive Scanner')|tojson }},
     chd: {{ _('CHD Converter')|tojson }},
     duplicate: {{ _('Duplicate Finder')|tojson }},
+    unpack: {{ _('Skipped Files')|tojson }},
 };
 let entries = [];
 

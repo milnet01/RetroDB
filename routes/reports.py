@@ -129,7 +129,8 @@ def _is_virtual(rom_path):
 @login_required
 def reports():
     """ROM Reports page"""
-    return render_template('reports.html')
+    from routes.tools import load_rom_tools_config
+    return render_template('reports.html', recycle_days=load_rom_tools_config()['recycle_days'])
 
 
 # =============================================================================
@@ -450,7 +451,8 @@ def _new_discs(pairs):
 
 def _folder_report(check):
     """One disk check's problems as rows for the page. A playlist whose
-    renamed files were found has `repair`, their names (PASS-59-848)."""
+    renamed files were found has `repair`, their names (PASS-59-848); a
+    skipped archive has `archive` (PASS-59-849)."""
     refused = _rom_folder_missing()
     if refused is not None:
         return refused
@@ -458,7 +460,9 @@ def _folder_report(check):
     for p in check(_get_rom_path()):
         row = {'system': p['system'], 'filename': p['filename'] or 'systeminfo.txt',
                'kinds': [p['kind']], 'details': _problem_details(p)}
-        if p['kind'] == 'missing-disc':
+        if p['kind'] == 'wrong-type' and p['filename'].lower().endswith(('.zip', '.7z', '.rar')):
+            row['archive'] = True
+        elif p['kind'] == 'missing-disc':
             repair = _new_discs(playlist_repair(
                 os.path.join(_get_rom_path(), p['system'], p['filename'])))
             if repair:

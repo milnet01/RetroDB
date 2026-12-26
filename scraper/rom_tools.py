@@ -4,6 +4,7 @@ per-file CHD conversion helper. The routes in routes/tools.py run the CHD
 verify and duplicate-finder work themselves.
 """
 
+import filecmp
 import os
 import shutil
 import subprocess
@@ -23,6 +24,7 @@ import uuid
 from services.atomic_io import flush_to_disk
 from services.child_env import host_env
 from services.rom_recycle import BIN_NAME
+from services.rom_scanner import NOT_GAMES
 from services.disc_files import (
     SHEETS, disc_order, repoint_playlists, sheet_tracks, sheets_naming, track_names, write_new_playlist,
 )
@@ -56,6 +58,16 @@ def _folder_bytes(folder):
             total += info.st_size
             on_disk += getattr(info, 'st_blocks', info.st_size)  # none on Windows
     return total, on_disk
+
+
+def _extract_command(ext, path, folder):
+    """What unpacks an archive of type `ext` into `folder`, or None. With an
+    empty password, so a protected one fails at once instead of waiting."""
+    return {
+        ".zip": ["unzip", "-o", "-P", "", str(path), "-d", str(folder)],
+        ".7z": ["7z", "x", f"-o{folder}", "-y", "-p", str(path)],
+        ".rar": ["unrar", "x", "-o+", "-p-", str(path), str(folder) + "/"],
+    }.get(ext)
 
 
 def _tool_succeeded(cmd, returncode):
@@ -560,9 +572,9 @@ def _parse_rar_listing(text: str) -> list[dict[str, Any]]:
         elif key in ("Size", "Packed size"):
             if value.isdigit():
                 current["size" if key == "Size" else "compressed"] = int(value)
-        elif key == "Type" and value == "Directory":
-            current["folder"] = True
-    return [e for e in entries if not e.pop("folder", False)]
+        elif key == "Type" and value in ("Directory", "Service"):  # Service: RAR's own record
+            current["skip"] = True
+    return [e for e in entries if not e.pop("skip", False)]
 
 
 # =============================================================================
@@ -639,6 +651,18 @@ def _is_rom_member(name: str) -> bool:
     type and is no `._` file, which macOS adds beside each real one."""
     base = name.replace('\\', '/').rsplit('/', 1)[-1]
     return name.lower().endswith(ARCHIVE_ROM_EXTENSIONS) and not base.startswith('._')
+
+
+# The hidden folder unpack_game works in, beside the archive.
+_UNPACK_PREFIX = ".retrodb-unpack-"
+
+
+def _is_side_file(name: str, extensions) -> bool:
+    """A readme, picture or save beside a game, or a macOS `._` file. A type
+    the system lists is a game first: `.md` is also a Mega Drive ROM."""
+    base = name.replace('\\', '/').rsplit('/', 1)[-1]
+    ext = os.path.splitext(base)[1].lower()
+    return base.startswith('.') or (ext in NOT_GAMES and ext not in extensions)
 
 
 @dataclass
@@ -1263,13 +1287,8 @@ class ArchiveScanner:
         try:
 
             # Extract the archive
-            if ext == ".zip":
-                cmd = ["unzip", "-o", str(path), "-d", str(extract_folder)]
-            elif ext == ".7z":
-                cmd = ["7z", "x", f"-o{extract_folder}", "-y", str(path)]
-            elif ext == ".rar":
-                cmd = ["unrar", "x", "-o+", str(path), str(extract_folder) + "/"]
-            else:
+            cmd = _extract_command(ext, path, extract_folder)
+            if cmd is None:
                 return {"success": False, "error": _("Extraction not supported for %(type)s", type=ext)}
             
             logger.info(f"Extracting archive to {extract_folder}")
@@ -1385,6 +1404,58 @@ class ArchiveScanner:
             if not playlist_written and extract_folder.is_dir() and not extract_folder.is_symlink():
                 shutil.rmtree(extract_folder, ignore_errors=True)
     
+    def unpack_game(self, archive_path: str, extensions, discard) -> dict[str, Any]:
+        """Unpack the one game in an archive its system cannot read, beside
+        the archive and under the archive's name, then `discard([archive])`
+        (PASS-59-849). A file already there is kept: when it is the same game
+        only the archive goes, and otherwise nothing changes."""
+        path = Path(archive_path)
+        members = self._list_members(path)
+        if members is None:
+            return {"success": False, "error": _("The archive could not be read")}
+        games = [m["name"] for m in members if not _is_side_file(m["name"], extensions)]
+        suffix = os.path.splitext(games[0])[1].lower() if len(games) == 1 else None
+        if suffix not in extensions:
+            return {"success": False,
+                    "error": _("This archive does not hold exactly one game file that its system reads")}
+        target = path.with_name(path.stem + suffix)
+        folder = None
+        for old in path.parent.glob(_UNPACK_PREFIX + "*"):  # a restart cut it short
+            if time.time() - old.stat().st_mtime > 86400:
+                shutil.rmtree(old, ignore_errors=True)
+        try:
+            # Hidden, so a scan that runs meanwhile passes it over.
+            folder = Path(tempfile.mkdtemp(prefix=_UNPACK_PREFIX, dir=path.parent))
+            cmd = _extract_command(self._get_extension(path), path, folder)
+            result = _run_extract(cmd, folder)
+            if not _tool_succeeded(cmd, result.returncode):
+                reason = result.stderr or result.stdout or _("Unknown extraction error")
+                return {"success": False, "error": _("Extraction failed: %(reason)s", reason=reason[:200])}
+            found = [f for f in find_files_by_suffix(folder, [suffix])
+                     if not f.is_symlink() and not _is_side_file(f.name, extensions)]
+            if len(found) != 1:
+                return {"success": False, "error": _("The archive could not be read")}
+            if target.exists():
+                if not filecmp.cmp(found[0], target, shallow=False):
+                    return {"success": False,
+                            "error": _("%(name)s already exists; move or rename it first",
+                                       name=target.name)}
+            else:
+                flush_to_disk(str(found[0]))
+                os.rename(found[0], target)
+        except OSError as e:
+            logger.error(f"Unpacking {archive_path} failed: {e}")
+            return {"success": False, "error": _("Extraction failed: %(reason)s", reason=str(e)[:200])}
+        finally:
+            if folder is not None:
+                shutil.rmtree(folder, ignore_errors=True)
+        try:
+            discard([str(path)])
+        except OSError as e:
+            logger.warning(f"Unpacked, but {archive_path} stays: {e}")
+            return {"success": True, "filename": target.name, "archive_kept": True}
+        return {"success": True, "filename": target.name, "archive_kept": False}
+
     def batch_create_m3u(self, archive_paths: list[str], delete_archives: bool = False, 
                           staging_folder: str = None,
                           on_created=None) -> dict[str, Any]:
