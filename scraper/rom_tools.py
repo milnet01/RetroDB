@@ -63,6 +63,14 @@ def _tool_succeeded(cmd, returncode):
     return returncode == 0 or (returncode == 1 and cmd[0] in ('unzip', '7z'))
 
 
+def _is_locked(cmd, result):
+    """True when an archive's test failed for want of its password: the archive
+    may be sound, so it is not called damaged. unzip exits 82 and unrar 11;
+    7z says so in its message."""
+    return ((cmd[0], result.returncode) in (('unzip', 82), ('unrar', 11))
+            or (cmd[0] == '7z' and b'Wrong password' in (result.stdout or b'') + (result.stderr or b'')))
+
+
 def _read_small_output(cmd, limit, timeout=60):
     """What `cmd` prints, or None when it fails, runs too long or prints more
     than `limit` bytes. No more than that is ever held in memory."""
@@ -1458,7 +1466,12 @@ class ArchiveScanner:
             cmd = self.ARCHIVE_TEST_COMMANDS[ext] + [str(archive_path)]
             result = subprocess.run(cmd, capture_output=True, timeout=300, env=host_env(),
                                     stdin=subprocess.DEVNULL)
-            return _tool_succeeded(cmd, result.returncode)
+            if _tool_succeeded(cmd, result.returncode):
+                return True
+            if _is_locked(cmd, result):
+                self._unchecked.append(f"{archive_path.name}: password-protected")
+                return None
+            return False
         except FileNotFoundError as e:
             if ext == ".zip":
                 return self._test_zip(archive_path)
