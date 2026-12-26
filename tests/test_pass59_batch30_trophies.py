@@ -99,6 +99,29 @@ def test_single_psn_sync_downloads_trophy_icons_in_parallel(psn_db, monkeypatch,
     psn_db.commit()
 
 
+def test_single_psn_sync_stops_reading_the_title_list_at_its_game(psn_db, monkeypatch, admin_test_client):  # noqa: F811
+    """PASS-59-254: Sony's list comes a page at a time; the pages after the
+    game are not asked for."""
+    title = _title()
+    title.title_platform = frozenset({'PS4'})
+    read_on = []
+
+    def pages():
+        yield SimpleNamespace(np_communication_id='NPWR00001_00')
+        yield title
+        read_on.append(True)
+        yield SimpleNamespace(np_communication_id='NPWR00002_00')
+    me = SimpleNamespace(trophy_titles=pages, trophies=lambda **_k: [],
+                         trophy_groups_summary=lambda *a, **k: SimpleNamespace())
+    monkeypatch.setattr('routes.trophies.get_psn_client',
+                        lambda: (SimpleNamespace(me=lambda: me), None))
+    monkeypatch.setattr('services.psn_titles.download_psn_trophy_image', lambda *a, **k: None)
+    client, csrf = admin_test_client()
+    resp = client.post(f'/api/psn/sync/{NPWR}', headers={'X-CSRF-Token': csrf})
+    assert resp.status_code == 200
+    assert read_on == []
+
+
 # --- PSN full sync: link lookups built once -----------------------------------
 
 class _CountedTitle(str):

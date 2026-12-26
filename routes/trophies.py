@@ -1019,16 +1019,10 @@ def api_psn_sync_game(npwr_id):
     try:
         client = psnawp.me()
         
-        # Get all trophy titles and find the specific game
-        trophy_titles = list(client.trophy_titles())
-        
-        # Find the matching game
-        target_title = None
-        for title in trophy_titles:
-            if title.np_communication_id == npwr_id:
-                target_title = title
-                break
-        
+        # Sony sends the list a page at a time: stop at the game.
+        target_title = next((title for title in client.trophy_titles()
+                             if title.np_communication_id == npwr_id), None)
+
         if not target_title:
             return error(_('Game not found in your PSN trophy list'), 404)
         
