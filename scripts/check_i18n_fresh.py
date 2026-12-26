@@ -35,7 +35,7 @@ I18N_IGNORE_DIRS = '.* __pycache__ node_modules venv .venv env build dist stagin
 
 from babel.messages.pofile import read_po  # noqa: E402
 import build_js  # noqa: E402
-from services.js_i18n_strings import JS_I18N_KEYS  # noqa: E402
+from services.js_i18n_strings import JS_I18N_PLURALS, JS_I18N_KEYS  # noqa: E402
 
 
 def _pot_msgids(path):
@@ -56,6 +56,9 @@ def main():
             f'added={sorted(fresh_keys - committed_keys)} '
             f'removed={sorted(committed_keys - fresh_keys)}'
         )
+
+    if build_js.collect_js_plurals(build_js.get_js_dir()) != JS_I18N_PLURALS:
+        failures.append('JS plural pairs stale — run `python3 build_js.py`.')
 
     # (b) + (c) catalog freshness — fresh extract vs committed messages.pot.
     committed_pot = ROOT / 'messages.pot'

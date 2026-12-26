@@ -98,7 +98,7 @@
                 const li = document.createElement('li');
                 const label = document.createElement('span');
                 label.textContent = game.version_count > 1
-                    ? t('{title} ({count} versions)', { title: game.title, count: game.version_count })
+                    ? tn('{title} ({count} version)', '{title} ({count} versions)', game.version_count, { title: game.title })
                     : game.title;
                 const btn = document.createElement('button');
                 btn.type = 'button';
@@ -163,7 +163,7 @@
         function showCount() {
             const count = list.children.length;
             status.textContent = count
-                ? t('{count} suggested groups. Untick any game that does not belong, then link.', { count })
+                ? tn('{count} suggested group. Untick any game that does not belong, then link.', '{count} suggested groups. Untick any game that does not belong, then link.', count)
                 : t('No suggestions. Run Backfill Alternate Titles in Maintenance to find more.');
         }
 

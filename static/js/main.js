@@ -978,11 +978,12 @@ async function scanLibrary(btnArg) {
             const failed = Array.isArray(data.failed_folders) ? data.failed_folders : [];
             if (failed.length) {
                 // PASS-59-405 — a system folder the scan could not finish.
-                showNotification(t('Library scan found {n} new games, but could not finish: {folders}. See the log for why.',
-                    {n: data.new_games || 0, folders: failed.map(f => f.folder).join(', ')}), 'warning', 10000);
+                showNotification(tn('Library scan found {n} new game, but could not finish: {folders}. See the log for why.',
+                    'Library scan found {n} new games, but could not finish: {folders}. See the log for why.',
+                    data.new_games || 0, {folders: failed.map(f => f.folder).join(', ')}), 'warning', 10000);
                 setTimeout(() => location.reload(), 10000);
             } else {
-                showNotification(t('Library scan complete! Found {n} new games.', {n: data.new_games || 0}), 'success');
+                showNotification(tn('Library scan complete! Found {n} new game.', 'Library scan complete! Found {n} new games.', data.new_games || 0), 'success');
                 setTimeout(() => location.reload(), 1500);
             }
         } else {
@@ -1089,12 +1090,12 @@ async function cleanMissingRoms() {
                 const data = await API.post('/api/clean-missing-roms');
 
                 if (data.success) {
-                    showNotification(t('Removed {n} games with missing ROMs', {n: formatNumber(data.removed)}), 'success');
+                    showNotification(tn('Removed {n} game with a missing ROM', 'Removed {n} games with missing ROMs', data.removed), 'success');
 
                     if (resultDiv) {
                         if (data.removed > 0) {
                             let html = `<div class="glass-panel" style="padding: var(--spacing-md); background: color-mix(in srgb, var(--neon-red) 10%, transparent);">`;
-                            html += `<strong style="color: var(--neon-red-text);">${escapeHtml(t('Removed {n} games:', {n: formatNumber(data.removed)}))}</strong>`;
+                            html += `<strong style="color: var(--neon-red-text);">${escapeHtml(tn('Removed {n} game:', 'Removed {n} games:', data.removed))}</strong>`;
                             html += `<ul style="margin-top: var(--spacing-sm); font-size: 0.9rem;">`;
                             for (const game of data.removed_games) {
                                 html += `<li>${escapeHtml(game.title)}</li>`;
@@ -1147,12 +1148,12 @@ async function clearClzImports() {
                 const data = await API.post('/api/clear-clz-imports');
 
                 if (data.success) {
-                    showNotification(t('Removed {n} CLZ Import games', {n: formatNumber(data.removed)}), 'success');
+                    showNotification(tn('Removed {n} CLZ Import game', 'Removed {n} CLZ Import games', data.removed), 'success');
 
                     if (resultDiv) {
                         if (data.removed > 0) {
                             let html = `<div class="glass-panel" style="padding: var(--spacing-md); background: color-mix(in srgb, var(--neon-red) 10%, transparent);">`;
-                            html += `<strong style="color: var(--neon-red-text);">${escapeHtml(t('Removed {n} CLZ Import games:', {n: formatNumber(data.removed)}))}</strong>`;
+                            html += `<strong style="color: var(--neon-red-text);">${escapeHtml(tn('Removed {n} CLZ Import game:', 'Removed {n} CLZ Import games:', data.removed))}</strong>`;
                             html += `<ul style="margin-top: var(--spacing-sm); font-size: 0.9rem;">`;
                             for (const game of data.removed_games) {
                                 html += `<li>${escapeHtml(game.title)}</li>`;
@@ -1307,7 +1308,7 @@ async function clearRAData() {
                 const data = await API.post('/api/clear-ra-data');
 
                 if (data.success) {
-                    showNotification(t('Cleared RA data for {n} games', {n: formatNumber(data.cleared)}), 'success');
+                    showNotification(tn('Cleared RA data for {n} game', 'Cleared RA data for {n} games', data.cleared), 'success');
                     // No game is linked now, so the page's list is empty.
                     setTimeout(() => { window.location.href = '/achievements'; }, 1500);
                     return;

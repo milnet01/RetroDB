@@ -633,12 +633,11 @@ const AllGamesController = (function() {
         let badges = '';
         if (isBonus) badges += `<span class="bonus-badge" title="${esc(t('Bonus/Extra Disc'))}">&#127873;</span>`;
         if (game.version_count > 1) {
-            const versionsTitle = t('{count} regional versions', { count: game.version_count });
+            const versionsTitle = tn('{count} regional version', '{count} regional versions', game.version_count);
             badges += `<span class="versions-badge" title="${esc(versionsTitle)}" aria-label="${esc(versionsTitle)}">&#127760;${game.version_count}</span>`;
         }
         if (game.bonus_count > 0) {
-            const bonusTitle = game.bonus_count === 1 ? t('Has 1 bonus disc')
-                : t('Has {count} bonus discs', { count: game.bonus_count });
+            const bonusTitle = tn('Has {count} bonus disc', 'Has {count} bonus discs', game.bonus_count);
             badges += `<span class="has-bonus-badge" title="${esc(bonusTitle)}">&#127873;+</span>`;
         }
         if (isClz) badges += `<img class="import-badge clz-badge" src="/static/images/trophies/clz-games-web.svg" title="${esc(t('CLZ Import (No ROM file)'))}" alt="CLZ">`;
@@ -684,12 +683,12 @@ const AllGamesController = (function() {
         if (game.critic_score) {
             const cs = Math.round(game.critic_score);
             const csClass = window.scoreBadgeClass(game.critic_score);
-            ratingBadges += `<span class="game-badge score-badge critic-score ${csClass}" title="${esc(t('Critic Score ({count} reviews)', {count: game.critic_score_count || '?'}))}">&#11088; ${cs}</span>`;
+            ratingBadges += `<span class="game-badge score-badge critic-score ${csClass}" title="${esc(tn('Critic Score ({count} review)', 'Critic Score ({count} reviews)', game.critic_score_count, {count: game.critic_score_count || '?'}))}">&#11088; ${cs}</span>`;
         }
         if (game.user_score) {
             const us = Math.round(game.user_score);
             const usClass = window.scoreBadgeClass(game.user_score);
-            ratingBadges += `<span class="game-badge score-badge user-score ${usClass}" title="${esc(t('User Score ({count} ratings)', {count: game.user_score_count || '?'}))}">&#128100; ${us}</span>`;
+            ratingBadges += `<span class="game-badge score-badge user-score ${usClass}" title="${esc(tn('User Score ({count} rating)', 'User Score ({count} ratings)', game.user_score_count, {count: game.user_score_count || '?'}))}">&#128100; ${us}</span>`;
         }
         ratingBadges += window.rpcs3CompatBadgeHtml(game.rpcs3_compat);
         ratingBadges += window.achievementBadgeHtml(game) + window.trophyBadgesHtml(game);
@@ -1418,7 +1417,7 @@ const AllGamesController = (function() {
                 if (typeof showNotification === 'function') {
                     showNotification(data.truncated
                         ? t('Selected the first {count} of {total} games. Narrow the filters to select the rest.', {count: data.ids.length, total: data.total})
-                        : t('Selected {count} games across all pages', {count: data.ids.length}),
+                        : tn('Selected {count} game across all pages', 'Selected {count} games across all pages', data.ids.length),
                         data.truncated ? 'warning' : 'info');
                 }
             }
@@ -1460,7 +1459,7 @@ const AllGamesController = (function() {
                 if (typeof showNotification === 'function') {
                     showNotification(data.truncated
                         ? t('Selected the first {count} of {total} games. Narrow the filters to select the rest.', {count: data.ids.length, total: data.total})
-                        : t('Selected {count} unscraped games across all pages', {count: data.ids.length}),
+                        : tn('Selected {count} unscraped game across all pages', 'Selected {count} unscraped games across all pages', data.ids.length),
                         data.truncated ? 'warning' : 'info');
                 }
             }

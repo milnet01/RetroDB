@@ -426,7 +426,7 @@
                             <input id="custom_screenshots" type="file" name="custom_screenshots" accept="image/*" multiple />
                             <span class="field-tip">{{ _('Hold Ctrl/Cmd to select multiple files') }}</span>
                             {% if game.screenshots %}
-                            <span class="current-file">{% trans count=game.screenshots.split(',') | length %}Current: {{ count }} screenshots{% endtrans %}</span>
+                            <span class="current-file">{% trans count=game.screenshots.split(',') | length %}Current: {{ count }} screenshot{% pluralize %}Current: {{ count }} screenshots{% endtrans %}</span>
                             {% endif %}
                         </div>
                     </div>

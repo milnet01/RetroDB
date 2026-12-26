@@ -12,7 +12,7 @@ def _script(name):
 
 
 @pytest.mark.parametrize('name, msgids', [
-    ('duplicate_finder', ['{count} files', 'Wasted: {size}', 'Yes', 'No']),
+    ('duplicate_finder', ['Wasted: {size}', 'Yes', 'No']),
     ('screenshot_dedup', ['Duplicates: {count}', 'Set {number}']),
     ('archive_scanner', [
         'No issues found yet. Run a scan to detect archive problems.',
@@ -41,7 +41,7 @@ def test_page_script_has_no_bare_english(name, english):
     ('/tools/duplicate-finder',
      "duplicateGroups = [{name: 'g', count: 2, wasted: 1, files: [{name: 'a', path: 'a', size: 1}]}];"
      "renderDuplicateGroups();",
-     "document.getElementById('duplicateGroups').innerHTML", '{count} files'),
+     "document.getElementById('duplicateGroups').innerHTML", 'files'),
     ('/tools/screenshot-dedup',
      "dedupGroups = [{game_title: 'g', system_name: 's', duplicate_sets: ["
      "{files: [{filename: 'a', size: 1}]}, {files: [{filename: 'b', size: 1}]}]}]; renderResults();",

@@ -44,8 +44,8 @@ async function previewClearScrapedData() {
         
         if (data.success) {
             showResultBox(resultDiv, 'info', `<strong>${escapeHtml(t('Preview:'))}</strong> ${systemId !== 'all'
-                ? t('This will clear scraped data from {count} games in {system}.', {count: '<strong>' + data.count + '</strong>', system: escapeHtml(systemSelect.options[systemSelect.selectedIndex].text)})
-                : t('This will clear scraped data from {count} games (all systems).', {count: '<strong>' + data.count + '</strong>'})}
+                ? tn('This will clear scraped data from {count} game in {system}.', 'This will clear scraped data from {count} games in {system}.', data.count, {count: '<strong>' + data.count + '</strong>', system: escapeHtml(systemSelect.options[systemSelect.selectedIndex].text)})
+                : tn('This will clear scraped data from {count} game (all systems).', 'This will clear scraped data from {count} games (all systems).', data.count, {count: '<strong>' + data.count + '</strong>'})}
                 <br><small class="text-muted">${escapeHtml(t('Fields: description, genre, publisher, developer, players, modes, ratings, scores, images, etc.'))}</small>`);
         } else {
             showResultError(resultDiv, data.error || t('Failed to preview'));
@@ -88,7 +88,7 @@ async function clearScrapedData() {
                 const data = await response.json();
                 
                 if (data.success) {
-                    showResultBox(resultDiv, 'success', `✅ ${t('Cleared scraped data from {count} games.', {count: '<strong>' + data.cleared + '</strong>'})}${data.images_deleted ? ' ' + t('Deleted {count} image files.', {count: '<strong>' + data.images_deleted + '</strong>'}) : ''}`);
+                    showResultBox(resultDiv, 'success', `✅ ${tn('Cleared scraped data from {count} game.', 'Cleared scraped data from {count} games.', data.cleared, {count: '<strong>' + data.cleared + '</strong>'})}${data.images_deleted ? ' ' + tn('Deleted {count} image file.', 'Deleted {count} image files.', data.images_deleted, {count: '<strong>' + data.images_deleted + '</strong>'}) : ''}`);
                 } else {
                     showResultError(resultDiv, data.error || t('Failed to clear data'));
                 }
@@ -134,10 +134,10 @@ async function previewOrphanedMedia() {
                 });
                 
                 let summaryHtml = Object.entries(byType).map(([type, files]) => 
-                    `<li><strong>${escapeHtml(type)}</strong>: ${escapeHtml(t('{count} files', {count: files.length}))}</li>`
+                    `<li><strong>${escapeHtml(type)}</strong>: ${escapeHtml(tn('{count} file', '{count} files', files.length))}</li>`
                 ).join('');
                 
-                showResultBox(resultDiv, 'warning', `<strong>${escapeHtml(t('Found {count} orphaned files ({size} MB)', {count: data.files.length, size: totalSize}))}</strong>
+                showResultBox(resultDiv, 'warning', `<strong>${escapeHtml(tn('Found {count} orphaned file ({size} MB)', 'Found {count} orphaned files ({size} MB)', data.files.length, {size: totalSize}))}</strong>
                 <ul style="margin: 0.5rem 0 0 1rem; padding: 0;">
                 ${summaryHtml}
                 </ul>`);
@@ -183,7 +183,7 @@ async function cleanOrphanedMedia() {
                 const data = await response.json();
                 
                 if (data.success) {
-                    showResultBox(resultDiv, 'success', `✅ ${t('Deleted {count} orphaned files.', {count: '<strong>' + data.deleted + '</strong>'})}${data.freed_mb ? ' ' + t('Freed {size} MB of disk space.', {size: '<strong>' + data.freed_mb.toFixed(2) + '</strong>'}) : ''}${data.errors > 0 ? ` <span style="color: var(--neon-orange);">⚠️ ${escapeHtml(t('{count} files could not be deleted.', {count: data.errors}))}</span>` : ''}`);
+                    showResultBox(resultDiv, 'success', `✅ ${tn('Deleted {count} orphaned file.', 'Deleted {count} orphaned files.', data.deleted, {count: '<strong>' + data.deleted + '</strong>'})}${data.freed_mb ? ' ' + t('Freed {size} MB of disk space.', {size: '<strong>' + data.freed_mb.toFixed(2) + '</strong>'}) : ''}${data.errors > 0 ? ` <span style="color: var(--neon-orange);">⚠️ ${escapeHtml(tn('{count} file could not be deleted.', '{count} files could not be deleted.', data.errors))}</span>` : ''}`);
                     orphanedMediaList = null;
                     btn.style.display = 'none';
                 } else {
@@ -229,7 +229,7 @@ async function previewMissingMediaRefs() {
             let guardHtml = '';
             if (guarded.length > 0) {
                 const items = guarded.map(g =>
-                    `<li><strong>${_escMediaField(g.field)}</strong>: ${escapeHtml(t('{count} reference(s)', {count: g.count}))}</li>`
+                    `<li><strong>${_escMediaField(g.field)}</strong>: ${escapeHtml(tn('{count} reference', '{count} references', g.count))}</li>`
                 ).join('');
                 guardHtml = resultBoxHtml('warning', `⚠️ ${ t('Some media folders or files could not be checked: they look missing or empty, or cannot be read (possibly an unmounted drive, a bulk deletion or a permission problem). Their references were <strong>kept, not cleared</strong>, to protect against wiping your whole library by accident:') }
                     <ul style="margin: 0.5rem 0 0 1rem; padding: 0;">${items}</ul>
@@ -239,7 +239,7 @@ async function previewMissingMediaRefs() {
             if (missingMediaRefsCount === 0) {
                 showResultBox(resultDiv, 'success', `✅ ${escapeHtml(t('No clearable missing-media references found.'))}`, guardHtml);
             } else {
-                showResultBox(resultDiv, 'warning', `${t('Found {refs} stale reference(s) across {games} game(s) pointing to files no longer on disk.', {refs: '<strong>' + missingMediaRefsCount + '</strong>', games: data.game_count})}`, guardHtml);
+                showResultBox(resultDiv, 'warning', `${t('References to files no longer on disk: {refs}. Games affected: {games}.', {refs: '<strong>' + missingMediaRefsCount + '</strong>', games: data.game_count})}`, guardHtml);
                 clearBtn.style.display = 'inline-flex';
             }
         } else {
@@ -279,9 +279,9 @@ async function clearMissingMediaRefs() {
                 if (data.success) {
                     const guarded = data.guarded || [];
                     const guardNote = guarded.length > 0
-                        ? ` <span style="color: var(--neon-orange);">⚠️ ${escapeHtml(t('{count} reference(s) in missing, empty or unreadable folders were preserved.', {count: guarded.reduce((n, g) => n + g.count, 0)}))}</span>`
+                        ? ` <span style="color: var(--neon-orange);">⚠️ ${escapeHtml(tn('{count} reference in a missing, empty or unreadable folder was preserved.', '{count} references in missing, empty or unreadable folders were preserved.', guarded.reduce((n, g) => n + g.count, 0)))}</span>`
                         : '';
-                    showResultBox(resultDiv, 'success', `✅ ${t('Cleared {refs} stale reference(s) across {games} game(s).', {refs: '<strong>' + data.cleared + '</strong>', games: '<strong>' + data.game_count + '</strong>'})}${guardNote}`);
+                    showResultBox(resultDiv, 'success', `✅ ${t('References cleared: {refs}. Games affected: {games}.', {refs: '<strong>' + data.cleared + '</strong>', games: '<strong>' + data.game_count + '</strong>'})}${guardNote}`);
                     missingMediaRefsCount = 0;
                     btn.style.display = 'none';
                 } else {

@@ -158,7 +158,7 @@ const BulkEditController = (function() {
         }
 
         const fieldNames = Object.keys(fields).map(f => f.replace(/_/g, ' ')).join(', ');
-        const msg = t('Update {count} game(s)?\n\nFields: {fields}', { count: formatNumber(gameIds.length), fields: fieldNames });
+        const msg = tn('Update {count} game?\n\nFields: {fields}', 'Update {count} games?\n\nFields: {fields}', gameIds.length, { fields: fieldNames });
 
         // Use custom confirm dialog — never browser confirm() per standards
         showConfirm(t('Confirm Bulk Edit'), msg, async function() {
@@ -196,7 +196,7 @@ const BulkEditController = (function() {
 
             if (data.success) {
                 close();
-                showNotification(t('Successfully updated {count} games', {count: formatNumber(data.updated)}), 'success');
+                showNotification(tn('Successfully updated {count} game', 'Successfully updated {count} games', data.updated), 'success');
                 // Reload page to reflect changes
                 setTimeout(() => location.reload(), 500);
             } else {

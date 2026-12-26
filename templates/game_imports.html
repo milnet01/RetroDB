@@ -771,7 +771,7 @@ async function fetchXboxLibrary() {
         foundMessage: {{ _('Xbox games found: {total} ({existing} already imported)')|tojson }},
         afterNotice(data) {
             if (data.left_out) {
-                showNotification(t({{ _('{count} apps and phone-only titles were left out.')|tojson }}, {count: formatNumber(data.left_out)}), 'info');
+                showNotification(tn('{count} app or phone-only title was left out.', '{count} apps and phone-only titles were left out.', data.left_out), 'info');
             }
         },
     });

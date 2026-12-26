@@ -225,7 +225,7 @@ const MDO_TEXT = {
     scanning: {{ _('Scanning...')|tojson }},
     scanningLoose: {{ _('Scanning for loose disc files...')|tojson }},
     scanComplete: {{ _('Scan complete')|tojson }},
-    gamesFound: {{ _('{count} game(s) found')|tojson }},
+    gamesFound: n => tn('{count} game found', '{count} games found', n),
     noneFound: {{ _('No loose multi-disc files found. All multi-disc games are properly organized.')|tojson }},
     inFolder: {{ _('In Folder')|tojson }},
     noM3u: {{ _('No M3U')|tojson }},
@@ -264,7 +264,7 @@ async function scanMultiDisc() {
             progressBar.style.width = '100%';
             progressBar.textContent = '100%';
             statusEl.textContent = MDO_TEXT.scanComplete;
-            countEl.textContent = MDO_TEXT.gamesFound.replace('{count}', multiDiscGames.length);
+            countEl.textContent = MDO_TEXT.gamesFound(multiDiscGames.length);
             
             // Show stats
             const statsDiv = document.getElementById('scan-stats');

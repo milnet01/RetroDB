@@ -283,12 +283,12 @@
 
                 <!-- Critic/User Scores -->
                 {% if game.critic_score %}
-                <span class="game-badge score-badge critic-score {{ rating_class(game.critic_score) }}" title="{% trans count=ai_mark.critic_score_count or '?' %}Critic Score ({{ count }} reviews){% endtrans %}{% if ai_mark.critic_score %} {{ _('From the AI, not checked against a review site.') }}{% endif %}">
+                <span class="game-badge score-badge critic-score {{ rating_class(game.critic_score) }}" title="{% trans count=ai_mark.critic_score_count or 0, n=ai_mark.critic_score_count or '?' %}Critic Score ({{ n }} review){% pluralize %}Critic Score ({{ n }} reviews){% endtrans %}{% if ai_mark.critic_score %} {{ _('From the AI, not checked against a review site.') }}{% endif %}">
                     ⭐ {{ game.critic_score|round|int }}{% if ai_mark.critic_score %} <span class="ai-mark">{{ _('AI') }}</span>{% endif %}
                 </span>
                 {% endif %}
                 {% if game.user_score %}
-                <span class="game-badge score-badge user-score {{ rating_class(game.user_score) }}" title="{% trans count=ai_mark.user_score_count or '?' %}User Score ({{ count }} ratings){% endtrans %}{% if ai_mark.user_score %} {{ _('From the AI, not checked against a review site.') }}{% endif %}">
+                <span class="game-badge score-badge user-score {{ rating_class(game.user_score) }}" title="{% trans count=ai_mark.user_score_count or 0, n=ai_mark.user_score_count or '?' %}User Score ({{ n }} rating){% pluralize %}User Score ({{ n }} ratings){% endtrans %}{% if ai_mark.user_score %} {{ _('From the AI, not checked against a review site.') }}{% endif %}">
                     👤 {{ game.user_score|round|int }}{% if ai_mark.user_score %} <span class="ai-mark">{{ _('AI') }}</span>{% endif %}
                 </span>
                 {% endif %}

@@ -332,11 +332,11 @@ const CTRL_TEXT = {
     libraryEmpty: {{ _('No controllers in library. Add some using the form above!')|tojson }},
     libraryLoadFailed: {{ _('Could not load the controller library. Reload the page to try again.')|tojson }},
     systemsLoadFailed: {{ _('Error loading system controllers')|tojson }},
-    libraryCount: {{ _('{count} controllers across {manufacturers} manufacturers')|tojson }},
+    libraryCount: {{ _('Controllers: {count}. Manufacturers: {manufacturers}.')|tojson }},
     addSystem: {{ _('+ Add system...')|tojson }},
     assigning: {{ _('Assigning...')|tojson }},
     autoAssign: {{ _('Auto-Assign Defaults')|tojson }},
-    assigned: {{ _('Successfully assigned {count} default controllers to systems.')|tojson }},
+    assigned: n => tn('Successfully assigned {count} default controller to a system.', 'Successfully assigned {count} default controllers to systems.', n),
     assignFailed: {{ _('Failed to assign controllers')|tojson }},
     assignNetwork: {{ _('Network error while assigning controllers')|tojson }}
 };
@@ -1039,7 +1039,7 @@ async function autoAssignDefaultControllers() {
             resultDiv.style.display = 'block';
             resultDiv.innerHTML = `
                 <div class="alert alert-success" style="margin: 0;">
-                    ✅ ${escapeHtml(CTRL_TEXT.assigned.replace('{count}', data.assigned))}
+                    ✅ ${escapeHtml(CTRL_TEXT.assigned(data.assigned))}
                 </div>
             `;
             // Reload the cards

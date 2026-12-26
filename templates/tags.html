@@ -566,7 +566,7 @@ async function toggleTagGames(tagId) {
 
     document.getElementById('tagGamesPill').style.background = tag.color || DEFAULT_TAG_COLOUR;
     document.getElementById('tagGamesName').textContent = tag.name;
-    document.getElementById('tagGamesCount').textContent = ((tag.game_count || 0) === 1 ? {{ _('1 game')|tojson }} : {{ _('{count} games')|tojson }}.replace('{count}', formatNumber(tag.game_count || 0)));
+    document.getElementById('tagGamesCount').textContent = tn('{count} game', '{count} games', tag.game_count || 0);
 
     const grid = document.getElementById('tagGamesGrid');
     const empty = document.getElementById('tagGamesEmpty');

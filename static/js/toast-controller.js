@@ -1687,7 +1687,7 @@ const UnifiedToastController = {
                     <div class="toast-info">
                         <div class="toast-title">${this.escapeHtml(config.name)} <span class="queue-position">#${position}</span></div>
                         <div class="toast-subtitle">${this.escapeHtml(subtitleText)}</div>
-                        <div class="toast-meta">${this.escapeHtml(t('{n} games', {n: this.fmtNum(job.total)}))} · ${this.escapeHtml(t('in queue'))}</div>
+                        <div class="toast-meta">${this.escapeHtml(tn('{n} game', '{n} games', job.total))} · ${this.escapeHtml(t('in queue'))}</div>
                     </div>
                 </div>
                 <div class="toast-controls">

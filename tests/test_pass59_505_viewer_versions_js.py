@@ -78,6 +78,7 @@ const notes = [];
 const failMessage = new Function('return ' + /function failMessage[\s\S]*?\n}/.exec(fs.readFileSync('static/js/utils.js', 'utf8'))[0])();
 const baseCtx = {console, failMessage, setTimeout, URL, URLSearchParams, Number, AbortSignal, Promise, JSON, Array,
   t: (s, p) => s.replace(/\{(\w+)\}/g, (_m, k) => p[k]),
+  tn: (one, many, n, p) => (n === 1 ? one : many).replace(/\{(\w+)\}/g, (m, k) => (p && k in p ? p[k] : k === 'n' || k === 'count' ? n : m)),
   showNotification: (msg, type) => notes.push([msg, type]), debounce: fn => fn};
 function load(file, extra) {
   const ctx = Object.assign({}, baseCtx, extra);
@@ -209,7 +210,7 @@ console.log(JSON.stringify({loadCalls, chips, firstStatus, calls, notes, left: l
 """)
     assert out['loadCalls'] == [['GET', '/api/versions/suggestions?system_id=snes']]
     assert out['chips'] == ['Same IGDB game', 'odd']
-    assert out['firstStatus'].startswith('1 suggested groups')
+    assert out['firstStatus'].startswith('1 suggested group.')
     assert out['calls'][-1] == ['POST', '/api/versions/link', {'game_ids': [1, 2]}, False]
     assert out['notes'] == [['Versions linked.', 'success']]
     assert out['left'] == 0

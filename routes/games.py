@@ -5,7 +5,7 @@
 # =============================================================================
 
 from flask import Blueprint, render_template, request, jsonify, redirect, url_for, flash, g, make_response, abort
-from flask_babel import get_locale, gettext as _
+from flask_babel import get_locale, gettext as _, ngettext
 from scraper.service_limits import AI_SOURCES
 from services.service_stop_text import stop_sentences
 import hashlib
@@ -457,8 +457,9 @@ def game_detail(game_id):
                         # Every source that answered, so the parts add up to the total.
                         by_source = Counter(_SOURCE_NAMES.get(r.get('source'), r.get('source') or '?')
                                             for r in search_results)
-                        message = _('Found %(count)s results (%(sources)s)',
-                                    count=len(search_results),
+                        message = ngettext('Found %(num)s result (%(sources)s)',
+                                           'Found %(num)s results (%(sources)s)',
+                                           len(search_results),
                                     sources=', '.join(f'{name}: {n}' for name, n in by_source.items()))
                 except Exception as e:
                     message = _("An error occurred during search")

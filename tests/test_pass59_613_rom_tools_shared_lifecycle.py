@@ -43,5 +43,5 @@ def test_stop_restores_the_translated_label():
 def test_hub_tidy_up_cards_share_one_flow():
     src = read_source('templates/rom_tools_hub.html')
     assert src.count('function previewConfirmFix(') == 1
-    assert src.count('/preview') == 5 and 'const fill =' in src
+    assert src.count('/preview') == 5 and src.count('confirm: n => tn(') == 5
     assert src.count("typeof UnifiedToastController") == 1

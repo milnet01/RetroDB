@@ -20,7 +20,7 @@
 <div class="page-header">
     <div>
         <h1 class="page-title">🟦 {{ _('Steam Achievements') }}</h1>
-        <p class="page-subtitle">{% trans count=stats.total_games|format_number %}{{ count }} games with achievement data{% endtrans %}</p>
+        <p class="page-subtitle">{% trans count=stats.total_games, n=stats.total_games|format_number %}{{ n }} game with achievement data{% pluralize %}{{ n }} games with achievement data{% endtrans %}</p>
     </div>
     <div style="display: flex; gap: var(--spacing-sm);">
         {# Sync needs the editor role (PASS-59-286) #}

@@ -73,7 +73,7 @@
     </div>
     <div class="psn-profile-info">
         <div class="psn-username">{{ psn_profile.online_id }}</div>
-        <div class="psn-level">{% if psn_profile.trophy_level %}{% trans level=psn_profile.trophy_level|format_number %}PSN Level {{ level }}{% endtrans %} · {% endif %}{% trans count=total_games|format_number %}{{ count }} Games with Trophies{% endtrans %}</div>
+        <div class="psn-level">{% if psn_profile.trophy_level %}{% trans level=psn_profile.trophy_level|format_number %}PSN Level {{ level }}{% endtrans %} · {% endif %}{% trans count=total_games, n=total_games|format_number %}{{ n }} Game with Trophies{% pluralize %}{{ n }} Games with Trophies{% endtrans %}</div>
     </div>
     <div class="psn-sync-status">
         {{ _('Last synced') }}<br>

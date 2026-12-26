@@ -200,7 +200,7 @@ async function startReviewScan() {
 
 function updateReviewSummary(unreadable) {
     let text = reviewShots.length
-        ? t({{ _('{count} screenshots, most suspicious first.')|tojson }}, { count: formatNumber(reviewShots.length) })
+        ? tn('{count} screenshot to review.', '{count} screenshots, most suspicious first.', reviewShots.length)
         : {{ _('No screenshots to review for this system.')|tojson }};
     if (unreadable) {
         text += ' ' + t({{ _('{count} could not be read.')|tojson }}, { count: formatNumber(unreadable) });

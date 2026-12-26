@@ -121,7 +121,7 @@ def test_help_no_longer_promises_steam_global_unlock_rates():
 
 def test_duplicate_entries_has_a_singular():
     js = read_source('static/js/duplicate-entries.js')
-    assert "t('1 game is listed more than once.')" in js
+    assert "tn('{count} game is listed more than once.'" in js
 
 
 @pytest.mark.parametrize('path, english', [

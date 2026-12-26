@@ -198,8 +198,8 @@ const REVIEW_TEXT = {
     stored_title: {{ _('Saved, but the title differs')|tojson }},
     other_game_count: {{ _('{count} on another platform or year')|tojson }},
     stored_count: {{ _('{count} already saved')|tojson }},
-    reject_stored: {{ _('This will clear the play time from {count} games that already have one. A bulk lookup can fetch the times again.')|tojson }},
-    reject_others: {{ _('The other {count} queued matches are dropped, and those games keep what they have.')|tojson }},
+    reject_stored: n => tn('This will clear the play time from {count} game that already has one. A bulk lookup can fetch the time again.', 'This will clear the play time from {count} games that already have one. A bulk lookup can fetch the times again.', n),
+    reject_others: n => tn('The other {count} queued match is dropped, and that game keeps what it has.', 'The other {count} queued matches are dropped, and those games keep what they have.', n),
     other_matches: {{ _('Other matches')|tojson }},
     searching: {{ _('Searching for play times...')|tojson }},
     newer_match: {{ _('The lookup now finds another game for this one. Pick the right one:')|tojson }},
@@ -208,7 +208,7 @@ const REVIEW_TEXT = {
     load_failed: {{ _('Failed to load')|tojson }},
     load_pending_failed: {{ _('Failed to load pending matches')|tojson }},
     summary_pending: {{ _('{count} pending')|tojson }},
-    summary_alt: {{ _('{count} alt-title matches')|tojson }},
+    summary_alt: n => tn('{count} alt-title match', '{count} alt-title matches', n),
     summary_low: {{ _('{count} low-confidence')|tojson }},
     alt_chip_title: {{ _("'{title}' was not found, but it matched via an alternate title")|tojson }},
     alt_chip: {{ _('via “{term}”')|tojson }},
@@ -247,7 +247,7 @@ function hltbRenderPending() {
     const storedCount = pendingMatches.filter(m => hltbInFilter(m, 'stored')).length;
 
     summary.innerHTML = pendingMatches.length
-        ? `<strong>${REVIEW_TEXT.summary_pending.replace('{count}', pendingMatches.length)}</strong> &middot; ${REVIEW_TEXT.summary_alt.replace('{count}', altCount)} &middot; ${REVIEW_TEXT.summary_low.replace('{count}', lowCount)} &middot; ${REVIEW_TEXT.other_game_count.replace('{count}', otherCount)} &middot; ${REVIEW_TEXT.stored_count.replace('{count}', storedCount)}`
+        ? `<strong>${REVIEW_TEXT.summary_pending.replace('{count}', pendingMatches.length)}</strong> &middot; ${REVIEW_TEXT.summary_alt(altCount)} &middot; ${REVIEW_TEXT.summary_low.replace('{count}', lowCount)} &middot; ${REVIEW_TEXT.other_game_count.replace('{count}', otherCount)} &middot; ${REVIEW_TEXT.stored_count.replace('{count}', storedCount)}`
         : '';
 
     if (!pendingMatches.length) {
@@ -436,8 +436,8 @@ function hltbRejectAll() {
     showConfirm(
         {{ _('Reject all visible matches?')|tojson }},
         stored
-            ? [REVIEW_TEXT.reject_stored.replace('{count}', stored),
-               visible.length > stored ? REVIEW_TEXT.reject_others.replace('{count}', visible.length - stored) : '',
+            ? [REVIEW_TEXT.reject_stored(stored),
+               visible.length > stored ? REVIEW_TEXT.reject_others(visible.length - stored) : '',
               ].join(' ').trim()
             : t({{ _('Queued play time matches to drop: {count}. Nothing is written to your games; they keep what they have.')|tojson }}, {count: visible.length}),
         async () => {

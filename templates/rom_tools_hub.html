@@ -508,10 +508,9 @@ function startAltTitlesBackfill() {
 }
 // The shared flow of the tidy-up cards: ask the server how many items the fix
 // would change, confirm, run it, and show the result on the card. `text` holds
-// title, confirm, none, done and failed; `countKey` names the count the fix returns.
+// title, none and failed, plus confirm and done, which take the count; `countKey` names the count the fix returns.
 function previewConfirmFix(boxId, text, previewUrl, fixUrl, countKey) {
     const box = document.getElementById(boxId);
-    const fill = (template, count) => template.replace('{count}', formatNumber(count));
     fetch(previewUrl)
         .then(r => r.json())
         .then(preview => {
@@ -520,14 +519,14 @@ function previewConfirmFix(boxId, text, previewUrl, fixUrl, countKey) {
                 box.textContent = text.none;
                 return;
             }
-            showConfirm(text.title, fill(text.confirm, preview.count), function() {
+            showConfirm(text.title, text.confirm(preview.count), function() {
                 fetch(fixUrl, {
                     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
                 })
                     .then(r => r.json())
                     .then(data => {
                         if (!data.success) throw new Error();
-                        box.textContent = fill(text.done, data[countKey]);
+                        box.textContent = text.done(data[countKey]);
                     })
                     .catch(() => showNotification(text.failed, 'error'));
             });
@@ -546,9 +545,11 @@ function announceJobStarted(jobName) {
 
 const FILE_REGIONS_TEXT = {
     title: {{ _('Fix Regions from File Names')|tojson }},
-    confirm: {{ _('{count} games have a region from the AI that their file name contradicts. Each will get the region in its file name.\n\nOnly regions the AI filled are changed. If you corrected one of those by hand to differ from the file name, it changes too.')|tojson }},
+    confirm: n => tn('{count} game has a region from the AI that its file name contradicts. It will get the region in its file name.\n\nOnly regions the AI filled are changed. If you corrected one of those by hand to differ from the file name, it changes too.',
+        '{count} games have a region from the AI that their file name contradicts. Each will get the region in its file name.\n\nOnly regions the AI filled are changed. If you corrected one of those by hand to differ from the file name, it changes too.', n),
     none: {{ _('No game has an AI region that its file name contradicts.')|tojson }},
-    done: {{ _('Fixed {count} regions.')|tojson }},
+    done: n => tn('Fixed {count} region.',
+        'Fixed {count} regions.', n),
     failed: {{ _('Could not fix the regions')|tojson }},
 };
 
@@ -558,9 +559,11 @@ function fixFileRegions() {
 
 const LABELS_TEXT = {
     title: {{ _('Tidy Genres, Perspectives and Modes')|tojson }},
-    confirm: {{ _('{count} games will change.\n\nNames become the ones in the filter lists. Words with no place there, such as Arcade or Indie, are removed. Words that belong elsewhere, such as FPV, move to the right field if it is empty. A player count that contradicts the game\'s modes is corrected, and old counts of 1 from RAWG are cleared.\n\nAfterwards, run a bulk scrape with Fill Missing to fill anything left empty.')|tojson }},
+    confirm: n => tn('{count} game will change.\n\nNames become the ones in the filter lists. Words with no place there, such as Arcade or Indie, are removed. Words that belong elsewhere, such as FPV, move to the right field if it is empty. A player count that contradicts the game\'s modes is corrected, and old counts of 1 from RAWG are cleared.\n\nAfterwards, run a bulk scrape with Fill Missing to fill anything left empty.',
+        '{count} games will change.\n\nNames become the ones in the filter lists. Words with no place there, such as Arcade or Indie, are removed. Words that belong elsewhere, such as FPV, move to the right field if it is empty. A player count that contradicts the game\'s modes is corrected, and old counts of 1 from RAWG are cleared.\n\nAfterwards, run a bulk scrape with Fill Missing to fill anything left empty.', n),
     none: {{ _('Every game already uses these names.')|tojson }},
-    done: {{ _('Tidied {count} games. Run a bulk scrape with Fill Missing to fill anything left empty.')|tojson }},
+    done: n => tn('Tidied {count} game. Run a bulk scrape with Fill Missing to fill anything left empty.',
+        'Tidied {count} games. Run a bulk scrape with Fill Missing to fill anything left empty.', n),
     failed: {{ _('Could not tidy the names')|tojson }},
 };
 
@@ -570,9 +573,11 @@ function fixLabels() {
 
 const RELEASE_DATES_TEXT = {
     title: {{ _('Tidy Release Dates')|tojson }},
-    confirm: {{ _('{count} games will change.\n\nA date such as 1 January 1987 becomes 1987. A date no scrape filled stays as it is.')|tojson }},
+    confirm: n => tn('{count} game will change.\n\nA date such as 1 January 1987 becomes 1987. A date no scrape filled stays as it is.',
+        '{count} games will change.\n\nA date such as 1 January 1987 becomes 1987. A date no scrape filled stays as it is.', n),
     none: {{ _('No release dates need tidying.')|tojson }},
-    done: {{ _('Tidied {count} games. Run a bulk scrape with Fill Missing to look for fuller dates.')|tojson }},
+    done: n => tn('Tidied {count} game. Run a bulk scrape with Fill Missing to look for fuller dates.',
+        'Tidied {count} games. Run a bulk scrape with Fill Missing to look for fuller dates.', n),
     failed: {{ _('Could not tidy the release dates')|tojson }},
 };
 
@@ -582,9 +587,11 @@ function fixReleaseDates() {
 
 const PLAY_TIMES_TEXT = {
     title: {{ _('Check Saved Play Times')|tojson }},
-    confirm: {{ _('{count} saved play times look like another game. They will go to the review page, and no game changes until you decide.\n\nThere, Approve keeps a time and Reject clears it.')|tojson }},
+    confirm: n => tn('{count} saved play time looks like another game. It will go to the review page, and no game changes until you decide.\n\nThere, Approve keeps a time and Reject clears it.',
+        '{count} saved play times look like another game. They will go to the review page, and no game changes until you decide.\n\nThere, Approve keeps a time and Reject clears it.', n),
     none: {{ _('No saved play time looks wrong.')|tojson }},
-    done: {{ _('Sent {count} play times to the play time review page.')|tojson }},
+    done: n => tn('Sent {count} play time to the play time review page.',
+        'Sent {count} play times to the play time review page.', n),
     failed: {{ _('Could not check the saved play times')|tojson }},
 };
 
@@ -594,9 +601,11 @@ function checkSavedPlayTimes() {
 
 const RAWG_COVERS_TEXT = {
     title: {{ _('Clear RAWG Pictures from Box Art')|tojson }},
-    confirm: {{ _('{count} games and wishlist items use a RAWG picture as their box art. Those pictures will be deleted, and these games show no cover until a scrape finds one.\n\nCovers from other sources and all fanart stay. Afterwards, run a bulk scrape with Fill Missing to look for real covers.')|tojson }},
+    confirm: n => tn('{count} game or wishlist item uses a RAWG picture as its box art. That picture will be deleted, and it shows no cover until a scrape finds one.\n\nCovers from other sources and all fanart stay. Afterwards, run a bulk scrape with Fill Missing to look for real covers.',
+        '{count} games and wishlist items use a RAWG picture as their box art. Those pictures will be deleted, and these games show no cover until a scrape finds one.\n\nCovers from other sources and all fanart stay. Afterwards, run a bulk scrape with Fill Missing to look for real covers.', n),
     none: {{ _('No game uses a RAWG picture as its box art.')|tojson }},
-    done: {{ _('Cleared {count} pictures. Run a bulk scrape with Fill Missing to look for real covers.')|tojson }},
+    done: n => tn('Cleared {count} picture. Run a bulk scrape with Fill Missing to look for real covers.',
+        'Cleared {count} pictures. Run a bulk scrape with Fill Missing to look for real covers.', n),
     failed: {{ _('Could not clear the pictures')|tojson }},
 };
 

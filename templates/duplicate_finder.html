@@ -519,7 +519,7 @@ function renderDuplicateGroups() {
                     <button type="button" class="duplicate-group-toggle" data-on-click="toggleGroup" data-args="${actionArgs(gi)}" aria-expanded="true" aria-controls="group-${gi}">
                         <span class="duplicate-group-title"><span id="arrow-${gi}">▼</span> ${escapeHtml(group.name)}</span>
                         <span class="group-stats">
-                            <span>${escapeHtml(t({{ _('{count} files')|tojson }}, {count: formatNumber(group.count)}))}</span>
+                            <span>${escapeHtml(tn('{count} file', '{count} files', group.count))}</span>
                             <span class="wasted">${escapeHtml(t({{ _('Wasted: {size}')|tojson }}, {size: formatBytes(group.wasted)}))}</span>
                         </span>
                     </button>
@@ -634,9 +634,7 @@ async function deleteUnselected() {
                 let message = t({{ _('Files deleted: {deleted}. Space freed: {size}')|tojson }}, {deleted: results.deleted, size: formatBytes(results.freed_space)});
                 // PASS-59-370 — a file that stayed is said, with the server's reasons.
                 if (results.failed > 0) {
-                    message += '\n\n' + (results.failed === 1
-                        ? {{ _('One file could not be deleted.')|tojson }}
-                        : t({{ _('{count} files could not be deleted.')|tojson }}, {count: formatNumber(results.failed)}));
+                    message += '\n\n' + tn('{count} file could not be deleted.', '{count} files could not be deleted.', results.failed);
                     (results.errors || []).slice(0, 10).forEach(e => { message += '\n• ' + e; });
                 }
                 // A run where every file failed does not say "Files Deleted".

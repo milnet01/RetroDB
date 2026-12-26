@@ -63,7 +63,7 @@
                 $('#ra-cores-dir').value = out.cores_dir.path || '';
                 const bv = out.binary.version || out.binary.error || '';
                 const cn = out.cores_dir.core_count
-                    ? t('{n} cores', {n: out.cores_dir.core_count})
+                    ? tn('{n} core', '{n} cores', out.cores_dir.core_count)
                     : (out.cores_dir.error || '');
                 statusLine.textContent = `${bv} · ${cn}`;
             } catch (e) {
@@ -170,7 +170,7 @@
         emuDetectStatus.textContent = t('Applying…');
         try {
             const out = await fetchJSON('/api/settings/emulators/detect?apply=true', {method: 'POST'});
-            emuDetectStatus.textContent = t('Applied {n} update(s).', {n: (out.applied || []).length});
+            emuDetectStatus.textContent = tn('Applied {n} update.', 'Applied {n} updates.', (out.applied || []).length);
             renderSuggestions(out.suggestions);
             refreshEmulators();
             refreshMappings();
@@ -659,7 +659,7 @@
             const state = document.createElement('span');
             state.className = 'text-muted';
             state.textContent = p.downloaded_at
-                ? t('Downloaded {date}, {n} files', {date: p.downloaded_at, n: formatNumber(p.files)})
+                ? tn('Downloaded {date}, {n} file', 'Downloaded {date}, {n} files', p.files, {date: p.downloaded_at})
                 : t('Not downloaded');
             const btn = document.createElement('button');
             btn.className = 'btn btn-secondary btn-sm';
@@ -742,8 +742,8 @@
                 const failed = Object.entries(st.errors || {})
                     .map(([core, msg]) => `${core}: ${msg}`);
                 playerStatus.textContent = failed.length
-                    ? t('Installed {n} cores. Failed: {failed}', {n: (st.success || []).length, failed: failed.join('; ')})
-                    : t('Installed {n} cores.', {n: (st.success || []).length});
+                    ? tn('Installed {n} core. Failed: {failed}', 'Installed {n} cores. Failed: {failed}', (st.success || []).length, {failed: failed.join('; ')})
+                    : tn('Installed {n} core.', 'Installed {n} cores.', (st.success || []).length);
                 refreshMappings();
                 return;
             }

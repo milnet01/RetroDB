@@ -435,6 +435,8 @@
          t()/tField() have their data ready. Locale-aware Jinja globals, once per page. -->
     <script nonce="{{ csp_nonce }}">
         window.I18N = {{ js_i18n_map() | tojson }}; // nosemgrep: var-in-script-tag
+        window.I18N_PLURALS = {{ js_i18n_plurals() | tojson }}; // nosemgrep: var-in-script-tag
+        window.PLURAL_INDEX = {{ js_plural_table() | tojson }}; // nosemgrep: var-in-script-tag
         window.FIELD_LABELS = {{ field_labels_map() | tojson }}; // nosemgrep: var-in-script-tag
         // The only names data-on-* may run; fixed, so injected HTML cannot add one (PASS-59-276).
         Object.defineProperty(window, 'RETRODB_ACTIONS', {value: Object.freeze({{ page_action_names() | tojson }})}); // nosemgrep: var-in-script-tag
@@ -682,8 +684,8 @@
         
         for (const folder of data.folders) {
             const info = [];
-            if (folder.file_count > 0) info.push(folder.file_count === 1 ? {{ _('1 file')|tojson }} : {{ _('{count} files')|tojson }}.replace('{count}', folder.file_count));
-            if (folder.subfolder_count > 0) info.push(folder.subfolder_count === 1 ? {{ _('1 folder')|tojson }} : {{ _('{count} folders')|tojson }}.replace('{count}', folder.subfolder_count));
+            if (folder.file_count > 0) info.push(tn('{count} file', '{count} files', folder.file_count));
+            if (folder.subfolder_count > 0) info.push(tn('{count} folder', '{count} folders', folder.subfolder_count));
             
             html += `
                 <button type="button" class="folder-item" data-path="${escapeHtml(folder.path)}" data-on-click="navigateFolder" data-args="${actionArgs('$this.dataset.path')}">
@@ -872,7 +874,7 @@
                             <div class="queue-item-info">
                                 <div class="queue-item-title">${ {{ _('#{position} in Queue')|tojson }}.replace('{position}', position) }</div>
                                 <div class="queue-item-system">${systemName}</div>
-                                <div class="queue-item-games">${ {{ _('{count} games waiting')|tojson }}.replace('{count}', job.total) }</div>
+                                <div class="queue-item-games">${tn('{count} game waiting', '{count} games waiting', job.total)}</div>
                             </div>
                             <div class="queue-item-controls">
                                 ${isFirst

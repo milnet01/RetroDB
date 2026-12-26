@@ -302,7 +302,7 @@ from flask_babel import gettext as _flask_gettext
 # (PASS-59-246).
 _ = _flask_gettext
 from services.i18n_labels import display_field_value, field_labels_map
-from services.js_i18n_strings import JS_I18N_KEYS
+from services.js_i18n_strings import JS_I18N_PLURALS, JS_I18N_KEYS
 
 
 def js_i18n_map():
@@ -310,6 +310,34 @@ def js_i18n_map():
     return {msgid: _flask_gettext(msgid) for msgid in JS_I18N_KEYS}
 
 
+_plural_tables = {}  # locale -> its plural table, the same for every request
+
+
+def js_plural_table():
+    """The locale's plural form for each count, as a string of digits:
+    window.PLURAL_INDEX. tn() reads position n below 200 and 100 + n % 100
+    from there on, which every gettext plural rule in use allows: each looks
+    only at n itself while it is small, and at its last two digits."""
+    from flask_babel import get_locale, get_translations
+    locale = str(get_locale())
+    if locale not in _plural_tables:
+        plural = getattr(get_translations(), 'plural', None) or (lambda n: int(n != 1))
+        _plural_tables[locale] = ''.join(str(int(plural(n))) for n in range(200))
+    return _plural_tables[locale]
+
+
+def js_i18n_plurals():
+    """{ singular msgid: [each plural form] } for the tn() calls, active locale
+    (window.I18N_PLURALS)."""
+    from flask_babel import get_translations
+    table = js_plural_table()
+    samples = [table.index(form) for form in sorted(set(table))]
+    translate = get_translations().ngettext
+    return {one: [translate(one, many, n) for n in samples] for one, many in JS_I18N_PLURALS}
+
+
+app.jinja_env.globals['js_plural_table'] = js_plural_table
+app.jinja_env.globals['js_i18n_plurals'] = js_i18n_plurals
 app.jinja_env.globals['display_field_value'] = display_field_value
 app.jinja_env.globals['field_labels_map'] = field_labels_map
 app.jinja_env.globals['js_i18n_map'] = js_i18n_map

@@ -270,13 +270,9 @@ const NormalizationManager = {
         msg += '</table></div>';
         let ruleQuestion;
         if (this.isNames()) {
-            ruleQuestion = mappings.length !== 1
-                ? t('Use these {n} spellings?', {n: mappings.length})
-                : t('Use this spelling?');
+            ruleQuestion = tn('Use {n} spelling?', 'Use these {n} spellings?', mappings.length);
         } else {
-            ruleQuestion = mappings.length !== 1
-                ? t('Apply {n} normalization rules?', {n: mappings.length})
-                : t('Apply {n} normalization rule?', {n: mappings.length});
+            ruleQuestion = tn('Apply {n} normalization rule?', 'Apply {n} normalization rules?', mappings.length);
         }
         msg += `<p>${escapeHtml(ruleQuestion)}</p>`;
 

@@ -39,7 +39,7 @@
     function announce(n) {
         if (status && shownCount !== null && n !== shownCount) {
             status.textContent = n === 0 ? t('No games running')
-                : n === 1 ? t('1 game running') : t('{count} games running', {count: n});
+                : tn('{count} game running', '{count} games running', n);
         }
         shownCount = n;
     }

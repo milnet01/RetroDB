@@ -515,7 +515,7 @@ const LogViewer = {
             const next = Math.min(this.FLAT_PAGE, start);
             chunks.push(`<div class="log-flat-more">` +
                 `<span>${this.escapeHtml(t('Showing newest {shown} of {total}', {shown: formatNumber(filtered.length - start), total: formatNumber(filtered.length)}))}</span> ` +
-                `<button type="button" class="log-file-btn" data-on-click="LogViewer.showOlderLines">${this.escapeHtml(t('Show {n} older lines', {n: formatNumber(next)}))}</button>` +
+                `<button type="button" class="log-file-btn" data-on-click="LogViewer.showOlderLines">${this.escapeHtml(tn('Show {n} older line', 'Show {n} older lines', next))}</button>` +
                 `</div>`);
         }
         for (let i = start; i < filtered.length; i++) {
@@ -566,7 +566,7 @@ const LogViewer = {
             }
             chunks.push(`<span class="session-time">${this.escapeHtml(session.startTime)}</span>`);
             chunks.push(`<span class="session-badge ${badgeClass}">${badgeLabel}</span>`);
-            chunks.push(`<span class="session-line-count">${t('{n} lines', {n: session.filteredLines.length})}</span>`);
+            chunks.push(`<span class="session-line-count">${tn('{n} line', '{n} lines', session.filteredLines.length)}</span>`);
             chunks.push(`</button>`);
 
             chunks.push(`<div class="log-session-body"></div></div>`);

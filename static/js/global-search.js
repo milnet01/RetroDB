@@ -98,14 +98,14 @@
                 html += optionHtml(`gs-opt-${n++}`, `/game/${g.id}`, g.title, g.system_name, img);
             }
             html += optionHtml(`gs-opt-${n++}`, libraryUrl(q),
-                t('See all {n} results', { n: formatNumber(total) }), '');
+                tn('See {n} result', 'See all {n} results', total), '');
         }
         if (!n) {
             html = `<div class="global-search-empty" role="presentation">${escapeHtml(t('No games or systems match'))}</div>`;
         }
         list.innerHTML = html;
         status.textContent = n
-            ? t('{n} results', { n: formatNumber(total + systems.length) })
+            ? tn('{n} result', '{n} results', total + systems.length)
             : t('No games or systems match');
         activeIndex = -1;
         open();

@@ -653,7 +653,7 @@ async function deleteUnselected() {
                     // PASS-59-370 — screenshots that stayed are said too.
                     var failed = data.results.failed || 0;
                     if (failed > 0) {
-                        message += ' ' + t({{ _('{count} files could not be deleted.')|tojson }}, {count: formatNumber(failed)});
+                        message += ' ' + tn('{count} file could not be deleted.', '{count} files could not be deleted.', failed);
                     }
                     showNotification(message, failed > 0 ? 'warning' : 'success');
                     // Re-scan to refresh results (it clears the log first)

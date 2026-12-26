@@ -167,9 +167,7 @@ function formatHltbPlaytime(pending) {
 function playTimeSourceText(source, reports) {
     if (source === 'igdb') {
         return reports
-            ? (reports === 1
-                ? t('Times from IGDB ({count} report)', {count: formatNumber(reports)})
-                : t('Times from IGDB ({count} reports)', {count: formatNumber(reports)}))
+            ? (tn('Times from IGDB ({count} report)', 'Times from IGDB ({count} reports)', reports))
             : t('Times from IGDB');
     }
     if (source === 'rawg') return t('Average play time from RAWG');
@@ -217,6 +215,28 @@ function t(msgid, params) {
         for (const k in params) {
             s = s.split('{' + k + '}').join(params[k]);
         }
+    }
+    return s;
+}
+
+/**
+ * Translate a counted message in the form the language uses for that count.
+ * @param {string} one - English singular, a literal, e.g. '{n} game'.
+ * @param {string} many - English plural, a literal, e.g. '{n} games'.
+ * @param {number} count - The number the form follows.
+ * @param {Object} [params] - More {key: value}. {n} and {count} hold the
+ *   formatted count unless given here.
+ * @returns {string}
+ */
+function tn(one, many, count, params) {
+    const n = Math.abs(Number(count)) || 0;
+    const forms = window.I18N_PLURALS && window.I18N_PLURALS[one];
+    const index = Number((window.PLURAL_INDEX || '')[n < 200 ? n : 100 + n % 100] || 0);
+    let s = forms ? forms[index] || forms[forms.length - 1] : n === 1 ? one : many;
+    const shown = formatNumber(count);
+    const values = Object.assign({n: shown, count: shown}, params);
+    for (const k in values) {
+        s = s.split('{' + k + '}').join(values[k]);
     }
     return s;
 }
@@ -1035,12 +1055,9 @@ const DateUtils = {
         const days = Math.floor(hours / 24);
 
         if (days > 30) return this.formatReadable(date);
-        if (days > 1) return t('{count} days ago', { count: days });
-        if (days === 1) return t('1 day ago');
-        if (hours > 1) return t('{count} hours ago', { count: hours });
-        if (hours === 1) return t('1 hour ago');
-        if (minutes > 1) return t('{count} minutes ago', { count: minutes });
-        if (minutes === 1) return t('1 minute ago');
+        if (days >= 1) return tn('{count} day ago', '{count} days ago', days);
+        if (hours >= 1) return tn('{count} hour ago', '{count} hours ago', hours);
+        if (minutes >= 1) return tn('{count} minute ago', '{count} minutes ago', minutes);
         return t('Just now');
     }
 };
@@ -1524,6 +1541,7 @@ RetroDB.ModalFocusTrap = ModalFocusTrap;
 // =============================================================================
 
 window.t = t;
+window.tn = tn;
 window.tField = tField;
 window.debounce = debounce;
 window.setButtonBusy = setButtonBusy;

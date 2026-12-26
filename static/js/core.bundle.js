@@ -162,9 +162,7 @@ function formatHltbPlaytime(pending) {
 function playTimeSourceText(source, reports) {
     if (source === 'igdb') {
         return reports
-            ? (reports === 1
-                ? t('Times from IGDB ({count} report)', {count: formatNumber(reports)})
-                : t('Times from IGDB ({count} reports)', {count: formatNumber(reports)}))
+            ? (tn('Times from IGDB ({count} report)', 'Times from IGDB ({count} reports)', reports))
             : t('Times from IGDB');
     }
     if (source === 'rawg') return t('Average play time from RAWG');
@@ -204,6 +202,28 @@ function t(msgid, params) {
         for (const k in params) {
             s = s.split('{' + k + '}').join(params[k]);
         }
+    }
+    return s;
+}
+
+/**
+ * Translate a counted message in the form the language uses for that count.
+ * @param {string} one - English singular, a literal, e.g. '{n} game'.
+ * @param {string} many - English plural, a literal, e.g. '{n} games'.
+ * @param {number} count - The number the form follows.
+ * @param {Object} [params] - More {key: value}. {n} and {count} hold the
+ *   formatted count unless given here.
+ * @returns {string}
+ */
+function tn(one, many, count, params) {
+    const n = Math.abs(Number(count)) || 0;
+    const forms = window.I18N_PLURALS && window.I18N_PLURALS[one];
+    const index = Number((window.PLURAL_INDEX || '')[n < 200 ? n : 100 + n % 100] || 0);
+    let s = forms ? forms[index] || forms[forms.length - 1] : n === 1 ? one : many;
+    const shown = formatNumber(count);
+    const values = Object.assign({n: shown, count: shown}, params);
+    for (const k in values) {
+        s = s.split('{' + k + '}').join(values[k]);
     }
     return s;
 }
@@ -951,12 +971,9 @@ const DateUtils = {
         const days = Math.floor(hours / 24);
 
         if (days > 30) return this.formatReadable(date);
-        if (days > 1) return t('{count} days ago', { count: days });
-        if (days === 1) return t('1 day ago');
-        if (hours > 1) return t('{count} hours ago', { count: hours });
-        if (hours === 1) return t('1 hour ago');
-        if (minutes > 1) return t('{count} minutes ago', { count: minutes });
-        if (minutes === 1) return t('1 minute ago');
+        if (days >= 1) return tn('{count} day ago', '{count} days ago', days);
+        if (hours >= 1) return tn('{count} hour ago', '{count} hours ago', hours);
+        if (minutes >= 1) return tn('{count} minute ago', '{count} minutes ago', minutes);
         return t('Just now');
     }
 };
@@ -1371,6 +1388,7 @@ RetroDB.StickyScroll = StickyScroll;
 RetroDB.ModalFocusTrap = ModalFocusTrap;
 
 window.t = t;
+window.tn = tn;
 window.tField = tField;
 window.debounce = debounce;
 window.setButtonBusy = setButtonBusy;
@@ -2918,7 +2936,7 @@ const UnifiedToastController = {
                     <div class="toast-info">
                         <div class="toast-title">${this.escapeHtml(config.name)} <span class="queue-position">#${position}</span></div>
                         <div class="toast-subtitle">${this.escapeHtml(subtitleText)}</div>
-                        <div class="toast-meta">${this.escapeHtml(t('{n} games', {n: this.fmtNum(job.total)}))} · ${this.escapeHtml(t('in queue'))}</div>
+                        <div class="toast-meta">${this.escapeHtml(tn('{n} game', '{n} games', job.total))} · ${this.escapeHtml(t('in queue'))}</div>
                     </div>
                 </div>
                 <div class="toast-controls">
@@ -4106,11 +4124,12 @@ async function scanLibrary(btnArg) {
         if (response.ok && data && data.success) {
             const failed = Array.isArray(data.failed_folders) ? data.failed_folders : [];
             if (failed.length) {
-                showNotification(t('Library scan found {n} new games, but could not finish: {folders}. See the log for why.',
-                    {n: data.new_games || 0, folders: failed.map(f => f.folder).join(', ')}), 'warning', 10000);
+                showNotification(tn('Library scan found {n} new game, but could not finish: {folders}. See the log for why.',
+                    'Library scan found {n} new games, but could not finish: {folders}. See the log for why.',
+                    data.new_games || 0, {folders: failed.map(f => f.folder).join(', ')}), 'warning', 10000);
                 setTimeout(() => location.reload(), 10000);
             } else {
-                showNotification(t('Library scan complete! Found {n} new games.', {n: data.new_games || 0}), 'success');
+                showNotification(tn('Library scan complete! Found {n} new game.', 'Library scan complete! Found {n} new games.', data.new_games || 0), 'success');
                 setTimeout(() => location.reload(), 1500);
             }
         } else {
@@ -4210,12 +4229,12 @@ async function cleanMissingRoms() {
                 const data = await API.post('/api/clean-missing-roms');
 
                 if (data.success) {
-                    showNotification(t('Removed {n} games with missing ROMs', {n: formatNumber(data.removed)}), 'success');
+                    showNotification(tn('Removed {n} game with a missing ROM', 'Removed {n} games with missing ROMs', data.removed), 'success');
 
                     if (resultDiv) {
                         if (data.removed > 0) {
                             let html = `<div class="glass-panel" style="padding: var(--spacing-md); background: color-mix(in srgb, var(--neon-red) 10%, transparent);">`;
-                            html += `<strong style="color: var(--neon-red-text);">${escapeHtml(t('Removed {n} games:', {n: formatNumber(data.removed)}))}</strong>`;
+                            html += `<strong style="color: var(--neon-red-text);">${escapeHtml(tn('Removed {n} game:', 'Removed {n} games:', data.removed))}</strong>`;
                             html += `<ul style="margin-top: var(--spacing-sm); font-size: 0.9rem;">`;
                             for (const game of data.removed_games) {
                                 html += `<li>${escapeHtml(game.title)}</li>`;
@@ -4267,12 +4286,12 @@ async function clearClzImports() {
                 const data = await API.post('/api/clear-clz-imports');
 
                 if (data.success) {
-                    showNotification(t('Removed {n} CLZ Import games', {n: formatNumber(data.removed)}), 'success');
+                    showNotification(tn('Removed {n} CLZ Import game', 'Removed {n} CLZ Import games', data.removed), 'success');
 
                     if (resultDiv) {
                         if (data.removed > 0) {
                             let html = `<div class="glass-panel" style="padding: var(--spacing-md); background: color-mix(in srgb, var(--neon-red) 10%, transparent);">`;
-                            html += `<strong style="color: var(--neon-red-text);">${escapeHtml(t('Removed {n} CLZ Import games:', {n: formatNumber(data.removed)}))}</strong>`;
+                            html += `<strong style="color: var(--neon-red-text);">${escapeHtml(tn('Removed {n} CLZ Import game:', 'Removed {n} CLZ Import games:', data.removed))}</strong>`;
                             html += `<ul style="margin-top: var(--spacing-sm); font-size: 0.9rem;">`;
                             for (const game of data.removed_games) {
                                 html += `<li>${escapeHtml(game.title)}</li>`;
@@ -4408,7 +4427,7 @@ async function clearRAData() {
                 const data = await API.post('/api/clear-ra-data');
 
                 if (data.success) {
-                    showNotification(t('Cleared RA data for {n} games', {n: formatNumber(data.cleared)}), 'success');
+                    showNotification(tn('Cleared RA data for {n} game', 'Cleared RA data for {n} games', data.cleared), 'success');
                     setTimeout(() => { window.location.href = '/achievements'; }, 1500);
                     return;
                 }
@@ -5053,14 +5072,14 @@ document.addEventListener('DOMContentLoaded', () => UpscaleStatus.init());
                 html += optionHtml(`gs-opt-${n++}`, `/game/${g.id}`, g.title, g.system_name, img);
             }
             html += optionHtml(`gs-opt-${n++}`, libraryUrl(q),
-                t('See all {n} results', { n: formatNumber(total) }), '');
+                tn('See {n} result', 'See all {n} results', total), '');
         }
         if (!n) {
             html = `<div class="global-search-empty" role="presentation">${escapeHtml(t('No games or systems match'))}</div>`;
         }
         list.innerHTML = html;
         status.textContent = n
-            ? t('{n} results', { n: formatNumber(total + systems.length) })
+            ? tn('{n} result', '{n} results', total + systems.length)
             : t('No games or systems match');
         activeIndex = -1;
         open();

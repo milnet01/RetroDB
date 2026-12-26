@@ -375,7 +375,7 @@ const GameDetailModal = {
         // Players badge
         const playersEl = document.getElementById('gdmPlayers');
         if (game.players) {
-            playersEl.textContent = t('{n} Player(s)', {n: game.players});
+            playersEl.textContent = tn('{n} Player', '{n} Players', game.players, {n: game.players});
             playersEl.style.display = '';
         } else {
             playersEl.style.display = 'none';
@@ -431,7 +431,7 @@ const GameDetailModal = {
         achHtml += achievementBadgeHtml(game);
         if (!achHtml && game.has_retroachievements && game.ra_achievement_count) {
             // Fallback: show RA count without progress if no user sync
-            achHtml += `<span class="ra-badge-modal">${getThemedIcon('ra-sync', '🏆')} ${t('{count} Achievements', {count: formatNumber(game.ra_achievement_count)})}</span>`;
+            achHtml += `<span class="ra-badge-modal">${getThemedIcon('ra-sync', '🏆')} ${tn('{count} Achievement', '{count} Achievements', game.ra_achievement_count)}</span>`;
         }
         achHtml += trophyBadgesHtml(game);
 

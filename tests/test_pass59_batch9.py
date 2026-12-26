@@ -190,7 +190,7 @@ def test_bulk_edit_dropdown_labels_are_translated():
 
 def test_relative_times_are_translated():
     body = _body(read_source('static/js/utils.js'), 'relative(date)')
-    assert "t('{count} days ago'" in body
+    assert "tn('{count} day ago', '{count} days ago', days)" in body
     assert "t('Just now')" in body
     assert 'day$' '{' not in body
 

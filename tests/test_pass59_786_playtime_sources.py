@@ -731,7 +731,7 @@ def test_the_igdb_report_count_has_a_singular_and_a_plural_form(page_game):
     assert 'Times from IGDB (1 report)' in client.get(f'/game/{gid}').get_data(as_text=True)
     set_time('Main: 3 hrs', 'igdb', 1500)
     assert 'Times from IGDB (1 500 reports)' in client.get(f'/game/{gid}').get_data(as_text=True)
-    assert "reports === 1" in _read('static/js/utils.js')
+    assert "tn('Times from IGDB ({count} report)'" in _read('static/js/utils.js')
 
 
 def _psn_page(client, conn_path, gid):

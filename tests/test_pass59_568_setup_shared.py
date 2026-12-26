@@ -28,7 +28,7 @@ def test_setup_uses_the_shared_folder_browser():
     assert '/api/setup/browse-folders' in setup
     base = read_source('templates/base.html')
     assert 'folderBrowserEndpoint' in base
-    assert "{{ _('1 file')|tojson }}" in base
+    assert "tn('{count} file', '{count} files', folder.file_count)" in base
 
 
 def test_setup_browse_buttons_name_the_setup_route(monkeypatch, tmp_path):

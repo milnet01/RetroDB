@@ -229,7 +229,7 @@ const RASync = {
                 try {
                     const data = await API.post(`/api/clear-ra-progress/${systemId}`);
                     if (data.success) {
-                        showNotification(t('Cleared your progress for {count} games', {count: formatNumber(data.cleared)}), 'success');
+                        showNotification(tn('Cleared your progress for {count} game', 'Cleared your progress for {count} games', data.cleared), 'success');
                         setTimeout(() => window.location.reload(), 1500);
                     } else {
                         showNotification(data.error || t('Failed to clear RA data'), 'error');
@@ -264,7 +264,7 @@ const RASync = {
                     const data = await API.post(`/api/clear-ra-data/${systemId}`);
 
                     if (data.success) {
-                        showNotification(t('Cleared RA data for {count} games in {system}', {count: formatNumber(data.cleared), system: systemName}), 'success');
+                        showNotification(tn('Cleared RA data for {count} game in {system}', 'Cleared RA data for {count} games in {system}', data.cleared, {system: systemName}), 'success');
                         setTimeout(() => {
                             window.location.href = '/achievements';
                         }, 1500);

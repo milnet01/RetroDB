@@ -645,7 +645,7 @@ const BulkEditController = (function() {
         }
 
         const fieldNames = Object.keys(fields).map(f => f.replace(/_/g, ' ')).join(', ');
-        const msg = t('Update {count} game(s)?\n\nFields: {fields}', { count: formatNumber(gameIds.length), fields: fieldNames });
+        const msg = tn('Update {count} game?\n\nFields: {fields}', 'Update {count} games?\n\nFields: {fields}', gameIds.length, { fields: fieldNames });
 
         showConfirm(t('Confirm Bulk Edit'), msg, async function() {
             await sendBulkEdit(fields);
@@ -681,7 +681,7 @@ const BulkEditController = (function() {
 
             if (data.success) {
                 close();
-                showNotification(t('Successfully updated {count} games', {count: formatNumber(data.updated)}), 'success');
+                showNotification(tn('Successfully updated {count} game', 'Successfully updated {count} games', data.updated), 'success');
                 setTimeout(() => location.reload(), 500);
             } else {
                 showModal(t('Error'), data.error || t('Unknown error occurred.'));
@@ -1285,7 +1285,7 @@ const GameDetailModal = {
 
         const playersEl = document.getElementById('gdmPlayers');
         if (game.players) {
-            playersEl.textContent = t('{n} Player(s)', {n: game.players});
+            playersEl.textContent = tn('{n} Player', '{n} Players', game.players, {n: game.players});
             playersEl.style.display = '';
         } else {
             playersEl.style.display = 'none';
@@ -1331,7 +1331,7 @@ const GameDetailModal = {
 
         achHtml += achievementBadgeHtml(game);
         if (!achHtml && game.has_retroachievements && game.ra_achievement_count) {
-            achHtml += `<span class="ra-badge-modal">${getThemedIcon('ra-sync', '🏆')} ${t('{count} Achievements', {count: formatNumber(game.ra_achievement_count)})}</span>`;
+            achHtml += `<span class="ra-badge-modal">${getThemedIcon('ra-sync', '🏆')} ${tn('{count} Achievement', '{count} Achievements', game.ra_achievement_count)}</span>`;
         }
         achHtml += trophyBadgesHtml(game);
 

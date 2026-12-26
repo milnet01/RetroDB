@@ -835,8 +835,7 @@ function openGameDetailFilterModal(filterType, filterValue, sortBy = null) {
             if (seq !== filterRequestSeq) return;
             if (data.games && data.games.length > 0) {
                 const n = data.games.length;
-                const found = n === 1 ? t('Found 1 game')
-                    : t('Found {n} games').replace('{n}', formatNumber(n));
+                const found = tn('Found {n} game', 'Found {n} games', n);
                 let html = `<div class="filter-results-count">${escapeHtml(found)}</div>`;
                 
                 data.games.forEach(game => {

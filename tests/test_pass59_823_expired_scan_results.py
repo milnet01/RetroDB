@@ -36,7 +36,7 @@ const ctx = {
   sessionStorage: {getItem: k => store[k] || null, setItem: (k, v) => { store[k] = v; },
     removeItem: k => { delete store[k]; }},
   safeParseJSON: (k, fallback) => (store[k] ? JSON.parse(store[k]) : fallback),
-  t: s => s, formatNumber: String, formatBytes: String, escapeHtml: String,
+  t: s => s, tn: (one, many) => many, formatNumber: String, formatBytes: String, escapeHtml: String,
   getThemedIcon: () => '', actionArgs: () => '',
   showNotification: message => notices.push(message), showModal() {},
   showConfirm: (title, message, yes) => { ctx.confirmed = yes(); },

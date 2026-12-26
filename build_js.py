@@ -161,7 +161,8 @@ def is_output_fresh(do_minify=True):
     js_dir = get_js_dir()
     expected = {js_dir / name: render_bundle(js_dir, order, do_minify)
                 for name, order in BUNDLES}
-    expected[js_i18n_manifest_path()] = render_js_i18n_module(collect_js_i18n_keys(js_dir))
+    expected[js_i18n_manifest_path()] = render_js_i18n_module(
+        collect_js_i18n_keys(js_dir), collect_js_plurals(js_dir))
     if not outputs_hold(expected):
         return False
     # The cache-bust hashes build() records for the bundles and vendor files.
@@ -300,6 +301,10 @@ def _hash_vendor_files(js_dir):
 # the inner group handles backslash escapes (captured RAW, decoded below).
 _T_CALL_RE = re.compile(r"""\bt\(\s*(['"])((?:\\.|(?!\1).)*?)\1""")
 
+# tn('one', 'many', ...) — both forms, each a plain literal (PASS-59-687).
+_TN_CALL_RE = re.compile(
+    r"""\btn\(\s*(['"])((?:\\.|(?!\1).)*?)\1\s*,\s*(['"])((?:\\.|(?!\3).)*?)\3""")
+
 # Block (incl. JSDoc) + line comments, stripped before scanning so a t('...')
 # example inside a comment isn't counted. `(?<!:)` keeps `http://` inside string
 # literals from being mistaken for a line comment.
@@ -349,9 +354,25 @@ def collect_js_i18n_keys(js_dir):
     return sorted(keys)
 
 
-def render_js_i18n_module(keys):
+def collect_js_plurals(js_dir):
+    """Sorted unique (one, many) pairs of every tn() call in the JS sources and
+    in the templates' own scripts, which share the page-wide helper."""
+    paths = [js_dir / name for name in js_i18n_sources(js_dir)]
+    paths += sorted((js_dir.parent.parent / 'templates').rglob('*.html'))
+    pairs = set()
+    for path in paths:
+        text = _JS_LINE_COMMENT_RE.sub('', _JS_BLOCK_COMMENT_RE.sub('', path.read_text(encoding='utf-8')))
+        pairs |= {(_decode_js_string(m.group(2)), _decode_js_string(m.group(4)))
+                  for m in _TN_CALL_RE.finditer(text)}
+    return sorted(pairs)
+
+
+def render_js_i18n_module(keys, plurals=()):
     """Render the services/js_i18n_strings.py text for a key list (deterministic
     output — byte-stable across runs so the CI gate compares parsed sets cleanly).
+
+    `plurals` are the tn() pairs: JS_I18N_PLURALS is their runtime set
+    (window.I18N_PLURALS) and the ngettext() anchors put them in the catalog.
 
     Emits TWO things from the same sorted key list:
       * JS_I18N_KEYS — the runtime set app.py loops through to build window.I18N.
@@ -373,6 +394,7 @@ def render_js_i18n_module(keys):
         '"""',
         '',
         'from flask_babel import lazy_gettext as _',
+        'from flask_babel import lazy_ngettext as ngettext',
         '',
         'JS_I18N_KEYS = [',
     ]
@@ -386,6 +408,10 @@ def render_js_i18n_module(keys):
         '_EXTRACTION_ANCHORS = (',
     ]
     lines += [f'    _({k!r}),' for k in keys]
+    lines += [')', '', '# (one, many) of every tn() call, and their anchors.', 'JS_I18N_PLURALS = [']
+    lines += [f'    ({one!r}, {many!r}),' for one, many in plurals]
+    lines += [']', '', '_PLURAL_ANCHORS = (']
+    lines += [f'    ngettext({one!r}, {many!r}, 1),' for one, many in plurals]
     lines += [')', '']
     return '\n'.join(lines)
 
@@ -395,7 +421,7 @@ def generate_js_i18n_manifest(js_dir):
     key count. Only rewrites when content changes (keeps mtime stable for caches)."""
     keys = collect_js_i18n_keys(js_dir)
     out_path = js_i18n_manifest_path()
-    new_text = render_js_i18n_module(keys)
+    new_text = render_js_i18n_module(keys, collect_js_plurals(js_dir))
     if not out_path.exists() or out_path.read_text(encoding='utf-8') != new_text:
         out_path.write_text(new_text, encoding='utf-8')
         print(f"  i18n: wrote {len(keys)} JS msgid(s) -> services/{JS_I18N_MANIFEST}")

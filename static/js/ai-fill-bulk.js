@@ -130,7 +130,7 @@
                 return;
             }
             showConfirm(t('Fill with AI'),
-                t('Fill {count} games with AI? Your AI provider charges for each game.', { count: count }),
+                tn('Fill {count} game with AI? Your AI provider charges for it.', 'Fill {count} games with AI? Your AI provider charges for each game.', count),
                 start);
         });
         cancelBtn.addEventListener('click', async () => {

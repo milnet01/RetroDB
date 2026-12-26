@@ -1594,7 +1594,7 @@ function detectBonusDiscs() {
                 if (data.detected === 0) {
                     resultDiv.innerHTML = '<span class="text-muted">' + escapeHtml({{ _('No bonus discs detected in your library.')|tojson }}) + '</span>';
                 } else {
-                    let html = `<div style="margin-bottom: var(--spacing-md);"><strong style="color: var(--primary-cyan);">${escapeHtml(t({{ _('Found {count} potential bonus disc(s):')|tojson }}, {count: data.detected}))}</strong></div>`;
+                    let html = `<div style="margin-bottom: var(--spacing-md);"><strong style="color: var(--primary-cyan);">${escapeHtml(tn('Found {count} potential bonus disc:', 'Found {count} potential bonus discs:', data.detected))}</strong></div>`;
                     html += '<div style="max-height: 400px; overflow-y: auto;">';
                     data.games.forEach(game => {
                         // Build info text
@@ -1655,7 +1655,7 @@ function autoLinkBonusDiscs() {
                     <div class="glass-panel" style="padding: var(--spacing-md); background: color-mix(in srgb, var(--neon-green) 10%, transparent); border-color: var(--neon-green);">
                         <strong style="color: var(--neon-green);">✓ ${escapeHtml({{ _('Auto-linking complete!')|tojson }})}</strong>
                         <ul style="margin-top: var(--spacing-sm); font-size: 0.9rem;">
-                            <li>${escapeHtml(t({{ _('Linked: {count} bonus disc(s)')|tojson }}, {count: data.linked}))}</li>
+                            <li>${escapeHtml(tn('Linked: {count} bonus disc', 'Linked: {count} bonus discs', data.linked))}</li>
                             <li>${escapeHtml(t({{ _('Already linked: {count}')|tojson }}, {count: data.already_linked}))}</li>
                             <li>${escapeHtml(t({{ _('No parent found: {count}')|tojson }}, {count: data.no_parent}))}</li>
                         </ul>
@@ -1927,12 +1927,12 @@ async function calculateStorage() {
     try {
         const data = await (await fetch('/api/calculate-storage', { method: 'POST' })).json();
         if (!data.success) throw new Error(data.error);
-        if (data.updated) lines.push(t({{ _('Found the size of {count} game(s).')|tojson }}, {count: data.updated}));
+        if (data.updated) lines.push(tn('Found the size of {count} game.', 'Found the size of {count} games.', data.updated));
         if (data.missing) {
             kind = 'warning';
-            lines.push(t({{ _('{count} game(s) were skipped because their file is not on disk.')|tojson }}, {count: data.missing}));
+            lines.push(tn('{count} game was skipped because its file is not on disk.', '{count} games were skipped because their files are not on disk.', data.missing));
         }
-        if (data.imported) lines.push(t({{ _('{count} imported game(s) have no file, so they have no size.')|tojson }}, {count: data.imported}));
+        if (data.imported) lines.push(tn('{count} imported game has no file, so it has no size.', '{count} imported games have no file, so they have no size.', data.imported));
         if (!data.updated && !data.missing) lines.unshift({{ _('Every game with a file already has a size.')|tojson }});
     } catch (e) {
         kind = 'danger';

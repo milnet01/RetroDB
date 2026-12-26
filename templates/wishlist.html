@@ -801,7 +801,7 @@ async function scrapeAllWishlist() {
             showNotification({{ _('Everything is already scraped.')|tojson }}, 'info');
             return;
         }
-        showNotification({{ _('Scraping {n} item(s) in the background.')|tojson }}.replace('{n}', data.scheduled), 'success');
+        showNotification(tn('Scraping {n} item in the background.', 'Scraping {n} items in the background.', data.scheduled), 'success');
         loadWishlist();
     } catch (e) {
         console.error('Error starting bulk scrape:', e);

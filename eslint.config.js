@@ -70,6 +70,7 @@ const shared = {
   showNotification: "readonly",
   t: "readonly",
   tField: "readonly",
+  tn: "readonly",
   throttle: "readonly",
   // templates/base.html
   showConfirm: "readonly",

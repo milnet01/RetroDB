@@ -1180,9 +1180,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function showBanner() {
         const banner = document.getElementById('apiWarningBanner');
         if (!banner) return;
-        banner.querySelector('.api-warning-text').textContent = offlineCount === 1
-            ? {{ _('1 configured API is offline')|tojson }}
-            : {{ _('{count} configured APIs are offline')|tojson }}.replace('{count}', offlineCount);
+        banner.querySelector('.api-warning-text').textContent = tn('{count} configured API is offline', '{count} configured APIs are offline', offlineCount);
         banner.style.display = 'flex';
     }
     function settle(indicator, badge, online, text) {
