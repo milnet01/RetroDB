@@ -24,7 +24,9 @@ import contextvars
 import os
 import re
 import logging
+from collections.abc import Callable, Collection, Iterable, Sequence
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from typing import Any
 
 from config import IMAGE_PATH
 from services import apply_progress
@@ -78,7 +80,7 @@ from scraper.ss_regions import by_region, region_codes
 logger = logging.getLogger(__name__)
 
 
-def fill_labels(metadata, result, field, text, source):
+def fill_labels(metadata: dict[str, Any], result: dict[str, Any], field: str, text: str | None, source: str) -> None:
     """Fill `field` from a source's raw text, in canonical names.
 
     Nothing is recorded, and the field stays open for the next source, when no
@@ -95,7 +97,8 @@ def fill_labels(metadata, result, field, text, source):
 
 
 @within_screenscraper_limit
-def _fetch_atomic(url, dest_path, *, timeout, accept=None):
+def _fetch_atomic(url: str | None, dest_path: str, *, timeout: float,
+                  accept: Callable[[str], bool] | None = None) -> bool:
     """Fetch `url` into `dest_path` whole or not at all; True when it is there.
 
     The one downloader core behind _download_and_finalize and
@@ -183,7 +186,8 @@ def _fetch_atomic(url, dest_path, *, timeout, accept=None):
                 pass
 
 
-def _download_and_finalize(url, local_path, image_type, *, timeout=15, screenshot_of=None):
+def _download_and_finalize(url: str | None, local_path: str, image_type: str, *, timeout: float = 15,
+                           screenshot_of: int | str | None = None) -> bool:
     """Pass 32.15 — hardened image download helper.
 
     Downstream of every TGDB / IGDB / RAWG / SS / ESDE boxart+screenshot+
@@ -210,7 +214,7 @@ def _download_and_finalize(url, local_path, image_type, *, timeout=15, screensho
 
     Returns True on success, False on any failure.
     """
-    def accept(tmp_path):
+    def accept(tmp_path: str) -> bool:
         if not downloaded_media_ok(tmp_path, local_path):
             logger.warning(f"Download rejected: not a usable file — {url}")
             return False
@@ -250,7 +254,7 @@ _MEDIA_EXTS = frozenset({
 })
 
 
-def _safe_ext(fmt, default):
+def _safe_ext(fmt: object, default: str) -> str:
     """A media format string from a remote reply as a file extension (no dot).
 
     Only the extensions in _MEDIA_EXTS pass; anything else, including a value
@@ -260,7 +264,7 @@ def _safe_ext(fmt, default):
     return ext if ext in _MEDIA_EXTS else default
 
 
-def _url_ext(url, default):
+def _url_ext(url: str, default: str) -> str:
     """The media file extension (no dot) a URL's path names, else `default`."""
     from urllib.parse import urlparse
     ext = os.path.splitext(urlparse(url).path)[1].lstrip('.').lower()
@@ -277,7 +281,7 @@ _MEDIA_DOWNLOAD_WORKERS = 4
 # most this many at once (PASS-59-412).
 _MEDIA_PARALLEL = 3
 
-def _screenscraper_workers():
+def _screenscraper_workers() -> int:
     """How many ScreenScraper downloads may run at once: at most
     _MEDIA_PARALLEL, never more than the account's maxthreads. That number is
     read from scrape_screenscraper.account_max_threads when the module keeps
@@ -290,7 +294,7 @@ def _screenscraper_workers():
     return max(1, min(_MEDIA_PARALLEL, limit))
 
 
-def _run_parallel(jobs, workers, thread_name):
+def _run_parallel[T](jobs: Sequence[Callable[[], T]], workers: int, thread_name: str) -> list[T]:
     """Run zero-arg callables at most `workers` at a time; their results in
     job order. Each runs in a copy of the caller's context, so the Apply
     Metadata progress tracker follows it; one a job raised is raised here."""
@@ -302,21 +306,22 @@ def _run_parallel(jobs, workers, thread_name):
         return [fut.result() for fut in futures]
 
 
-def _fetch_together(media_jobs):
+def _fetch_together[T](media_jobs: dict[str, Callable[[], T]]) -> dict[str, T]:
     """Run {field: job}, a few at a time, as {field: the job's result}. For
     the pictures of one source that is not ScreenScraper, whose own limit
     applies (_screenscraper_workers)."""
     return dict(zip(media_jobs, _run_parallel(list(media_jobs.values()), _MEDIA_PARALLEL, 'media')))
 
 
-def _judged_screenshots(db_game_id, listed):
+def _judged_screenshots(db_game_id: int | str, listed: list[str]) -> dict[str, tuple[str, str | None]]:
     """The game's screenshot addresses already fetched or judged, by
     screenshot_url_key. None are used while the game lists no screenshot: a
     list the user cleared, or Full Re-scrape's first source, fetches again."""
     return judged_screenshot_urls(db_game_id) if listed else {}
 
 
-def _judged_before(judged, url, listed, relisted):
+def _judged_before(judged: dict[str, tuple[str, str | None]], url: str, listed: list[str],
+                   relisted: list[str]) -> bool:
     """True when an earlier scrape already downloaded or judged `url`, so it
     needs no download. A shot it kept whose file is on disk but not in
     `listed` goes into `relisted`, as in _skip_screenshot."""
@@ -334,7 +339,7 @@ def _judged_before(judged, url, listed, relisted):
     return True
 
 
-def _skip_screenshot(filename, local_path, listed, relisted):
+def _skip_screenshot(filename: str, local_path: str, listed: list[str], relisted: list[str]) -> bool:
     """True when a candidate screenshot needs no download.
 
     A file already on disk but not in `listed` goes into `relisted`: Full
@@ -350,7 +355,7 @@ def _skip_screenshot(filename, local_path, listed, relisted):
     return False
 
 
-def empty_metadata():
+def empty_metadata() -> dict[str, Any]:
     """A new metadata dict with every field a source can fill set to None.
 
     The one definition of the field list: apply_hybrid_metadata starts from it,
@@ -402,7 +407,7 @@ def empty_metadata():
     }
 
 
-def _shot_start(existing, first):
+def _shot_start(existing: list[str], first: int) -> int:
     """The number the next screenshot file takes: past every number a listed
     name carries, so a deleted shot's gap never gives a new address a name in
     use. `first` is the number a game with no screenshots starts at."""
@@ -413,8 +418,9 @@ def _shot_start(existing, first):
 _SHOT_NUMBER = re.compile(r'_(?:ss|screenshot_)(\d+)\.\w+$')
 
 
-def _fetch_new_screenshots(db_game_id, existing, candidates, source_label, fetch, *, workers=None,
-                           overwrite=False):
+def _fetch_new_screenshots(db_game_id: int | str, existing: list[str], candidates: list[tuple[str, str]],
+                           source_label: str, fetch: Callable[[str, str], object], *,
+                           workers: int | None = None, overwrite: bool = False) -> list[str]:
     """The screenshot loop every source shares (PASS-59-589).
 
     `candidates` is [(url, filename)] in preference order, `existing` the
@@ -432,10 +438,10 @@ def _fetch_new_screenshots(db_game_id, existing, candidates, source_label, fetch
     judged = _judged_screenshots(db_game_id, existing)
     if overwrite:
         judged = {url: seen for url, seen in judged.items() if seen[0] != 'kept'}
-    relisted = []
-    jobs = []
-    urls = []
-    stale = set()  # names whose old picture stands in for a download that failed
+    relisted: list[str] = []
+    jobs: list[Callable[[], str | None]] = []
+    urls: list[str] = []
+    stale: set[str] = set()  # names whose old picture stands in for a download that failed
     for url, filename in candidates:
         local_path = os.path.join(IMAGE_PATH, 'screenshots', filename)
         if _judged_before(judged, url, existing, relisted):
@@ -443,7 +449,7 @@ def _fetch_new_screenshots(db_game_id, existing, candidates, source_label, fetch
         if filename in existing or (
                 not overwrite and _skip_screenshot(filename, local_path, existing, relisted)):
             continue
-        def _job(u=url, p=local_path, f=filename):
+        def _job(u: str = url, p: str = local_path, f: str = filename) -> str | None:
             if fetch(u, p):
                 return f
             if overwrite and os.path.exists(p):
@@ -461,8 +467,11 @@ def _fetch_new_screenshots(db_game_id, existing, candidates, source_label, fetch
         source_label, urls=urls, game_id=db_game_id, workers=workers, stale=stale)
 
 
-def _download_screenshots_parallel(download_jobs, existing_hashes, source_label, *,
-                                   urls=None, game_id=None, workers=None, stale=()):
+def _download_screenshots_parallel(
+        download_jobs: list[Callable[[], str | None]],
+        existing_hashes: list[tuple[str, int]] | Callable[[], list[tuple[str, int]]],
+        source_label: str, *, urls: list[str] | None = None, game_id: int | str | None = None,
+        workers: int | None = None, stale: Collection[str] = ()) -> list[str]:
     """Two-phase screenshot fetch: download every candidate concurrently, then
     run the perceptual-hash dedup SEQUENTIALLY in the original order.
 
@@ -501,13 +510,13 @@ def _download_screenshots_parallel(download_jobs, existing_hashes, source_label,
 
     # Phase 1 — download all candidates at once (bounded pool over the shared
     # base_scraper download session). results[i] is the filename jobs[i] produced, or None.
-    results = [None] * len(download_jobs)
+    results: list[str | None] = [None] * len(download_jobs)
 
-    def _run(idx):
+    def _run(idx: int) -> tuple[int, str | None]:
         return idx, download_jobs[idx]()
 
     workers = min(workers or _MEDIA_DOWNLOAD_WORKERS, len(download_jobs))
-    refused = []
+    refused: list[str | None] = []
     refused_token = _refused_screenshots.set(refused)
     try:
         with ThreadPoolExecutor(max_workers=workers, thread_name_prefix='ss-dl') as ex:
@@ -526,8 +535,8 @@ def _download_screenshots_parallel(download_jobs, existing_hashes, source_label,
         _refused_screenshots.reset(refused_token)
 
     # Phase 2 — dedup in the original order (single-threaded; grows existing_hashes).
-    kept = []
-    judged = []
+    kept: list[str] = []
+    judged: list[tuple[str | None, str, str | None]] = []
     for idx, filename in enumerate(results):
         url = urls[idx] if urls and idx < len(urls) else None
         if not filename:
@@ -576,7 +585,8 @@ __all__ = [
 # RELEASE DATES (PASS-59-207)
 # =============================================================================
 
-def _fill_release_date(metadata, when, label, result, own=False):
+def _fill_release_date(metadata: dict[str, Any], when: str | None, label: str, result: dict[str, Any],
+                       own: bool = False) -> None:
     """Fill an empty `release_date`. A date for this copy's own region (`own`) may
     also fill out a stored year or month, as it says more and contradicts nothing."""
     if not when:
@@ -587,7 +597,7 @@ def _fill_release_date(metadata, when, label, result, own=False):
         result['filled_fields'].append(f'release_date ({label})')
 
 
-def _fill_regional_dates(metadata, found, label, result):
+def _fill_regional_dates(metadata: dict[str, Any], found: dict[str, str], label: str, result: dict[str, Any]) -> None:
     """Add a source's per-region dates for the regions `release_dates` lacks."""
     merged = merge_release_dates(metadata.get('release_dates'), found)
     if merged:
@@ -599,8 +609,8 @@ def _fill_regional_dates(metadata, found, label, result):
 # TGDB METADATA APPLICATION
 # =============================================================================
 
-def apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result, fill_only=False,
-                           media_force=False):
+def apply_tgdb_to_metadata(metadata: dict[str, Any], tgdb_data: dict[str, Any], db_game_id: int | str, result: dict[str, Any],
+                           fill_only: bool = False, media_force: bool = False) -> None:
     """Apply TGDB data to metadata dict"""
     from scraper.scrape_thegamesdb import _download_tgdb_image as download_tgdb_image, tgdb_image_file
 
@@ -678,7 +688,7 @@ def apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result, fill_only=Fa
 
     # Pictures: only a field still empty is fetched, and never replaced. All
     # but the screenshots download together (PASS-59-699).
-    media_jobs = {}
+    media_jobs: dict[str, Callable[..., str | None]] = {}
     for field, url, suffix in (
             ('boxart', tgdb_data.get('boxart_url'), ''),
             ('boxart_back', tgdb_data.get('boxart_back_url'), '_back'),
@@ -729,7 +739,7 @@ def apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result, fill_only=Fa
 # CLASS_IND, 34-39 ACB. IGDB is replacing both with `organization` and
 # `rating_category` objects (fetched as organization.name and
 # rating_category.rating), so a record may carry only the new shape.
-_IGDB_RATING_BOARDS = {
+_IGDB_RATING_BOARDS: dict[int | None, str] = {
     1: 'esrb_rating', 2: 'pegi_rating', 3: 'cero_rating', 4: 'usk_rating',
     5: 'grac_rating', 6: 'classind_rating', 7: 'acb_rating',
 }
@@ -738,7 +748,7 @@ _IGDB_ORG_BOARDS = {
     'USK': 'usk_rating', 'GRAC': 'grac_rating', 'CLASS_IND': 'classind_rating',
     'CLASSIND': 'classind_rating', 'ACB': 'acb_rating',
 }
-_IGDB_RATING_ENUM = {
+_IGDB_RATING_ENUM: dict[int | None, str] = {
     1: 'PEGI 3', 2: 'PEGI 7', 3: 'PEGI 12', 4: 'PEGI 16', 5: 'PEGI 18',
     6: 'RP', 7: 'EC', 8: 'E', 9: 'E10+', 10: 'T', 11: 'M', 12: 'AO',
     13: 'A', 14: 'B', 15: 'C', 16: 'D', 17: 'Z',
@@ -771,7 +781,7 @@ _BOARD_RATING_TEXT = {
 }
 
 
-def _board_rating_value(field, text):
+def _board_rating_value(field: str, text: object) -> str | None:
     """The stored value for a board's rating written as text ("PEGI 12",
     "E10+", "twelve"), or None when the board's table has no such rating."""
     bare = re.sub(r'^(?:ESRB|PEGI|CERO|USK|GRAC|CLASS_?IND|ACB)[\s_]*', '',
@@ -790,7 +800,7 @@ _SS_RATING_FIELDS = {
 }
 
 
-def _ss_rating_value(field, text):
+def _ss_rating_value(field: str, text: str) -> str | None:
     """The stored value for one ScreenScraper classification: the shared table
     first. A rating the table does not list is kept as sent, except that
     CERO and USK take only listed values; ESRB is normalised and a bare PEGI
@@ -805,7 +815,7 @@ def _ss_rating_value(field, text):
     return text if field == 'pegi_rating' else text.strip()
 
 
-def _ss_text(value):
+def _ss_text(value: object) -> str:
     """The words of a ScreenScraper entry, sent as {'text': ...} or as a bare
     string; '' when it says nothing."""
     if isinstance(value, dict):
@@ -813,7 +823,7 @@ def _ss_text(value):
     return str(value or '').strip()
 
 
-def _igdb_age_rating(rating):
+def _igdb_age_rating(rating: object) -> tuple[str | None, str | None]:
     """(metadata field, value) for one IGDB age_ratings entry, or (None, None)."""
     if not isinstance(rating, dict):
         return None, None
@@ -840,7 +850,8 @@ def _igdb_age_rating(rating):
 # IGDB METADATA APPLICATION
 # =============================================================================
 
-def _add_alt_titles(metadata, entries, source_label, result):
+def _add_alt_titles(metadata: dict[str, Any], entries: list[dict[str, str]], source_label: str,
+                    result: dict[str, Any]) -> None:
     """Merge a source's other titles into the game's, noting how many were new."""
     if not entries:
         return
@@ -852,7 +863,8 @@ def _add_alt_titles(metadata, entries, source_label, result):
         result['filled_fields'].append(f'alternate_titles +{added} ({source_label})')
 
 
-def _fill_other_platforms(metadata, platforms, own_platform_id, result):
+def _fill_other_platforms(metadata: dict[str, Any], platforms: list[Any] | None, own_platform_id: int | None,
+                          result: dict[str, Any]) -> None:
     """IGDB's other consoles for this game, needing to know which is this one.
     Only this console listed writes nothing: IGDB can miss a version, so that
     does not prove 'Exclusive'."""
@@ -867,7 +879,7 @@ def _fill_other_platforms(metadata, platforms, own_platform_id, result):
         result['filled_fields'].append('other_platforms (IGDB)')
 
 
-def _wants(metadata, field):
+def _wants(metadata: dict[str, Any], field: str) -> bool:
     """True when this record keeps `field` and has none yet. A record with no
     such key keeps none, so none is downloaded for it: the wishlist's has no
     `game_logo` (PASS-59-224) or `boxart_back` (PASS-59-225)."""
@@ -879,14 +891,15 @@ _IGDB_LOGO_TYPES = (7, 5)                     # colour, then white; 6 (black) is
 _IGDB_NOT_FANART = {5, 6, 7, 8, 12, 13, 14}   # logos, infographic, icons
 
 
-def _igdb_objects(items):
+def _igdb_objects(items: list[Any] | None) -> list[dict[str, Any]]:
     """The expanded entries of an IGDB list. An unexpanded reference arrives as
     a bare id, and must cost that entry, not the source's whole answer."""
     return [item for item in items or [] if isinstance(item, dict)]
 
 
-def apply_igdb_to_metadata(metadata, igdb_data, db_game_id, result, fill_only=False,
-                           platform_id=None, own_region=None, media_force=False):
+def apply_igdb_to_metadata(metadata: dict[str, Any], igdb_data: dict[str, Any], db_game_id: int | str, result: dict[str, Any],
+                           fill_only: bool = False, platform_id: int | None = None,
+                           own_region: str | None = None, media_force: bool = False) -> None:
     """Apply IGDB data to metadata dict.
 
     Dates come from `release_dates` for `platform_id`, nearest `own_region`
@@ -1002,7 +1015,7 @@ def apply_igdb_to_metadata(metadata, igdb_data, db_game_id, result, fill_only=Fa
                  if a.get('artwork_type') == kind), None)
     media_jobs = {}
 
-    def _igdb_job(field, folder, url, name, default_ext, timeout):
+    def _igdb_job(field: str, folder: str, url: str, name: str, default_ext: str, timeout: float) -> None:
         if not url.startswith('http'):
             url = f"https:{url}"
         filename = f"{db_game_id}_{name}{preferred_image_extension(field, default_ext)}"
@@ -1085,7 +1098,7 @@ def apply_igdb_to_metadata(metadata, igdb_data, db_game_id, result, fill_only=Fa
 # RAWG METADATA APPLICATION
 # =============================================================================
 
-def _rawg_date(rawg_data, platform_id):
+def _rawg_date(rawg_data: dict[str, Any], platform_id: int | None) -> str | None:
     """This console's date from a RAWG record, else the record's own date."""
     for entry in rawg_data.get('platforms') or []:
         if (entry.get('platform') or {}).get('id') == platform_id and entry.get('released_at'):
@@ -1093,8 +1106,9 @@ def _rawg_date(rawg_data, platform_id):
     return rawg_data.get('release_date')
 
 
-def apply_rawg_to_metadata(metadata, rawg_data, db_game_id, result, fill_only=False,
-                           platform_id=None, media_force=False):
+def apply_rawg_to_metadata(metadata: dict[str, Any], rawg_data: dict[str, Any], db_game_id: int | str, result: dict[str, Any],
+                           fill_only: bool = False, platform_id: int | None = None,
+                           media_force: bool = False) -> None:
     """Apply RAWG.io data to metadata dict"""
 
     # Title
@@ -1215,14 +1229,14 @@ def apply_rawg_to_metadata(metadata, rawg_data, db_game_id, result, fill_only=Fa
 _MOBY_SCREENSHOTS = 5
 
 
-def _moby_description(text):
+def _moby_description(text: str | None) -> str:
     """MobyGames' HTML description as plain paragraphs."""
     import html
     text = _HTML_TAG.sub('', _STEAM_LINE_BREAK.sub('\n', text or ''))
     return re.sub(r'\n{3,}', '\n\n', clean_description(html.unescape(text))).strip()
 
 
-def _moby_credits(companies, platform_name):
+def _moby_credits(companies: list[dict[str, Any]] | None, platform_name: str | None) -> str | None:
     """The companies credited on this platform, joined. A record covers every
     platform, so a credit for none named is left for another source."""
     names = [c['name'] for c in companies or []
@@ -1230,14 +1244,15 @@ def _moby_credits(companies, platform_name):
     return ', '.join(dict.fromkeys(names)) or None
 
 
-def _download_box_scans(db_game_id, group):
+def _download_box_scans(db_game_id: int, group: dict[str, Any]) -> dict[str, Any] | None:
     """Download every image of one cover group into box_scans/; its record, or
     None when the front did not arrive (the downloads made are then deleted)."""
     import json as _json
     import secrets
     from services import box_scans
     images = (group.get('images') or [])[:box_scans.MAX_ITEMS]
-    counts, jobs = {}, []
+    counts: dict[str, int] = {}
+    jobs: list[tuple[dict[str, Any], str, str]] = []
     for image in images:
         kind = box_scans.kind_of(image)
         n = counts.get(kind, 0)
@@ -1245,7 +1260,7 @@ def _download_box_scans(db_game_id, group):
         name = f'{db_game_id}_{kind}_{n}_{secrets.token_hex(3)}.webp'
         jobs.append((image, kind, name))
 
-    def fetch(job):
+    def fetch(job: tuple[dict[str, Any], str, str]) -> bool:
         image, _kind, name = job
         path = os.path.join(IMAGE_PATH, 'box_scans', name)
         return _download_and_finalize(image.get('image_url'), path, 'box_scans', timeout=15)
@@ -1269,7 +1284,7 @@ def _download_box_scans(db_game_id, group):
 _MOBY_GROUP_PROBES = 4
 
 
-def _group_like_3d_box(db_game_id, groups, boxart_3d):
+def _group_like_3d_box(db_game_id: int, groups: list[dict[str, Any]], boxart_3d: str | None) -> dict[str, Any] | None:
     """The best-ranked cover group whose front is the artwork the game's 3D
     box picture shows, trying at most _MOBY_GROUP_PROBES; the best-ranked
     one when none is, there is no 3D picture, or there is one group."""
@@ -1311,21 +1326,22 @@ def _group_like_3d_box(db_game_id, groups, boxart_3d):
     return groups[0]
 
 
-def _moby_cover(group, type_name):
+def _moby_cover(group: dict[str, Any] | None, type_name: str) -> str | None:
     for image in (group or {}).get('images') or []:
         if (image.get('type') or {}).get('name') == type_name and image.get('image_url'):
             return image['image_url']
     return None
 
 
-def apply_mobygames_to_metadata(metadata, moby_data, db_game_id, result, fill_only=False,
-                                platform_id=None, own_region=None, media_force=False):
+def apply_mobygames_to_metadata(metadata: dict[str, Any], moby_data: dict[str, Any], db_game_id: int, result: dict[str, Any],
+                                fill_only: bool = False, platform_id: int | None = None,
+                                own_region: str | None = None, media_force: bool = False) -> None:
     """Apply one MobyGames record, fill-only (spec §4.4). The covers come from one
     cover group for this platform, so front, back and scans are one box."""
     from services import box_scans
     label = 'MobyGames'
 
-    def fill(field, value):
+    def fill(field: str, value: object) -> None:
         if value and not metadata.get(field):
             metadata[field] = value
             result['filled_fields'].append(f'{field} ({label})')
@@ -1355,7 +1371,8 @@ def apply_mobygames_to_metadata(metadata, moby_data, db_game_id, result, fill_on
               or not box_scans.has_source(metadata.get('box_scans'), 'mobygames'))
     group = (_group_like_3d_box(db_game_id, groups, metadata.get('boxart_3d')) if wanted
              else groups[0] if groups else None)
-    media_jobs = {}
+    media_jobs: dict[str, Callable[..., str | None]] = {}
+    filename: str | None
     for field, type_name in (('boxart', 'Front Cover'), ('boxart_back', 'Back Cover')):
         url = _moby_cover(group, type_name)
         if url and not metadata.get(field):
@@ -1413,14 +1430,14 @@ _HTML_TAG = re.compile(r'<[^>]+>')
 _STEAM_SCREENSHOTS = 5
 
 
-def _steam_description(details):
+def _steam_description(details: dict[str, Any]) -> str:
     """The store's long text as plain lines, else its short one."""
     text = details.get('about_the_game') or details.get('short_description') or ''
     text = _HTML_TAG.sub('', _STEAM_LINE_BREAK.sub('\n', text))
     return re.sub(r'\n{3,}', '\n\n', clean_description(text))
 
 
-def _steam_rating(board, rating):
+def _steam_rating(board: str, rating: object) -> str | None:
     """The stored value for one `ratings` entry, or None. A `rating_generated`
     entry is Steam's own estimate, not the board's. Korea's top rating is
     written 19 on the store and 18 in RetroDB."""
@@ -1432,13 +1449,14 @@ def _steam_rating(board, rating):
     return _BOARD_RATING_TEXT[_STEAM_RATING_BOARDS[board]].get(value)
 
 
-def _download_first(urls, directory, filename, image_type):
+def _download_first(urls: Iterable[str], directory: str, filename: str, image_type: str) -> bool:
     """Save the first address that answers. True when one did."""
     local_path = os.path.join(IMAGE_PATH, directory, filename)
     return any(_download_and_finalize(url, local_path, image_type, timeout=15) for url in urls)
 
 
-def apply_steam_to_metadata(metadata, details, app_id, db_game_id, result, media_force=False):
+def apply_steam_to_metadata(metadata: dict[str, Any], details: dict[str, Any], app_id: int | str, db_game_id: int,
+                            result: dict[str, Any], media_force: bool = False) -> None:
     """Fill empty fields from a Steam store reply for this exact game.
 
     Left out on purpose. The date is the Steam release: DOOM 3 says 2007, not
@@ -1447,7 +1465,7 @@ def apply_steam_to_metadata(metadata, details, app_id, db_game_id, result, media
     """
     from scraper.scrape_steam import box_art_urls, fanart_urls, logo_urls
 
-    def fill(field, value):
+    def fill(field: str, value: object) -> None:
         if value and not metadata[field]:
             metadata[field] = value
             result['filled_fields'].append(f'{field} (Steam)')
@@ -1463,7 +1481,8 @@ def apply_steam_to_metadata(metadata, details, app_id, db_game_id, result, media
         if board in _STEAM_RATING_BOARDS:
             fill(_STEAM_RATING_BOARDS[board], _steam_rating(board, rating))
 
-    media_jobs = {}
+    media_jobs: dict[str, Callable[..., str | None]] = {}
+    filename: str | None
     for field, name, folder, urls, default_ext in (
             ('boxart', 'boxart', 'boxart', box_art_urls(app_id), '.jpg'),
             ('fanart', 'fanart', 'fanart', fanart_urls(app_id, details), '.jpg'),
@@ -1500,7 +1519,8 @@ def apply_steam_to_metadata(metadata, details, app_id, db_game_id, result, media
 # SCREENSCRAPER METADATA APPLICATION
 # =============================================================================
 
-def download_ss_media(url, dest_path, timeout=15, image_type=None, screenshot_of=None):
+def download_ss_media(url: str, dest_path: str, timeout: float = 15, image_type: str | None = None,
+                      screenshot_of: int | str | None = None) -> bool:
     """Download a media file from ScreenScraper URL.
 
     Pass 32.15: routes through the hardened _download_and_finalize
@@ -1514,7 +1534,7 @@ def download_ss_media(url, dest_path, timeout=15, image_type=None, screenshot_of
 
     # Manuals and videos: the same fetch, checked by signature, so a 200 error
     # reply is neither kept as media nor put over a good file.
-    def accept(tmp_path):
+    def accept(tmp_path: str) -> bool:
         if downloaded_media_ok(tmp_path, dest_path):
             return True
         logger.warning(f"Download rejected: not a usable file — {url}")
@@ -1523,7 +1543,8 @@ def download_ss_media(url, dest_path, timeout=15, image_type=None, screenshot_of
     return _fetch_atomic(url, dest_path, timeout=timeout, accept=accept)
 
 
-def _pick_media(medias, types, default_ext, own_region):
+def _pick_media(medias: list[dict[str, Any]], types: tuple[str, ...], default_ext: str,
+                own_region: str | None) -> tuple[str | None, str]:
     """The (url, format) of the entry of `types` nearest the game's region."""
     matches = [m for m in medias if m.get('type') in types and m.get('url')]
     for m in by_region(matches, own_region):
@@ -1531,8 +1552,9 @@ def _pick_media(medias, types, default_ext, own_region):
     return None, default_ext
 
 
-def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_only=False,
-                                    own_region=None, media_force=False):
+def apply_screenscraper_to_metadata(metadata: dict[str, Any], ss_data: dict[str, Any], db_game_id: int, result: dict[str, Any],
+                                    fill_only: bool = False, own_region: str | None = None,
+                                    media_force: bool = False) -> None:
     """
     Apply ScreenScraper data to metadata dict.
 
@@ -1548,14 +1570,14 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
 
     own_region = own_region or metadata.get('region')
 
-    def get_regional(items):
+    def get_regional(items: list[dict[str, Any]] | None) -> str | None:
         """The text of the entry nearest the game's region."""
         for item in by_region(items, own_region):
             if item.get('text'):
                 return item['text']
         return None
 
-    def get_localized(items, lang='en', any_language=True):
+    def get_localized(items: list[dict[str, Any]] | None, lang: str = 'en', any_language: bool = True) -> str | None:
         """Get localized text from ScreenScraper format. With any_language
         false, text in no wanted language gives None."""
         if not items:
@@ -1611,13 +1633,14 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
     # Release date - only fill if empty
     dates = ss_data.get('dates')
     if dates:
-        nearest = next((i for i in by_region(dates, own_region) if i.get('text')), {})
+        nearest: dict[str, Any] = next((i for i in by_region(dates, own_region) if i.get('text')), {})
         is_own = (nearest.get('region') or '').lower() in region_codes(own_region)
         _fill_release_date(metadata, source_date(nearest.get('text')), 'ScreenScraper',
                            result, own=is_own)
         _fill_regional_dates(metadata, screenscraper_regional_dates(dates), 'ScreenScraper', result)
 
     # Developer/Publisher - only fill if empty
+    field: str | None  # the ratings loop below may find no column
     for field, key in (('developer', 'developpeur'), ('publisher', 'editeur')):
         company = _ss_text(ss_data.get(key))
         if company and not metadata[field]:
@@ -1704,9 +1727,10 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
     # the order below, by the same rules as before.
     media_jobs = {}
 
-    def _ss_job(choices, folder, name_of, **kw):
+    def _ss_job(choices: list[tuple[str | None, str]], folder: str, name_of: Callable[..., str],
+                **kw: Any) -> Callable[[], str | None]:
         """Try each (url, ext) in turn; the first saved file's name."""
-        def job():
+        def job() -> str | None:
             for url, ext in choices:
                 if not url:
                     continue
@@ -1870,7 +1894,7 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
 # AI METADATA
 # =============================================================================
 
-def _apply_ai_official_title(metadata, ai_data, db_game_id, result):
+def _apply_ai_official_title(metadata: dict[str, Any], ai_data: dict[str, Any], db_game_id: int, result: dict[str, Any]) -> None:
     """Take the AI's official title over the scraped one (user request
     2026-10-27), keeping the name it replaces as an alternate title.
 
@@ -1897,7 +1921,8 @@ def _apply_ai_official_title(metadata, ai_data, db_game_id, result):
     result['filled_fields'].append('title (AI official name)')
 
 
-def apply_ai_to_metadata(metadata, ai_data, db_game_id, result, fill_only=True):
+def apply_ai_to_metadata(metadata: dict[str, Any], ai_data: dict[str, Any] | None, db_game_id: int, result: dict[str, Any],
+                         fill_only: bool = True) -> None:
     """Apply AI-generated data to metadata dict.
 
     AI only fills text fields — never images, screenshots, video, or manuals.
@@ -1914,7 +1939,7 @@ def apply_ai_to_metadata(metadata, ai_data, db_game_id, result, fill_only=True):
     if not ai_data:
         return
 
-    def _should_apply(field):
+    def _should_apply(field: str) -> bool:
         """True when the AI's value may be written: the field is empty, or
         fill_only is off. The hybrid scraper only calls with fill_only=True, so
         the AI never replaces a value the user or another source set.

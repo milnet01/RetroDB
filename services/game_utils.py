@@ -8,6 +8,7 @@
 import functools
 import os
 import re
+from typing import Any
 
 import config
 from services.system_catalog import SYSTEM_NAME_MAP
@@ -457,7 +458,7 @@ ROMAN_NUMERAL_MAP = {
 # All supported rating systems with metadata
 # `started` is the year each board began rating games, shown beside an AI guess.
 # Sources and how firm each is: docs/specs/scrapers.md §12.
-RATING_SYSTEMS = {
+RATING_SYSTEMS: dict[str, dict[str, Any]] = {
     'esrb':     {'started': 1994, 'name': 'ESRB',      'full_name': 'Entertainment Software Rating Board',   'region': 'North America', 'db_column': 'esrb_rating'},
     'pegi':     {'started': 2003, 'name': 'PEGI',      'full_name': 'Pan European Game Information',          'region': 'Europe',        'db_column': 'pegi_rating'},
     'cero':     {'started': 2002, 'name': 'CERO',      'full_name': 'Computer Entertainment Rating Org.',     'region': 'Japan',         'db_column': 'cero_rating'},

@@ -57,6 +57,20 @@ ignore = [
 "tests/*" = ["S", "B"]
 "scraper/*" = ["B904"]  # re-raise chaining not needed when logging the original error
 
+[tool.mypy]
+# Type hints are checked on these three modules alone (PASS-14-2), in CI and
+# the pre-push gate (scripts/ci_local.sh), not at commit. What they import is
+# read for its types and not reported on.
+python_version = "3.12"
+files = ["scraper/metadata_merger.py", "services/game_query.py", "routes/games.py"]
+ignore_missing_imports = true
+follow_imports = "silent"
+
+[[tool.mypy.overrides]]
+module = ["scraper.metadata_merger", "services.game_query", "routes.games"]
+disallow_untyped_defs = true
+check_untyped_defs = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]

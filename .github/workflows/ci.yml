@@ -13,7 +13,7 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
   # The single interpreter the run-once / interpreter-independent checks use
   # (semgrep, pip-audit, lockfile-drift, coverage). The lint-and-smoke matrix
-  # runs ruff + import-smoke + pytest on every listed interpreter; the dedicated
+  # runs ruff + mypy + import-smoke + pytest on every listed interpreter; the dedicated
   # `semgrep` / `pip-audit` / `lockfile-drift` jobs always run on this one.
   # release.yml and dependabot-lockfile.yml type this version themselves
   # (setup-python, and in release.yml the uv cache key and `--python`), so a
@@ -40,7 +40,7 @@ permissions:
 # from requirements.lock and requirements-ci.txt.
 jobs:
   # ---------------------------------------------------------------------------
-  # lint-and-smoke — per-interpreter ruff + ESLint + import smoke + pytest.
+  # lint-and-smoke — per-interpreter ruff + mypy + ESLint + import smoke + pytest.
   # Heavy checks have dedicated jobs below, so the matrix lanes finish faster.
   # ---------------------------------------------------------------------------
   lint-and-smoke:
@@ -90,7 +90,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -c requirements-ci.txt uv
 
-      - name: Ruff, ESLint, import smoke, pytest
+      - name: Ruff, mypy, ESLint, import smoke, pytest
         env:
           PYTHON_LEG: ${{ matrix.python-version }}
         run: ./scripts/ci_local.sh --job lint-and-smoke --python "$PYTHON_LEG"

@@ -10,6 +10,7 @@
 import logging
 import threading
 import time
+from typing import Any, Protocol
 
 from services.database import query
 from services.game_status import STATUS_COLUMN, STATUS_JOIN
@@ -27,7 +28,13 @@ MULTI_FILTER_FIELDS = ('genre', 'franchise', 'developer', 'publisher',
                        'modes', 'perspective', 'dimension', 'arcade_category')
 
 
-def load_game(game_id):
+class SupportsGet(Protocol):
+    """A game read by `.get`: a row from query(), or the game page's object."""
+
+    def get(self, key: str, /) -> Any: ...
+
+
+def load_game(game_id: int) -> dict[str, Any] | None:
     """The game row with its system's name and folder, or None.
 
     The one "game plus its system" read for a single game: AI fill, the game
@@ -41,7 +48,7 @@ def load_game(game_id):
     """, (game_id,), one=True)
 
 
-def systems_with_games():
+def systems_with_games() -> list[dict[str, Any]]:
     """The systems that hold at least one game, by name, for the tools pages'
     system pickers."""
     return query("""
@@ -51,12 +58,12 @@ def systems_with_games():
     """)
 
 
-def escape_like(value):
+def escape_like(value: str) -> str:
     """Escape special SQL LIKE characters so %, _, \\ are matched literally."""
     return value.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_')
 
 
-def whole_value_sql(column, negate=False):
+def whole_value_sql(column: str, negate: bool = False) -> str:
     """SQL testing whether a comma-separated column holds one whole value.
 
     Bind whole_value_param(value) to its `?`. A plain substring match let
@@ -70,7 +77,7 @@ def whole_value_sql(column, negate=False):
     return f"{padded} {'NOT LIKE' if negate else 'LIKE'} ? ESCAPE '\\'"
 
 
-def whole_value_param(value):
+def whole_value_param(value: str) -> str:
     """The bind value for whole_value_sql: one value, matched whole.
 
     A value holding a comma itself ("Acme, Inc.") is tidied the same way
@@ -80,7 +87,7 @@ def whole_value_param(value):
     return f"%,{escape_like(tidy)},%"
 
 
-def _rating_columns(value):
+def _rating_columns(value: str) -> tuple[list[str], str]:
     """(columns, rating) for a rating filter value. "board:rating" keeps to
     that board; a bare rating, from an old link or saved filter, matches every
     board."""
@@ -90,14 +97,14 @@ def _rating_columns(value):
     return [RATING_SYSTEMS[k]['db_column'] for k in RATING_SYSTEM_KEYS], value
 
 
-def _as_list(value):
+def _as_list(value: str | list[str] | tuple[str, ...] | None) -> list[str]:
     """A filter value as a list: None/'' → [], 'x' → ['x'], a list as-is."""
     if not value:
         return []
     return [v for v in value if v] if isinstance(value, (list, tuple)) else [value]
 
 
-def get_retroachievements_info(game):
+def get_retroachievements_info(game: SupportsGet) -> dict[str, Any] | None:
     """The RetroAchievements set a game is linked to, for its game page.
 
     Read from the link the RA refresh or a scrape stored (`ra_game_id` and
@@ -121,7 +128,8 @@ def get_retroachievements_info(game):
     }
 
 
-def get_trophy_info_for_game(game_title, system_name):
+def get_trophy_info_for_game(
+        game_title: str, system_name: str) -> tuple[str, dict[str, Any]] | tuple[None, None]:
     """Get RPCS3 trophy info for a PS3 game."""
     if 'playstation 3' not in system_name.lower() and 'ps3' not in system_name.lower():
         return None, None
@@ -155,7 +163,7 @@ def get_trophy_info_for_game(game_title, system_name):
         return None, None
 
 
-def get_bonus_discs_for_game(parent_game_id):
+def get_bonus_discs_for_game(parent_game_id: int) -> list[dict[str, Any]]:
     """Get all bonus discs linked to a parent game."""
     return query("""
         SELECT id, title, boxart, rom_path
@@ -169,21 +177,21 @@ def get_bonus_discs_for_game(parent_game_id):
 # FILTER-OPTIONS CACHE
 # =============================================================================
 
-_filter_cache = {}
-_filter_cache_time = {}
+_filter_cache: dict[str, dict[str, list[tuple[str, int]]]] = {}
+_filter_cache_time: dict[str, float] = {}
 _filter_cache_lock = threading.Lock()
 _FILTER_CACHE_TTL = 60
 _FILTER_CACHE_MAX = 50
 
 
-def invalidate_filter_cache():
+def invalidate_filter_cache() -> None:
     """Clear the filter options cache (call after game data changes)."""
     with _filter_cache_lock:
         _filter_cache.clear()
         _filter_cache_time.clear()
 
 
-def _get_filter_options(system_id=None):
+def _get_filter_options(system_id: int | None = None) -> dict[str, list[tuple[str, int]]]:
     """Get unique values for filter dropdowns (every MULTI_FILTER_FIELDS field and each rating board).
 
     One query per field counts each stored text; Python then splits the texts
@@ -207,7 +215,7 @@ def _get_filter_options(system_id=None):
     # not once per game. MIN(id) puts spellings that differ only by case in
     # the order the library holds them. The + keeps the grouping off that
     # column's own index, which would read every game row (PASS-59-718).
-    field_counts = {f: {} for f in MULTI_FILTER_FIELDS}
+    field_counts: dict[str, dict[str, int]] = {f: {} for f in MULTI_FILTER_FIELDS}
     for field, counts in field_counts.items():
         for row in query(f"""
             SELECT g.{field} AS text, COUNT(*) AS games FROM games g
@@ -218,7 +226,7 @@ def _get_filter_options(system_id=None):
                 counts[v] = counts.get(v, 0) + row['games']
 
     # Few ratings differ, so one query groups by all the boards at once.
-    rating_counts = {k: {} for k in rating_cols}
+    rating_counts: dict[str, dict[str, int]] = {k: {} for k in rating_cols}
     rating_list = ', '.join(f'g.{col}' for col in rating_cols.values())
     for row in query(f"SELECT {rating_list}, COUNT(*) AS games FROM games g "
                      f"{where} GROUP BY {rating_list}", params):
@@ -235,7 +243,8 @@ def _get_filter_options(system_id=None):
 
     with _filter_cache_lock:
         if len(_filter_cache) >= _FILTER_CACHE_MAX:
-            oldest_key = min(_filter_cache_time, key=_filter_cache_time.get)
+            # mypy cannot match dict.get's overloads to a sort key.
+            oldest_key = min(_filter_cache_time, key=_filter_cache_time.get)  # type: ignore[arg-type]
             _filter_cache.pop(oldest_key, None)
             _filter_cache_time.pop(oldest_key, None)
 
@@ -253,20 +262,20 @@ VERSION_COLUMNS = """g.version_group_id,
                    END AS version_count"""
 
 
-def _listed_rules(alias):
+def _listed_rules(alias: str) -> dict[str, str]:
     """What the game lists leave out, one SQL condition each, by name."""
     return {'bonus_disc': f"COALESCE({alias}.is_bonus_disc, 0) = 0",
             'bios': f"COALESCE({alias}.arcade_category, '') != '{BIOS}'"}
 
 
-def listed_sql(alias='g'):
+def listed_sql(alias: str = 'g') -> str:
     """SQL that holds for a row the game lists show: not a bonus disc, and not
     a BIOS set (PASS-59-227). Counts, letter bars and side lists use it;
     _build_games_query applies the same rules, less any its filters lift."""
     return f"({' AND '.join(_listed_rules(alias).values())})"
 
 
-def listed_letters(system_id=None):
+def listed_letters(system_id: int | None = None) -> list[str]:
     """The first letters of the listed games' names, sorted, for the letter
     bar: the whole library, or one system. The inner DISTINCT leaves few
     letters to upper-case."""
@@ -287,7 +296,7 @@ def listed_letters(system_id=None):
 HAS_SYSTEM_SQL = "+g.system_id IN (SELECT id FROM systems)"
 
 
-def one_row_per_group(where, values):
+def one_row_per_group(where: str, values: list[Any]) -> tuple[str, list[Any]]:
     """`where` narrowed to each version group's preferred row (PASS-59-106
     §4.3), over `games g`. Returns (where, values).
     Only grouped rows are ranked: a game in no group is its own group, and
@@ -309,7 +318,7 @@ def one_row_per_group(where, values):
 GROUP_KEY_SQL = "COALESCE(g.version_group_id, -g.id)"
 
 
-def card_count_sql(when='1', alias='g'):
+def card_count_sql(when: str = '1', alias: str = 'g') -> str:
     """SQL counting the cards of the rows where `when` holds: a version group
     is one card, a game in no group is its own. Adding the two is quicker than
     COUNT(DISTINCT) over a key that differs for almost every game."""
@@ -322,7 +331,7 @@ def card_count_sql(when='1', alias='g'):
 # map falls back to 'name'. Missing dates and scores sort last; `g.id` breaks
 # ties so LIMIT/OFFSET pages never repeat or skip a game.
 _NAME_ORDER = "COALESCE(g.sort_title, g.title) COLLATE NOCASE"
-GAME_SORTS = {
+GAME_SORTS: dict[str | None, str] = {
     'name': f"{_NAME_ORDER}, g.id",
     'release_new': f"NULLIF(g.release_date, '') IS NULL, NULLIF(g.release_date, '') DESC, {_NAME_ORDER}, g.id",
     'release_old': f"NULLIF(g.release_date, '') IS NULL, NULLIF(g.release_date, '') ASC, {_NAME_ORDER}, g.id",
@@ -384,8 +393,9 @@ LEFT JOIN (
 """
 
 
-def _build_games_query(params, count_only=False, ids_only=False, user_id=None,
-                       group_versions=True, page=None):
+def _build_games_query(params: dict[str, Any], count_only: bool = False, ids_only: bool = False,
+                       user_id: int | None = None, group_versions: bool = True,
+                       page: tuple[int, int] | None = None) -> tuple[str, list[Any]]:
     """Build dynamic WHERE clause for game queries from filter params.
 
     Returns (sql, bind_values) tuple. The SQL is either a SELECT for data,
@@ -410,8 +420,11 @@ def _build_games_query(params, count_only=False, ids_only=False, user_id=None,
     """
     if not count_only and not ids_only and user_id is None:
         raise ValueError('the card query needs user_id')
-    conditions = []
-    values = []
+    conditions: list[str] = []
+    values: list[Any] = []
+    # One multi-value list, or one rating, further down.
+    wanted: list[str] | str
+    unwanted: list[str] | str
 
     # listed_sql()'s rules, less two the filters lift: show_bonus=1 shows bonus
     # discs, and a BIOS set shows when asked for by name (PASS-59-227).
