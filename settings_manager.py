@@ -214,60 +214,66 @@ def _deep_merge(base, override):
 
 def load_settings():
     """Load settings from JSON file, merging with defaults. Uses in-memory caching."""
+    with _settings_cache_lock:
+        # A deep copy, so a caller changing a nested setting cannot change it
+        # for everyone.
+        return copy.deepcopy(_cached_settings())
+
+
+def _cached_settings():
+    """The settings themselves, read again when the file changed. The caller
+    holds _settings_cache_lock, and copies what it hands out."""
     global _settings_cache, _settings_cache_mtime, _settings_read_failed
     
     ensure_settings_dir()
     
     # Check if we can use cached settings
-    with _settings_cache_lock:
-        if _settings_cache is not None:
-            # Check if file has been modified externally
-            try:
-                current_mtime = os.path.getmtime(SETTINGS_FILE) if os.path.exists(SETTINGS_FILE) else None
-                if current_mtime == _settings_cache_mtime:
-                    # Cache is still valid. A deep copy, so a caller changing a
-                    # nested setting cannot change it for everyone.
-                    return copy.deepcopy(_settings_cache)
-            except OSError:
-                pass
-        
-        # Need to load from disk - start with deep copy of defaults
-        settings = copy.deepcopy(DEFAULT_SETTINGS)
-        
-        if os.path.exists(SETTINGS_FILE):
-            try:
-                with open(SETTINGS_FILE, 'r', encoding='utf-8') as f:
-                    saved = json.load(f)
-                    # Drop keys that are no longer part of the surface before
-                    # merging, so a settings.json written by an older version
-                    # degrades quietly instead of carrying dead keys forward.
-                    saved = {k: v for k, v in saved.items()
-                             if k not in _RETIRED_SETTINGS}
-                    if isinstance(saved.get('logging'), dict):
-                        saved['logging'] = {
-                            k: v for k, v in saved['logging'].items()
-                            if k not in RETIRED_LOG_CATEGORIES}
-                    # Deep merge saved settings with defaults (saved takes precedence)
-                    settings = _deep_merge(settings, saved)
-                    logger.debug("Loaded user settings from settings.json")
-                
-                # Update cache
-                _settings_cache = copy.deepcopy(settings)
-                _settings_cache_mtime = os.path.getmtime(SETTINGS_FILE)
-                _settings_read_failed = False
-            except Exception as e:
-                logger.warning(f"Could not load settings.json: {e}")
-                settings = _UnreadSettings(settings)
-                _settings_cache = copy.deepcopy(settings)
-                _settings_cache_mtime = None
-                _settings_read_failed = True
-        else:
-            # No file exists, cache the defaults
-            _settings_cache = copy.deepcopy(settings)
-            _settings_cache_mtime = None
+    if _settings_cache is not None:
+        # Check if file has been modified externally
+        try:
+            current_mtime = os.path.getmtime(SETTINGS_FILE) if os.path.exists(SETTINGS_FILE) else None
+            if current_mtime == _settings_cache_mtime:
+                return _settings_cache
+        except OSError:
+            pass
+    
+    # Need to load from disk - start with deep copy of defaults
+    settings = copy.deepcopy(DEFAULT_SETTINGS)
+    
+    if os.path.exists(SETTINGS_FILE):
+        try:
+            with open(SETTINGS_FILE, 'r', encoding='utf-8') as f:
+                saved = json.load(f)
+                # Drop keys that are no longer part of the surface before
+                # merging, so a settings.json written by an older version
+                # degrades quietly instead of carrying dead keys forward.
+                saved = {k: v for k, v in saved.items()
+                         if k not in _RETIRED_SETTINGS}
+                if isinstance(saved.get('logging'), dict):
+                    saved['logging'] = {
+                        k: v for k, v in saved['logging'].items()
+                        if k not in RETIRED_LOG_CATEGORIES}
+                # Deep merge saved settings with defaults (saved takes precedence)
+                settings = _deep_merge(settings, saved)
+                logger.debug("Loaded user settings from settings.json")
+            
+            # Update cache
+            _settings_cache = settings
+            _settings_cache_mtime = os.path.getmtime(SETTINGS_FILE)
             _settings_read_failed = False
-        
-        return settings
+        except Exception as e:
+            logger.warning(f"Could not load settings.json: {e}")
+            settings = _UnreadSettings(settings)
+            _settings_cache = settings
+            _settings_cache_mtime = None
+            _settings_read_failed = True
+    else:
+        # No file exists, cache the defaults
+        _settings_cache = settings
+        _settings_cache_mtime = None
+        _settings_read_failed = False
+    
+    return _settings_cache
 
 
 def last_read_failed():
@@ -331,8 +337,10 @@ def save_settings(settings):
 
 def get_setting(key, default=None):
     """Get a single setting value"""
-    settings = load_settings()
-    return settings.get(key, default)
+    # Only this value is copied: some callers read one per game (PASS-59-718).
+    with _settings_cache_lock:
+        settings = _cached_settings()
+        return copy.deepcopy(settings[key]) if key in settings else default
 
 
 def set_setting(key, value):

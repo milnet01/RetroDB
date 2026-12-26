@@ -5,6 +5,7 @@
 # normalization, bonus disc detection, and rating mappings.
 # =============================================================================
 
+import functools
 import os
 import re
 
@@ -1027,6 +1028,8 @@ BONUS_DISC_PATTERNS = [
     r'\bdocument\s*of\b',       # "The Document of Metal Gear Solid 2"
     r'\bthe\s*art\s*of\b',      # "The Art of..." documentaries
 ]
+# All of them at once, for a check over the whole library (PASS-59-718).
+_BONUS_DISC_RE = re.compile('|'.join(f'(?:{p})' for p in BONUS_DISC_PATTERNS))
 
 # Platform name normalization mapping
 PLATFORM_NAME_MAP = {
@@ -1294,6 +1297,19 @@ PLATFORM_NAME_MAP = {
 # TITLE PARSING FUNCTIONS
 # =============================================================================
 
+@functools.lru_cache(maxsize=4096)
+def _dump_tag_kind(tag):
+    """'revision', 'disc', 'languages' or None for one tag's text. A library
+    repeats the same few tags, so each is read once (PASS-59-718)."""
+    if re.fullmatch(r'Rev\s*[\w.]+|' + VERSION_TAG, tag, re.IGNORECASE):
+        return 'revision'
+    if re.fullmatch(DISC_TAG, tag, re.IGNORECASE):
+        return 'disc'
+    if all(re.fullmatch(r'[A-Z][a-z](-[A-Z][a-z]+)?', p.strip()) for p in tag.split(',')):
+        return 'languages'
+    return None
+
+
 def parse_dump_tags(rom_path):
     """Read the No-Intro tags a ROM filename carries (PASS-59-106 §4.4).
 
@@ -1305,14 +1321,11 @@ def parse_dump_tags(rom_path):
     tags = {'revision': None, 'languages': [], 'disc': None}
     for tag in re.findall(r'\(([^()]*)\)', name):
         tag = tag.strip()
-        if re.fullmatch(r'Rev\s*[\w.]+|' + VERSION_TAG, tag, re.IGNORECASE):
-            tags['revision'] = tag
-        elif re.fullmatch(DISC_TAG, tag, re.IGNORECASE):
-            tags['disc'] = tag
-        else:
-            parts = [p.strip() for p in tag.split(',')]
-            if all(re.fullmatch(r'[A-Z][a-z](-[A-Z][a-z]+)?', p) for p in parts):
-                tags['languages'] = parts
+        kind = _dump_tag_kind(tag)
+        if kind == 'languages':
+            tags[kind] = [p.strip() for p in tag.split(',')]
+        elif kind:
+            tags[kind] = tag
     return tags
 
 
@@ -1352,6 +1365,30 @@ def arcade_search_title(title):
     return re.sub(r'\s*[\(\[][^)\]]*[\)\]]', '', title or '').strip() or title
 
 
+# The tags strip_rom_tags removes, in this order. Compiled once: it reads every
+# file name in the library for some tools (PASS-59-718).
+_REGION_TAG = r'(?:' + REGION_WORDS + r'|U|E|J|W|En|Fr|De|Es|It|Ja)'
+_ROM_TAGS = (
+    # Disc indicators like (Disc 1 of 3)
+    re.compile(r'\s*\(' + DISC_TAG + r'\)', re.IGNORECASE),
+    # Dump flags: [!] and a flag letter with an optional number or letters
+    # after it: [b] [b1] [h1C] [a2] [o1] [p1] [t1] [f1]. A word such as [hyper]
+    # or a translation tag such as [T+Eng] stays.
+    re.compile(r'\s*\[(?:!|[abhotpf](?:\d\w*)?)\]', re.IGNORECASE),
+    # A double-dot extension ("Title (Pub)..zip") leaves a dot after the last tag
+    re.compile(r'(?<=\))\.+$'),
+    # Region and language tags, alone or comma-joined: (USA), (USA, Europe), (En,Fr,De)
+    re.compile(r'\s*\(' + _REGION_TAG + r'(?:,\s*' + _REGION_TAG + r')*\)', re.IGNORECASE),
+    # Version and revision tags, then the common edition tags
+    re.compile(r'\s*\((?:' + '|'.join((
+        r'Rev\s*\d*[A-Z]?', VERSION_TAG, r'Version\s*\d+\.?\d*',
+        'Beta', 'Proto', 'Demo', 'Sample', 'Unl', 'Hack', 'PD', 'Pirate',
+        'Greatest Hits', "Player's Choice", 'Platinum', "Collector's Edition",
+        'Limited Edition', 'Special Edition', 'Game of the Year', 'GOTY', 'Remastered',
+    )) + r')\)', re.IGNORECASE),
+)
+
+
 def strip_rom_tags(name):
     """Remove the tags a ROM file name carries from a name that has no extension.
 
@@ -1359,41 +1396,10 @@ def strip_rom_tags(name):
     comma-joined), revision/version tags and edition tags. The one list behind
     derive_title_from_filename and the manual-search title (PASS-59-539).
     """
-    # Remove Disc indicators like (Disc 1 of 3) - must be done before general parentheses removal
-    name = re.sub(r'\s*\(' + DISC_TAG + r'\)', '', name, flags=re.IGNORECASE)
-
-    # Dump flags: [!] and a flag letter with an optional number or letters
-    # after it: [b] [b1] [h1C] [a2] [o1] [p1] [t1] [f1]. A word such as [hyper]
-    # or a translation tag such as [T+Eng] stays.
-    name = re.sub(r'\s*\[(?:!|[abhotpf](?:\d\w*)?)\]', '', name, flags=re.IGNORECASE)
-    
-    # A double-dot extension ("Title (Pub)..zip") leaves a dot after the last tag
-    name = re.sub(r'(?<=\))\.+$', '', name)
-
-    # Region and language tags, alone or comma-joined: (USA), (USA, Europe), (En,Fr,De)
-    region = r'(?:' + REGION_WORDS + r'|U|E|J|W|En|Fr|De|Es|It|Ja)'
-    name = re.sub(r'\s*\(' + region + r'(?:,\s*' + region + r')*\)', '', name,
-                  flags=re.IGNORECASE)
-    
-    # Version/Revision tags to remove
-    version_tags = [
-        r'\(Rev\s*\d*[A-Z]?\)', r'\(' + VERSION_TAG + r'\)', r'\(Version\s*\d+\.?\d*\)',
-        r'\(Beta\)', r'\(Proto\)', r'\(Demo\)', r'\(Sample\)', r'\(Unl\)',
-        r'\(Hack\)', r'\(PD\)', r'\(Pirate\)',
-    ]
-    
-    for tag in version_tags:
-        name = re.sub(r'\s*' + tag, '', name, flags=re.IGNORECASE)
-    
-    # Edition tags to remove (keep these common ones)
-    edition_tags = [
-        r'\(Greatest Hits\)', r"\(Player's Choice\)", r'\(Platinum\)',
-        r"\(Collector's Edition\)", r'\(Limited Edition\)', r'\(Special Edition\)',
-        r'\(Game of the Year\)', r'\(GOTY\)', r'\(Remastered\)',
-    ]
-    
-    for tag in edition_tags:
-        name = re.sub(r'\s*' + tag, '', name, flags=re.IGNORECASE)
+    if ')' not in name and ']' not in name:
+        return name
+    for tag in _ROM_TAGS:
+        name = tag.sub('', name)
     return name
 
 
@@ -1716,13 +1722,7 @@ def is_bonus_disc_title(title):
     if not title:
         return False
     
-    title_lower = title.lower()
-    
-    for pattern in BONUS_DISC_PATTERNS:
-        if re.search(pattern, title_lower):
-            return True
-    
-    return False
+    return bool(_BONUS_DISC_RE.search(title.lower()))
 
 
 def extract_base_game_title(bonus_title):

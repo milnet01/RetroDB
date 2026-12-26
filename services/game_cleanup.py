@@ -11,6 +11,7 @@
 #   delete_games_detached() — the one "unlink, then delete" every removal uses
 # =============================================================================
 
+import functools
 import logging
 import os
 
@@ -334,7 +335,8 @@ def _label_changes():
     for row in query(f"SELECT id, scrape_history, {columns} FROM games"):
         stored = {c: row[c] for c in _LABEL_COLUMNS}
         wanted = dict(stored)
-        if wanted['players'] == 1 and _filled_by(row['scrape_history'], 'players') == 'RAWG':
+        # The plain text test first: reading every game's history is slow.
+        if wanted['players'] == 1 and 'RAWG' in (row['scrape_history'] or '') and _filled_by(row['scrape_history'], 'players') == 'RAWG':
             wanted['players'] = None
         canonicalize_metadata(wanted)
         wanted = {c: (v if v != '' else None) for c, v in wanted.items()}
@@ -380,11 +382,20 @@ def _tidied_date(stored, source):
     return source_date(stored, padded_months=source == 'ES-DE') or stored
 
 
+@functools.lru_cache(maxsize=16384)
+def _date_can_change(stored):
+    """Whether any source's credit would change this date. Most would not, and
+    their games' histories need no reading (PASS-59-718)."""
+    return any(_tidied_date(stored, source) != stored for source in ('IGDB', 'ES-DE', ''))
+
+
 def _release_date_changes():
     """(id, stored date, new date) for rows whose date claims more than is known."""
     found = []
     for row in query("SELECT id, release_date, scrape_history FROM games "
                      "WHERE release_date IS NOT NULL AND release_date != ''"):
+        if not _date_can_change(row['release_date']):
+            continue
         wanted = _tidied_date(row['release_date'], _filled_by(row['scrape_history'], 'release_date'))
         if wanted != row['release_date']:
             found.append((row['id'], row['release_date'], wanted))

@@ -327,12 +327,11 @@ def generate_ai_summary(game_id):
 # SUGGESTIONS (§4.5)
 # =============================================================================
 
-def _variant_tags(rom_path):
+def _variant_tags(rom_path, disc):
     """The filename's tags other than disc numbers, for the title signal."""
     name = os.path.splitext(os.path.basename(rom_path or ''))[0]
-    disc = (parse_dump_tags(rom_path)['disc'] or '').lower()
     tags = {t.strip().lower() for t in _TAG_RE.findall(name)}
-    tags.discard(disc)
+    tags.discard((disc or '').lower())
     return frozenset(tags)
 
 
@@ -382,8 +381,8 @@ def suggest_groups(system_id=None):
 
     for g in games.values():
         g['file_title'] = derive_title_from_filename(g['rom_path'] or '').strip().lower()
-        g['variant'] = _variant_tags(g['rom_path'])
         g['disc'] = parse_dump_tags(g['rom_path'])['disc']
+        g['variant'] = _variant_tags(g['rom_path'], g['disc'])
         g['sequel'] = _has_sequel_number(g['rom_path'])
         g['bad_dump'] = bool(_BAD_DUMP_RE.search(os.path.basename(g['rom_path'] or '')))
 

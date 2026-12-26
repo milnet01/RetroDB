@@ -25,7 +25,10 @@ def without_accents(title):
 
     Only marks on Latin letters are accents; Japanese voicing marks stay (ガ is
     not カ). Trademark signs go first, or ™ would become the letters "TM"."""
-    title = unicodedata.normalize('NFKD', TRADEMARK_RE.sub('', title or ''))
+    title = TRADEMARK_RE.sub('', title or '')
+    if title.isascii():  # most titles, and there is nothing to drop
+        return title
+    title = unicodedata.normalize('NFKD', title)
     kept, accent = [], True
     for c in title:
         if not unicodedata.combining(c):

@@ -18,6 +18,9 @@ import pytest
 
 from tests._util import REPO_ROOT as _REPO_ROOT  # noqa: F401
 
+# Read before a test fakes settings_manager, which it imports.
+import scraper.hybrid_scraper  # noqa: F401
+
 
 @pytest.fixture
 def stub_settings(monkeypatch):
