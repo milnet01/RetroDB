@@ -55,10 +55,10 @@ def test_pick_best_secondary_returns_best_match():
     assert best['id'] == 2
 
 
-def test_pick_best_secondary_uses_precomputed_score_when_present():
+def test_pick_best_secondary_uses_precomputed_score_without_a_name():
     candidates = [
-        {'source': 'tgdb', 'id': 1, 'name': 'A', 'title_score': 50},
-        {'source': 'tgdb', 'id': 2, 'name': 'B', 'title_score': 200},
+        {'source': 'tgdb', 'id': 1, 'title_score': 50},
+        {'source': 'tgdb', 'id': 2, 'title_score': 200},
     ]
     best = _pick_best_secondary(candidates, 'whatever', min_title_score=100)
     assert best is not None

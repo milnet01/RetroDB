@@ -1598,6 +1598,8 @@ class TestPass41_9BPerUserViews:
         calls = []
         monkeypatch.setattr(games_mod, 'execute',
                             lambda sql, params=(): calls.append((sql, tuple(params))) or 1)
+        # The game exists; the route asks before it writes.
+        monkeypatch.setattr(games_mod, 'query', lambda *a, **k: {'1': 1})
         client, csrf = admin_test_client()
         resp = client.post('/api/game/42/track-view', headers={'X-CSRF-Token': csrf})
         assert resp.status_code == 200, resp.get_data(as_text=True)

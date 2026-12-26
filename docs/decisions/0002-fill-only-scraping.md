@@ -25,8 +25,9 @@ Origins:
 ## Decision
 
 - A scraper fills an empty field and never overwrites a filled one.
-- Full Re-scrape mode is the one exception. The user asks for it, and it
-  overwrites only the fields a source actually provides.
+- Full Re-scrape mode is the main exception. The user asks for it, and it
+  overwrites only the fields a source actually provides. The other, narrower
+  exceptions are listed in [`../specs/scrapers.md`](../specs/scrapers.md) § 5.
 - Media fields are only filled when empty. To replace one, the user clears
   it first.
 - Screenshots are appended, never replaced.

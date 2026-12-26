@@ -122,8 +122,9 @@ merges through `hybrid_scraper._merge_esde`.
 
 **Audit-column exception.** A handful of columns are bare by design,
 because they're status / audit data — overwriting them is the point. As
-of the current code base that means `scrape_history = ?` and
-`scraped = 1` in the hybrid UPDATE. Leave those bare.
+of the current code base that means `scrape_history = ?` in the hybrid
+UPDATE. Leave it bare. `scraped` is written as `COALESCE(?, scraped)`, so a
+scrape no source answered leaves it as it was.
 
 **AI Fill is a separate path.** `services/ai_fill.py` does **not** use the
 COALESCE wrapper. It builds the `UPDATE games` with bare `field = ?`
@@ -311,10 +312,11 @@ Hand-off points:
 | RetroAchievements | None | A failed game-list call, so a bulk scrape asks once, not once per game | 120 seconds |
 | Steam store | 1.5 s: its limit is undocumented, about 200 calls in five minutes as usually reported | A 403 or 429 | Five minutes; the sync carries on, and the next one asks about games it missed |
 | OpenXBL (Xbox), per key | None. A free key allows 150 calls an hour, and every call counts, so none is retried | A 429 | One hour; the bulk Xbox sync stops, and its next run starts with the games not synced yet |
-| Gemini, OpenAI, Claude (PASS-59-189), per provider | None | A 401 or 403 (key refused), a 402 (payment needed) or a 429 after `http_post`'s retries | One hour, or 15 minutes for a 429. A bulk scrape carries on without the AI; a bulk AI Fill ends; a single AI Fill or scrape says why |
+| Gemini, OpenAI, Claude (PASS-59-189), per provider | 1 s | A 401 or 403 (key refused), a 402 (payment needed) or a 429 after `http_post`'s retries | One hour, or 15 minutes for a 429. A bulk scrape carries on without the AI; a bulk AI Fill ends; a single AI Fill or scrape says why |
 
 A bulk scrape carries on with its other sources and leaves a game found nowhere unstamped, so a later run asks again. A scrape no source answered (`result['no_source']`) does not mark the game scraped. The play-time bulk job and Fix Box and Manual Regions' jobs end. Each status reply has `service_stops`, sentences from `services/service_stop_text.py`. Media downloads are not paced or stopped. Each AI provider has a pace too (1 s in `_DEFAULT_PACE`). ScreenScraper's refusal of a developer login is kept for an hour, for that developer id (`service_limits.remember` / `remembered`) and cleared when keys are saved.
 
+A TheGamesDB or IGDB detail fetch that gets no reply or a server error raises too.
 Every online source's search (TheGamesDB, IGDB, RAWG, MobyGames, ScreenScraper) raises when the service is down, times out or answers with a server error, and returns empty only for "not found" or a `service_limits` stop, so the breakers (§11) count a dead source and skip it for two minutes (`base_scraper.SourceDown`, PASS-59-694). `scrape_ai.get_game_details(raise_on_failure=True)` raises only when the provider sent no reply or a server error; an empty answer, such as a safety block, returns `None` (PASS-59-693). A MobyGames fallback that finds the service down still puts the game on the catch-up list before it raises. The Settings and Dashboard status results of `/api/check-scraper` are cached for ten minutes (`STATUS_CACHE_SECONDS`); saving keys clears them and `?force=1` checks again.
 
 The Settings allowance check calls TheGamesDB's `/v1/API/Limit`, which its documentation says does not count. The key test still calls `/v1/Platforms`: how `/v1/API/Limit` answers a bad key has not been seen.
@@ -469,7 +471,7 @@ End-to-end checklist for a new remote source `foo`:
 ## 14. Known invariants
 
 - Every `?` in a scraper UPDATE is wrapped in `COALESCE(?, column)` (Pass 30.4 / 40.6 / 45.3).
-- Fill-only across every source; the only documented exception is `force_overwrite=True` in `hybrid_scraper` (Full Re-scrape).
+- Fill-only across every source; the documented exceptions are the list in §5.
 - Screenshots are always *appended*, never replaced. Dedup via dHash with Hamming threshold 10.
 - ScreenScraper, TheGamesDB, IGDB and RAWG downloads pass the game id as `screenshot_of`; `services/screenshot_fit.py` refuses a Game Boy original with too many colours (PASS-59-161). It decides by exact colour count, only on an unscaled lossless original, and before finalizing. ZX Spectrum and C64 are not refused: real originals overlap other systems' shots. ES-DE copies and manual uploads are not checked.
 - Media fields (`boxart`, `boxart_3d`, `boxart_back`, `fanart`, `game_logo`, `video`, `manual`) are filled only when empty; clear them via the edit modal to force a re-fetch.

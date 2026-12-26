@@ -634,7 +634,7 @@ def fetch_game_details(game_id):
 
         logger.info(f"Fetching TGDB details for game ID: {game_id}")
 
-        response = _tgdb_request(url, params=params, timeout=30)
+        response = _tgdb_request(url, params=params, timeout=30, raise_on_outage=True)
 
         if response and response.status_code == 200:
             data = response.json()
@@ -699,6 +699,8 @@ def fetch_game_details(game_id):
         logger.warning(f"Failed to fetch TGDB details for game ID: {game_id}")
         return None
 
+    except SourceDown:
+        raise
     except Exception as e:
         logger.error(f"TGDB fetch details error: {e}")
         return None

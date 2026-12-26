@@ -2296,6 +2296,8 @@ const GameEditModal = {
         document.getElementById('gemHltbLookupBtn').disabled = false;
         document.getElementById('gemHltbLookupBtn').innerHTML = t('🔍 Look Up Play Time');
 
+        this.loadedFields = this.collectFields();
+
         const wasOpen = editModal.classList.contains('active');
         editModal.classList.add('active');
 
@@ -2341,13 +2343,10 @@ const GameEditModal = {
     },
 
     /**
-     * Save game edits
+     * The window's fields, as a save sends them
      */
-    save() {
-        if (!this.currentData) return;
-        const game = this.currentData;
-
-        const formData = {
+    collectFields() {
+        return {
             title: document.getElementById('gemTitle_field').value.trim(),
             title_locked: document.getElementById('gemTitleLocked').checked,
             sort_title: document.getElementById('gemSortTitle').value.trim(),
@@ -2377,6 +2376,16 @@ const GameEditModal = {
             playtime_complete: document.getElementById('gemPlaytimeComplete').value.trim(),
             playtime_loaded: document.getElementById('gemPlaytimeLoaded').value
         };
+    },
+
+    /**
+     * Save game edits
+     */
+    save() {
+        if (!this.currentData) return;
+        const game = this.currentData;
+
+        const formData = {...this.collectFields(), loaded: this.loadedFields};
 
         const saveBtn = document.querySelector('.gem-footer-right .btn-primary');
         const originalText = saveBtn.innerHTML;

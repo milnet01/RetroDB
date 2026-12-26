@@ -183,7 +183,7 @@ def api_similar_games(game_id):
         return success(games=similar[:8])
     except Exception as e:
         logger.error("Similar games error: %s", e, exc_info=True)
-        return success(games=[])
+        return error(_('An internal error occurred'), 500)
 
 
 @bp.route('/compare')
