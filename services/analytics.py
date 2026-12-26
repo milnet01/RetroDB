@@ -14,7 +14,7 @@ from services.database import query
 from services.formatters import get_manufacturer
 from services.normalization import split_names
 from services.game_utils import RATING_SYSTEM_KEYS, RATING_SYSTEMS, RATING_VALUES
-from services.playtime import main_story_hours
+from services.playtime import main_story_counts
 
 logger = logging.getLogger(__name__)
 
@@ -93,20 +93,30 @@ def _get_decade_data():
     return [r['decade'] for r in rows], [r['cnt'] for r in rows]
 
 
-def _count_listed_values(column, limit=None):
+def _split_commas(text):
+    return [value.strip() for value in text.split(',') if value.strip()]
+
+
+def _count_listed_values(column, limit=None, split=_split_commas):
     """Count the values of a comma-separated games column, most common first.
 
     Returns (labels, counts). `column` is one of our own column names, never
     request input. Any change to how values are split or folded (case, say)
-    is made here once. Developer and publisher use split_names instead,
-    because company names hold commas.
+    is made here once. Developer and publisher pass split_names, because
+    company names hold commas.
     """
+    # Values counted equally often keep this order: by text where the column
+    # has its own index, else as the library first holds them.
+    order = column if column in ('genre', 'franchise', 'developer', 'publisher') else 'MIN(id)'
     counts = {}
-    for row in query(f"SELECT {column} FROM games WHERE {column} IS NOT NULL AND {column} != ''"):
-        for value in row[column].split(','):
-            value = value.strip()
-            if value:
-                counts[value] = counts.get(value, 0) + 1
+    # SQL counts the rows of each stored text, so each is split once.
+    for row in query(f"""
+        SELECT {column} AS text, COUNT(*) AS games FROM games
+        WHERE {column} IS NOT NULL AND {column} != ''
+        GROUP BY {column} ORDER BY {order}
+    """):
+        for value in split(row['text']):
+            counts[value] = counts.get(value, 0) + row['games']
     ranked = sorted(counts.items(), key=lambda x: x[1], reverse=True)[:limit]
     return [v[0] for v in ranked], [v[1] for v in ranked]
 
@@ -353,11 +363,16 @@ def _get_rating_data():
     # uses its preferred-system rating, else the first rated board in
     # RATING_SYSTEM_KEYS order (the order get_preferred_rating falls back in).
     any_rated = ' OR '.join(f"(g.{c} IS NOT NULL AND g.{c} != '')" for c in rating_cols)
+    # Games of one console with the same ratings share a bucket, so SQL counts
+    # them together. Consoles come in the order of their first rated game.
+    ratings = ', '.join('g.' + c for c in rating_cols)
     rated_games = query(f"""
-        SELECT s.id AS system_id, s.name, {', '.join('g.' + c for c in rating_cols)}
-        FROM systems s
-        JOIN games g ON s.id = g.system_id
-        WHERE {any_rated}
+        SELECT r.*, s.name
+        FROM (SELECT g.system_id, {ratings}, COUNT(*) AS games, MIN(g.id) AS first_id
+              FROM games g WHERE {any_rated}
+              GROUP BY g.system_id, {ratings}) r
+        JOIN systems s ON s.id = r.system_id
+        ORDER BY r.first_id
     """)
     key_order = [pref_key] + [k for k in RATING_SYSTEM_KEYS if k != pref_key]
     per_system = {}
@@ -371,7 +386,7 @@ def _get_rating_data():
         counts = per_system.setdefault(
             g['system_id'], {'name': g['name'], 'family': 0, 'teen': 0, 'mature': 0})
         if bucket:
-            counts[bucket] += 1
+            counts[bucket] += g['games']
     rating_by_system = sorted(
         (c for c in per_system.values() if c['family'] + c['teen'] + c['mature'] >= 5),
         key=lambda c: c['family'] + c['teen'] + c['mature'], reverse=True,
@@ -389,24 +404,8 @@ def _get_rating_data():
 
 def _get_developer_publisher_data():
     """Get top developers and publishers by game count."""
-    dev_rows = query("SELECT developer FROM games WHERE developer IS NOT NULL AND developer != ''")
-    dev_counts = {}
-    for row in dev_rows:
-        for dev in split_names(row['developer']):
-            dev_counts[dev] = dev_counts.get(dev, 0) + 1
-    sorted_devs = sorted(dev_counts.items(), key=lambda x: x[1], reverse=True)[:15]
-    dev_labels = [d[0] for d in sorted_devs]
-    dev_data = [d[1] for d in sorted_devs]
-
-    pub_rows = query("SELECT publisher FROM games WHERE publisher IS NOT NULL AND publisher != ''")
-    pub_counts = {}
-    for row in pub_rows:
-        for pub in split_names(row['publisher']):
-            pub_counts[pub] = pub_counts.get(pub, 0) + 1
-    sorted_pubs = sorted(pub_counts.items(), key=lambda x: x[1], reverse=True)[:15]
-    pub_labels = [p[0] for p in sorted_pubs]
-    pub_data = [p[1] for p in sorted_pubs]
-
+    dev_labels, dev_data = _count_listed_values('developer', 15, split_names)
+    pub_labels, pub_data = _count_listed_values('publisher', 15, split_names)
     return dev_labels, dev_data, pub_labels, pub_data
 
 
@@ -444,60 +443,56 @@ def _get_gameplay_data():
 
 def _get_playtime_data():
     """Get HLTB playtime statistics."""
-    rows = query("SELECT title, playtime_estimate, system_id FROM games WHERE playtime_estimate IS NOT NULL AND playtime_estimate != ''")
-
-    main_hours = []
-    for row in rows:
-        hours = main_story_hours(row.get('playtime_estimate', ''))
-        if hours is not None:
-            main_hours.append(hours)
+    main_hours = main_story_counts()
 
     # Keys, not English text: the template words them per language.
     buckets = {'lt5': 0, '5-10': 0, '10-20': 0, '20-40': 0, '40-60': 0, '60-100': 0, '100+': 0}
-    for h in main_hours:
+    for h, games in main_hours:
         if h < 5:
-            buckets['lt5'] += 1
+            buckets['lt5'] += games
         elif h < 10:
-            buckets['5-10'] += 1
+            buckets['5-10'] += games
         elif h < 20:
-            buckets['10-20'] += 1
+            buckets['10-20'] += games
         elif h < 40:
-            buckets['20-40'] += 1
+            buckets['20-40'] += games
         elif h < 60:
-            buckets['40-60'] += 1
+            buckets['40-60'] += games
         elif h < 100:
-            buckets['60-100'] += 1
+            buckets['60-100'] += games
         else:
-            buckets['100+'] += 1
+            buckets['100+'] += games
 
     length_labels = list(buckets.keys())
     length_data = list(buckets.values())
 
-    avg_length = round(sum(main_hours) / len(main_hours), 1) if main_hours else 0
-    games_with_hltb = len(main_hours)
+    games_with_hltb = sum(games for _hours, games in main_hours)
+    total_hours = sum(hours * games for hours, games in main_hours)
+    avg_length = round(total_hours / games_with_hltb, 1) if games_with_hltb else 0
 
     return length_labels, length_data, avg_length, games_with_hltb
 
 
 def _get_metadata_quality():
     """Get metadata completeness for radar chart and progress bars."""
+    # Each test is written as idx_games_figures (migration 061) holds it.
     fields = query("""
         SELECT
             COUNT(*) as total,
-            SUM(CASE WHEN description IS NOT NULL AND description != '' THEN 1 ELSE 0 END) as description,
-            SUM(CASE WHEN boxart IS NOT NULL AND boxart != '' THEN 1 ELSE 0 END) as boxart,
-            SUM(CASE WHEN genre IS NOT NULL AND genre != '' THEN 1 ELSE 0 END) as genre,
-            SUM(CASE WHEN developer IS NOT NULL AND developer != '' THEN 1 ELSE 0 END) as developer,
-            SUM(CASE WHEN publisher IS NOT NULL AND publisher != '' THEN 1 ELSE 0 END) as publisher,
-            SUM(CASE WHEN release_date IS NOT NULL AND release_date != '' THEN 1 ELSE 0 END) as release_date,
-            SUM(CASE WHEN screenshots IS NOT NULL AND screenshots != '' THEN 1 ELSE 0 END) as screenshots,
-            SUM(CASE WHEN fanart IS NOT NULL AND fanart != '' THEN 1 ELSE 0 END) as fanart,
-            SUM(CASE WHEN video IS NOT NULL AND video != '' THEN 1 ELSE 0 END) as video,
-            SUM(CASE WHEN manual IS NOT NULL AND manual != '' THEN 1 ELSE 0 END) as manual,
-            SUM(CASE WHEN playtime_estimate IS NOT NULL AND playtime_estimate != '' THEN 1 ELSE 0 END) as hltb,
+            SUM(description IS NOT NULL AND description != '') as description,
+            SUM(boxart IS NOT NULL AND boxart != '') as boxart,
+            SUM(genre IS NOT NULL AND genre != '') as genre,
+            SUM(developer IS NOT NULL AND developer != '') as developer,
+            SUM(publisher IS NOT NULL AND publisher != '') as publisher,
+            SUM(release_date IS NOT NULL AND release_date != '') as release_date,
+            SUM(screenshots IS NOT NULL AND screenshots != '') as screenshots,
+            SUM(fanart IS NOT NULL AND fanart != '') as fanart,
+            SUM(video IS NOT NULL AND video != '') as video,
+            SUM(manual IS NOT NULL AND manual != '') as manual,
+            SUM(playtime_estimate IS NOT NULL AND playtime_estimate != '') as hltb,
             SUM(CASE WHEN (critic_score IS NOT NULL AND critic_score > 0) THEN 1 ELSE 0 END) as ratings,
-            SUM(CASE WHEN modes IS NOT NULL AND modes != '' THEN 1 ELSE 0 END) as modes,
-            SUM(CASE WHEN region IS NOT NULL AND region != '' THEN 1 ELSE 0 END) as region
+            SUM(modes IS NOT NULL AND modes != '') as modes,
+            SUM(region IS NOT NULL AND region != '') as region
         FROM games
     """, one=True)
 
@@ -583,9 +578,10 @@ def _get_sales_data():
                json_extract(g.sales_all_platforms, '$.units') AS units,
                json_extract(g.sales_all_platforms, '$.platforms') AS platforms
         FROM games g
-        WHERE json_valid(g.sales_all_platforms)
+        WHERE g.sales_all_platforms IS NOT NULL
+          AND json_valid(g.sales_all_platforms)
           AND json_extract(g.sales_all_platforms, '$.units') > 0
-        ORDER BY units DESC
+        ORDER BY units DESC, g.id
         LIMIT 50
     """)
     seen, all_platforms = set(), []

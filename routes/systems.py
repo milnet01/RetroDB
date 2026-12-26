@@ -15,7 +15,7 @@ from services.api_helpers import handle_api_errors, success, error
 from services.auth import login_required, admin_required
 from services.game_utils import (find_image_file, is_ra_supported, get_ra_supported_systems,
                                  detect_system_type)
-from services.game_query import listed_sql
+from services.game_query import card_count_sql, listed_letters
 from services.system_catalog import SYSTEM_NAME_MAP, SYSTEM_SPECS
 
 logger = logging.getLogger(__name__)
@@ -60,16 +60,14 @@ def update_system_types(cursor, overwrite=False):
 def systems():
     """Systems listing page"""
     try:
-        systems_list = query("""
+        systems_list = query(f"""
             SELECT s.*,
                    COUNT(g.id) AS rom_count,
                    -- Bonus discs are left out, as on the console page and in
                    -- its Unscraped filter, which never list them. That filter
                    -- shows one card per version group (PASS-59-106), so count
                    -- groups, not rows.
-                   COUNT(DISTINCT CASE WHEN g.scraped = 0
-                                        AND (g.is_bonus_disc = 0 OR g.is_bonus_disc IS NULL)
-                                       THEN COALESCE(g.version_group_id, -g.id) END) AS missing_count
+                   {card_count_sql("g.scraped = 0 AND COALESCE(g.is_bonus_disc, 0) = 0")} AS missing_count
             FROM systems s
             LEFT JOIN games g ON s.id = g.system_id
             GROUP BY s.id
@@ -121,13 +119,7 @@ def system_games(system_id):
         filter_options = _get_filter_options(system_id=system_id)
 
         # Get available first letters for alphabet nav
-        letter_rows = query(f"""
-            SELECT DISTINCT UPPER(SUBSTR(COALESCE(g.sort_title, g.title), 1, 1)) AS letter
-            FROM games g
-            WHERE g.system_id = ? AND {listed_sql('g')}
-            ORDER BY letter
-        """, (system_id,))
-        available_letters = [r['letter'] for r in letter_rows if r['letter']]
+        available_letters = listed_letters(system_id)
 
         return render_template('system_games.html',
                              system=system,

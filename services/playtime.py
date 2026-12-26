@@ -10,6 +10,8 @@
 
 import re
 
+from services.database import query
+
 
 def _time_after(label):
     return re.compile(
@@ -52,3 +54,15 @@ def main_story_hours(estimate):
     average stands in when there is no main-story time."""
     hours = _hours_in(_MAIN_STORY, estimate)
     return hours if hours is not None else _hours_in(_AVERAGE, estimate)
+
+
+def main_story_counts():
+    """[(main-story hours, games), ...] over the library's stored times. Many
+    games share a time, so each text is read once, not once per game."""
+    rows = query("""
+        SELECT playtime_estimate AS estimate, COUNT(*) AS games FROM games
+        WHERE playtime_estimate IS NOT NULL AND playtime_estimate != ''
+        GROUP BY playtime_estimate
+    """)
+    counted = ((main_story_hours(row['estimate']), row['games']) for row in rows)
+    return [(hours, games) for hours, games in counted if hours is not None]

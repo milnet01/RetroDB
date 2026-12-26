@@ -601,6 +601,7 @@ your migration — not in the runner.
 | 058 | `058_playtime_source.py` | Add `games.playtime_source`, `playtime_source_id`, `playtime_reports` and `hltb_pending_matches.source`; credit every stored time to `hltb`. | PASS-59-786. IGDB and RAWG replace HowLongToBeat; a typed time is `manual`. |
 | 059 | `059_home_system_types.py` | Home Neo Geo rows become Console and Visual Pinball rows Computer, where they still said Arcade. | PASS-59-804. `SYSTEM_TYPE_MAP` had both wrong. |
 | 060 | `060_steam_achievement_text.py` | Add `steam_achievements.hidden` and `lang`. | PASS-59-218. Text in the user's language; hidden achievements stay covered until asked for. |
+| 061 | `061_list_indexes.py` | Create `idx_games_list_name`, `idx_games_list_system` and `idx_games_figures`: covering indexes for the lists, the per-console totals and the dashboard and analytics figures. | PASS-59-718. Speed only; an index whose column is missing is skipped. |
 
 ---
 

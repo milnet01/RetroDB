@@ -115,7 +115,7 @@ from services.security import is_local_path, validate_settings_path
 from services.analytics import (
     build_analytics_context,
 )
-from services.playtime import main_story_hours
+from services.playtime import main_story_counts
 
 # Pre-compute static rating data (derived from constants, never changes)
 _RATING_IMG_MAP_JS = get_rating_image_map_js()
@@ -1291,25 +1291,22 @@ def get_stats():
         # Parse HLTB playtime estimates to get total hours
         total_hltb_hours = 0
         try:
-            hltb_rows = query("SELECT playtime_estimate FROM games WHERE playtime_estimate IS NOT NULL AND playtime_estimate != ''")
-            for row in hltb_rows:
-                est = row.get('playtime_estimate', '')
-                if est:
-                    total_hltb_hours += main_story_hours(est) or 0
+            total_hltb_hours = sum(hours * games for hours, games in main_story_counts())
         except Exception:
             pass
 
-        # Collection health score: weighted average of field completeness
+        # Collection health score: weighted average of field completeness.
+        # Each test is written as idx_games_figures (migration 061) holds it.
         health_fields = query("""
             SELECT
                 COUNT(*) as total,
-                SUM(CASE WHEN description IS NOT NULL AND description != '' THEN 1 ELSE 0 END) as has_description,
-                SUM(CASE WHEN boxart IS NOT NULL AND boxart != '' THEN 1 ELSE 0 END) as has_boxart,
-                SUM(CASE WHEN genre IS NOT NULL AND genre != '' THEN 1 ELSE 0 END) as has_genre,
-                SUM(CASE WHEN developer IS NOT NULL AND developer != '' THEN 1 ELSE 0 END) as has_developer,
-                SUM(CASE WHEN publisher IS NOT NULL AND publisher != '' THEN 1 ELSE 0 END) as has_publisher,
-                SUM(CASE WHEN release_date IS NOT NULL AND release_date != '' THEN 1 ELSE 0 END) as has_release_date,
-                SUM(CASE WHEN screenshots IS NOT NULL AND screenshots != '' THEN 1 ELSE 0 END) as has_screenshots,
+                SUM(description IS NOT NULL AND description != '') as has_description,
+                SUM(boxart IS NOT NULL AND boxart != '') as has_boxart,
+                SUM(genre IS NOT NULL AND genre != '') as has_genre,
+                SUM(developer IS NOT NULL AND developer != '') as has_developer,
+                SUM(publisher IS NOT NULL AND publisher != '') as has_publisher,
+                SUM(release_date IS NOT NULL AND release_date != '') as has_release_date,
+                SUM(screenshots IS NOT NULL AND screenshots != '') as has_screenshots,
                 SUM(CASE WHEN has_retroachievements = 1 THEN 1 ELSE 0 END) as has_ra
             FROM games
         """, one=True)

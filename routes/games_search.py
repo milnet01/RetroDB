@@ -14,7 +14,7 @@ from flask_babel import gettext as _
 from services.api_helpers import handle_api_errors, success, error
 from services.auth import login_required, permission_required
 from services.database import query
-from services.game_query import escape_like, listed_sql, whole_value_param, whole_value_sql
+from services.game_query import HAS_SYSTEM_SQL, escape_like, listed_sql, whole_value_param, whole_value_sql
 from services.normalization import split_names
 
 logger = logging.getLogger(__name__)
@@ -96,7 +96,7 @@ def api_local_search_games():
         FROM games g
         LEFT JOIN systems s ON g.system_id = s.id
         WHERE g.title LIKE ? ESCAPE '\\' COLLATE NOCASE AND {listed_sql('g')}
-        ORDER BY g.title COLLATE NOCASE
+        ORDER BY g.title COLLATE NOCASE, g.id
         LIMIT ?
     """, (f'%{escaped_q}%', limit))
 
@@ -118,7 +118,7 @@ def api_similar_games(game_id):
         # A version group is one game: the game's own versions are not
         # "similar", and another game shows once (PASS-59-249).
         seen_groups = {game['version_group_id']} if game['version_group_id'] else set()
-        listed = listed_sql('g')
+        listed = f"{listed_sql('g')} AND {HAS_SYSTEM_SQL}"
 
         def _take(matches, reason, most=5):
             taken = 0
@@ -135,7 +135,10 @@ def api_similar_games(game_id):
                 if group:
                     seen_groups.add(group)
 
-        columns = "g.id, g.title, g.boxart, g.version_group_id, s.name AS system_name"
+        # Only columns idx_games_list_name holds, and a + before the sorted title
+        # to keep SQLite off the title index: neither way reads a game row.
+        columns = ("g.id, g.title, g.boxart, g.version_group_id, "
+                   "(SELECT name FROM systems WHERE id = g.system_id) AS system_name")
 
         # Match by franchise first (strongest signal)
         if game['franchise']:
@@ -143,9 +146,9 @@ def api_similar_games(game_id):
             for franchise in franchises[:2]:
                 _take(query(f"""
                     SELECT {columns}
-                    FROM games g JOIN systems s ON g.system_id = s.id
+                    FROM games g
                     WHERE {whole_value_sql('g.franchise')} AND g.id != ? AND {listed}
-                    ORDER BY g.title LIMIT 10
+                    ORDER BY +g.title, g.id LIMIT 10
                 """, [whole_value_param(franchise), game_id]), f'Same franchise: {franchise}')
 
         # Match by genre + developer
@@ -155,10 +158,10 @@ def api_similar_games(game_id):
             if genres and devs:
                 _take(query(f"""
                     SELECT {columns}
-                    FROM games g JOIN systems s ON g.system_id = s.id
+                    FROM games g
                     WHERE {whole_value_sql('g.genre')} AND {whole_value_sql('g.developer')}
                       AND g.id != ? AND {listed}
-                    ORDER BY g.title LIMIT 10
+                    ORDER BY +g.title, g.id LIMIT 10
                 """, [whole_value_param(genres[0]), whole_value_param(devs[0]), game_id]),
                     'Same genre & developer')
 
@@ -172,7 +175,7 @@ def api_similar_games(game_id):
                 placeholders = ','.join(['?'] * len(seen_ids_list))
                 _take(query(f"""
                     SELECT {columns}
-                    FROM games g JOIN systems s ON g.system_id = s.id
+                    FROM games g
                     WHERE {whole_value_sql('g.genre')} AND g.system_id = ?
                       AND g.id NOT IN ({placeholders}) AND {listed}
                     ORDER BY RANDOM() LIMIT ?

@@ -99,8 +99,9 @@ class TestBuildGamesQuery:
     def test_grouped_count_counts_groups_without_ranking(self):
         # PASS-59-376: the card count is the number of groups with a match;
         # ranking which row wins does not change it and cost most of the time.
+        # That the number is right: tests/test_pass59_718_list_speed.py.
         sql, _vals = _build_games_query({}, count_only=True)
-        assert "COUNT(DISTINCT COALESCE(g.version_group_id, -g.id))" in sql
+        assert "COUNT(DISTINCT" in sql
         assert "ROW_NUMBER" not in sql
 
     def test_ids_only_emits_id_column(self):

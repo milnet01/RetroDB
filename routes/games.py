@@ -33,8 +33,9 @@ from services.field_sources import (
 from services.game_query import (
     get_retroachievements_info, get_trophy_info_for_game,
     get_bonus_discs_for_game, _get_filter_options, _build_games_query,
-    invalidate_filter_cache, CARD_SELECT_SQL, MULTI_FILTER_FIELDS,
-    listed_sql, one_row_per_group, whole_value_param, whole_value_sql,
+    card_count_sql, invalidate_filter_cache, CARD_SELECT_SQL, HAS_SYSTEM_SQL,
+    MULTI_FILTER_FIELDS,
+    listed_letters, listed_sql, one_row_per_group, whole_value_param, whole_value_sql,
 )
 from services.analytics import invalidate_analytics_cache
 from services.normalization import split_names
@@ -141,14 +142,12 @@ except ImportError:
 # set is not counted (PASS-59-227).
 _LIST_COUNTS_SQL = f"""
     SELECT
-        COUNT(DISTINCT CASE WHEN COALESCE(is_bonus_disc, 0) = 0
-                            THEN COALESCE(version_group_id, -id) END) AS total_games,
-        COUNT(CASE WHEN COALESCE(is_bonus_disc, 0) = 0 THEN 1 END) AS total_roms,
-        COUNT(DISTINCT CASE WHEN scraped = 0 AND COALESCE(is_bonus_disc, 0) = 0
-                            THEN COALESCE(version_group_id, -id) END) AS total_missing,
-        COUNT(CASE WHEN is_bonus_disc = 1 THEN 1 END) AS bonus_count
-    FROM games
-    WHERE COALESCE(arcade_category, '') != '{BIOS}'
+        {card_count_sql("COALESCE(g.is_bonus_disc, 0) = 0")} AS total_games,
+        COUNT(CASE WHEN COALESCE(g.is_bonus_disc, 0) = 0 THEN 1 END) AS total_roms,
+        {card_count_sql("g.scraped = 0 AND COALESCE(g.is_bonus_disc, 0) = 0")} AS total_missing,
+        COUNT(CASE WHEN g.is_bonus_disc = 1 THEN 1 END) AS bonus_count
+    FROM games g
+    WHERE COALESCE(g.arcade_category, '') != '{BIOS}'
 """
 
 
@@ -182,13 +181,7 @@ def all_games():
         filter_options = _get_filter_options()
 
         # Get available first letters for alphabet nav
-        letter_rows = query(f"""
-            SELECT DISTINCT UPPER(SUBSTR(COALESCE(g.sort_title, g.title), 1, 1)) AS letter
-            FROM games g
-            WHERE {listed_sql('g')}
-            ORDER BY letter
-        """)
-        available_letters = [r['letter'] for r in letter_rows if r['letter']]
+        available_letters = listed_letters()
 
         return render_template('all_games.html',
                              systems=systems,
@@ -254,18 +247,15 @@ def api_games():
 
     params = _filter_params(extra=('sort',))
 
-    # Count queries — PASS-59-106: `total` counts cards (one per version
-    # group), `total_roms` every row, under the same filters.
+    # PASS-59-106: `total` counts cards (one per version group),
+    # `total_roms` every row, under the same filters.
     count_sql, count_vals = _build_games_query(params, count_only=True)
-    total = query(count_sql, tuple(count_vals), one=True)['total']
-    roms_sql, roms_vals = _build_games_query(params, count_only=True, group_versions=False)
-    total_roms = query(roms_sql, tuple(roms_vals), one=True)['total']
+    counts = query(count_sql, tuple(count_vals), one=True)
+    total, total_roms = counts['total'], counts['total_roms']
 
     # Data query with pagination (Pass 31.1 — scope the psn subquery to caller).
-    data_sql, data_vals = _build_games_query(params, user_id=g.user['id'])
-    offset = (page - 1) * per_page
-    data_sql += " LIMIT ? OFFSET ?"
-    data_vals.extend([per_page, offset])
+    data_sql, data_vals = _build_games_query(params, user_id=g.user['id'],
+                                             page=(per_page, (page - 1) * per_page))
     rows = query(data_sql, tuple(data_vals))
 
     total_pages = (total + per_page - 1) // per_page if total > 0 else 1
@@ -1594,11 +1584,11 @@ def api_filter_games():
         return error(_('Invalid filter type'), 400)
 
     if sort_by == 'release_date':
-        order_clause = "ORDER BY g.release_date ASC, COALESCE(g.sort_title, g.title) COLLATE NOCASE"
+        order_clause = "ORDER BY g.release_date ASC, COALESCE(g.sort_title, g.title) COLLATE NOCASE, g.id"
     elif sort_by == 'platform':
-        order_clause = "ORDER BY s.name COLLATE NOCASE, COALESCE(g.sort_title, g.title) COLLATE NOCASE"
+        order_clause = "ORDER BY system_name COLLATE NOCASE, COALESCE(g.sort_title, g.title) COLLATE NOCASE, g.id"
     else:
-        order_clause = "ORDER BY COALESCE(g.sort_title, g.title) COLLATE NOCASE"
+        order_clause = "ORDER BY COALESCE(g.sort_title, g.title) COLLATE NOCASE, g.id"
 
     # Pass 25.8 — hard row cap. Previously uncapped; a filter matching every
     # genre on a 50 000-game library would ship every row in one response.
@@ -1616,11 +1606,13 @@ def api_filter_games():
     else:
         match = whole_value_sql(f'g.{column}')
         match_values = [whole_value_param(filter_value)]
-    where, values = one_row_per_group(f"{match} AND {listed_sql('g')}", match_values)
+    where, values = one_row_per_group(
+        f"{match} AND {listed_sql('g')} AND {HAS_SYSTEM_SQL}", match_values)
+    # Only columns idx_games_list_name holds, so no game row is read.
     games = query(f"""
-        SELECT g.*, s.name AS system_name
+        SELECT g.id, g.title, g.boxart, g.genre, g.release_date, g.publisher, g.developer,
+               (SELECT name FROM systems WHERE id = g.system_id) AS system_name
         FROM games g
-        JOIN systems s ON g.system_id = s.id
         WHERE {where}
         {order_clause}
         {limit_clause}

@@ -98,6 +98,7 @@ _MIGRATION_SCRIPTS = [
     'services.migrations.scripts.058_playtime_source',
     'services.migrations.scripts.059_home_system_types',
     'services.migrations.scripts.060_steam_achievement_text',
+    'services.migrations.scripts.061_list_indexes',
 ]
 
 # Some pip packages have their own runtime imports that PyInstaller's

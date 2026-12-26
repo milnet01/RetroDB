@@ -85,6 +85,7 @@ MIGRATIONS = [
     '058_playtime_source',
     '059_home_system_types',
     '060_steam_achievement_text',
+    '061_list_indexes',
 ]
 
 
