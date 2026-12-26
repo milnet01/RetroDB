@@ -90,3 +90,5 @@ Logos and trademarks on the models belong to the companies that own them.
 | `atarijaguar.glb` | Made for RetroDB from photos (Wikimedia Commons, The Liberator teardown) | RetroDB | Real Atari and Jaguar logos, owned by Atari; made-up serial number |
 | `xbox.glb` | Made for RetroDB from photos (Wikimedia Commons) | RetroDB | Real Xbox logos, owned by Microsoft; made-up serial number |
 | `xbox360.glb` | Made for RetroDB from photos (Wikimedia Commons) | RetroDB | Real Xbox 360 logo, owned by Microsoft; made-up serial number |
+| `pcengine.glb` | Made for RetroDB from photos (Wikimedia Commons) | RetroDB | Real PC Engine and NEC logos, owned by NEC and Hudson Soft (now Konami); made-up serial number |
+| `gba.glb` | Made for RetroDB from photos (Wikimedia Commons) | RetroDB | Real Nintendo and Game Boy Advance logos, owned by Nintendo; made-up serial number |

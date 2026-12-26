@@ -295,6 +295,14 @@ def _cpu_build_python(base_dir):
     return py
 
 
+def _report_tasks(tasks):
+    """Tell the build machine's shared job queue how far this is ('+1' after a
+    step). Does nothing where that tool is absent, as on GitHub."""
+    queue = shutil.which('quiet-machine')
+    if queue:
+        subprocess.run([queue, 'tasks', tasks], check=False)
+
+
 def build_standalone(base_dir, version, host_name, cpu_only=False):
     """Run PyInstaller against retrodb.spec and zip dist/retrodb/ into a
     Standalone bundle for the host platform.
@@ -326,8 +334,10 @@ def build_standalone(base_dir, version, host_name, cpu_only=False):
     # cpu_only runs PyInstaller from the isolated venv's interpreter so the
     # bundle picks up that venv's CPU onnxruntime; otherwise use the host's
     # `pyinstaller` on PATH (inherits the host env's onnxruntime flavour).
+    _report_tasks('3' if cpu_only else '2')
     if cpu_only:
         pyinstaller_cmd = [_cpu_build_python(base_dir), '-m', 'PyInstaller']
+        _report_tasks('+1')
     else:
         pyinstaller_cmd = ['pyinstaller']
 
@@ -347,6 +357,7 @@ def build_standalone(base_dir, version, host_name, cpu_only=False):
     if result.returncode != 0:
         print(f"ERROR: PyInstaller exited {result.returncode}")
         sys.exit(result.returncode)
+    _report_tasks('+1')
 
     bundle_dir = os.path.join(base_dir, 'dist', 'retrodb')
     if not os.path.isdir(bundle_dir):
@@ -407,6 +418,7 @@ def build_standalone(base_dir, version, host_name, cpu_only=False):
     print(f"    Files: {file_count}  |  "
           f"Size: {total_size / (1024*1024):.0f} MB → {zip_size / (1024*1024):.0f} MB  |  "
           f"Compression: {ratio:.0f}%")
+    _report_tasks('+1')
     return zip_path
 
 

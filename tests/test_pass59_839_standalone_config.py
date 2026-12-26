@@ -50,6 +50,7 @@ def test_build_uses_the_example_config_and_leaves_the_users(tmp_path, monkeypatc
         if killed:
             raise KeyboardInterrupt
         return _Result()
+    monkeypatch.setattr(build_dist, '_report_tasks', lambda tasks: None)
     monkeypatch.setattr(build_dist.subprocess, 'run', run)
 
     with pytest.raises(KeyboardInterrupt if killed else SystemExit):
