@@ -500,7 +500,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Xbox import works with a free key from OpenXBL instead of a Microsoft developer account.
   Kind: implement.
 
-- 📋 [PASS-59-227] **MAME games show their real names, and scrape by them, with the file names left alone (enhancement, M).**
+- ✅ [PASS-59-227] **MAME games show their real names, and scrape by them, with the file names left alone (enhancement, M).**
   - **Target**: `games.title` for the MAME system comes from MAME's own list: the set name (`dyger`) to its description (`Dyger (Korea set 1)`), year and manufacturer. `rom_path` never changes. Scrapers then search by the real name.
   - **Why**: 6,291 MAME rows are titled by short name and 2 are scraped (2026-11-02), so a scrape searches for `dyger` or `peps0275`. Hold them out of the bulk Fill Missing until this lands.
   - **Data** (MAME Curator session, measured 2026-11-02): the title from the 0.284 non-merged DAT, which holds all 6,291 zips; other fields from `listxml-0.287.xml`, joined by set name, which lacks 10 of them. Keep the full description, since 627 zips share a base title. A shipped feature needs the user to point at their own file; RetroDB cannot assume these paths.
@@ -520,6 +520,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   which may not fit an app that takes donations. libretro-thumbnails
   states no licence or terms for apps; an open request asking permission
   has no reply. Needs the user: write to both, or drop this part.
+  Closed 2026-12-26 (user): the naming tool, category filter, BIOS hiding
+  and lookups are in. ArcadeDB and libretro-thumbnails are dropped: neither
+  gives permission an app like this can rely on.
   **Layman:** Arcade games show their real names and are looked up by them, while their files keep the names MAME needs.
   Kind: implement.
   Lanes: scraper, services.
@@ -601,27 +604,6 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** If an update fails, RetroDB goes back to how it was without losing anything saved since.
   Kind: implement.
   Lanes: updater.
-
-- 📋 [PASS-59-168] **Move Get RetroArch to the next stable release and bind network commands to 127.0.0.1 (MEDIUM, S).**
-  - **Status**: planned; waits on upstream's next stable release.
-  - **Why**: official 1.22.2 binds network commands on every interface
-    while a player launch has them on (all launches on Windows and
-    macOS, .m3u games on Linux). Upstream b5172edaa1 adds
-    `network_cmd_bind_address`; no release tag holds it yet (checked
-    2026-10-23). The RetroArch fork session tells RetroDB when one does.
-  - **Do**: bump `VERSION` and the three SHA-256 pins in
-    `services/player_install.py`; write `network_cmd_bind_address =
-    "127.0.0.1"` in the run layer; amend PASS-59-64 §4.4.
-  - **Verify**: a fresh Get RetroArch installs the new version; `ss
-    -ulnp` shows the player's port on 127.0.0.1 only; Next disk works.
-
-  ---
-  Review 2026-12-07 (A07#13): the built-in player also turns on
-  RetroArch's network commands, and RetroArch binds that port on all
-  interfaces, not just this machine. `services/player.py` sets
-  `network_cmd_enable`. Fix it with this item's 127.0.0.1 binding.
-  **Layman:** Get RetroArch downloads a newer version, and its remote-control commands only listen on this computer.
-  Kind: implement.
 
 - ✅ [PASS-59-275] **Keyboard and screen readers: the remaining controls with no focus or no name (accessibility, M).**
   - **Status**: todo
@@ -1513,26 +1495,6 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
     "Shipped, version not known" to docs/roadmap/unversioned.md. Every
     finished block is now archived.
   **Layman:** The roadmap is grouped by version, like other projects.
-  Kind: implement.
-
-- 📋 [PASS-59-112] **Remake the trailer for v4.0.0, with a disclaimer (MEDIUM, M)**
-  - **Target**: new clips for the Hub website session, which builds the
-    trailer (recipe in memory `trailer-footage-owed`).
-  - **Why**: the current trailer skips achievements and trophies and much
-    else. The user wants one new trailer once v4.0.0 ships.
-  - **Plan**: cover achievements and trophies, Play from the library,
-    scraping and AI Fill, tools and stats, and regional versions. End on the
-    disclaimer card the user approved 2026-10-17 (text in memory
-    `trailer-v4-plan`): RetroDB supplies no games, ROMs or BIOS files and does
-    not condone piracy; trademarks belong to their owners; online services
-    need your own account, some limit free use or charge, AI services charge
-    per use.
-  - **Status**: todo; blocked by the v4.0.0 release (PASS-59-113).
-    Lanes: marketing.
-  - **Source**: user, 2026-10-17.
-
-  ---
-  **Layman:** A new trailer for 4.0.0, with a disclaimer.
   Kind: implement.
 
 - ✅ [PASS-59-142] **Import Slipcase box files: front, spine and back faces for a game (FEATURE, M).**
@@ -11178,7 +11140,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: doc-fix.
   Source: Batch 14 fixes, 2026-12-09.
 
-- 📋 [PASS-59-706] **Check that OpenXBL's title history carries achievement counts, so Xbox sync really skips unchanged games.**
+- ✅ [PASS-59-706] **Check that OpenXBL's title history carries achievement counts, so Xbox sync really skips unchanged games.**
   services/jobs/platform_sync.py xbox_unchanged_ids reads
   title['achievement']['currentAchievements' / 'totalAchievements']
   from scrape_xbox.get_title_history. That shape is Microsoft's titlehub
@@ -11186,6 +11148,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   counts every game is asked about, as before (safe, but no saving).
   Check one live reply with the user's key. Noted by Batch 14
   (PASS-59-393).
+  Resolved 2026-12-26: a live OpenXBL reply carries both counts, but gave
+  17 of 0 for a game of 56, so that game was never skipped. A total of 0 is
+  now read as unknown: the earned count decides, for 30 days after a sync.
   **Layman:** The Xbox sync speed-up only works if Xbox's played-games list includes achievement counts; nobody has checked a real reply yet.
   Kind: investigate.
   Source: Batch 14 fixes, 2026-12-09.
@@ -11867,14 +11832,6 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: claude-config review test 2026-12-21.
 
-- 📋 [PASS-59-790] **Recheck HowLongToBeat later and turn it back on if it opens to programs (chore, LOW).**
-  PASS-59-786 turned the HLTB lookup off because howlongtobeat.com serves a JavaScript Client Challenge to every request (2026-12-21). scraper/hltb_lookup.py stays in the tree. Recheck with one plain request; if it answers JSON again without a challenge, decide with the user whether HLTB becomes a third source. Never bypass the challenge.
-  Rechecked 2026-12-26: howlongtobeat.com still answers a plain request
-  with its Client Challenge page. Stays off.
-  **Layman:** We look again later at whether HowLongToBeat lets programs ask for play times.
-  Kind: chore.
-  Source: PASS-59-786 spec §9, 2026-12-21.
-
 - ✅ [PASS-59-791] **Play time: RAWG fallback offers a different game as the match (bug, MEDIUM).**
   scraper/playtime_sources.py from_rawg/_pick take RAWG's best candidate whatever its title score. Live checks 2026-12-21: 'NBA Live 10' (PSP) → 'NBA 2K13' at 50%, 'Cabela's North American Adventures' → 'Zwei: The Arges Adventure' at 60%, 'Dragon Defender' → 'Double Dragon' at 43%. The bulk job queues them (below 95), so the review list fills with wrong games, and Other matches offers them as 'The lookup now finds another game'. Add a title-score floor for RAWG (and check IGDB's path), with a test.
   Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
@@ -11968,19 +11925,6 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** The "Bulk scrape finished" notice can sit over buttons such as Open the box until you close it.
   Kind: ux.
   Source: Batch 64 click test 2026-12-22.
-
-- 📋 [PASS-59-801] **Drop the Pillow security exception once a fixed Pillow is out (security, MEDIUM).**
-  CVE-2026-137940 (ImageMath divide crash) covers Pillow up to 13.0.0 with
-  no patched version on 2026-12-22. RetroDB uses no ImageMath. The skip was
-  agreed by the user on 2026-12-22. When a fixed Pillow is out: bump it,
-  regenerate the lock, then remove --ignore-vuln from scripts/ci_local.sh,
-  the row in docs/DEPENDENCY_POLICY.md §9 and tests/test_cve_exceptions.py.
-  2026-12-26: upstream merged the fix (Pillow PR 10641) but has not
-  released it; 13.0.0 is still the newest. The user agreed to wait for
-  the release.
-  **Layman:** One Pillow warning is skipped because no fixed version exists yet; update Pillow and remove the skip when one does.
-  Kind: security.
-  Source: Pre-push gate 2026-12-22.
 
 - ✅ [PASS-59-802] **The Dashboard storage figure breaks onto two lines (bug, LOW).**
   Seen in v3.35.4 at 1280x800: format_size puts a plain space before the
@@ -13419,6 +13363,77 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** Listen to game soundtracks while you browse.
   Kind: feature.
   Source: user-request-2026-12-26 (survey of similar projects).
+
+- 📋 [PASS-59-112] **Remake the trailer for v4.0.0, with a disclaimer (MEDIUM, M)**
+  - **Target**: new clips for the Hub website session, which builds the
+    trailer (recipe in memory `trailer-footage-owed`).
+  - **Why**: the current trailer skips achievements and trophies and much
+    else. The user wants one new trailer once v4.0.0 ships.
+  - **Plan**: cover achievements and trophies, Play from the library,
+    scraping and AI Fill, tools and stats, and regional versions. End on the
+    disclaimer card the user approved 2026-10-17 (text in memory
+    `trailer-v4-plan`): RetroDB supplies no games, ROMs or BIOS files and does
+    not condone piracy; trademarks belong to their owners; online services
+    need your own account, some limit free use or charge, AI services charge
+    per use.
+  - **Status**: todo; blocked by the v4.0.0 release (PASS-59-113).
+    Lanes: marketing.
+  - **Source**: user, 2026-10-17.
+
+  ---
+  2026-12-26: moved to 4.0.x (user): nothing here can finish it before
+  4.0.0; it waits on the release itself or on someone else.
+  **Layman:** A new trailer for 4.0.0, with a disclaimer.
+  Kind: implement.
+  Lanes: marketing.
+
+- 📋 [PASS-59-168] **Move Get RetroArch to the next stable release and bind network commands to 127.0.0.1 (MEDIUM, S).**
+  - **Status**: planned; waits on upstream's next stable release.
+  - **Why**: official 1.22.2 binds network commands on every interface
+    while a player launch has them on (all launches on Windows and
+    macOS, .m3u games on Linux). Upstream b5172edaa1 adds
+    `network_cmd_bind_address`; no release tag holds it yet (checked
+    2026-10-23). The RetroArch fork session tells RetroDB when one does.
+  - **Do**: bump `VERSION` and the three SHA-256 pins in
+    `services/player_install.py`; write `network_cmd_bind_address =
+    "127.0.0.1"` in the run layer; amend PASS-59-64 §4.4.
+  - **Verify**: a fresh Get RetroArch installs the new version; `ss
+    -ulnp` shows the player's port on 127.0.0.1 only; Next disk works.
+
+  ---
+  Review 2026-12-07 (A07#13): the built-in player also turns on
+  RetroArch's network commands, and RetroArch binds that port on all
+  interfaces, not just this machine. `services/player.py` sets
+  `network_cmd_enable`. Fix it with this item's 127.0.0.1 binding.
+  2026-12-26: moved to 4.0.x (user): nothing here can finish it before
+  4.0.0; it waits on the release itself or on someone else.
+  **Layman:** Get RetroArch downloads a newer version, and its remote-control commands only listen on this computer.
+  Kind: implement.
+
+- 📋 [PASS-59-790] **Recheck HowLongToBeat later and turn it back on if it opens to programs (chore, LOW).**
+  PASS-59-786 turned the HLTB lookup off because howlongtobeat.com serves a JavaScript Client Challenge to every request (2026-12-21). scraper/hltb_lookup.py stays in the tree. Recheck with one plain request; if it answers JSON again without a challenge, decide with the user whether HLTB becomes a third source. Never bypass the challenge.
+  Rechecked 2026-12-26: howlongtobeat.com still answers a plain request
+  with its Client Challenge page. Stays off.
+  2026-12-26: moved to 4.0.x (user): nothing here can finish it before
+  4.0.0; it waits on the release itself or on someone else.
+  **Layman:** We look again later at whether HowLongToBeat lets programs ask for play times.
+  Kind: chore.
+  Source: PASS-59-786 spec §9, 2026-12-21.
+
+- 📋 [PASS-59-801] **Drop the Pillow security exception once a fixed Pillow is out (security, MEDIUM).**
+  CVE-2026-137940 (ImageMath divide crash) covers Pillow up to 13.0.0 with
+  no patched version on 2026-12-22. RetroDB uses no ImageMath. The skip was
+  agreed by the user on 2026-12-22. When a fixed Pillow is out: bump it,
+  regenerate the lock, then remove --ignore-vuln from scripts/ci_local.sh,
+  the row in docs/DEPENDENCY_POLICY.md §9 and tests/test_cve_exceptions.py.
+  2026-12-26: upstream merged the fix (Pillow PR 10641) but has not
+  released it; 13.0.0 is still the newest. The user agreed to wait for
+  the release.
+  2026-12-26: moved to 4.0.x (user): nothing here can finish it before
+  4.0.0; it waits on the release itself or on someone else.
+  **Layman:** One Pillow warning is skipped because no fixed version exists yet; update Pillow and remove the skip when one does.
+  Kind: security.
+  Source: Pre-push gate 2026-12-22.
 
 ## Desktop milestone 1 — browse and play
 

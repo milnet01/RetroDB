@@ -5,6 +5,7 @@ reply shapes are Microsoft's TitleHub and achievements shapes inside OpenXBL's
 {"content", "code"} envelope, as a live OpenXBL reply showed on 2026-11-16.
 """
 import sqlite3
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
@@ -352,6 +353,22 @@ def test_the_sync_skips_games_whose_counts_have_not_moved(tmp_path, monkeypatch)
 
     assert sorted(asked) == ['102', '103', '104']
     assert job.get_status()['skipped'] == 1
+
+
+@pytest.mark.parametrize('days_ago, earned, skipped', [
+    (1, 17, {1}),     # nothing unlocked since
+    (1, 18, set()),   # one more unlocked
+    (31, 17, set()),  # its total may have grown with an add-on
+])
+def test_a_history_without_a_total_is_judged_by_what_was_earned(days_ago, earned, skipped):
+    """PASS-59-706: OpenXBL gave 17 of 0 for a game of 56 (live, 2026-12-26)."""
+    from services.jobs.platform_sync import xbox_unchanged_ids
+    synced = (datetime.now(timezone.utc) - timedelta(days=days_ago)).isoformat()
+    games = [{'id': 1, 'xbox_title_id': '101', 'earned_achievements': 17,
+              'total_achievements': 56, 'last_synced': synced}]
+    titles = [{'titleId': '101', 'achievement': {
+        'currentAchievements': earned, 'totalAchievements': 0}}]
+    assert xbox_unchanged_ids(titles, games) == skipped
 
 
 def test_no_title_history_means_every_game_is_asked_about():

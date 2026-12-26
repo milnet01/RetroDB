@@ -7,7 +7,7 @@
 import threading
 import time
 import logging
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from services.jobs.checkpoint import resume_rows, sync_checkpoint
 from services.log_redactor import redact
@@ -786,20 +786,38 @@ class SteamSyncJob:
                 persist_job_complete(persist_id, status='failed', error=str(e))
 
 
+# How long a stored total stands in for one the title history left out: an
+# add-on can raise it without anything being unlocked.
+_XBOX_TOTAL_DAYS = 30
+
+
+def _synced_lately(last_synced):
+    since = datetime.now(timezone.utc) - timedelta(days=_XBOX_TOTAL_DAYS)
+    return last_synced > since.isoformat()
+
+
 def xbox_unchanged_ids(titles, games):
     """Ids of synced games whose earned and total counts in the title history
     match the stored ones. Nothing when the history is missing or carries no
-    counts, so every game is asked about, as before (PASS-59-393)."""
+    counts, so every game is asked about, as before (PASS-59-393). For some
+    games it gives the earned count with a total of 0; the earned count then
+    decides, for a game synced lately (PASS-59-706)."""
     counts = {}
     for title in titles or ():
         ach = title.get('achievement') if isinstance(title, dict) else None
         if isinstance(ach, dict) and 'currentAchievements' in ach and 'totalAchievements' in ach:
             counts[str(title.get('titleId'))] = (ach['currentAchievements'],
                                                  ach['totalAchievements'])
-    return {g['id'] for g in games
-            if g.get('last_synced') and g.get('total_achievements')
-            and counts.get(str(g['xbox_title_id'])) == (g.get('earned_achievements'),
-                                                         g.get('total_achievements'))}
+    unchanged = set()
+    for g in games:
+        earned, total = counts.get(str(g['xbox_title_id']), (None, None))
+        if not (g.get('last_synced') and g.get('total_achievements')):
+            continue
+        if earned == g.get('earned_achievements') and (
+                total == g['total_achievements']
+                or (total == 0 and _synced_lately(g['last_synced']))):
+            unchanged.add(g['id'])
+    return unchanged
 
 
 class XboxSyncJob:
