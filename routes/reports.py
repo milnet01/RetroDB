@@ -23,6 +23,7 @@ from services.game_utils import (ARCADE_SET_FOLDERS, DISC_SYSTEM_FOLDERS, REGION
 from services.api_helpers import handle_api_errors, success, error
 from services.auth import login_required, editor_required
 from services.rom_scanner import rom_type_problem
+from services.rom_folder_check import broken_discs, skipped_files
 from services.rom_rename import RenameRefused, rename_game_file
 from services.security import safe_filename, safe_path
 import settings_manager
@@ -394,8 +395,69 @@ def api_reports_marked_copies():
         marks = copy_marks(row['rom_path'])
         if marks:
             copies.append({'game_id': row['id'], 'system': row['system'] or 'unknown',
-                           'filename': os.path.basename(row['rom_path']), 'marks': marks})
-    return success(copies=copies, total_checked=len(rows))
+                           'filename': os.path.basename(row['rom_path']), 'kinds': marks})
+    return success(rows=copies, total_checked=len(rows))
+
+
+# =============================================================================
+# API ROUTES - Skipped Files and Broken Discs
+# =============================================================================
+
+_NAMES_SHOWN = 3  # names in one Details cell; the rest are counted
+_SYSTEMS_SHOWN = 6  # a type more systems than this use names none of them
+
+
+def _some_names(names):
+    """The first few names, and how many more there are."""
+    shown = ', '.join(names[:_NAMES_SHOWN])
+    more = len(names) - _NAMES_SHOWN
+    return shown if more <= 0 else _('%(names)s and %(more)d more', names=shown, more=more)
+
+
+def _problem_details(problem):
+    """The Details text for one problem from services/rom_folder_check.py."""
+    kind, items = problem['kind'], problem['items']
+    if kind == 'wrong-type':
+        details = _('This system reads: %(types)s', types=' '.join(problem['accepted']))
+        if 0 < len(items) <= _SYSTEMS_SHOWN:
+            details += '. ' + _('Read by: %(systems)s', systems=', '.join(items))
+        return details
+    if kind == 'subfolder':
+        return _('Not in a playlist, and scans do not open folders: %(names)s', names=_some_names(items))
+    if kind == 'no-list':
+        return _('systeminfo.txt is missing or lists no file types')
+    if kind in ('missing-track', 'missing-disc'):
+        return _('Not found: %(names)s', names=_some_names(items))
+    if kind == 'no-sheet':
+        return _('No .cue or .gdi file names this file')
+    return _('This folder has nothing in it')
+
+
+def _folder_report(check):
+    """One disk check's problems as rows for the page, or a refusal when the
+    ROM folder is not there: an unplugged drive is not a clean library."""
+    rom_path = _get_rom_path()
+    if not rom_path or not os.path.isdir(rom_path):
+        return error(_('ROM folder not found. Check the drive is connected, or set it in Settings → Paths.'), 400)
+    return success(rows=[
+        {'system': p['system'], 'filename': p['filename'] or 'systeminfo.txt',
+         'kinds': [p['kind']], 'details': _problem_details(p)} for p in check(rom_path)])
+
+
+@reports_bp.route('/api/reports/skipped-files')
+@login_required
+@handle_api_errors
+def api_reports_skipped_files():
+    """Files in the ROM folders that the library scan passes over (PASS-59-767)."""
+    return _folder_report(skipped_files)
+
+
+@reports_bp.route('/api/reports/broken-discs')
+@login_required
+@handle_api_errors
+def api_reports_broken_discs():
+    """Disc files that would stop a game starting (PASS-59-768)."""
+    return _folder_report(broken_discs)
 
 
 # =============================================================================

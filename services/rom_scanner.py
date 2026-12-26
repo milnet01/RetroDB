@@ -22,6 +22,10 @@ class RomPathNotConfigured(RuntimeError):
     config.ROM_PATH is only the empty default and never changes."""
 
 
+# Folders under the ROM root the library scan never reads as a system.
+NOT_SYSTEM_FOLDERS = ('downloads', 'themes', 'roms')
+
+
 def parse_systeminfo(system_path):
     """Parse ES-DE systeminfo.txt for supported file extensions."""
     info_file = os.path.join(system_path, 'systeminfo.txt')

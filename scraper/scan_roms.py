@@ -15,7 +15,7 @@ import config
 import settings_manager
 from services.system_catalog import SYSTEM_NAME_MAP
 from scraper.base_scraper import get_scraper_conn
-from services.rom_scanner import RomPathNotConfigured, parse_systeminfo
+from services.rom_scanner import NOT_SYSTEM_FOLDERS, RomPathNotConfigured, parse_systeminfo
 from services.game_utils import derive_title_from_filename, find_image_file, get_system_type
 
 logger = logging.getLogger(__name__)
@@ -137,7 +137,7 @@ def scan_roms(failed=None):
         
         # Skip hidden folders and these three names: a system folder called
         # "downloads", "themes" or "roms" is never scanned.
-        if folder.startswith('.') or folder in ['downloads', 'themes', 'roms']:
+        if folder.startswith('.') or folder in NOT_SYSTEM_FOLDERS:
             continue
         
         # Get system name from mapping or generate from folder name

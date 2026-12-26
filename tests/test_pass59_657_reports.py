@@ -32,7 +32,9 @@ def test_each_tab_renames_through_its_own_route_with_a_stale_check():
 
 
 def test_a_system_gone_from_the_scan_goes_back_to_all_systems():
-    fill = _between(read_source(PAGE), 'function populateSystemFilters()', '\n}\n') + '\n}\n'
+    src = read_source(PAGE)
+    fill = ''.join(_between(src, f'function {name}(', '\n}\n') + '\n}\n'
+                   for name in ('populateSystemFilters', 'fillSystemFilter'))
     out = run_node_json("""
       class Select {
         constructor() { this.options = [{value: ''}, {value: 'Gone'}]; this.selectedIndex = 1; }
@@ -40,8 +42,7 @@ def test_a_system_gone_from_the_scan_goes_back_to_all_systems():
         get value() { return (this.options[this.selectedIndex] || {value: ''}).value; }
         set value(v) { this.selectedIndex = this.options.findIndex(o => o.value === v); }
       }
-      const els = {'filter-system': new Select(), 'filter-mismatch-system': new Select(),
-                   'filter-marks-system': new Select()};
+      const els = {'filter-system': new Select(), 'filter-mismatch-system': new Select()};
       els['filter-mismatch-system'].options[1].value = 'NES';
       const document = {getElementById: id => els[id]};
       function Option(text, value) { this.value = value; }
@@ -50,7 +51,7 @@ def test_a_system_gone_from_the_scan_goes_back_to_all_systems():
       populateSystemFilters();
       console.log(JSON.stringify(Object.values(els).map(e => [e.selectedIndex, e.value])));
     """)
-    assert out == [[0, ''], [1, 'NES'], [0, '']]
+    assert out == [[0, ''], [1, 'NES']]
 
 
 def test_clear_switches_the_batch_buttons_off():

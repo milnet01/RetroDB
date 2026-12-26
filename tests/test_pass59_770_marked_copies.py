@@ -47,6 +47,6 @@ def test_the_report_leaves_out_unmarked_files_and_imports(admin_test_client, mon
     client, _csrf = admin_test_client()
     monkeypatch.setattr(reports, 'query', fake_query)
     data = client.get('/api/reports/marked-copies').get_json()
-    assert data['copies'] == [{'game_id': 1, 'system': 'nes', 'filename': 'A [b1].nes', 'marks': ['bad']}]
+    assert data['rows'] == [{'game_id': 1, 'system': 'nes', 'filename': 'A [b1].nes', 'kinds': ['bad']}]
     assert data['total_checked'] == 2
     assert reports._NOT_IMPORTED in asked['sql'] and asked['args'] == reports._IMPORT_LIKES

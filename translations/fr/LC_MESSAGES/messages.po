@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 17:00+0200\n"
+"POT-Creation-Date: 2026-12-26 17:08+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -240,8 +240,8 @@ msgstr "Système introuvable ou sans jeux à succès"
 #: routes/games.py:1404 routes/games.py:1516 routes/games.py:1557
 #: routes/games_ai.py:43 routes/games_media.py:42 routes/games_media.py:88
 #: routes/games_media.py:160 routes/games_media.py:227
-#: routes/games_media.py:260 routes/launch.py:279 routes/reports.py:843
-#: routes/reports.py:945 routes/trophies.py:1023 services/cheats.py:1082
+#: routes/games_media.py:260 routes/launch.py:279 routes/reports.py:905
+#: routes/reports.py:1007 routes/trophies.py:1023 services/cheats.py:1082
 #: services/hltb_service.py:291 services/hltb_service.py:417
 msgid "Game not found"
 msgstr "Jeu introuvable"
@@ -320,7 +320,7 @@ msgstr "Description du jeu"
 #: templates/analytics.html:2227 templates/analytics.html:2518
 #: templates/compare_games.html:73 templates/dashboard.html:385
 #: templates/game_detail.html:362 templates/psn_trophy_detail.html:248
-#: templates/reports.html:1330 templates/settings.html:1316
+#: templates/reports.html:1391 templates/settings.html:1316
 #: templates/steam_achievement_game.html:121
 #: templates/xbox_achievement_game.html:114
 msgid "Genre"
@@ -335,7 +335,7 @@ msgstr "Genre"
 #: templates/_modals/game_edit_modal.html:173
 #: templates/_settings_tabs/data.html:102 templates/analytics.html:539
 #: templates/analytics.html:2228 templates/compare_games.html:70
-#: templates/game_detail.html:352 templates/reports.html:1330
+#: templates/game_detail.html:352 templates/reports.html:1391
 #: templates/settings.html:1315
 msgid "Developer"
 msgstr "Développeur"
@@ -350,7 +350,7 @@ msgstr "Développeur"
 #: templates/_settings_tabs/data.html:101 templates/analytics.html:540
 #: templates/analytics.html:2229 templates/compare_games.html:71
 #: templates/game_detail.html:342 templates/game_detail.html:846
-#: templates/reports.html:1330 templates/settings.html:1314
+#: templates/reports.html:1391 templates/settings.html:1314
 msgid "Publisher"
 msgstr "Éditeur"
 
@@ -390,8 +390,8 @@ msgstr "Modes de jeu"
 #: templates/_modals/edit_modal.html:88
 #: templates/_modals/game_edit_modal.html:160 templates/analytics.html:549
 #: templates/analytics.html:2238 templates/compare_games.html:75
-#: templates/game_detail.html:843 templates/reports.html:480
-#: templates/reports.html:659 templates/reports.html:1330
+#: templates/game_detail.html:843 templates/reports.html:502
+#: templates/reports.html:707 templates/reports.html:1391
 #: templates/settings.html:1312
 msgid "Region"
 msgstr "Région"
@@ -690,7 +690,7 @@ msgstr "Le corps de la requête doit être un objet JSON"
 msgid "Missing bonus_id or parent_id"
 msgstr "bonus_id ou parent_id manquant"
 
-#: routes/bonus_discs.py:363 routes/reports.py:933
+#: routes/bonus_discs.py:363 routes/reports.py:995
 msgid "Missing game_id"
 msgstr "game_id manquant"
 
@@ -1705,12 +1705,12 @@ msgstr "Module de récupération par IA non disponible"
 msgid "No filename provided"
 msgstr "Aucun nom de fichier fourni"
 
-#: routes/games_media.py:82 routes/reports.py:836 routes/scrape_logs.py:40
+#: routes/games_media.py:82 routes/reports.py:898 routes/scrape_logs.py:40
 #: routes/settings.py:361
 msgid "Invalid filename"
 msgstr "Nom de fichier invalide"
 
-#: routes/games_media.py:90 routes/reports.py:845 routes/reports.py:947
+#: routes/games_media.py:90 routes/reports.py:907 routes/reports.py:1009
 msgid "MAME finds a game by its file name, so this file cannot be renamed."
 msgstr ""
 "MAME trouve un jeu par le nom de son fichier, ce fichier ne peut donc pas"
@@ -1720,7 +1720,7 @@ msgstr ""
 msgid "ROM file not found on disk"
 msgstr "Fichier ROM introuvable sur le disque"
 
-#: routes/games_media.py:100 routes/reports.py:876 routes/reports.py:960
+#: routes/games_media.py:100 routes/reports.py:938 routes/reports.py:1022
 msgid ""
 "A .cue or .gdi file names this track, so renaming it would break that "
 "disc. Rename the .cue or .gdi file instead."
@@ -1729,21 +1729,21 @@ msgstr ""
 "empêcherait ce disque de fonctionner. Renommez plutôt le fichier .cue ou "
 ".gdi."
 
-#: routes/games_media.py:115 routes/reports.py:885 routes/reports.py:1005
+#: routes/games_media.py:115 routes/reports.py:947 routes/reports.py:1067
 msgid "Destination is outside the configured ROM root"
 msgstr "La destination se trouve en dehors du dossier racine ROM configuré"
 
-#: routes/games_media.py:119 routes/reports.py:889
+#: routes/games_media.py:119 routes/reports.py:951
 #, python-format
 msgid "Cannot rename: %(reason)s"
 msgstr "Impossible de renommer : %(reason)s"
 
-#: routes/games_media.py:124 routes/reports.py:895 routes/reports.py:1011
+#: routes/games_media.py:124 routes/reports.py:957 routes/reports.py:1073
 #: services/rom_rename.py:127
 msgid "A file with that name already exists"
 msgstr "Un fichier portant ce nom existe déjà"
 
-#: routes/games_media.py:127 routes/reports.py:904
+#: routes/games_media.py:127 routes/reports.py:966
 msgid "M3U files must keep the .m3u extension"
 msgstr "Les fichiers M3U doivent conserver l'extension .m3u"
 
@@ -2296,9 +2296,9 @@ msgstr ""
 
 #: routes/ra_sync.py:65 services/js_i18n_strings.py:780
 #: templates/_macros/library_controls.html:31
-#: templates/_settings_tabs/system.html:62 templates/reports.html:364
-#: templates/reports.html:441 templates/reports.html:518
-#: templates/reports.html:577
+#: templates/_settings_tabs/system.html:62 templates/reports.html:386
+#: templates/reports.html:463 templates/reports.html:541
+#: templates/reports.html:605
 msgid "All Systems"
 msgstr "Tous les systèmes"
 
@@ -2311,24 +2311,67 @@ msgstr "Le système %(name)s ne prend pas en charge RetroAchievements"
 msgid "That job is no longer waiting"
 msgstr "Cette tâche n'est plus en attente"
 
-#: routes/reports.py:568
+#: routes/reports.py:414
+#, python-format
+msgid "%(names)s and %(more)d more"
+msgstr ""
+
+#: routes/reports.py:421
+#, python-format
+msgid "This system reads: %(types)s"
+msgstr ""
+
+#: routes/reports.py:423
+#, python-format
+msgid "Read by: %(systems)s"
+msgstr ""
+
+#: routes/reports.py:426
+#, python-format
+msgid "Not in a playlist, and scans do not open folders: %(names)s"
+msgstr ""
+
+#: routes/reports.py:428
+msgid "systeminfo.txt is missing or lists no file types"
+msgstr ""
+
+#: routes/reports.py:430
+#, python-format
+msgid "Not found: %(names)s"
+msgstr ""
+
+#: routes/reports.py:432
+msgid "No .cue or .gdi file names this file"
+msgstr ""
+
+#: routes/reports.py:433
+msgid "This folder has nothing in it"
+msgstr ""
+
+#: routes/reports.py:441
+msgid ""
+"ROM folder not found. Check the drive is connected, or set it in Settings"
+" → Paths."
+msgstr ""
+
+#: routes/reports.py:630
 msgid "Unknown system"
 msgstr "Système inconnu"
 
-#: routes/reports.py:576 routes/reports.py:717
+#: routes/reports.py:638 routes/reports.py:779
 msgid "ROM path not configured. Go to Settings → Paths to set it."
 msgstr ""
 "Le chemin des ROM n'est pas configuré. Accédez à Paramètres → Chemins "
 "pour le définir."
 
-#: routes/reports.py:676
+#: routes/reports.py:738
 #, python-format
 msgid "%(sheet)s names no track file, so this game was not organized."
 msgstr ""
 "%(sheet)s ne nomme aucun fichier de piste, ce jeu n'a donc pas été "
 "organisé."
 
-#: routes/reports.py:683
+#: routes/reports.py:745
 #, python-format
 msgid ""
 "%(sheet)s names the track %(track)s, which is not beside it, so this game"
@@ -2337,7 +2380,7 @@ msgstr ""
 "%(sheet)s nomme la piste %(track)s, qui ne se trouve pas à côté, ce jeu "
 "n'a donc pas été organisé."
 
-#: routes/reports.py:693
+#: routes/reports.py:755
 #, python-format
 msgid ""
 "%(sheet)s also uses %(track)s, so moving it would break that disc. This "
@@ -2346,31 +2389,31 @@ msgstr ""
 "%(sheet)s utilise aussi %(track)s, le déplacer casserait donc ce disque. "
 "Ce jeu n'a pas été organisé."
 
-#: routes/reports.py:710
+#: routes/reports.py:772
 msgid "Missing required parameters"
 msgstr "Paramètres requis manquants"
 
-#: routes/reports.py:713 routes/reports.py:723 routes/tools.py:677
+#: routes/reports.py:775 routes/reports.py:785 routes/tools.py:677
 #: routes/tools.py:741 routes/tools.py:794
 msgid "Invalid path"
 msgstr "Chemin invalide"
 
-#: routes/reports.py:730 routes/reports.py:767
+#: routes/reports.py:792 routes/reports.py:829
 #, python-format
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s existe déjà. Déplacez-le ou renommez-le d'abord."
 
-#: routes/reports.py:738 routes/tools.py:1568
+#: routes/reports.py:800 routes/tools.py:1568
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "Fichier introuvable : %(path)s"
 
-#: routes/reports.py:743
+#: routes/reports.py:805
 #, python-format
 msgid "Folder does not exist: %(folder_path)s"
 msgstr "Le dossier n'existe pas : %(folder_path)s"
 
-#: routes/reports.py:805
+#: routes/reports.py:867
 #, python-format
 msgid ""
 "Organizing failed (%(reason)s), and these files could not be put back. "
@@ -2379,48 +2422,48 @@ msgstr ""
 "L'organisation a échoué (%(reason)s) et ces fichiers n'ont pas pu être "
 "remis en place. Ils sont toujours dans le dossier %(folder)s : %(files)s"
 
-#: routes/reports.py:807
+#: routes/reports.py:869
 #, python-format
 msgid "Organizing failed (%(reason)s). Every file was put back where it was."
 msgstr ""
 "L'organisation a échoué (%(reason)s). Tous les fichiers ont été remis là "
 "où ils étaient."
 
-#: routes/reports.py:833
+#: routes/reports.py:895
 msgid "Missing game_id or new_name"
 msgstr "game_id ou new_name manquant"
 
-#: routes/reports.py:849 routes/reports.py:951
+#: routes/reports.py:911 routes/reports.py:1013
 msgid "No ROM path set"
 msgstr "Aucun chemin ROM défini"
 
-#: routes/reports.py:855
+#: routes/reports.py:917
 msgid "This file was renamed after the last scan. Scan again, then rename."
 msgstr ""
 "Ce fichier a été renommé depuis la dernière analyse. Relancez l'analyse, "
 "puis renommez."
 
-#: routes/reports.py:857
+#: routes/reports.py:919
 msgid "The file already has this name; nothing to rename."
 msgstr "Le fichier porte déjà ce nom ; rien à renommer."
 
-#: routes/reports.py:872 routes/reports.py:956
+#: routes/reports.py:934 routes/reports.py:1018
 msgid "ROM file not found"
 msgstr "Fichier ROM introuvable"
 
-#: routes/reports.py:964
+#: routes/reports.py:1026
 msgid "No scraped title available"
 msgstr "Aucun titre récupéré disponible"
 
-#: routes/reports.py:976
+#: routes/reports.py:1038
 msgid "Title is empty after sanitization"
 msgstr "Le titre est vide après nettoyage"
 
-#: routes/reports.py:979
+#: routes/reports.py:1041
 msgid "Generated filename contains invalid characters"
 msgstr "Le nom de fichier généré contient des caractères invalides"
 
-#: routes/reports.py:985
+#: routes/reports.py:1047
 #, python-format
 msgid ""
 "This game changed since the scan, so its new name would be %(name)s. Scan"
@@ -3690,8 +3733,8 @@ msgstr "TOUS LES SYSTÈMES"
 
 #: services/js_i18n_strings.py:776 templates/_settings_tabs/account.html:736
 #: templates/archive_scanner.html:686 templates/list_detail.html:47
-#: templates/multi_disc_organizer.html:180 templates/reports.html:403
-#: templates/reports.html:486 templates/reports.html:547
+#: templates/multi_disc_organizer.html:180 templates/reports.html:425
+#: templates/reports.html:508 templates/reports.html:571
 #: templates/settings.html:3020
 msgid "Actions"
 msgstr "Actions"
@@ -3927,7 +3970,7 @@ msgstr "Écran CRT"
 #: templates/museum/_parts/controllers.html:18
 #: templates/museum/_parts/facts_editor.html:16 templates/psn_trophies.html:277
 #: templates/psn_trophies.html:1267 templates/psn_trophy_detail.html:318
-#: templates/reports.html:622 templates/screenshot_dedup.html:276
+#: templates/reports.html:650 templates/screenshot_dedup.html:276
 #: templates/settings_emulators.html:280 templates/tags.html:68
 #: templates/wishlist.html:111
 msgid "Cancel"
@@ -3986,7 +4029,7 @@ msgstr "Nettoyer les ROMs manquantes"
 #: templates/duplicate_finder.html:301 templates/game_detail.html:134
 #: templates/game_detail.html:690 templates/local_trophy_detail.html:155
 #: templates/local_trophy_detail.html:379 templates/museum/encyclopedia.html:80
-#: templates/reports.html:318 templates/screenshot_dedup.html:340
+#: templates/reports.html:338 templates/screenshot_dedup.html:340
 #: templates/systems.html:52
 msgid "Clear"
 msgstr "Effacer"
@@ -4063,7 +4106,7 @@ msgstr "Cliquez pour filtrer, Maj+clic pour exclure"
 #: templates/compare_games.html:190 templates/controllers.html:267
 #: templates/dashboard.html:33 templates/dashboard.html:41
 #: templates/list_detail.html:91 templates/lists.html:48
-#: templates/reports.html:569 templates/systems.html:124 templates/tags.html:43
+#: templates/reports.html:597 templates/systems.html:124 templates/tags.html:43
 #: templates/tags.html:82 templates/wishlist.html:63
 msgid "Close"
 msgstr "Fermer"
@@ -4391,7 +4434,7 @@ msgstr "Détection…"
 #: services/js_i18n_strings.py:925 templates/_bulk_scrape_modal.html:72
 #: templates/_macros/library_controls.html:174 templates/psn_trophies.html:227
 #: templates/psn_trophies.html:287 templates/psn_trophies.html:1630
-#: templates/reports.html:626
+#: templates/reports.html:654
 msgid "Done"
 msgstr "Terminé"
 
@@ -4535,9 +4578,9 @@ msgstr "Entrées fusionnées."
 #: templates/multi_disc_organizer.html:275
 #: templates/multi_disc_organizer.html:278
 #: templates/multi_disc_organizer.html:351
-#: templates/multi_disc_organizer.html:354 templates/reports.html:1313
-#: templates/reports.html:1316 templates/reports.html:1382
-#: templates/reports.html:1385 templates/rom_tools_settings.html:512
+#: templates/multi_disc_organizer.html:354 templates/reports.html:1374
+#: templates/reports.html:1377 templates/reports.html:1443
+#: templates/reports.html:1446 templates/rom_tools_settings.html:512
 #: templates/rom_tools_settings.html:515 templates/settings.html:2245
 #: templates/settings.html:2399 templates/settings.html:2821
 #: templates/settings.html:2825 templates/settings.html:2844
@@ -4637,7 +4680,7 @@ msgstr "Exclusif"
 
 #: services/js_i18n_strings.py:971 templates/archive_scanner.html:746
 #: templates/chd_converter.html:221 templates/game_imports.html:698
-#: templates/logs.html:786 templates/reports.html:593
+#: templates/logs.html:786 templates/reports.html:621
 #: templates/wishlist.html:472
 msgid "Failed"
 msgstr "Échoué"
@@ -5100,7 +5143,7 @@ msgstr ""
 "Sa dernière récupération n'a rien trouvé de nouveau ; redemandé après 30 "
 "jours"
 
-#: services/js_i18n_strings.py:1074 templates/reports.html:805
+#: services/js_i18n_strings.py:1074 templates/reports.html:861
 msgid "Just now"
 msgstr "À l'instant"
 
@@ -6078,7 +6121,7 @@ msgstr "{paths} chemins analysés · {found} correspondances trouvées."
 #: services/js_i18n_strings.py:1282 templates/chd_converter.html:204
 #: templates/chd_verify.html:202 templates/duplicate_finder.html:431
 #: templates/duplicate_finder.html:448 templates/multi_disc_organizer.html:167
-#: templates/multi_disc_organizer.html:225 templates/reports.html:845
+#: templates/multi_disc_organizer.html:225 templates/reports.html:901
 #: templates/screenshot_dedup.html:431 templates/settings.html:1588
 msgid "Scanning..."
 msgstr "Analyse…"
@@ -6412,7 +6455,7 @@ msgstr "Arrêté."
 
 #: services/js_i18n_strings.py:1350 templates/archive_scanner.html:742
 #: templates/controllers.html:913 templates/controllers.html:1191
-#: templates/reports.html:589 templates/settings.html:3114
+#: templates/reports.html:617 templates/settings.html:3114
 msgid "Success"
 msgstr "Réussi"
 
@@ -6502,8 +6545,8 @@ msgstr "Synchronisation : {processed} / {total}"
 #: templates/logs.html:731 templates/multi_disc_organizer.html:176
 #: templates/museum/encyclopedia_system.html:4
 #: templates/museum/gallery_system.html:4 templates/museum/hall_system.html:4
-#: templates/reports.html:394 templates/reports.html:471
-#: templates/reports.html:541 templates/screenshot_review.html:68
+#: templates/reports.html:416 templates/reports.html:493
+#: templates/reports.html:564 templates/screenshot_review.html:68
 #: templates/steam_achievement_game.html:116 templates/versions_review.html:21
 #: templates/wishlist.html:73 templates/xbox_achievement_game.html:109
 msgid "System"
@@ -6928,8 +6971,8 @@ msgid "Xbox Imports"
 msgstr "Imports Xbox"
 
 #: services/js_i18n_strings.py:1450 templates/dashboard.html:386
-#: templates/reports.html:483 templates/reports.html:659
-#: templates/reports.html:1330 templates/settings.html:1313
+#: templates/reports.html:505 templates/reports.html:707
+#: templates/reports.html:1391 templates/settings.html:1313
 msgid "Year"
 msgstr "Année"
 
@@ -8435,7 +8478,7 @@ msgid "Bulk Scraping"
 msgstr "Récupération groupée"
 
 #: templates/_bulk_scrape_modal.html:13 templates/chd_converter.html:163
-#: templates/chd_verify.html:136 templates/reports.html:606
+#: templates/chd_verify.html:136 templates/reports.html:634
 msgid "Preparing..."
 msgstr "Préparation…"
 
@@ -9600,7 +9643,8 @@ msgstr "Date et heure"
 
 #: templates/_settings_tabs/customization.html:50
 #: templates/archive_scanner.html:683 templates/chd_converter.html:211
-#: templates/settings_emulators.html:201 templates/systems.html:692
+#: templates/reports.html:569 templates/settings_emulators.html:201
+#: templates/systems.html:692
 msgid "Type"
 msgstr "Type"
 
@@ -9746,7 +9790,7 @@ msgid "ROM files / Total files"
 msgstr "Fichiers ROM / Total des fichiers"
 
 #: templates/archive_scanner.html:1267 templates/logs.html:796
-#: templates/reports.html:635 templates/settings.html:3034
+#: templates/reports.html:663 templates/settings.html:3034
 msgid "View"
 msgstr "Affichage"
 
@@ -10464,6 +10508,7 @@ msgid "No convertible files found"
 msgstr "Aucun fichier convertible trouvé"
 
 #: templates/chd_converter.html:209 templates/chd_verify.html:234
+#: templates/reports.html:567
 msgid "Filename"
 msgstr "Nom du fichier"
 
@@ -11255,8 +11300,8 @@ msgstr "Continuer à jouer"
 #: templates/_modals/game_edit_modal.html:112 templates/dashboard.html:335
 #: templates/dashboard.html:383 templates/dashboard.html:449
 #: templates/dashboard.html:504 templates/game_detail.html:844
-#: templates/list_detail.html:45 templates/reports.html:659
-#: templates/reports.html:1331 templates/settings.html:1352
+#: templates/list_detail.html:45 templates/reports.html:707
+#: templates/reports.html:1392 templates/settings.html:1352
 msgid "Title"
 msgstr "Titre"
 
@@ -11639,7 +11684,7 @@ msgid "Network error. Please try again."
 msgstr "Erreur réseau. Veuillez réessayer."
 
 #: templates/_macros/nav_tabs.html:65 templates/game_detail.html:21
-#: templates/reports.html:34 templates/reports.html:309
+#: templates/reports.html:54 templates/reports.html:329
 #: templates/rom_tools_hub.html:233
 msgid "ROM Reports"
 msgstr "Rapports ROM"
@@ -12010,7 +12055,7 @@ msgstr "Titre original :"
 msgid "File:"
 msgstr "Fichier :"
 
-#: templates/game_detail.html:726 templates/reports.html:636
+#: templates/game_detail.html:726 templates/reports.html:664
 msgid "Rename ROM file"
 msgstr "Renommer le fichier ROM"
 
@@ -13352,9 +13397,9 @@ msgstr ""
 msgid "Creates an M3U playlist file for ES-DE compatibility"
 msgstr "Crée un fichier de playlist M3U pour la compatibilité ES-DE"
 
-#: templates/multi_disc_organizer.html:141 templates/reports.html:362
-#: templates/reports.html:439 templates/reports.html:516
-#: templates/reports.html:577 templates/reports.html:1343
+#: templates/multi_disc_organizer.html:141 templates/reports.html:384
+#: templates/reports.html:461 templates/reports.html:539
+#: templates/reports.html:605 templates/reports.html:1404
 msgid "System:"
 msgstr "Système :"
 
@@ -13896,76 +13941,129 @@ msgstr ""
 msgid "Demo"
 msgstr ""
 
-#: templates/reports.html:310 templates/rom_tools_hub.html:236
+#: templates/reports.html:39
+msgid "Marked Copies"
+msgstr ""
+
+#: templates/reports.html:40
+msgid ""
+"Click \"Scan All ROMs\" to list files whose names mark them as a bad "
+"dump, a hack, a beta or a prototype."
+msgstr ""
+
+#: templates/reports.html:41
+msgid "Skipped Files"
+msgstr ""
+
+#: templates/reports.html:42
+msgid "Wrong file type"
+msgstr ""
+
+#: templates/reports.html:43
+msgid "Inside a folder"
+msgstr ""
+
+#: templates/reports.html:44
+msgid "No file types listed"
+msgstr ""
+
+#: templates/reports.html:45
+msgid ""
+"Click \"Scan All ROMs\" to list files in your ROM folders that a library "
+"scan does not see."
+msgstr ""
+
+#: templates/reports.html:46
+msgid "Broken Discs"
+msgstr ""
+
+#: templates/reports.html:47
+msgid "Missing track"
+msgstr ""
+
+#: templates/reports.html:48
+msgid "Missing disc"
+msgstr ""
+
+#: templates/reports.html:49
+msgid "No .cue file"
+msgstr ""
+
+#: templates/reports.html:50
+msgid "Empty folder"
+msgstr ""
+
+#: templates/reports.html:51
+msgid ""
+"Click \"Scan All ROMs\" to find disc files that would stop a game "
+"starting."
+msgstr ""
+
+#: templates/reports.html:330 templates/rom_tools_hub.html:236
 msgid "Analyze ROM filenames against naming standards and scraped metadata"
 msgstr ""
 "Analyser les noms de fichiers ROM par rapport aux normes de nommage et "
 "aux métadonnées récupérées"
 
-#: templates/reports.html:315
+#: templates/reports.html:335
 msgid "Last scan:"
 msgstr "Dernière analyse :"
 
-#: templates/reports.html:317
+#: templates/reports.html:337
 msgid "Clear cached results"
 msgstr "Effacer les résultats en cache"
 
-#: templates/reports.html:321
+#: templates/reports.html:341
 msgid "Scan All ROMs"
 msgstr "Analyser toutes les ROM"
 
-#: templates/reports.html:330
+#: templates/reports.html:350
 msgid "Non-Standard Names"
 msgstr "Noms non standard"
 
-#: templates/reports.html:335
+#: templates/reports.html:355
 msgid "Name Mismatches"
 msgstr "Incohérences de noms"
 
-#: templates/reports.html:340
-msgid "Marked Copies"
-msgstr ""
-
-#: templates/reports.html:356
+#: templates/reports.html:378
 msgid "Other Issues"
 msgstr "Autres problèmes"
 
-#: templates/reports.html:368 templates/reports.html:578
+#: templates/reports.html:390 templates/reports.html:606
 msgid "Issue Type:"
 msgstr "Type de problème :"
 
-#: templates/reports.html:370 templates/reports.html:578
+#: templates/reports.html:392 templates/reports.html:606
 msgid "All Issues"
 msgstr "Tous les problèmes"
 
-#: templates/reports.html:377 templates/reports.html:454
-#: templates/reports.html:531
+#: templates/reports.html:399 templates/reports.html:476
+#: templates/reports.html:554
 msgid "Search:"
 msgstr "Rechercher :"
 
-#: templates/reports.html:378 templates/reports.html:532
+#: templates/reports.html:400 templates/reports.html:555
 msgid "Search filenames..."
 msgstr "Rechercher des noms de fichiers…"
 
-#: templates/reports.html:383 templates/reports.html:460
-#: templates/reports.html:568 templates/reports.html:1447
+#: templates/reports.html:405 templates/reports.html:482
+#: templates/reports.html:596 templates/reports.html:1508
 msgid "Batch Rename"
 msgstr "Renommage par lot"
 
-#: templates/reports.html:397 templates/reports.html:474
-#: templates/reports.html:544
+#: templates/reports.html:419 templates/reports.html:496
 msgid "Current Filename"
 msgstr "Nom de fichier actuel"
 
-#: templates/reports.html:399
+#: templates/reports.html:421
 msgid "Issues"
 msgstr "Problèmes"
 
-#: templates/reports.html:401
+#: templates/reports.html:423
 msgid "Suggested Name"
 msgstr "Nom suggéré"
 
-#: templates/reports.html:411
+#: templates/reports.html:433
 msgid ""
 "Click \"Scan All ROMs\" to analyze your ROM collection against the naming"
 " standard."
@@ -13973,41 +14071,41 @@ msgstr ""
 "Cliquez sur « Analyser toutes les ROM » pour analyser votre collection de"
 " ROM par rapport à la norme de nommage."
 
-#: templates/reports.html:425 templates/reports.html:448
+#: templates/reports.html:447 templates/reports.html:470
 msgid "Title Mismatch"
 msgstr "Incohérence de titre"
 
-#: templates/reports.html:429 templates/reports.html:449
+#: templates/reports.html:451 templates/reports.html:471
 msgid "Region Mismatch"
 msgstr "Incohérence de région"
 
-#: templates/reports.html:433 templates/reports.html:450
+#: templates/reports.html:455 templates/reports.html:472
 msgid "Year Mismatch"
 msgstr "Incohérence d'année"
 
-#: templates/reports.html:445
+#: templates/reports.html:467
 msgid "Mismatch Type:"
 msgstr "Type d'incohérence :"
 
 #: templates/_macros/library_controls.html:40
-#: templates/museum/_parts/filters.html:13 templates/reports.html:447
-#: templates/systems.html:37
+#: templates/museum/_parts/filters.html:13 templates/reports.html:469
+#: templates/reports.html:547 templates/systems.html:37
 msgid "All Types"
 msgstr "Tous les types"
 
-#: templates/reports.html:455
+#: templates/reports.html:477
 msgid "Search..."
 msgstr "Rechercher…"
 
-#: templates/reports.html:477
+#: templates/reports.html:499
 msgid "Scraped Title"
 msgstr "Titre récupéré"
 
-#: templates/reports.html:485
+#: templates/reports.html:507
 msgid "Mismatch"
 msgstr "Incohérence"
 
-#: templates/reports.html:494
+#: templates/reports.html:516
 msgid ""
 "Click \"Scan All ROMs\" to find filenames that don't match scraped "
 "metadata."
@@ -14015,25 +14113,15 @@ msgstr ""
 "Cliquez sur « Analyser toutes les ROM » pour trouver les noms de fichiers"
 " qui ne correspondent pas aux métadonnées récupérées."
 
-#: templates/reports.html:522
-msgid "Mark:"
+#: templates/reports.html:545
+msgid "Type:"
 msgstr ""
 
-#: templates/reports.html:524
-msgid "All Marks"
+#: templates/reports.html:573
+msgid "Details"
 msgstr ""
 
-#: templates/reports.html:546
-msgid "Marks"
-msgstr ""
-
-#: templates/reports.html:555
-msgid ""
-"Click \"Scan All ROMs\" to list files whose names mark them as a bad "
-"dump, a hack, a beta or a prototype."
-msgstr ""
-
-#: templates/reports.html:574
+#: templates/reports.html:602
 msgid ""
 "This will rename <strong id=\"batchTotalCount\">0</strong> ROM files to "
 "their suggested names."
@@ -14041,142 +14129,150 @@ msgstr ""
 "Cette action renommera <strong id=\"batchTotalCount\">0</strong> fichiers"
 " ROM avec leurs noms suggérés."
 
-#: templates/reports.html:581
+#: templates/reports.html:609
 msgid "This action cannot be undone. Make sure you have backups."
 msgstr "Cette action est irréversible. Assurez-vous d'avoir des sauvegardes."
 
-#: templates/reports.html:597
+#: templates/reports.html:625
 msgid "Remaining"
 msgstr "Restant"
 
-#: templates/reports.html:613 templates/reports.html:1622
+#: templates/reports.html:641 templates/reports.html:1683
 msgid "Batch Rename Complete"
 msgstr "Renommage par lot terminé"
 
-#: templates/reports.html:616
+#: templates/reports.html:644
 msgid "These files were not renamed:"
 msgstr "Ces fichiers n'ont pas été renommés :"
 
-#: templates/reports.html:624
+#: templates/reports.html:652
 msgid "Start Rename"
 msgstr "Démarrer le renommage"
 
-#: templates/reports.html:793
+#: templates/reports.html:672
+msgid "No marked copies found."
+msgstr ""
+
+#: templates/reports.html:676
+msgid "No skipped files found: a library scan sees every game file."
+msgstr ""
+
+#: templates/reports.html:680
+msgid "No broken disc files found."
+msgstr ""
+
+#: templates/reports.html:849
 msgid "Cleared"
 msgstr "Effacé"
 
-#: templates/reports.html:793
+#: templates/reports.html:849
 msgid "Scan results have been cleared."
 msgstr "Les résultats de l'analyse ont été effacés."
 
-#: templates/reports.html:915
+#: templates/reports.html:970
 msgid "Some scan checks encountered errors. Check browser console for details."
 msgstr ""
 "Certaines vérifications de l'analyse ont rencontré des erreurs. Consultez"
 " la console du navigateur pour plus de détails."
 
-#: templates/reports.html:1097
+#: templates/reports.html:1154
 msgid "No naming issues match the current filter."
 msgstr "Aucun problème de nommage ne correspond au filtre actuel."
 
-#: templates/reports.html:1098
+#: templates/reports.html:1155
 msgid "No naming issues found! All ROMs follow the naming standard."
 msgstr ""
 "Aucun problème de nommage trouvé ! Toutes les ROM respectent la norme de "
 "nommage."
 
-#: templates/reports.html:1203
+#: templates/reports.html:1260
 msgid "No name mismatches found! All ROM filenames match scraped metadata."
 msgstr ""
 "Aucune discordance de nom trouvée ! Tous les noms de fichiers ROM "
 "correspondent aux métadonnées récupérées."
 
-#: templates/reports.html:1266
-msgid "No marked copies match the current filter."
+#: templates/reports.html:1328
+msgid "No files match the current filter."
 msgstr ""
 
-#: templates/reports.html:1267
-msgid "No marked copies found."
-msgstr ""
-
-#: templates/_modals/rename_modal.html:20 templates/reports.html:1299
+#: templates/_modals/rename_modal.html:20 templates/reports.html:1360
 msgid "Rename File"
 msgstr "Renommer le fichier"
 
-#: templates/reports.html:1299
+#: templates/reports.html:1360
 #, python-brace-format
 msgid "Rename ROM file to:<br><code>{name}</code>"
 msgstr "Renommer le fichier ROM en :<br><code>{name}</code>"
 
-#: templates/reports.html:1310
+#: templates/reports.html:1371
 msgid "Renamed"
 msgstr "Renommé"
 
-#: templates/reports.html:1310 templates/reports.html:1374
+#: templates/reports.html:1371 templates/reports.html:1435
 msgid "File renamed successfully."
 msgstr "Fichier renommé avec succès."
 
-#: templates/reports.html:1330 templates/settings.html:1317
+#: templates/reports.html:1391 templates/settings.html:1317
 msgid "System Type"
 msgstr "Type de système"
 
-#: templates/reports.html:1330 templates/settings.html:1318
+#: templates/reports.html:1391 templates/settings.html:1318
 msgid "System Name"
 msgstr "Nom du système"
 
-#: templates/reports.html:1336
+#: templates/reports.html:1397
 msgid "Cannot Rename"
 msgstr "Renommage impossible"
 
-#: templates/reports.html:1336
+#: templates/reports.html:1397
 msgid "No suggested filename available. Please re-scan to refresh the data."
 msgstr ""
 "Aucun nom de fichier suggéré. Veuillez relancer l'analyse pour actualiser"
 " les données."
 
-#: templates/reports.html:1349
+#: templates/reports.html:1410
 msgid "Naming convention:"
 msgstr "Convention de nommage :"
 
-#: templates/_modals/rename_modal.html:8 templates/reports.html:1353
+#: templates/_modals/rename_modal.html:8 templates/reports.html:1414
 msgid "Current filename:"
 msgstr "Nom de fichier actuel :"
 
-#: templates/reports.html:1357
+#: templates/reports.html:1418
 msgid "Rename to:"
 msgstr "Renommer en :"
 
-#: templates/reports.html:1360
+#: templates/reports.html:1421
 msgid "This will rename the file on disk. Make sure you have backups."
 msgstr ""
 "Cela va renommer le fichier sur le disque. Assurez-vous d'avoir des "
 "sauvegardes."
 
-#: templates/_modals/rename_modal.html:4 templates/reports.html:1363
+#: templates/_modals/rename_modal.html:4 templates/reports.html:1424
 msgid "Rename ROM File"
 msgstr "Renommer le fichier ROM"
 
-#: templates/reports.html:1458
+#: templates/reports.html:1519
 msgid "Batch Rename Mismatches"
 msgstr ""
 
-#: templates/reports.html:1488
+#: templates/reports.html:1549
 msgid "No Items"
 msgstr "Aucun élément"
 
-#: templates/reports.html:1488
+#: templates/reports.html:1549
 msgid "No items with suggested names match your current filters."
 msgstr "Aucun élément avec un nom suggéré ne correspond à vos filtres actuels."
 
-#: templates/reports.html:1518
+#: templates/reports.html:1579
 msgid "Cancel Batch Rename?"
 msgstr "Annuler le renommage groupé ?"
 
-#: templates/reports.html:1519
+#: templates/reports.html:1580
 msgid "A batch rename is in progress. Are you sure you want to cancel?"
 msgstr "Un renommage groupé est en cours. Voulez-vous vraiment l'annuler ?"
 
-#: templates/reports.html:1566
+#: templates/reports.html:1627
 #, python-brace-format
 msgid "Renaming: {name}"
 msgstr "Renommage : {name}"

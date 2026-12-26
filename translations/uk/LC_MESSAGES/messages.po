@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 17:00+0200\n"
+"POT-Creation-Date: 2026-12-26 17:08+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: uk\n"
@@ -234,8 +234,8 @@ msgstr "Систему не знайдено або вона не має іго�
 #: routes/games.py:1404 routes/games.py:1516 routes/games.py:1557
 #: routes/games_ai.py:43 routes/games_media.py:42 routes/games_media.py:88
 #: routes/games_media.py:160 routes/games_media.py:227
-#: routes/games_media.py:260 routes/launch.py:279 routes/reports.py:843
-#: routes/reports.py:945 routes/trophies.py:1023 services/cheats.py:1082
+#: routes/games_media.py:260 routes/launch.py:279 routes/reports.py:905
+#: routes/reports.py:1007 routes/trophies.py:1023 services/cheats.py:1082
 #: services/hltb_service.py:291 services/hltb_service.py:417
 msgid "Game not found"
 msgstr "Гру не знайдено"
@@ -314,7 +314,7 @@ msgstr "Опис гри"
 #: templates/analytics.html:2227 templates/analytics.html:2518
 #: templates/compare_games.html:73 templates/dashboard.html:385
 #: templates/game_detail.html:362 templates/psn_trophy_detail.html:248
-#: templates/reports.html:1330 templates/settings.html:1316
+#: templates/reports.html:1391 templates/settings.html:1316
 #: templates/steam_achievement_game.html:121
 #: templates/xbox_achievement_game.html:114
 msgid "Genre"
@@ -329,7 +329,7 @@ msgstr "Жанр"
 #: templates/_modals/game_edit_modal.html:173
 #: templates/_settings_tabs/data.html:102 templates/analytics.html:539
 #: templates/analytics.html:2228 templates/compare_games.html:70
-#: templates/game_detail.html:352 templates/reports.html:1330
+#: templates/game_detail.html:352 templates/reports.html:1391
 #: templates/settings.html:1315
 msgid "Developer"
 msgstr "Розробник"
@@ -344,7 +344,7 @@ msgstr "Розробник"
 #: templates/_settings_tabs/data.html:101 templates/analytics.html:540
 #: templates/analytics.html:2229 templates/compare_games.html:71
 #: templates/game_detail.html:342 templates/game_detail.html:846
-#: templates/reports.html:1330 templates/settings.html:1314
+#: templates/reports.html:1391 templates/settings.html:1314
 msgid "Publisher"
 msgstr "Видавець"
 
@@ -384,8 +384,8 @@ msgstr "Режими гри"
 #: templates/_modals/edit_modal.html:88
 #: templates/_modals/game_edit_modal.html:160 templates/analytics.html:549
 #: templates/analytics.html:2238 templates/compare_games.html:75
-#: templates/game_detail.html:843 templates/reports.html:480
-#: templates/reports.html:659 templates/reports.html:1330
+#: templates/game_detail.html:843 templates/reports.html:502
+#: templates/reports.html:707 templates/reports.html:1391
 #: templates/settings.html:1312
 msgid "Region"
 msgstr "Регіон"
@@ -680,7 +680,7 @@ msgstr "Тіло запиту має бути об'єктом JSON"
 msgid "Missing bonus_id or parent_id"
 msgstr "Відсутній bonus_id або parent_id"
 
-#: routes/bonus_discs.py:363 routes/reports.py:933
+#: routes/bonus_discs.py:363 routes/reports.py:995
 msgid "Missing game_id"
 msgstr "Відсутній game_id"
 
@@ -1695,12 +1695,12 @@ msgstr "Модуль скрапера ШІ недоступний"
 msgid "No filename provided"
 msgstr "Не надано ім'я файлу"
 
-#: routes/games_media.py:82 routes/reports.py:836 routes/scrape_logs.py:40
+#: routes/games_media.py:82 routes/reports.py:898 routes/scrape_logs.py:40
 #: routes/settings.py:361
 msgid "Invalid filename"
 msgstr "Недійсне ім'я файлу"
 
-#: routes/games_media.py:90 routes/reports.py:845 routes/reports.py:947
+#: routes/games_media.py:90 routes/reports.py:907 routes/reports.py:1009
 msgid "MAME finds a game by its file name, so this file cannot be renamed."
 msgstr "MAME шукає гру за назвою файлу, тому цей файл не можна перейменувати."
 
@@ -1708,7 +1708,7 @@ msgstr "MAME шукає гру за назвою файлу, тому цей ф�
 msgid "ROM file not found on disk"
 msgstr "ROM-файл не знайдено на диску"
 
-#: routes/games_media.py:100 routes/reports.py:876 routes/reports.py:960
+#: routes/games_media.py:100 routes/reports.py:938 routes/reports.py:1022
 msgid ""
 "A .cue or .gdi file names this track, so renaming it would break that "
 "disc. Rename the .cue or .gdi file instead."
@@ -1716,21 +1716,21 @@ msgstr ""
 "Цей трек указано у файлі .cue або .gdi, тому після перейменування диск "
 "перестане працювати. Перейменуйте натомість файл .cue або .gdi."
 
-#: routes/games_media.py:115 routes/reports.py:885 routes/reports.py:1005
+#: routes/games_media.py:115 routes/reports.py:947 routes/reports.py:1067
 msgid "Destination is outside the configured ROM root"
 msgstr "Місце призначення поза межами налаштованого кореневого каталогу ROM"
 
-#: routes/games_media.py:119 routes/reports.py:889
+#: routes/games_media.py:119 routes/reports.py:951
 #, python-format
 msgid "Cannot rename: %(reason)s"
 msgstr "Не вдалося перейменувати: %(reason)s"
 
-#: routes/games_media.py:124 routes/reports.py:895 routes/reports.py:1011
+#: routes/games_media.py:124 routes/reports.py:957 routes/reports.py:1073
 #: services/rom_rename.py:127
 msgid "A file with that name already exists"
 msgstr "Файл з такою назвою вже існує"
 
-#: routes/games_media.py:127 routes/reports.py:904
+#: routes/games_media.py:127 routes/reports.py:966
 msgid "M3U files must keep the .m3u extension"
 msgstr "Файли M3U мають зберігати розширення .m3u"
 
@@ -2273,9 +2273,9 @@ msgstr ""
 
 #: routes/ra_sync.py:65 services/js_i18n_strings.py:780
 #: templates/_macros/library_controls.html:31
-#: templates/_settings_tabs/system.html:62 templates/reports.html:364
-#: templates/reports.html:441 templates/reports.html:518
-#: templates/reports.html:577
+#: templates/_settings_tabs/system.html:62 templates/reports.html:386
+#: templates/reports.html:463 templates/reports.html:541
+#: templates/reports.html:605
 msgid "All Systems"
 msgstr "Усі системи"
 
@@ -2288,22 +2288,65 @@ msgstr "Система %(name)s не підтримує RetroAchievements"
 msgid "That job is no longer waiting"
 msgstr "Це завдання більше не очікує"
 
-#: routes/reports.py:568
+#: routes/reports.py:414
+#, python-format
+msgid "%(names)s and %(more)d more"
+msgstr ""
+
+#: routes/reports.py:421
+#, python-format
+msgid "This system reads: %(types)s"
+msgstr ""
+
+#: routes/reports.py:423
+#, python-format
+msgid "Read by: %(systems)s"
+msgstr ""
+
+#: routes/reports.py:426
+#, python-format
+msgid "Not in a playlist, and scans do not open folders: %(names)s"
+msgstr ""
+
+#: routes/reports.py:428
+msgid "systeminfo.txt is missing or lists no file types"
+msgstr ""
+
+#: routes/reports.py:430
+#, python-format
+msgid "Not found: %(names)s"
+msgstr ""
+
+#: routes/reports.py:432
+msgid "No .cue or .gdi file names this file"
+msgstr ""
+
+#: routes/reports.py:433
+msgid "This folder has nothing in it"
+msgstr ""
+
+#: routes/reports.py:441
+msgid ""
+"ROM folder not found. Check the drive is connected, or set it in Settings"
+" → Paths."
+msgstr ""
+
+#: routes/reports.py:630
 msgid "Unknown system"
 msgstr "Невідома система"
 
-#: routes/reports.py:576 routes/reports.py:717
+#: routes/reports.py:638 routes/reports.py:779
 msgid "ROM path not configured. Go to Settings → Paths to set it."
 msgstr ""
 "Шлях до ROM не налаштовано. Перейдіть у «Налаштування → Шляхи», щоб "
 "встановити його."
 
-#: routes/reports.py:676
+#: routes/reports.py:738
 #, python-format
 msgid "%(sheet)s names no track file, so this game was not organized."
 msgstr "У %(sheet)s не вказано жодного файлу доріжки, тому цю гру не впорядковано."
 
-#: routes/reports.py:683
+#: routes/reports.py:745
 #, python-format
 msgid ""
 "%(sheet)s names the track %(track)s, which is not beside it, so this game"
@@ -2312,7 +2355,7 @@ msgstr ""
 "У %(sheet)s вказано доріжку %(track)s, якої немає поруч, тому цю гру не "
 "впорядковано."
 
-#: routes/reports.py:693
+#: routes/reports.py:755
 #, python-format
 msgid ""
 "%(sheet)s also uses %(track)s, so moving it would break that disc. This "
@@ -2321,31 +2364,31 @@ msgstr ""
 "%(sheet)s також використовує %(track)s, тому переміщення зламало б той "
 "диск. Цю гру не впорядковано."
 
-#: routes/reports.py:710
+#: routes/reports.py:772
 msgid "Missing required parameters"
 msgstr "Відсутні обов'язкові параметри"
 
-#: routes/reports.py:713 routes/reports.py:723 routes/tools.py:677
+#: routes/reports.py:775 routes/reports.py:785 routes/tools.py:677
 #: routes/tools.py:741 routes/tools.py:794
 msgid "Invalid path"
 msgstr "Недійсний шлях"
 
-#: routes/reports.py:730 routes/reports.py:767
+#: routes/reports.py:792 routes/reports.py:829
 #, python-format
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s уже існує. Спершу перемістіть або перейменуйте його."
 
-#: routes/reports.py:738 routes/tools.py:1568
+#: routes/reports.py:800 routes/tools.py:1568
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "Файл не знайдено: %(path)s"
 
-#: routes/reports.py:743
+#: routes/reports.py:805
 #, python-format
 msgid "Folder does not exist: %(folder_path)s"
 msgstr "Папка не існує: %(folder_path)s"
 
-#: routes/reports.py:805
+#: routes/reports.py:867
 #, python-format
 msgid ""
 "Organizing failed (%(reason)s), and these files could not be put back. "
@@ -2354,48 +2397,48 @@ msgstr ""
 "Не вдалося впорядкувати (%(reason)s), і ці файли не вдалося повернути на "
 "місце. Вони досі в папці %(folder)s: %(files)s"
 
-#: routes/reports.py:807
+#: routes/reports.py:869
 #, python-format
 msgid "Organizing failed (%(reason)s). Every file was put back where it was."
 msgstr ""
 "Не вдалося впорядкувати (%(reason)s). Усі файли повернуто на попереднє "
 "місце."
 
-#: routes/reports.py:833
+#: routes/reports.py:895
 msgid "Missing game_id or new_name"
 msgstr "Відсутній game_id або new_name"
 
-#: routes/reports.py:849 routes/reports.py:951
+#: routes/reports.py:911 routes/reports.py:1013
 msgid "No ROM path set"
 msgstr "Шлях до ROM не встановлено"
 
-#: routes/reports.py:855
+#: routes/reports.py:917
 msgid "This file was renamed after the last scan. Scan again, then rename."
 msgstr ""
 "Цей файл було перейменовано після останнього сканування. Проскануйте ще "
 "раз, а потім перейменуйте."
 
-#: routes/reports.py:857
+#: routes/reports.py:919
 msgid "The file already has this name; nothing to rename."
 msgstr "Файл уже має цю назву; перейменовувати нічого."
 
-#: routes/reports.py:872 routes/reports.py:956
+#: routes/reports.py:934 routes/reports.py:1018
 msgid "ROM file not found"
 msgstr "Файл ROM не знайдено"
 
-#: routes/reports.py:964
+#: routes/reports.py:1026
 msgid "No scraped title available"
 msgstr "Немає отриманої скрапером назви"
 
-#: routes/reports.py:976
+#: routes/reports.py:1038
 msgid "Title is empty after sanitization"
 msgstr "Назва порожня після очищення"
 
-#: routes/reports.py:979
+#: routes/reports.py:1041
 msgid "Generated filename contains invalid characters"
 msgstr "Згенероване ім'я файлу містить недійсні символи"
 
-#: routes/reports.py:985
+#: routes/reports.py:1047
 #, python-format
 msgid ""
 "This game changed since the scan, so its new name would be %(name)s. Scan"
@@ -3641,8 +3684,8 @@ msgstr "ВСІ СИСТЕМИ"
 
 #: services/js_i18n_strings.py:776 templates/_settings_tabs/account.html:736
 #: templates/archive_scanner.html:686 templates/list_detail.html:47
-#: templates/multi_disc_organizer.html:180 templates/reports.html:403
-#: templates/reports.html:486 templates/reports.html:547
+#: templates/multi_disc_organizer.html:180 templates/reports.html:425
+#: templates/reports.html:508 templates/reports.html:571
 #: templates/settings.html:3020
 msgid "Actions"
 msgstr "Дії"
@@ -3878,7 +3921,7 @@ msgstr "CRT-екран"
 #: templates/museum/_parts/controllers.html:18
 #: templates/museum/_parts/facts_editor.html:16 templates/psn_trophies.html:277
 #: templates/psn_trophies.html:1267 templates/psn_trophy_detail.html:318
-#: templates/reports.html:622 templates/screenshot_dedup.html:276
+#: templates/reports.html:650 templates/screenshot_dedup.html:276
 #: templates/settings_emulators.html:280 templates/tags.html:68
 #: templates/wishlist.html:111
 msgid "Cancel"
@@ -3937,7 +3980,7 @@ msgstr "Очистити відсутні ROM"
 #: templates/duplicate_finder.html:301 templates/game_detail.html:134
 #: templates/game_detail.html:690 templates/local_trophy_detail.html:155
 #: templates/local_trophy_detail.html:379 templates/museum/encyclopedia.html:80
-#: templates/reports.html:318 templates/screenshot_dedup.html:340
+#: templates/reports.html:338 templates/screenshot_dedup.html:340
 #: templates/systems.html:52
 msgid "Clear"
 msgstr "Очистити"
@@ -4014,7 +4057,7 @@ msgstr "Натисніть, щоб відфільтрувати, Shift+клік,
 #: templates/compare_games.html:190 templates/controllers.html:267
 #: templates/dashboard.html:33 templates/dashboard.html:41
 #: templates/list_detail.html:91 templates/lists.html:48
-#: templates/reports.html:569 templates/systems.html:124 templates/tags.html:43
+#: templates/reports.html:597 templates/systems.html:124 templates/tags.html:43
 #: templates/tags.html:82 templates/wishlist.html:63
 msgid "Close"
 msgstr "Закрити"
@@ -4337,7 +4380,7 @@ msgstr "Визначення…"
 #: services/js_i18n_strings.py:925 templates/_bulk_scrape_modal.html:72
 #: templates/_macros/library_controls.html:174 templates/psn_trophies.html:227
 #: templates/psn_trophies.html:287 templates/psn_trophies.html:1630
-#: templates/reports.html:626
+#: templates/reports.html:654
 msgid "Done"
 msgstr "Готово"
 
@@ -4481,9 +4524,9 @@ msgstr "Записи об'єднано."
 #: templates/multi_disc_organizer.html:275
 #: templates/multi_disc_organizer.html:278
 #: templates/multi_disc_organizer.html:351
-#: templates/multi_disc_organizer.html:354 templates/reports.html:1313
-#: templates/reports.html:1316 templates/reports.html:1382
-#: templates/reports.html:1385 templates/rom_tools_settings.html:512
+#: templates/multi_disc_organizer.html:354 templates/reports.html:1374
+#: templates/reports.html:1377 templates/reports.html:1443
+#: templates/reports.html:1446 templates/rom_tools_settings.html:512
 #: templates/rom_tools_settings.html:515 templates/settings.html:2245
 #: templates/settings.html:2399 templates/settings.html:2821
 #: templates/settings.html:2825 templates/settings.html:2844
@@ -4583,7 +4626,7 @@ msgstr "Ексклюзив"
 
 #: services/js_i18n_strings.py:971 templates/archive_scanner.html:746
 #: templates/chd_converter.html:221 templates/game_imports.html:698
-#: templates/logs.html:786 templates/reports.html:593
+#: templates/logs.html:786 templates/reports.html:621
 #: templates/wishlist.html:472
 msgid "Failed"
 msgstr "Невдало"
@@ -5040,7 +5083,7 @@ msgstr "Цілочисельне масштабування"
 msgid "Its last scrape found nothing new; asked again after 30 days"
 msgstr "Останній скрапінг не знайшов нічого нового; повторний запит через 30 днів"
 
-#: services/js_i18n_strings.py:1074 templates/reports.html:805
+#: services/js_i18n_strings.py:1074 templates/reports.html:861
 msgid "Just now"
 msgstr "Щойно"
 
@@ -6012,7 +6055,7 @@ msgstr "Проскановано шляхів: {paths} · знайдено зб�
 #: services/js_i18n_strings.py:1282 templates/chd_converter.html:204
 #: templates/chd_verify.html:202 templates/duplicate_finder.html:431
 #: templates/duplicate_finder.html:448 templates/multi_disc_organizer.html:167
-#: templates/multi_disc_organizer.html:225 templates/reports.html:845
+#: templates/multi_disc_organizer.html:225 templates/reports.html:901
 #: templates/screenshot_dedup.html:431 templates/settings.html:1588
 msgid "Scanning..."
 msgstr "Сканування..."
@@ -6344,7 +6387,7 @@ msgstr "Зупинено."
 
 #: services/js_i18n_strings.py:1350 templates/archive_scanner.html:742
 #: templates/controllers.html:913 templates/controllers.html:1191
-#: templates/reports.html:589 templates/settings.html:3114
+#: templates/reports.html:617 templates/settings.html:3114
 msgid "Success"
 msgstr "Успішно"
 
@@ -6429,8 +6472,8 @@ msgstr "Синхронізація: {processed} / {total}"
 #: templates/logs.html:731 templates/multi_disc_organizer.html:176
 #: templates/museum/encyclopedia_system.html:4
 #: templates/museum/gallery_system.html:4 templates/museum/hall_system.html:4
-#: templates/reports.html:394 templates/reports.html:471
-#: templates/reports.html:541 templates/screenshot_review.html:68
+#: templates/reports.html:416 templates/reports.html:493
+#: templates/reports.html:564 templates/screenshot_review.html:68
 #: templates/steam_achievement_game.html:116 templates/versions_review.html:21
 #: templates/wishlist.html:73 templates/xbox_achievement_game.html:109
 msgid "System"
@@ -6840,8 +6883,8 @@ msgid "Xbox Imports"
 msgstr "Імпорти Xbox"
 
 #: services/js_i18n_strings.py:1450 templates/dashboard.html:386
-#: templates/reports.html:483 templates/reports.html:659
-#: templates/reports.html:1330 templates/settings.html:1313
+#: templates/reports.html:505 templates/reports.html:707
+#: templates/reports.html:1391 templates/settings.html:1313
 msgid "Year"
 msgstr "Рік"
 
@@ -8455,7 +8498,7 @@ msgid "Bulk Scraping"
 msgstr "Масовий скрапінг"
 
 #: templates/_bulk_scrape_modal.html:13 templates/chd_converter.html:163
-#: templates/chd_verify.html:136 templates/reports.html:606
+#: templates/chd_verify.html:136 templates/reports.html:634
 msgid "Preparing..."
 msgstr "Підготовка..."
 
@@ -9620,7 +9663,8 @@ msgstr "Дата й час"
 
 #: templates/_settings_tabs/customization.html:50
 #: templates/archive_scanner.html:683 templates/chd_converter.html:211
-#: templates/settings_emulators.html:201 templates/systems.html:692
+#: templates/reports.html:569 templates/settings_emulators.html:201
+#: templates/systems.html:692
 msgid "Type"
 msgstr "Тип"
 
@@ -9764,7 +9808,7 @@ msgid "ROM files / Total files"
 msgstr "Файли ROM / Усього файлів"
 
 #: templates/archive_scanner.html:1267 templates/logs.html:796
-#: templates/reports.html:635 templates/settings.html:3034
+#: templates/reports.html:663 templates/settings.html:3034
 msgid "View"
 msgstr "Перегляд"
 
@@ -10475,6 +10519,7 @@ msgid "No convertible files found"
 msgstr "Файлів для конвертації не знайдено"
 
 #: templates/chd_converter.html:209 templates/chd_verify.html:234
+#: templates/reports.html:567
 msgid "Filename"
 msgstr "Ім'я файлу"
 
@@ -11261,8 +11306,8 @@ msgstr "Продовжити гру"
 #: templates/_modals/game_edit_modal.html:112 templates/dashboard.html:335
 #: templates/dashboard.html:383 templates/dashboard.html:449
 #: templates/dashboard.html:504 templates/game_detail.html:844
-#: templates/list_detail.html:45 templates/reports.html:659
-#: templates/reports.html:1331 templates/settings.html:1352
+#: templates/list_detail.html:45 templates/reports.html:707
+#: templates/reports.html:1392 templates/settings.html:1352
 msgid "Title"
 msgstr "Назва"
 
@@ -11642,7 +11687,7 @@ msgid "Network error. Please try again."
 msgstr "Помилка мережі. Спробуйте ще раз."
 
 #: templates/_macros/nav_tabs.html:65 templates/game_detail.html:21
-#: templates/reports.html:34 templates/reports.html:309
+#: templates/reports.html:54 templates/reports.html:329
 #: templates/rom_tools_hub.html:233
 msgid "ROM Reports"
 msgstr "Звіти ROM"
@@ -12010,7 +12055,7 @@ msgstr "Оригінальна назва:"
 msgid "File:"
 msgstr "Файл:"
 
-#: templates/game_detail.html:726 templates/reports.html:636
+#: templates/game_detail.html:726 templates/reports.html:664
 msgid "Rename ROM file"
 msgstr "Перейменувати файл ROM"
 
@@ -13336,9 +13381,9 @@ msgstr "Додає файл <code>noload.txt</code>, щоб ES-DE не скан�
 msgid "Creates an M3U playlist file for ES-DE compatibility"
 msgstr "Створює файл плейлиста M3U для сумісності з ES-DE"
 
-#: templates/multi_disc_organizer.html:141 templates/reports.html:362
-#: templates/reports.html:439 templates/reports.html:516
-#: templates/reports.html:577 templates/reports.html:1343
+#: templates/multi_disc_organizer.html:141 templates/reports.html:384
+#: templates/reports.html:461 templates/reports.html:539
+#: templates/reports.html:605 templates/reports.html:1404
 msgid "System:"
 msgstr "Система:"
 
@@ -13881,76 +13926,129 @@ msgstr ""
 msgid "Demo"
 msgstr ""
 
-#: templates/reports.html:310 templates/rom_tools_hub.html:236
+#: templates/reports.html:39
+msgid "Marked Copies"
+msgstr ""
+
+#: templates/reports.html:40
+msgid ""
+"Click \"Scan All ROMs\" to list files whose names mark them as a bad "
+"dump, a hack, a beta or a prototype."
+msgstr ""
+
+#: templates/reports.html:41
+msgid "Skipped Files"
+msgstr ""
+
+#: templates/reports.html:42
+msgid "Wrong file type"
+msgstr ""
+
+#: templates/reports.html:43
+msgid "Inside a folder"
+msgstr ""
+
+#: templates/reports.html:44
+msgid "No file types listed"
+msgstr ""
+
+#: templates/reports.html:45
+msgid ""
+"Click \"Scan All ROMs\" to list files in your ROM folders that a library "
+"scan does not see."
+msgstr ""
+
+#: templates/reports.html:46
+msgid "Broken Discs"
+msgstr ""
+
+#: templates/reports.html:47
+msgid "Missing track"
+msgstr ""
+
+#: templates/reports.html:48
+msgid "Missing disc"
+msgstr ""
+
+#: templates/reports.html:49
+msgid "No .cue file"
+msgstr ""
+
+#: templates/reports.html:50
+msgid "Empty folder"
+msgstr ""
+
+#: templates/reports.html:51
+msgid ""
+"Click \"Scan All ROMs\" to find disc files that would stop a game "
+"starting."
+msgstr ""
+
+#: templates/reports.html:330 templates/rom_tools_hub.html:236
 msgid "Analyze ROM filenames against naming standards and scraped metadata"
 msgstr ""
 "Аналізуйте імена файлів ROM відповідно до стандартів найменування та "
 "отриманих метаданих"
 
-#: templates/reports.html:315
+#: templates/reports.html:335
 msgid "Last scan:"
 msgstr "Останнє сканування:"
 
-#: templates/reports.html:317
+#: templates/reports.html:337
 msgid "Clear cached results"
 msgstr "Очистити кешовані результати"
 
-#: templates/reports.html:321
+#: templates/reports.html:341
 msgid "Scan All ROMs"
 msgstr "Сканувати всі ROM"
 
-#: templates/reports.html:330
+#: templates/reports.html:350
 msgid "Non-Standard Names"
 msgstr "Нестандартні імена"
 
-#: templates/reports.html:335
+#: templates/reports.html:355
 msgid "Name Mismatches"
 msgstr "Невідповідність імен"
 
-#: templates/reports.html:340
-msgid "Marked Copies"
-msgstr ""
-
-#: templates/reports.html:356
+#: templates/reports.html:378
 msgid "Other Issues"
 msgstr "Інші проблеми"
 
-#: templates/reports.html:368 templates/reports.html:578
+#: templates/reports.html:390 templates/reports.html:606
 msgid "Issue Type:"
 msgstr "Тип проблеми:"
 
-#: templates/reports.html:370 templates/reports.html:578
+#: templates/reports.html:392 templates/reports.html:606
 msgid "All Issues"
 msgstr "Усі проблеми"
 
-#: templates/reports.html:377 templates/reports.html:454
-#: templates/reports.html:531
+#: templates/reports.html:399 templates/reports.html:476
+#: templates/reports.html:554
 msgid "Search:"
 msgstr "Пошук:"
 
-#: templates/reports.html:378 templates/reports.html:532
+#: templates/reports.html:400 templates/reports.html:555
 msgid "Search filenames..."
 msgstr "Пошук імен файлів..."
 
-#: templates/reports.html:383 templates/reports.html:460
-#: templates/reports.html:568 templates/reports.html:1447
+#: templates/reports.html:405 templates/reports.html:482
+#: templates/reports.html:596 templates/reports.html:1508
 msgid "Batch Rename"
 msgstr "Пакетне перейменування"
 
-#: templates/reports.html:397 templates/reports.html:474
-#: templates/reports.html:544
+#: templates/reports.html:419 templates/reports.html:496
 msgid "Current Filename"
 msgstr "Поточне ім'я файлу"
 
-#: templates/reports.html:399
+#: templates/reports.html:421
 msgid "Issues"
 msgstr "Проблеми"
 
-#: templates/reports.html:401
+#: templates/reports.html:423
 msgid "Suggested Name"
 msgstr "Запропоноване ім'я"
 
-#: templates/reports.html:411
+#: templates/reports.html:433
 msgid ""
 "Click \"Scan All ROMs\" to analyze your ROM collection against the naming"
 " standard."
@@ -13958,41 +14056,41 @@ msgstr ""
 "Натисніть «Сканувати всі ROM», щоб проаналізувати вашу колекцію ROM за "
 "стандартом найменування."
 
-#: templates/reports.html:425 templates/reports.html:448
+#: templates/reports.html:447 templates/reports.html:470
 msgid "Title Mismatch"
 msgstr "Невідповідність назви"
 
-#: templates/reports.html:429 templates/reports.html:449
+#: templates/reports.html:451 templates/reports.html:471
 msgid "Region Mismatch"
 msgstr "Невідповідність регіону"
 
-#: templates/reports.html:433 templates/reports.html:450
+#: templates/reports.html:455 templates/reports.html:472
 msgid "Year Mismatch"
 msgstr "Невідповідність року"
 
-#: templates/reports.html:445
+#: templates/reports.html:467
 msgid "Mismatch Type:"
 msgstr "Тип невідповідності:"
 
 #: templates/_macros/library_controls.html:40
-#: templates/museum/_parts/filters.html:13 templates/reports.html:447
-#: templates/systems.html:37
+#: templates/museum/_parts/filters.html:13 templates/reports.html:469
+#: templates/reports.html:547 templates/systems.html:37
 msgid "All Types"
 msgstr "Усі типи"
 
-#: templates/reports.html:455
+#: templates/reports.html:477
 msgid "Search..."
 msgstr "Пошук..."
 
-#: templates/reports.html:477
+#: templates/reports.html:499
 msgid "Scraped Title"
 msgstr "Отримана назва"
 
-#: templates/reports.html:485
+#: templates/reports.html:507
 msgid "Mismatch"
 msgstr "Невідповідність"
 
-#: templates/reports.html:494
+#: templates/reports.html:516
 msgid ""
 "Click \"Scan All ROMs\" to find filenames that don't match scraped "
 "metadata."
@@ -14000,25 +14098,15 @@ msgstr ""
 "Натисніть «Сканувати всі ROM», щоб знайти імена файлів, які не "
 "відповідають отриманим метаданим."
 
-#: templates/reports.html:522
-msgid "Mark:"
+#: templates/reports.html:545
+msgid "Type:"
 msgstr ""
 
-#: templates/reports.html:524
-msgid "All Marks"
+#: templates/reports.html:573
+msgid "Details"
 msgstr ""
 
-#: templates/reports.html:546
-msgid "Marks"
-msgstr ""
-
-#: templates/reports.html:555
-msgid ""
-"Click \"Scan All ROMs\" to list files whose names mark them as a bad "
-"dump, a hack, a beta or a prototype."
-msgstr ""
-
-#: templates/reports.html:574
+#: templates/reports.html:602
 msgid ""
 "This will rename <strong id=\"batchTotalCount\">0</strong> ROM files to "
 "their suggested names."
@@ -14026,136 +14114,144 @@ msgstr ""
 "Це перейменує <strong id=\"batchTotalCount\">0</strong> файлів ROM на "
 "запропоновані імена."
 
-#: templates/reports.html:581
+#: templates/reports.html:609
 msgid "This action cannot be undone. Make sure you have backups."
 msgstr "Цю дію неможливо скасувати. Переконайтеся, що у вас є резервні копії."
 
-#: templates/reports.html:597
+#: templates/reports.html:625
 msgid "Remaining"
 msgstr "Залишилось"
 
-#: templates/reports.html:613 templates/reports.html:1622
+#: templates/reports.html:641 templates/reports.html:1683
 msgid "Batch Rename Complete"
 msgstr "Пакетне перейменування завершено"
 
-#: templates/reports.html:616
+#: templates/reports.html:644
 msgid "These files were not renamed:"
 msgstr "Ці файли не було перейменовано:"
 
-#: templates/reports.html:624
+#: templates/reports.html:652
 msgid "Start Rename"
 msgstr "Почати перейменування"
 
-#: templates/reports.html:793
+#: templates/reports.html:672
+msgid "No marked copies found."
+msgstr ""
+
+#: templates/reports.html:676
+msgid "No skipped files found: a library scan sees every game file."
+msgstr ""
+
+#: templates/reports.html:680
+msgid "No broken disc files found."
+msgstr ""
+
+#: templates/reports.html:849
 msgid "Cleared"
 msgstr "Очищено"
 
-#: templates/reports.html:793
+#: templates/reports.html:849
 msgid "Scan results have been cleared."
 msgstr "Результати сканування очищено."
 
-#: templates/reports.html:915
+#: templates/reports.html:970
 msgid "Some scan checks encountered errors. Check browser console for details."
 msgstr ""
 "Під час деяких перевірок сканування сталися помилки. Подробиці дивіться в"
 " консолі браузера."
 
-#: templates/reports.html:1097
+#: templates/reports.html:1154
 msgid "No naming issues match the current filter."
 msgstr "Жодна проблема з назвами не відповідає поточному фільтру."
 
-#: templates/reports.html:1098
+#: templates/reports.html:1155
 msgid "No naming issues found! All ROMs follow the naming standard."
 msgstr "Проблем із назвами не знайдено! Усі ROM відповідають стандарту іменування."
 
-#: templates/reports.html:1203
+#: templates/reports.html:1260
 msgid "No name mismatches found! All ROM filenames match scraped metadata."
 msgstr ""
 "Розбіжностей у назвах не знайдено! Усі імена файлів ROM відповідають "
 "отриманим метаданим."
 
-#: templates/reports.html:1266
-msgid "No marked copies match the current filter."
+#: templates/reports.html:1328
+msgid "No files match the current filter."
 msgstr ""
 
-#: templates/reports.html:1267
-msgid "No marked copies found."
-msgstr ""
-
-#: templates/_modals/rename_modal.html:20 templates/reports.html:1299
+#: templates/_modals/rename_modal.html:20 templates/reports.html:1360
 msgid "Rename File"
 msgstr "Перейменувати файл"
 
-#: templates/reports.html:1299
+#: templates/reports.html:1360
 #, python-brace-format
 msgid "Rename ROM file to:<br><code>{name}</code>"
 msgstr "Перейменувати файл ROM на:<br><code>{name}</code>"
 
-#: templates/reports.html:1310
+#: templates/reports.html:1371
 msgid "Renamed"
 msgstr "Перейменовано"
 
-#: templates/reports.html:1310 templates/reports.html:1374
+#: templates/reports.html:1371 templates/reports.html:1435
 msgid "File renamed successfully."
 msgstr "Файл успішно перейменовано."
 
-#: templates/reports.html:1330 templates/settings.html:1317
+#: templates/reports.html:1391 templates/settings.html:1317
 msgid "System Type"
 msgstr "Тип системи"
 
-#: templates/reports.html:1330 templates/settings.html:1318
+#: templates/reports.html:1391 templates/settings.html:1318
 msgid "System Name"
 msgstr "Назва системи"
 
-#: templates/reports.html:1336
+#: templates/reports.html:1397
 msgid "Cannot Rename"
 msgstr "Неможливо перейменувати"
 
-#: templates/reports.html:1336
+#: templates/reports.html:1397
 msgid "No suggested filename available. Please re-scan to refresh the data."
 msgstr "Немає запропонованої назви файлу. Проскануйте повторно, щоб оновити дані."
 
-#: templates/reports.html:1349
+#: templates/reports.html:1410
 msgid "Naming convention:"
 msgstr "Правила іменування:"
 
-#: templates/_modals/rename_modal.html:8 templates/reports.html:1353
+#: templates/_modals/rename_modal.html:8 templates/reports.html:1414
 msgid "Current filename:"
 msgstr "Поточне ім'я файлу:"
 
-#: templates/reports.html:1357
+#: templates/reports.html:1418
 msgid "Rename to:"
 msgstr "Перейменувати на:"
 
-#: templates/reports.html:1360
+#: templates/reports.html:1421
 msgid "This will rename the file on disk. Make sure you have backups."
 msgstr "Файл буде перейменовано на диску. Переконайтеся, що маєте резервні копії."
 
-#: templates/_modals/rename_modal.html:4 templates/reports.html:1363
+#: templates/_modals/rename_modal.html:4 templates/reports.html:1424
 msgid "Rename ROM File"
 msgstr "Перейменувати файл ROM"
 
-#: templates/reports.html:1458
+#: templates/reports.html:1519
 msgid "Batch Rename Mismatches"
 msgstr ""
 
-#: templates/reports.html:1488
+#: templates/reports.html:1549
 msgid "No Items"
 msgstr "Немає елементів"
 
-#: templates/reports.html:1488
+#: templates/reports.html:1549
 msgid "No items with suggested names match your current filters."
 msgstr "Жоден елемент із запропонованими назвами не відповідає поточним фільтрам."
 
-#: templates/reports.html:1518
+#: templates/reports.html:1579
 msgid "Cancel Batch Rename?"
 msgstr "Скасувати пакетне перейменування?"
 
-#: templates/reports.html:1519
+#: templates/reports.html:1580
 msgid "A batch rename is in progress. Are you sure you want to cancel?"
 msgstr "Триває пакетне перейменування. Справді скасувати?"
 
-#: templates/reports.html:1566
+#: templates/reports.html:1627
 #, python-brace-format
 msgid "Renaming: {name}"
 msgstr "Перейменування: {name}"
