@@ -28,6 +28,7 @@ GEMINI = 'gemini'
 OPENAI = 'openai'
 CLAUDE = 'claude'
 RETROACHIEVEMENTS = 'retroachievements'
+WIKIPEDIA = 'wikipedia'
 
 NAMES = {
     SCREENSCRAPER: 'ScreenScraper',
@@ -41,6 +42,7 @@ NAMES = {
     OPENAI: 'OpenAI',
     CLAUDE: 'Claude',
     RETROACHIEVEMENTS: 'RetroAchievements',
+    WIKIPEDIA: 'Wikipedia',
 }
 
 # The services a game scrape searches.
@@ -70,6 +72,9 @@ _DEFAULT_PACE = {
     MOBYGAMES: 5.5,
     HOWLONGTOBEAT: 1.0,
     STEAM_STORE: 1.5,
+    # One page per console, a month apart. A page every six seconds was still
+    # refused with a 429 now and then (2026-12-26).
+    WIKIPEDIA: 10.0,
     # The AI providers: a gap from the last call, replacing a fixed sleep
     # before each one (PF03a#3). Each call itself takes seconds.
     GEMINI: 1.0,

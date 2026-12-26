@@ -146,6 +146,14 @@ def _no_core_information_download(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _no_wikipedia_download(monkeypatch):
+    """A scrape or AI Fill asks Wikipedia for sales first (PASS-59-344); a
+    test reaching it must not go to the network, nor to the real kept copy."""
+    from scraper import wikipedia_sales
+    monkeypatch.setattr(wikipedia_sales, '_figures', lambda page: {})
+
+
+@pytest.fixture(autouse=True)
 def _no_service_limits_between_tests():
     """A stop or pace in one test must not reach the next, or slow the suite."""
     from scraper import service_limits

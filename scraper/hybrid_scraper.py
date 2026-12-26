@@ -1006,6 +1006,8 @@ def _run_fallbacks(metadata, result, sources_data, game, db_game_id,
             'api_keys': fallback_settings.get('api_keys', {}),
             'searched_empty': searched_empty or {},
         }
+        if fallback_scrapers and not only_source:
+            _fill_listed_sales(metadata, result, system_folder, game_title)
         fetchable = [s for s in fallback_scrapers if s in _FALLBACK_FETCHERS]
         # One copied context per task: the progress tracker and step timer
         # are ContextVars, which a pool thread does not inherit. Leaving the
@@ -1042,6 +1044,23 @@ def _run_fallbacks(metadata, result, sources_data, game, db_game_id,
                 except Exception as fallback_error:
                     logger.warning(f"Fallback scraper {fallback_source} failed: {fallback_error}")
                 apply_progress.step_done()
+
+
+def _fill_listed_sales(metadata, result, system_folder, game_title):
+    """An empty sales figure from Wikipedia's best-seller lists, so the AI is
+    asked only for games no list has (PASS-59-344)."""
+    if metadata.get('units_sold'):
+        return
+    from scraper import wikipedia_sales
+    try:
+        units = wikipedia_sales.units_sold(system_folder, metadata.get('title'), game_title)
+    except Exception as e:  # noqa: BLE001 - a source never stops the scrape
+        logger.warning(f"Wikipedia sales skipped: {e}")
+        return
+    if units:
+        metadata['units_sold'] = units
+        result['filled_fields'].append(f'units_sold ({wikipedia_sales.LABEL})')
+        result['sources_used'].append(wikipedia_sales.LABEL)
 
 
 def _fetch_fallback(source, lookup):

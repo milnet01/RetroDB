@@ -13,7 +13,7 @@ import os
 from datetime import datetime, timezone
 
 from services.analytics import invalidate_analytics_cache
-from services.database import query, execute
+from services.database import execute, get_db_with_context, query
 from services.field_sources import credits as field_credits
 from services.game_query import invalidate_filter_cache, load_game
 from services.game_metadata_service import cross_map_ratings
@@ -118,6 +118,7 @@ def fill_game(game, fields=None):
     columns; drop what changed while the AI answered; write.
     """
     game_id = game['id']
+    game, listed = _fill_listed_sales(game, fields)
     from scraper.scrape_ai import (
         AI_FILLABLE_FIELDS, NoValues, NothingToAsk, PartialValues,
         get_game_details as ai_get_details,
@@ -188,7 +189,35 @@ def fill_game(game, fields=None):
         sets['scrape_history'] = history_json
 
     _save(game_id, sets, filled_fields)
-    return filled_fields
+    return listed + filled_fields
+
+
+def _fill_listed_sales(game, fields):
+    """(the game, the columns filled): an empty sales figure is filled from
+    Wikipedia's best-seller lists first, so the AI is not asked for it
+    (PASS-59-344)."""
+    if game.get('units_sold') or (fields is not None and 'units_sold' not in fields):
+        return game, []
+    from scraper import wikipedia_sales
+    from services.field_sources import _entries
+    units = wikipedia_sales.units_sold(game.get('system_folder'), game.get('title'))
+    if not units:
+        return game, []
+    history = [*_entries(game.get('scrape_history')), {
+        'timestamp': datetime.now(timezone.utc).isoformat(),
+        'primary_source': wikipedia_sales.LABEL, 'sources_used': [wikipedia_sales.LABEL],
+        'fields_filled': [f'units_sold ({wikipedia_sales.LABEL})'], 'fields_missing': [],
+        'scrape_mode': 'sales_list'}]
+    with get_db_with_context() as conn:
+        written = conn.execute(
+            "UPDATE games SET units_sold = ?, scrape_history = ? "
+            "WHERE id = ? AND units_sold IS ? AND scrape_history IS ?",
+            (units, json_lib.dumps(history), game['id'], game.get('units_sold'),
+             game.get('scrape_history'))).rowcount
+    if not written:
+        return game, []
+    invalidate_analytics_cache()
+    return load_game(game['id']) or game, ['units_sold']
 
 
 def _prompt_values(game, ai_fields, hand_edited, db_default_ctrl):
