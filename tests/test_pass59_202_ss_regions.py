@@ -48,7 +48,7 @@ def fetched(monkeypatch):
     reaches the network; images and manuals share this first check."""
     urls = []
 
-    def refuse(url):
+    def refuse(url, **_):
         urls.append(url)
         return False, None, None
 

@@ -221,9 +221,8 @@ def _fake_sources(monkeypatch, results, tgdb_data):
     from scraper.scraper_manager import scraper_manager
 
     def search(title, system_name=None, system_folder=None, limit=10, sources=None, **kw):
-        if sources:
-            return []
-        return results
+        # A gap-fill asks one source; the first search names them all (PASS-59-700).
+        return results if len(sources or ()) != 1 else []
 
     monkeypatch.setattr(scraper_manager, 'search_games', search)
     monkeypatch.setattr(hybrid_scraper, 'fetch_tgdb_extended', lambda source_id: tgdb_data)
@@ -295,7 +294,7 @@ def test_wishlist_gap_fill_refuses_a_wrong_game(db, monkeypatch):
         if sources == ['igdb']:
             return [{'source': 'igdb', 'id': 9, 'name': 'Completely Different Racer',
                      'score': 250}]
-        if sources:
+        if len(sources or ()) == 1:
             return []
         # No console on the item, so no source can confirm one.
         return [{'source': 'thegamesdb', 'id': 5, 'name': f'{PREFIX} Pikmin', 'score': 90,
