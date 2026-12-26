@@ -5244,10 +5244,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: user-request-2026-12-02.
 
-- 💭 [PASS-59-355] **Museum: 3D models of other consoles' outside redesigns (PS2 Slim, PSone, Wii Mini, DS Lite, Mega Drive II, Game Boy Color and more).**
+- 📋 [PASS-59-355] **Museum: 3D models of other consoles' outside redesigns (PS2 Slim, PSone, Wii Mini, DS Lite, Mega Drive II, Game Boy Color and more).**
   User decision 2026-12-02: decide which redesigns to add after the
   PASS-59-351 list is done. The Xbox 360 and PS3 versions are already
   part of PASS-59-351, with the version buttons on the console page.
+  Planned 2026-12-26 (the user asked for every considered item that can
+  now be built). The tools, the viewer and the version buttons exist
+  (PASS-59-351). First step: list the redesigns with the photos each needs,
+  for the user to pick from; they said on 2026-12-02 to choose after the
+  PASS-59-351 list is done.
   **Layman:** A console that was redesigned could show each of its looks in 3D, not only the first one.
   Kind: feature.
   Source: user-request-2026-12-02.
@@ -12413,7 +12418,7 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: perf.
   Source: PF09a#5, 2026-12-07 review (PASS-59-429); user chose after 4.0.0, 2026-12-08.
 
-- 💭 [PASS-59-685] **Parental controls for child accounts.**
+- 📋 [PASS-59-685] **Parental controls for child accounts.**
   Idea from the user, 2026-12-08. A child account sees and plays only
   what its parent allows. Candidate controls (the 2026-04-25
   multi-emulator launch spec listed them as future work, F9):
@@ -12422,6 +12427,9 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   cap and allowed hours (play_sessions already records time),
   and a parent PIN to change them. Needs a spec (role and data-flow
   change). The user chose 4.0.x, after 4.0.0 (2026-12-08).
+  Planned 2026-12-26 (user). Nothing blocks it: ratings are stored,
+  play_sessions records time, and game pages and lists share one query
+  builder. It stays in 4.0.x, after 4.0.0. First step: the spec.
   **Layman:** Parents can limit what a child's account sees and plays: by age rating, hidden games, and play-time limits.
   Kind: feature.
   Source: user-request-2026-12-08.
@@ -13398,10 +13406,15 @@ The desktop app ships once, as 5.0.0, when it is finished (user, 2026-11-21). Th
     instrument to collect that data.
   Moved to 5.0.0 as a note for the native app (user, 2026-11-20); not
   for the web version.
+  Reviewed 2026-12-26, left as considered. The measurement it waited for:
+  on 11,954 games the title search takes 1 ms, and title plus alternate
+  titles 11 to 12 ms (median of 7, sqlite3 directly on a library copy). An
+  index would save nothing a person can notice, and would miss text in the
+  middle of a word. Recommendation: drop it.
   **Layman:** Faster title search on very large libraries.
   Kind: implement.
 
-- 💭 [PASS-14-2] **— Gradual type hints on high-risk modules (LOW, L)**
+- 📋 [PASS-14-2] **— Gradual type hints on high-risk modules (LOW, L)**
   - **Target**: `scraper/metadata_merger.py`, `services/game_query.py`,
     `routes/games.py`.
   - **Why**: largest / most-called modules in the codebase. Type hints on
@@ -13416,10 +13429,13 @@ The desktop app ships once, as 5.0.0, when it is finished (user, 2026-11-21). Th
   ---
   Moved to 5.0.0 as a note for the native app (user, 2026-11-20); not
   for the web version.
+  Planned 2026-12-26 (user). Nothing blocks it. Of 116 functions in the
+  three target files, none has a return type today. It helps the web code
+  only; the Rust app would not use it.
   **Layman:** Add type labels to the biggest code files so mistakes show up sooner.
   Kind: implement.
 
-- 💭 [PASS-55-4] **Overlap whole games in the bulk scrape (PERF, L) — NOT STARTED**
+- 📋 [PASS-55-4] **Overlap whole games in the bulk scrape (PERF, L) — NOT STARTED**
   - **Status**: considered, not started 2026-07-05. `BulkScrapeManager._run_scrape`
     processes games one at a time on a single daemon thread; a small worker pool
     (e.g. 3-4 games in flight) is the largest theoretical win. Risk is real:
@@ -13431,10 +13447,15 @@ The desktop app ships once, as 5.0.0, when it is finished (user, 2026-11-21). Th
   ---
   Moved to 5.0.0 as a note for the native app (user, 2026-11-20); not
   for the web version.
+  Planned 2026-12-26 (user). The quota-aware limits it waited for exist
+  (PASS-59-215, service_limits.wait_for_turn). The loop is now
+  services/jobs/bulk_scrape.py _run_scrape. First step: measure how much of
+  a game's time is waiting on a service's own spacing, which overlap cannot
+  shorten.
   **Layman:** Scrape several games at once to finish a bulk scrape sooner.
   Kind: implement.
 
-- 💭 [PASS-59-135] **Scrape speed: fetch by stored IGDB or ScreenScraper ID instead of searching (LOW, M).**
+- 📋 [PASS-59-135] **Scrape speed: fetch by stored IGDB or ScreenScraper ID instead of searching (LOW, M).**
   - **Status**: deferred
   - **Where**: `hybrid_scraper.py` writes `igdb_id` and `screenscraper_id`
     but no scrape reads them to skip a search; only
@@ -13447,6 +13468,10 @@ The desktop app ships once, as 5.0.0, when it is finished (user, 2026-11-21). Th
   ---
   Moved to 5.0.0 as a note for the native app (user, 2026-11-20); not
   for the web version.
+  Planned 2026-12-26 (user). Both holds are gone: PASS-59-124 fixed the
+  wrong stored IDs and PASS-59-125 searches by file name. About half the
+  library holds an ID (5,561 IGDB, 5,776 ScreenScraper of 11,954).
+  Fill mode only, never Full Re-scrape.
   **Layman:** Look up games by their saved IGDB or ScreenScraper ID instead of searching again.
   Kind: implement.
 
