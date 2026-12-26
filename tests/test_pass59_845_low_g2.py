@@ -182,3 +182,186 @@ def test_a_minimum_match_score_of_zero_is_used(monkeypatch):
     assert scraper_manager.get_match_settings()['min_score'] == 0
 
 
+# ---- launcher ----------------------------------------------------------------
+
+def _launcher():
+    spec = importlib.util.spec_from_file_location(
+        'retrodb_launcher_g2', ROOT / 'scripts' / 'retrodb_launcher.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_the_launcher_probes_the_bound_address(monkeypatch):
+    launcher = _launcher()
+    monkeypatch.setattr(launcher, 'resolve_server_port', lambda **kw: 5000)
+    monkeypatch.setattr(launcher.config, 'SERVER_HOST', '192.0.2.7')
+    assert launcher.server_url() == 'http://192.0.2.7:5000'
+
+
+def test_the_launcher_probe_ignores_a_proxy():
+    """A proxy in the environment answering 502 is not a running server."""
+    env = {**os.environ, 'http_proxy': 'http://127.0.0.1:9', 'no_proxy': ''}
+    code = (
+        'import http.server, sys, threading\n'
+        'sys.path.insert(0, "scripts")\n'
+        'import retrodb_launcher as l\n'
+        'class H(http.server.BaseHTTPRequestHandler):\n'
+        '    def do_GET(s):\n'
+        '        s.send_response(200); s.end_headers()\n'
+        '    def log_message(s, *a): pass\n'
+        'srv = http.server.HTTPServer(("127.0.0.1", 0), H)\n'
+        'threading.Thread(target=srv.serve_forever, daemon=True).start()\n'
+        'l.server_url = lambda: f"http://127.0.0.1:{srv.server_port}"\n'
+        'proxy_hits = l.is_running()\n'
+        'srv.shutdown(); srv.server_close()\n'
+        'print(proxy_hits)\n')
+    out = subprocess.run([sys.executable, '-c', code], cwd=ROOT, env=env,
+                         capture_output=True, text=True, check=True).stdout
+    assert out.strip() == 'True'
+
+
+# ---- updater helper ----------------------------------------------------------
+
+def test_an_unknown_plan_version_says_why(monkeypatch, tmp_path):
+    monkeypatch.setattr(updater_apply, '_restart_old', lambda plan, log: None)
+    plan = {'plan_version': 99, 'status_path': str(tmp_path / 'status.json'),
+            'log_path': str(tmp_path / 'update.log')}
+
+    assert updater_apply.apply(plan) == 2
+
+    status = json.loads((tmp_path / 'status.json').read_text())
+    assert status['result'] == 'failed'
+    assert '99' in status['reason']
+
+
+def test_the_rollback_reason_is_written_before_the_old_version_starts():
+    source = (ROOT / 'updater_apply.py').read_text(encoding='utf-8')
+    failure = source[source.index("log(f'rolling back: {reason}')"):]
+    assert failure.index('write_rolled_back(') < failure.index('_restart_old(')
+
+
+def test_a_new_config_keeps_every_user_key(tmp_path):
+    example, old, out = (tmp_path / n for n in ('example.py', 'config.py', 'new.py'))
+    example.write_text('RPCS3_TROPHY_PATH = ""\nAPP_VERSION = "2.0.0"\n')
+    old.write_text('RPCS3_TROPHY_PATH = "/trophies"\n'
+                   'SCREENSCRAPER_USERNAME = "someone"\n'
+                   'SCREENSCRAPER_PASSWORD = "pw"\n')
+
+    updater_apply.merged_config(str(example), str(old), str(out))
+
+    values = {}
+    exec(out.read_text(), values)
+    assert values['RPCS3_TROPHY_PATH'] == '/trophies'
+    assert values['SCREENSCRAPER_USERNAME'] == 'someone'
+    assert values['SCREENSCRAPER_PASSWORD'] == 'pw'
+    assert values['APP_VERSION'] == '2.0.0'
+
+
+# ---- updater, server side ----------------------------------------------------
+
+@pytest.fixture
+def sandbox(monkeypatch, tmp_path):
+    monkeypatch.setattr(updater, '_base', lambda: str(tmp_path))
+    monkeypatch.setattr(updater, '_check_cache', None)
+    (tmp_path / 'data').mkdir()
+    return tmp_path
+
+
+class _Resp:
+    def __init__(self, payload=None, status=200, links=None):
+        self.status_code, self.payload, self.links = status, payload, links or {}
+
+    def json(self):
+        return self.payload
+
+
+def _rel(tag):
+    return {'tag_name': tag, 'draft': False, 'prerelease': False, 'assets': []}
+
+
+def test_a_failed_install_frees_the_download_job(sandbox, monkeypatch):
+    monkeypatch.setattr(updater.job, 'state', 'installing')
+    (sandbox / 'data' / 'update_status.json').write_text(json.dumps(
+        {'result': 'failed', 'reason': 'RetroDB did not stop', 'helper_pid': 1}))
+
+    updater.last_result()
+
+    assert updater.job.state == 'idle'
+
+
+def test_signature_check_does_not_load_the_archive(monkeypatch, tmp_path):
+    from sigstore.hashes import Hashed
+    from sigstore.models import Bundle
+    from sigstore.verify import Verifier
+    seen = []
+
+    class Fake:
+        def verify_artifact(self, input_, bundle, identity):
+            seen.append(input_)
+
+    monkeypatch.setattr(Bundle, 'from_json', staticmethod(lambda text: object()))
+    monkeypatch.setattr(Verifier, 'production', staticmethod(lambda **kw: Fake()))
+    archive = tmp_path / 'a.zip'
+    archive.write_bytes(b'retro' * 500000)
+
+    updater.verify_signature(str(archive), b'{}', '9.0.0')
+
+    assert isinstance(seen[0], Hashed)
+    assert seen[0].digest == hashlib.sha256(archive.read_bytes()).digest()
+
+
+def test_a_failed_check_keeps_the_known_update(sandbox, monkeypatch):
+    monkeypatch.setattr(updater, '_http_get', lambda url, **kw: _Resp([_rel('v4.0.9')]))
+    updater.check(force=True)
+    monkeypatch.setattr(updater, '_http_get', lambda url, **kw: _Resp(status=500))
+
+    result = updater.check(force=True)
+
+    assert result['error'] == 'GitHub answered 500'
+    assert result['release']['version'] == '4.0.9'
+
+
+def test_the_web_release_is_found_on_a_later_page(sandbox, monkeypatch):
+    second = 'https://api.github.com/repositories/1/releases?page=2'
+    pages = {updater.RELEASES_URL: _Resp([_rel('v4.5.0')], links={'next': {'url': second}}),
+             second: _Resp([_rel('v4.0.9')])}
+    monkeypatch.setattr(updater, '_http_get', lambda url, **kw: pages[url])
+
+    result = updater.check(force=True)
+
+    assert result['release']['version'] == '4.0.9'
+    assert result['desktop']['version'] == '4.5.0'
+
+
+# ---- installer, release workflow ---------------------------------------------
+
+def test_a_failed_config_copy_leaves_no_file(tmp_path):
+    import installer_core
+    dst = tmp_path / 'config.py'
+    with pytest.raises(OSError):
+        installer_core.copy_private(str(tmp_path / 'missing.py'), str(dst))
+    assert not dst.exists()
+
+
+@pytest.mark.skipif(shutil.which('bash') is None, reason='bash not available')
+def test_the_release_refuses_a_tag_that_is_not_the_app_version(tmp_path):
+    workflow = (ROOT / '.github' / 'workflows' / 'release.yml').read_text(encoding='utf-8')
+    step = workflow[workflow.index('- name: Tag matches APP_VERSION'):]
+    lines = step[step.index('run: |') :].splitlines()[1:]
+    body = []
+    for line in lines:
+        if line.strip() and not line.startswith(' ' * 10):
+            break
+        body.append(line[10:])
+    (tmp_path / 'config.example.py').write_text('APP_VERSION = "4.0.0"\n')
+
+    def run(tag):
+        return subprocess.run(['bash', '-e', '-c', '\n'.join(body)], cwd=tmp_path,
+                              env={**os.environ, 'TAG': tag}).returncode
+
+    assert run('v4.0.0') == 0
+    assert run('v4.0.0-rc.1') == 0
+    assert run('v4.0.1') != 0
+
+

@@ -56,7 +56,8 @@ update: the newest one is offered and installed as below. The newest
 release at 4.1.0 or later is the desktop app: status reports it as
 `desktop` (version and release page), and the web app links to it and never
 installs it. A web fix published after a desktop release is still found,
-because the whole list is read, not only GitHub's "latest".
+because the list is read page by page until it holds a web release, not only
+GitHub's "latest".
 
 The asset for this install:
 
@@ -74,7 +75,8 @@ installable.
 **Checking.** On demand (Check now) and, unless `update_check_auto` is off,
 at most once every 24 hours, started in the background by an admin's
 dashboard or Settings visit. The result is kept in memory and in
-`data/update_check.json`, so a restart does not re-query. Unauthenticated
+`data/update_check.json`, so a restart does not re-query. A failed check
+records its error and keeps the releases already known. Unauthenticated
 GitHub API use allows 60 requests an hour per address; one a day is far
 below it.
 
@@ -90,7 +92,8 @@ below it.
    Then fetch the signature bundle (at most 256 KiB) and check it with the
    `sigstore` package (`verify_signature`): the signer must be
    `release.yml` on tag `v{V}` of this repository
-   (`signer_identity`), issued by GitHub Actions. A missing package, a bad
+   (`signer_identity`), issued by GitHub Actions. The check takes the file's
+   SHA-256, not its bytes. A missing package, a bad
    bundle or another signer deletes the file and stops (PASS-59-170).
 3. Extract into `.update/staging/`. Every member name must stay inside the
    staging folder (no absolute paths, no `..`), symlink members are refused,
@@ -145,7 +148,8 @@ version, then reloads.
 
 `app.py` hands `--apply-update` to it before importing anything else, so
 the standalone binary can run it without starting a server or touching the
-database.
+database. A plan whose version it does not know, or that lacks a key it
+needs, writes `{"result": "failed", ...}` and restarts the old version.
 
 1. Wait up to 120 s for `pid` to exit. Then copy the database to
    `db_backup` with SQLite's backup API, owner-only and integrity-checked;
@@ -170,8 +174,9 @@ database.
      (`.update/manifest.json`) that the new version no longer has are moved to `rollback_dir` too.
      Afterwards write the new manifest.
    - **`config.py`** is rebuilt from the new `config.example.py`, keeping
-     each key of `updater_apply.USER_CONFIG_KEYS` the old file set and the
-     old file's permissions; the archive's own `config.py` is never used.
+     each key of `updater_apply.USER_CONFIG_KEYS` the old file set (one the
+     example has no line for is appended) and the old file's permissions; the
+     archive's own `config.py` is never used.
    - **Never written, whatever the archive holds:** `database/`, `logs/`,
      `.update/`, `data/settings.json`, `data/scraper_settings.json`, `data/rom_tools_config.json`,
      `data/psn_tokens.json`, `data/xbox_tokens.json`, `data/.secret_key`,
@@ -208,8 +213,9 @@ database.
    restore the database from `db_backup` (copying beside
    it, then moving `-wal` / `-shm` away and renaming over it; a failure at
    any step leaves the live database and its `-wal` as they were) if the
-   new version was started, start the old version the same way, and write
-   `{"result": "rolled_back", "reason": ...}`. When a file, the packages or
+   new version was started, write
+   `{"result": "rolled_back", "reason": ...}`, then start the old version the
+   same way. When a file, the packages or
    the database could not be put back, `not_restored` lists them and
    `reason` names the first three.
 
@@ -225,7 +231,8 @@ An undo that could not put every file back leaves its journal as
 
 On the next status request the old/new app reads `status_path` once,
 shows the outcome to the admin, and removes leftovers the helper could not
-(the Windows staging tree) once the helper's process is gone.
+(the Windows staging tree) once the helper's process is gone. A `failed`
+result read while the job is still `installing` returns the job to idle.
 
 ## 6. API (admin only)
 
