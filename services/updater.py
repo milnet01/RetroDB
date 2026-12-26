@@ -620,6 +620,20 @@ def _backup_path(version) -> str:
     return os.path.join(backup_dir, f'pre_update_{config.APP_VERSION}_to_{version}_{stamp}.db')
 
 
+def _prune_update_backups(backup_dir, keep=4):
+    """Delete all but the newest `keep` database copies earlier updates made;
+    with the one this update makes, five stay."""
+    try:
+        copies = sorted(
+            (os.path.join(backup_dir, n) for n in os.listdir(backup_dir)
+             if n.startswith('pre_update_') and n.endswith('.db')),
+            key=os.path.getmtime)
+        for path in copies[:-keep]:
+            os.remove(path)
+    except OSError as e:
+        logger.warning(f"Old update backups not pruned: {e}")
+
+
 def _spawn(argv, cwd):
     import updater_apply
     return updater_apply.spawn_detached(argv, cwd, _paths()['log'])
@@ -652,6 +666,7 @@ def install(port) -> dict:
         tree, kind, version = job.tree, job.kind, job.version
     try:
         db_backup = _backup_path(version)
+        _prune_update_backups(os.path.dirname(db_backup))
         plan = build_plan(tree, kind, version, port, db_backup)
         plan_path = _paths()['plan']
         with open(plan_path, 'w', encoding='utf-8') as f:

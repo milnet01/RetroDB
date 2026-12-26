@@ -21,6 +21,7 @@ from urllib.parse import urlsplit
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from config import DB_PATH
 from services import apply_progress
+from services.atomic_io import atomic_copy
 
 logger = logging.getLogger(__name__)
 
@@ -390,8 +391,16 @@ def download_image(url, dest_path, timeout=15, screenshot_of=None, overwrite=Fal
         # An overwrite keeps the old file aside until the new one is
         # finalized, so a failed finalize puts it back (A08#4).
         if overwrite and os.path.exists(dest_path):
-            old_path = dest_path + '.old'
-            os.replace(dest_path, old_path)
+            aside = dest_path + '.old'
+            # A second name for the old file, not a move: dest_path holds a
+            # picture at every moment, whenever the process stops.
+            if os.path.lexists(aside):
+                os.remove(aside)
+            try:
+                os.link(dest_path, aside)
+            except OSError:  # a drive with no hard links
+                atomic_copy(dest_path, aside)
+            old_path = aside
         # Atomic promote — between this point and the next line, dest_path
         # either stays absent or contains the complete tempfile bytes;
         # never a half-written body.
@@ -453,6 +462,10 @@ def download_image(url, dest_path, timeout=15, screenshot_of=None, overwrite=Fal
             # Failed between moving the old file aside and finishing: put it back.
             try:
                 os.replace(old_path, dest_path)
+                # Two names of one file: the replace does nothing, so the
+                # second name is still there.
+                if os.path.lexists(old_path):
+                    os.remove(old_path)
             except OSError:
                 pass
 

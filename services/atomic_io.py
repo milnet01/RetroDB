@@ -11,6 +11,7 @@ import errno
 import functools
 import json
 import os
+import shutil
 import tempfile
 
 # What fsync raises on a filesystem that cannot sync (some FUSE and network
@@ -22,6 +23,7 @@ __all__ = [
     'atomic_write_json',
     'atomic_write_bytes',
     'atomic_write_text',
+    'atomic_copy',
     'holding',
     'fsync_path',
     'flush_to_disk',
@@ -131,6 +133,19 @@ def atomic_write_text(path, text, *, encoding='utf-8', mode=0o644, fsync_dir=Tru
     atomic_write_bytes(
         path, text.encode(encoding), mode=mode, fsync_dir=fsync_dir,
     )
+
+
+def atomic_copy(src, dest):
+    """Copy `src` to `dest` in one step: a failed or interrupted copy leaves
+    `dest` as it was, never a truncated file."""
+    fd, tmp_path = tempfile.mkstemp(prefix='.atomic_', dir=os.path.dirname(dest) or '.')
+    os.close(fd)
+    try:
+        shutil.copy2(src, tmp_path)
+        os.replace(tmp_path, dest)
+    finally:
+        if os.path.exists(tmp_path):
+            os.remove(tmp_path)
 
 
 def holding(lock):

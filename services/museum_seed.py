@@ -22,6 +22,7 @@ import shutil
 import sqlite3
 
 import config
+from services.atomic_io import atomic_copy
 
 logger = logging.getLogger(__name__)
 
@@ -101,7 +102,7 @@ def _photo_for(controller_id, item):
                            controller_id, target)
             return None
         os.makedirs(folder, exist_ok=True)
-        shutil.copyfile(source, target)
+        atomic_copy(source, target)
     except OSError as e:
         logger.warning("Museum seed: photo for controller %s not copied: %s", controller_id, e)
         return None
