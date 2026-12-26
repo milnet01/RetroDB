@@ -125,11 +125,13 @@ def _controller_image_file(name):
 
 def _find_hardware_image(folder):
     """Find a hardware image for the given system folder."""
-    hardware_dir = os.path.join(config.STATIC_PATH, 'images', 'hardware')
-    for ext in ['.webp', '.png', '.jpg']:
-        path = os.path.join(hardware_dir, f"{folder}{ext}")
-        if os.path.exists(path):
-            return f"images/hardware/{folder}{ext}"
+    # Hardware pictures are named in lower case; the user folder comes first,
+    # as in the route that serves /static/images.
+    name = folder.lower()
+    for root in (config.IMAGE_PATH, os.path.join(config.STATIC_PATH, 'images')):
+        for ext in ('.webp', '.png', '.jpg', '.jpeg'):
+            if os.path.isfile(os.path.join(root, 'hardware', name + ext)):
+                return f"images/hardware/{name}{ext}"
     return None
 
 
@@ -137,14 +139,8 @@ def _get_top_games(system_id, museum_data):
     """Get top 10 games combining DB critic scores and AI-cached data."""
     db = get_request_db()
 
-    # Get top-scored games from DB with boxart
-    db_games = db.execute("""
-        SELECT g.id, g.title, g.critic_score, g.boxart
-        FROM games g
-        WHERE g.system_id = ? AND g.critic_score IS NOT NULL AND g.critic_score > 0
-        ORDER BY g.critic_score DESC
-        LIMIT 10
-    """, (system_id,)).fetchall()
+    from services.jobs.museum import top_games_db
+    db_games = top_games_db(db, system_id)
 
     top_games = []
     seen_titles = set()
@@ -167,6 +163,10 @@ def _get_top_games(system_id, museum_data):
             for ag in ai_games:
                 if len(top_games) >= 10:
                     break
+                # A stored 'db' entry is a copy of the query above, which
+                # decides what of the library's own is listed now.
+                if isinstance(ag, dict) and ag.get('source') == 'db':
+                    continue
                 title = ag.get('title', '') if isinstance(ag, dict) else str(ag)
                 if title and title not in seen_titles:
                     top_games.append({
@@ -582,7 +582,13 @@ def generate_all():
     """Start bulk AI generation for all systems."""
     from services.jobs import museum_generate_job
 
-    data = request.get_json(silent=True) or {}
+    from services.api_helpers import error
+
+    data = request.get_json(silent=True)
+    if data is None:
+        data = {}
+    if not isinstance(data, dict):
+        return error(_('Request body must be a JSON object'), 400)
     overwrite = data.get('overwrite', False)
     result = museum_generate_job.start(overwrite=overwrite)
     return job_reply(result)
@@ -1193,8 +1199,8 @@ def _download_first_usable_image(image_urls, controller_name):
             return data_bytes
         except BlockedURL as e:
             logger.warning(f"Museum: rejected SSRF candidate {image_url}: {e}")
-        except Exception:
-            continue
+        except Exception as e:
+            logger.warning(f"Museum: could not download {image_url}: {e}")
     return None
 
 

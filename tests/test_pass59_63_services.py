@@ -322,7 +322,7 @@ class TestMuseumRouteTopGames:
         conn.row_factory = sqlite3.Row
         conn.execute("CREATE TABLE systems (id INTEGER PRIMARY KEY, name TEXT, folder TEXT)")
         conn.execute("CREATE TABLE games (id INTEGER PRIMARY KEY, system_id INTEGER, "
-                     "title TEXT, critic_score INTEGER)")
+                     "title TEXT, critic_score INTEGER, boxart TEXT, version_group_id INTEGER, is_bonus_disc INTEGER, arcade_category TEXT)")
         conn.execute("CREATE TABLE system_museum (system_id INTEGER PRIMARY KEY, "
                      "history TEXT, summary TEXT, top_games TEXT, generated_at TEXT, "
                      "generated_by TEXT)")
@@ -360,7 +360,8 @@ def test_museum_ai_calls_run_side_by_side():
     from services.jobs.museum import with_top_games
     conn = sqlite3.connect(':memory:')
     conn.row_factory = sqlite3.Row
-    conn.execute("CREATE TABLE games (title TEXT, system_id INTEGER, critic_score INTEGER)")
+    conn.execute("CREATE TABLE games (id INTEGER PRIMARY KEY, title TEXT, system_id INTEGER, "
+                 "critic_score INTEGER, boxart TEXT, version_group_id INTEGER, is_bonus_disc INTEGER, arcade_category TEXT)")
     top_started = threading.Event()
 
     def call_fn(prompt, *_a, **_k):

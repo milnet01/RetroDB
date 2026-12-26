@@ -135,6 +135,8 @@ def _add_controller(conn, item, folder_ids):
     photo = _photo_for(controller_id, item)
     if photo:
         conn.execute("UPDATE controllers SET image = ? WHERE id = ?", (photo, controller_id))
+    if not _shows_shipped(photo, item):
+        conn.execute("UPDATE controllers SET photo_credit = NULL WHERE id = ?", (controller_id,))
     return controller_id
 
 
@@ -152,20 +154,45 @@ def _seed_photo(row, item, shipped):
                                 or item.get('key') == row['id'])
 
 
+def _shows_shipped(name, item):
+    """Whether the picture `name` is the item's shipped photo, which its credit
+    belongs to: the same picture as the shipped file, user folder first. The
+    image tools may have saved it again at another size or quality."""
+    shipped = item.get('image')
+    if not name or not _shipped_photo(shipped):
+        return False
+    folder = os.path.join(config.STATIC_PATH, 'images', 'controllers')
+    for root in (os.path.join(config.IMAGE_PATH, 'controllers'), folder):
+        path = os.path.join(root, name)
+        if os.path.isfile(path):
+            ours = os.path.join(folder, shipped)
+            if filecmp.cmp(ours, path, shallow=False):
+                return True
+            from scraper.image_dedup import compute_dhash, is_visual_duplicate
+            known = compute_dhash(ours)
+            return known is not None and is_visual_duplicate(path, [(shipped, known)])[0]
+    return False
+
+
 def _correct(conn, row, item, shipped):
     """Bring a controller nobody edited up to the release. True when it changed."""
-    values = _values(item)
-    changed = _differs(row, values)
-    if changed:
-        conn.execute(f"UPDATE controllers SET {', '.join(f'{k} = ?' for k in values)} WHERE id = ?",
-                     (*values.values(), row['id']))
+    changed = False
+    in_use = row['image']
     image = item.get('image')
     # A shipped photo replaces nothing but another shipped photo, or none.
-    if image and image != row['image'] and (not row['image'] or _seed_photo(row, item, shipped)):
+    if image and image != in_use and (not in_use or _seed_photo(row, item, shipped)):
         photo = _photo_for(row['id'], item)
         if photo:
             conn.execute("UPDATE controllers SET image = ? WHERE id = ?", (photo, row['id']))
+            in_use = photo
             changed = True
+    values = _values(item)
+    if not _shows_shipped(in_use, item):
+        values['photo_credit'] = None
+    if _differs(row, values):
+        conn.execute(f"UPDATE controllers SET {', '.join(f'{k} = ?' for k in values)} WHERE id = ?",
+                     (*values.values(), row['id']))
+        changed = True
     return changed
 
 

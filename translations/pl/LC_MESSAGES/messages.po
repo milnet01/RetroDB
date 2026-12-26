@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 17:58+0200\n"
+"POT-Creation-Date: 2026-12-26 18:03+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pl\n"
@@ -23,9 +23,21 @@ msgstr ""
 msgid "Not found"
 msgstr "Nie znaleziono"
 
-#: app.py:806
-msgid "Internal server error"
-msgstr "Wewnętrzny błąd serwera"
+#: app.py:806 routes/bonus_discs.py:260 routes/bonus_discs.py:278
+#: routes/games_search.py:186 routes/platform_import.py:323
+#: routes/scrape_logs.py:106 routes/scrape_logs.py:211
+#: routes/scrape_logs.py:223 routes/scrape_logs.py:255 routes/scraper.py:254
+#: routes/scraper.py:670 routes/scraper.py:691 routes/settings.py:325
+#: routes/settings.py:352 routes/settings.py:462 routes/settings.py:547
+#: routes/settings.py:580 routes/settings.py:623 routes/settings.py:642
+#: routes/settings.py:671 routes/steam_achievements.py:148
+#: routes/systems.py:165 routes/systems.py:371 routes/trophies.py:344
+#: routes/trophies.py:535 routes/trophies.py:565 routes/trophies.py:1074
+#: routes/trophies.py:1104 routes/trophies.py:1148 routes/trophies.py:1190
+#: routes/trophies.py:1246 routes/xbox_achievements.py:155
+#: services/api_helpers.py:46 services/psn_client.py:229
+msgid "An internal error occurred"
+msgstr "Wystąpił błąd wewnętrzny"
 
 #: app.py:822
 #, python-format
@@ -268,10 +280,10 @@ msgstr "RetroAchievements nie jest skonfigurowane"
 msgid "Could not fetch achievement data"
 msgstr "Nie udało się pobrać danych osiągnięć"
 
-#: routes/achievements.py:335 routes/controllers.py:240
-#: routes/controllers.py:356 routes/museum.py:383 routes/museum.py:478
-#: routes/museum.py:540 routes/ra_sync.py:97 routes/systems.py:106
-#: routes/systems.py:194
+#: routes/achievements.py:335 routes/controllers.py:169
+#: routes/controllers.py:242 routes/controllers.py:357 routes/museum.py:383
+#: routes/museum.py:478 routes/museum.py:540 routes/ra_sync.py:97
+#: routes/systems.py:106 routes/systems.py:194
 msgid "System not found"
 msgstr "Nie znaleziono systemu"
 
@@ -621,7 +633,7 @@ msgstr "Zmiana hasła nie jest wymagana"
 msgid "No file provided"
 msgstr "Nie podano pliku"
 
-#: routes/auth.py:707 routes/museum.py:843
+#: routes/auth.py:707 routes/museum.py:849
 msgid "No file selected"
 msgstr "Nie wybrano pliku"
 
@@ -641,7 +653,7 @@ msgstr ""
 "Przesyłanie awatarów wymaga biblioteki Pillow; poproś administratora o "
 "zainstalowanie wymaganych zależności projektu."
 
-#: routes/auth.py:752 routes/games.py:94 routes/museum.py:875
+#: routes/auth.py:752 routes/games.py:94 routes/museum.py:881
 msgid "Invalid image file"
 msgstr "Nieprawidłowy plik obrazu"
 
@@ -661,26 +673,11 @@ msgstr "Płyta bonusowa i gra nadrzędna muszą należeć do tego samego systemu
 msgid "A bonus disc links to a main game, one level only"
 msgstr "Dysk bonusowy łączy się z grą główną, tylko na jednym poziomie"
 
-#: routes/bonus_discs.py:260 routes/bonus_discs.py:278
-#: routes/games_search.py:186 routes/platform_import.py:323
-#: routes/scrape_logs.py:106 routes/scrape_logs.py:211
-#: routes/scrape_logs.py:223 routes/scrape_logs.py:255 routes/scraper.py:254
-#: routes/scraper.py:670 routes/scraper.py:691 routes/settings.py:325
-#: routes/settings.py:352 routes/settings.py:462 routes/settings.py:547
-#: routes/settings.py:580 routes/settings.py:623 routes/settings.py:642
-#: routes/settings.py:671 routes/steam_achievements.py:148
-#: routes/systems.py:165 routes/systems.py:371 routes/trophies.py:344
-#: routes/trophies.py:535 routes/trophies.py:565 routes/trophies.py:1074
-#: routes/trophies.py:1104 routes/trophies.py:1148 routes/trophies.py:1190
-#: routes/trophies.py:1246 routes/xbox_achievements.py:155
-#: services/api_helpers.py:46 services/psn_client.py:229
-msgid "An internal error occurred"
-msgstr "Wystąpił błąd wewnętrzny"
-
 #: routes/bonus_discs.py:327 routes/bonus_discs.py:358
-#: routes/controllers.py:139 routes/controllers.py:212
-#: routes/controllers.py:396 routes/museum.py:546 routes/settings.py:222
-#: routes/settings.py:507 routes/settings.py:590 routes/systems.py:186
+#: routes/controllers.py:146 routes/controllers.py:214
+#: routes/controllers.py:392 routes/museum.py:546 routes/museum.py:591
+#: routes/settings.py:222 routes/settings.py:507 routes/settings.py:590
+#: routes/systems.py:186
 msgid "Request body must be a JSON object"
 msgstr "Treść żądania musi być obiektem JSON"
 
@@ -1451,26 +1448,26 @@ msgstr[2] "Zdobyto %(num)s nowych trofeów!"
 msgid "Trophy progress updated."
 msgstr "Zaktualizowano postęp trofeów."
 
-#: routes/controllers.py:151 routes/controllers.py:224
+#: routes/controllers.py:158 routes/controllers.py:226
 msgid "Controller name is required"
 msgstr "Nazwa kontrolera jest wymagana"
 
-#: routes/controllers.py:153 routes/controllers.py:226
+#: routes/controllers.py:160 routes/controllers.py:228
 msgid "Release year must be a whole number"
 msgstr "Rok wydania musi być liczbą całkowitą"
 
-#: routes/controllers.py:158
+#: routes/controllers.py:165
 #, python-format
 msgid "Controller \"%(name)s\" already exists"
 msgstr "Kontroler „%(name)s” już istnieje"
 
-#: routes/controllers.py:231 routes/controllers.py:281
-#: routes/controllers.py:361 routes/museum.py:762 routes/museum.py:836
-#: routes/museum.py:913
+#: routes/controllers.py:203 routes/controllers.py:233
+#: routes/controllers.py:283 routes/controllers.py:395 routes/museum.py:768
+#: routes/museum.py:842 routes/museum.py:919
 msgid "Controller not found"
 msgstr "Nie znaleziono kontrolera"
 
-#: routes/controllers.py:236
+#: routes/controllers.py:238
 #, python-format
 msgid "Another controller named \"%(name)s\" already exists"
 msgstr "Inny kontroler o nazwie „%(name)s” już istnieje"
@@ -1543,7 +1540,7 @@ msgstr ""
 "RetroDB zarządza ustawieniami poszczególnych gier tylko dla DuckStation, "
 "PCSX2 i RPCS3."
 
-#: routes/games.py:92 routes/museum.py:865
+#: routes/games.py:92 routes/museum.py:871
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "Plik jest zbyt duży (> %(max)s MB)."
@@ -2164,48 +2161,48 @@ msgstr "Liczba sprzedanych egzemplarzy jest zbyt duża."
 msgid "Keep this to %(limit)d characters."
 msgstr "Maksymalnie %(limit)d znaków."
 
-#: routes/museum.py:783
+#: routes/museum.py:789
 msgid "Could not find a suitable image for this controller"
 msgstr "Nie udało się znaleźć odpowiedniego obrazu dla tego kontrolera"
 
-#: routes/museum.py:800
+#: routes/museum.py:806
 msgid "No controllers found"
 msgstr "Nie znaleziono kontrolerów"
 
-#: routes/museum.py:803
+#: routes/museum.py:809
 msgid "An image fetch is already running"
 msgstr "Pobieranie obrazów już trwa"
 
-#: routes/museum.py:839
+#: routes/museum.py:845
 msgid "No image file provided"
 msgstr "Nie podano pliku obrazu"
 
-#: routes/museum.py:855
+#: routes/museum.py:861
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "Plik jest zbyt duży (%(size)s MB). Maksimum to %(max)s MB."
 
-#: routes/museum.py:868
+#: routes/museum.py:874
 msgid "File is too small"
 msgstr "Plik jest zbyt mały"
 
-#: routes/museum.py:885
+#: routes/museum.py:891
 msgid "Uploaded, but the background could not be removed."
 msgstr "Przesłano, ale nie udało się usunąć tła."
 
-#: routes/museum.py:892
+#: routes/museum.py:898
 msgid "Failed to process image"
 msgstr "Nie udało się przetworzyć obrazu"
 
-#: routes/museum.py:916
+#: routes/museum.py:922
 msgid "No image to process"
 msgstr "Brak obrazu do przetworzenia"
 
-#: routes/museum.py:920
+#: routes/museum.py:926
 msgid "Image file not found"
 msgstr "Nie znaleziono pliku obrazu"
 
-#: routes/museum.py:930 routes/museum.py:933 routes/museum.py:937
+#: routes/museum.py:936 routes/museum.py:939 routes/museum.py:943
 #: services/js_i18n_strings.py:821
 msgid "Background removal failed"
 msgstr "Nie udało się usunąć tła"

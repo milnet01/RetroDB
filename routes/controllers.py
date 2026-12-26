@@ -13,25 +13,32 @@ from services.auth import login_required, editor_required, permission_required
 from services.api_helpers import handle_api_errors, success, error
 
 
+RELEASE_YEARS = (1900, 2100)
+
+
 def _parse_release_year(value):
     """(ok, year): `value` as a whole-number year, or None when absent.
 
-    Anything else (text, a fraction, a list, true) is refused, because the
-    year is later drawn into the page (PASS-59-364).
+    Anything else (text, a fraction, a list, true, a year outside
+    RELEASE_YEARS) is refused, because the year is later drawn into the page
+    (PASS-59-364).
     """
     if value is None or value == '':
         return True, None
-    if isinstance(value, bool):
+    if isinstance(value, str):
+        value = value.strip()
+        if not (value.isdecimal() and len(value) == 4):
+            return False, None
+        value = int(value)
+    if isinstance(value, bool) or not isinstance(value, int):
         return False, None
-    if isinstance(value, int):
-        return True, value
-    if isinstance(value, str) and value.strip().isdigit():
-        return True, int(value.strip())
-    return False, None
+    if not RELEASE_YEARS[0] <= value <= RELEASE_YEARS[1]:
+        return False, None
+    return True, value
 
-def _parse_system_ids(values):
-    """The listed system ids as a set, blanks skipped; None when `values` is
-    not a list or an entry is not the id of a system."""
+def _parse_ids(values, table):
+    """The listed ids as a set, blanks skipped; None when `values` is not a
+    list or an entry is not the id of a row in `table` (a literal name)."""
     if not isinstance(values, list):
         return None
     ids = set()
@@ -41,7 +48,7 @@ def _parse_system_ids(values):
         if isinstance(value, bool) or not str(value).isdecimal():
             return None
         ids.add(int(value))
-    known = {row['id'] for row in query("SELECT id FROM systems")}
+    known = {row['id'] for row in query(f"SELECT id FROM {table}")}
     return ids if ids <= known else None
 
 
@@ -157,26 +164,20 @@ def api_add_controller():
     if existing:
         return error(_('Controller "%(name)s" already exists') % {'name': name}, 400)
 
-    # Get max sort order
-    result = query("SELECT MAX(sort_order) as max_order FROM controllers", one=True)
-    sort_order = (result['max_order'] or 0) + 1
+    system_ids = _parse_ids(system_ids, 'systems')
+    if system_ids is None:
+        return error(_('System not found'), 404)
 
-    # Insert controller (without system_id - we use junction table now)
-    controller_id = execute("""
-        INSERT INTO controllers (name, manufacturer, release_year, description, button_layout, sort_order)
-        VALUES (?, ?, ?, ?, ?, ?)
-    """, (name, manufacturer, release_year, description, button_layout, sort_order))
-
-    # Add system associations to junction table
-    for sys_id in system_ids:
-        if sys_id:
-            try:
-                execute("""
-                    INSERT OR IGNORE INTO system_controllers (system_id, controller_id)
-                    VALUES (?, ?)
-                """, (int(sys_id), controller_id))
-            except Exception as e:
-                logger.warning(f"Could not add system {sys_id} to controller {controller_id}: {e}")
+    # One transaction: the controller and its systems, or neither.
+    with get_db_with_context() as conn:
+        # Without system_id - the junction table holds the systems
+        controller_id = conn.execute("""
+            INSERT INTO controllers (name, manufacturer, release_year, description, button_layout, sort_order)
+            VALUES (?, ?, ?, ?, ?, (SELECT COALESCE(MAX(sort_order), 0) + 1 FROM controllers))
+        """, (name, manufacturer, release_year, description, button_layout)).lastrowid
+        conn.executemany(
+            "INSERT INTO system_controllers (system_id, controller_id) VALUES (?, ?)",
+            [(sys_id, controller_id) for sys_id in system_ids])
 
     return success(message=f'Added controller "{name}"', id=controller_id)
 
@@ -198,7 +199,8 @@ def api_delete_controller(controller_id):
                         WHERE id = ? AND catalog_id IS NOT NULL""",
                      (controller_id,))
         # Delete the controller
-        conn.execute("DELETE FROM controllers WHERE id = ?", (controller_id,))
+        if not conn.execute("DELETE FROM controllers WHERE id = ?", (controller_id,)).rowcount:
+            return error(_('Controller not found'), 404)
     return success()
 
 
@@ -235,7 +237,7 @@ def api_update_controller(controller_id):
     if duplicate:
         return error(_('Another controller named "%(name)s" already exists') % {'name': name}, 400)
 
-    system_ids = _parse_system_ids(system_ids)
+    system_ids = _parse_ids(system_ids, 'systems')
     if system_ids is None:
         return error(_('System not found'), 404)
 
@@ -348,17 +350,11 @@ def api_get_system_controllers(system_id):
 def _set_default_controllers(system_id, controller_ids):
     """Replace a system's default controllers with `controller_ids`.
 
-    Blank ids are skipped, so none at all clears the defaults. Returns an
-    error response when the system or a controller is unknown, having
-    changed nothing, else None.
+    An empty set clears the defaults. Returns an error response when the
+    system is unknown, having changed nothing, else None.
     """
     if not query("SELECT id FROM systems WHERE id = ?", (system_id,), one=True):
         return error(_('System not found'), 404)
-
-    controller_ids = [cid for cid in controller_ids if cid]
-    for controller_id in controller_ids:
-        if not query("SELECT id FROM controllers WHERE id = ?", (controller_id,), one=True):
-            return error(_('Controller not found'), 404)
 
     # One transaction: a failure never leaves the system with no default.
     with get_db_with_context() as conn:
@@ -394,7 +390,9 @@ def api_set_system_default_controllers(system_id):
     data = request.get_json(silent=True)
     if not isinstance(data, dict):
         return error(_('Request body must be a JSON object'), 400)
-    controller_ids = data.get('controller_ids') or []
+    controller_ids = _parse_ids(data.get('controller_ids') or [], 'controllers')
+    if controller_ids is None:
+        return error(_('Controller not found'), 404)
 
     refused = _set_default_controllers(system_id, controller_ids)
     if refused:

@@ -14,6 +14,7 @@ model made for RetroDB. One that carries real logos names their owners in
 `logos`, and its credit names them.
 """
 import json
+import logging
 import os
 import re
 from functools import lru_cache
@@ -22,6 +23,8 @@ import config
 
 MODEL_DIR = 'models/hardware'
 
+logger = logging.getLogger(__name__)
+
 
 @lru_cache(maxsize=1)
 def _models():
@@ -29,7 +32,8 @@ def _models():
     try:
         with open(path, encoding='utf-8') as f:
             raw = json.load(f)
-    except (OSError, ValueError):
+    except (OSError, ValueError) as e:
+        logger.warning("No 3D models until restart: %s unreadable: %s", path, e)
         return {}
     return {key: {**entry, 'key': key, 'url': f'{MODEL_DIR}/{key}.glb'}
             for key, entry in raw.items()}

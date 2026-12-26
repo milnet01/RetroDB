@@ -17,6 +17,7 @@ from services.jobs.base import (
     acquire_job_singleton_lock, release_singleton_fd,
     restore_progress_counts, try_acquire_singleton_or_warn,
 )
+from services.game_query import GROUP_KEY_SQL, listed_sql
 from services.system_catalog import SYSTEM_SPECS
 
 logger = logging.getLogger(__name__)
@@ -347,13 +348,23 @@ class MuseumGenerateJob:
 
 
 def top_games_db(conn, system_id):
-    """The system's ten best critic-scored games."""
-    return conn.execute("""
-        SELECT title, critic_score FROM games
-        WHERE system_id = ? AND critic_score IS NOT NULL AND critic_score > 0
-        ORDER BY critic_score DESC
-        LIMIT 10
+    """The system's ten best critic-scored games: those the game lists show,
+    each version group and each title once, at its best score."""
+    rows = conn.execute(f"""
+        SELECT g.id, g.title, g.critic_score, g.boxart, {GROUP_KEY_SQL} AS group_key
+        FROM games g
+        WHERE g.system_id = ? AND g.critic_score > 0 AND {listed_sql('g')}
+        ORDER BY g.critic_score DESC, g.id
     """, (system_id,)).fetchall()
+    best, seen = [], set()
+    for row in rows:
+        keys = {row['group_key'], row['title']}
+        if not keys & seen:
+            best.append(row)
+            if len(best) == 10:
+                break
+        seen |= keys
+    return best
 
 
 class PartialTopGames(str):
@@ -499,7 +510,18 @@ def _parse_museum_response(raw_text):
         if raw_text:
             logger.warning(f"Museum: Failed to parse AI response: {raw_text.strip()[:200]}")
         return {}
+    for key in ('history', 'summary'):
+        if key in data:
+            data[key] = _as_text(data[key])
     return data
+
+
+def _as_text(value):
+    """An AI reply's prose as one string: paragraphs listed one by one are
+    joined, and anything else that is not text is ''."""
+    if isinstance(value, list) and all(isinstance(part, str) for part in value):
+        return '\n\n'.join(value)
+    return value if isinstance(value, str) else ''
 
 
 def _first_listed_object(raw_text):
