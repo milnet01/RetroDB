@@ -6,6 +6,7 @@
 # scraper module can use without requiring class inheritance.
 # =============================================================================
 
+import contextvars
 import functools
 import requests
 import logging
@@ -56,6 +57,10 @@ def get_scraper_conn():
 
 
 _RETRYABLE_5XX = (500, 502, 503, 504)
+
+# The screenshot addresses a download refused for the game's system during one
+# metadata_merger._download_screenshots_parallel call (PASS-59-412).
+_refused_screenshots = contextvars.ContextVar('refused_screenshots', default=None)
 
 
 def _backoff_delay(attempt):
@@ -301,6 +306,7 @@ def download_image(url, dest_path, timeout=15, screenshot_of=None, overwrite=Fal
         logger.debug(f"Image already exists, skipping: {dest_path}")
         return True
 
+    given_url = url  # as the caller knows it
     # Ensure URL is absolute
     # Only a protocol-relative address ('//host/x') is completed here. A
     # relative path or another scheme is left as it is and refused by the SSRF
@@ -384,6 +390,9 @@ def download_image(url, dest_path, timeout=15, screenshot_of=None, overwrite=Fal
             logger.warning(f"Image download rejected: not a usable file - {url}")
             return False  # the finally below drops the tempfile
         if screenshot_of and screenshot_impossible_for_game(tmp_path, screenshot_of):
+            refused = _refused_screenshots.get()
+            if refused is not None:
+                refused.append(given_url)
             return False  # the finally below drops the tempfile
         # mkstemp makes the file 0600; a picture stays readable by other
         # accounts, as a plain save is (PASS-59-585).

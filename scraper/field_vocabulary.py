@@ -208,6 +208,7 @@ PLATFORM_ALIASES = {
     'fm towns': 'FM Towns', 'fujitsu fm-7': 'FM-7',
     # TurboGrafx
     'tg16': 'TurboGrafx-16', 'turbografx16': 'TurboGrafx-16',
+    'turbografx-cd': 'TurboGrafx-CD',
     'pc engine cd-rom': 'PC Engine CD', 'pcfx': 'PC-FX',
     # Neo Geo
     'neogeo': 'Neo Geo', 'snk neo geo': 'Neo Geo',

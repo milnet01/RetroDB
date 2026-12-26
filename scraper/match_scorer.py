@@ -297,7 +297,7 @@ def calculate_tgdb_score(result, search_title):
 
 def calculate_igdb_score(result, search_title):
     """IGDB relevance score. Mutates result['title_score']."""
-    score = calculate_title_match_score(result.get('name', ''), search_title)
+    score = max(calculate_title_match_score(n, search_title) for n in result_names(result))
     result['title_score'] = score
     score += _listing_bonus(result, 'first_release_date')
     return score

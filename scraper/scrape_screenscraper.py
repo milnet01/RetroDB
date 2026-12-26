@@ -327,6 +327,11 @@ def _search_once(sanitized_title, system_id, username, password, dev_id, dev_pas
                 raise SourceDown("ScreenScraper did not answer")
             if response.status_code >= 500:
                 raise SourceDown(f"ScreenScraper server error {response.status_code}")
+            # A refused developer login can also arrive as 401 or 403.
+            if attempt == 0 and dev_id and response.status_code != 200 and _dev_creds_rejected(response):
+                logger.warning("ScreenScraper: Dev credentials rejected, retrying without them...")
+                service_limits.remember(_dev_note(dev_id), _DEV_REJECTED_SECONDS)
+                continue
 
             logger.info(f"ScreenScraper response status: {response.status_code}")
             

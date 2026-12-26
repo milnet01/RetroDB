@@ -21,6 +21,7 @@ from scraper import service_limits
 from scraper.base_scraper import http_post
 from scraper.title_normalizer import retry_without_accents
 from scraper.match_scorer import EXACT_TITLE_SCORE, calculate_title_match_score
+from services.release_dates import igdb_same_console
 
 logger = logging.getLogger(__name__)
 
@@ -227,6 +228,9 @@ IGDB_PLATFORM_MAP = {
     'xbox360': 12, 'microsoft xbox 360': 12, 'xbox 360': 12,
     # Xbox One
     'xboxone': 49, 'microsoft xbox one': 49, 'xbox one': 49,
+    # Xbox Series X|S
+    'xboxseriesx': 169, 'microsoft xbox series x|s': 169, 'xbox series x|s': 169,
+    'microsoft xbox series x': 169, 'xbox series x': 169,
     # Atari 2600
     'atari2600': 59, 'atari 2600': 59,
     # Atari 5200
@@ -390,7 +394,7 @@ def get_platform_id(system_name):
 # =============================================================================
 
 _SEARCH_FIELDS = ('id, name, game_type, first_release_date, platforms.id, platforms.name, '
-                  'platforms.abbreviation, release_dates.region, release_dates.platform, '
+                  'platforms.abbreviation, release_dates.release_region, release_dates.platform, '
                   'summary, alternative_names.name, alternative_names.comment')
 
 # IGDB game types that are not a game of their own: DLC, expansion, bundle, mod,
@@ -505,11 +509,15 @@ def _format_search_result(game, platform_id):
     platform, and its alternate titles."""
     # Try to get region from release dates
     region = None
-    release_dates = game.get('release_dates', [])
+    release_dates = [rd for rd in game.get('release_dates') or [] if isinstance(rd, dict)]
+    if platform_id:
+        # Another console's release says nothing of where this one came out.
+        release_dates = [rd for rd in release_dates
+                         if rd.get('platform') in igdb_same_console(platform_id)]
     if release_dates:
         # Prefer USA or World region
         for rd in release_dates:
-            r = rd.get('region')
+            r = rd.get('release_region')
             if r == 2:  # USA
                 region = 'USA'
                 break
@@ -517,7 +525,7 @@ def _format_search_result(game, platform_id):
                 region = 'World'
                 break
         if not region and release_dates:
-            region = _REGION_NAMES.get(release_dates[0].get('region'))
+            region = _REGION_NAMES.get(release_dates[0].get('release_region'))
 
     # Check if platform matches the searched platform
     platform_match = False
@@ -597,17 +605,24 @@ def search_games(title, system_name=None, limit=10):
         # The search command is designed to handle fuzzy matching better
         where_clause = 'version_parent = null' + platform_where
 
+        # Add-ons are dropped here, not by IGDB, so ask for more than `limit`:
+        # hacks and DLC filling every place would hide the game itself.
+        wide = max(limit * 5, 50)
+
+        def _games(found):
+            return [g for g in found or [] if not _is_someone_elses_add_on(g, title)]
+
         # Build query using search command
         body = f"""
         search "{search_title}";
         fields {_SEARCH_FIELDS};
         where {where_clause};
-        limit {limit};
+        limit {wide};
         """
 
         logger.info(f"Searching IGDB for: '{title}' (cleaned: '{search_title}') on platform: {system_name} (id: {platform_id})")
         logger.debug(f"IGDB query: {body}")
-        results = igdb_request("games", body, token)
+        results = _games(igdb_request("games", body, token))[:limit]
 
         # Remaster/remake fallback: if the best title match so far is poor, search
         # again without the version_parent filter, so titles like
@@ -616,7 +631,8 @@ def search_games(title, system_name=None, limit=10):
             best_title_score = _best_loose_title_score(search_title, results)
             if best_title_score < _RETRY_BELOW_SCORE:
                 logger.info(f"IGDB: best title score {best_title_score} is low — retrying without version_parent filter (remaster fallback)")
-                _add_without_version_filter(results, search_title, platform_id, limit, token)
+                _add_without_version_filter(results, search_title, platform_id, wide, token)
+                results = _games(results)[:limit * 2]
 
         # If still no results, try alternative search strategies
         if not results:
@@ -625,9 +641,9 @@ def search_games(title, system_name=None, limit=10):
             body = f"""
             fields {_SEARCH_FIELDS};
             where name ~ *"{search_title}"* & version_parent = null{platform_where};
-            limit {limit};
+            limit {wide};
             """
-            results = igdb_request("games", body, token)
+            results = _games(igdb_request("games", body, token))[:limit]
         
         if not results:
             # Strategy 2: Try with just the first two words (franchise name)
@@ -639,11 +655,9 @@ def search_games(title, system_name=None, limit=10):
                 search "{short_title}";
                 fields {_SEARCH_FIELDS};
                 where version_parent = null{platform_where};
-                limit {limit};
+                limit {wide};
                 """
-                results = igdb_request("games", body, token)
-
-        results = [g for g in results if not _is_someone_elses_add_on(g, title)]
+                results = _games(igdb_request("games", body, token))[:limit]
 
         formatted = [_format_search_result(game, platform_id) for game in results]
         logger.info(f"IGDB found {len(formatted)} results")

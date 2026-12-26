@@ -338,7 +338,7 @@ class TestRawgScreenshotsDoNotCollide:
         # Mirrors the IGDB / TGDB / ScreenScraper loops. Fixed indices meant a
         # re-scrape overwrote a stored screenshot, dedup then deleted it as a
         # duplicate of itself, and the name stayed in games.screenshots.
-        assert 'start_num = len(existing_ss) + 1' in src
+        assert 'start_num = _shot_start(existing_ss, 1)' in src
         assert '_rawg_ss{start_num + i}' in src
         # The skip itself lives in the loop every source shares (PASS-59-589).
         assert '_fetch_new_screenshots(' in src

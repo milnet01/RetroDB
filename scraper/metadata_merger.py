@@ -29,6 +29,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from config import IMAGE_PATH
 from services import apply_progress
 from services.game_utils import RATING_COLUMNS
+from scraper.field_vocabulary import RATING_ALIASES
 from services.image_utils import (
     preferred_image_extension,
     finalize_downloaded_image,
@@ -48,7 +49,7 @@ from services.release_dates import (
     source_date,
 )
 from scraper.base_scraper import (
-    within_screenscraper_limit,
+    _refused_screenshots, within_screenscraper_limit,
     downloaded_media_ok, per_game_screenshots_fit, screenshot_impossible_for_game,
 )
 from scraper.image_dedup import (
@@ -276,11 +277,6 @@ _MEDIA_DOWNLOAD_WORKERS = 4
 # most this many at once (PASS-59-412).
 _MEDIA_PARALLEL = 3
 
-# The screenshot addresses _download_and_finalize refused for the game's system
-# during one _download_screenshots_parallel call (PASS-59-412).
-_refused_screenshots = contextvars.ContextVar('refused_screenshots', default=None)
-
-
 def _screenscraper_workers():
     """How many ScreenScraper downloads may run at once: at most
     _MEDIA_PARALLEL, never more than the account's maxthreads. That number is
@@ -406,6 +402,17 @@ def empty_metadata():
     }
 
 
+def _shot_start(existing, first):
+    """The number the next screenshot file takes: past every number a listed
+    name carries, so a deleted shot's gap never gives a new address a name in
+    use. `first` is the number a game with no screenshots starts at."""
+    used = [int(m.group(1)) for m in (_SHOT_NUMBER.search(n) for n in existing) if m]
+    return max([len(existing) + first] + [n + 1 for n in used])
+
+
+_SHOT_NUMBER = re.compile(r'_(?:ss|screenshot_)(\d+)\.\w+$')
+
+
 def _fetch_new_screenshots(db_game_id, existing, candidates, source_label, fetch, *, workers=None,
                            overwrite=False):
     """The screenshot loop every source shares (PASS-59-589).
@@ -428,6 +435,7 @@ def _fetch_new_screenshots(db_game_id, existing, candidates, source_label, fetch
     relisted = []
     jobs = []
     urls = []
+    stale = set()  # names whose old picture stands in for a download that failed
     for url, filename in candidates:
         local_path = os.path.join(IMAGE_PATH, 'screenshots', filename)
         if _judged_before(judged, url, existing, relisted):
@@ -435,19 +443,26 @@ def _fetch_new_screenshots(db_game_id, existing, candidates, source_label, fetch
         if filename in existing or (
                 not overwrite and _skip_screenshot(filename, local_path, existing, relisted)):
             continue
+        def _job(u=url, p=local_path, f=filename):
+            if fetch(u, p):
+                return f
+            if overwrite and os.path.exists(p):
+                stale.add(f)
+                return f
+            return None
+
         urls.append(url)
-        jobs.append(lambda u=url, p=local_path, f=filename:
-                    f if fetch(u, p) or (overwrite and os.path.exists(p)) else None)
+        jobs.append(_job)
     # Fetch all screenshots concurrently, then dedup in order.
     return relisted + _download_screenshots_parallel(
         jobs,
         lambda: (get_existing_screenshot_hashes(existing, db_game_id)
                  + get_existing_screenshot_hashes(relisted)),
-        source_label, urls=urls, game_id=db_game_id, workers=workers)
+        source_label, urls=urls, game_id=db_game_id, workers=workers, stale=stale)
 
 
 def _download_screenshots_parallel(download_jobs, existing_hashes, source_label, *,
-                                   urls=None, game_id=None, workers=None):
+                                   urls=None, game_id=None, workers=None, stale=()):
     """Two-phase screenshot fetch: download every candidate concurrently, then
     run the perceptual-hash dedup SEQUENTIALLY in the original order.
 
@@ -472,6 +487,9 @@ def _download_screenshots_parallel(download_jobs, existing_hashes, source_label,
         urls: each job's source address. With `game_id`, each kept, duplicate
             or refused address is recorded, so a later scrape skips it.
         workers: at most this many at once (default _MEDIA_DOWNLOAD_WORKERS).
+        stale: filenames, filled by the jobs, that hold an old picture because
+            the download failed or was refused; kept, but not recorded as this
+            address's picture.
 
     Returns:
         list[str]: kept screenshot filenames, in the original job order.
@@ -517,8 +535,13 @@ def _download_screenshots_parallel(download_jobs, existing_hashes, source_label,
                 judged.append((url, 'refused', None))
             continue
         local_path = os.path.join(IMAGE_PATH, 'screenshots', filename)
-        if keep_screenshot_if_unique(local_path, filename, existing_hashes, source_label):
+        unique = keep_screenshot_if_unique(local_path, filename, existing_hashes, source_label)
+        if unique:
             kept.append(filename)
+        if filename in stale:
+            if url and url in refused:
+                judged.append((url, 'refused', None))
+        elif unique:
             judged.append((url, 'kept', filename))
         else:
             judged.append((url, 'duplicate', None))
@@ -628,6 +651,8 @@ def apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result, fill_only=Fa
             if not metadata['modes']:
                 from services.normalization import modes_from_player_count
                 metadata['modes'] = modes_from_player_count(tgdb_data.get('players'))
+                if metadata['modes']:
+                    result['filled_fields'].append('modes (TGDB)')
             result['filled_fields'].append('players (TGDB)')
 
     # Parse rating field into ESRB and PEGI
@@ -644,11 +669,12 @@ def apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result, fill_only=Fa
 
         # Check for PEGI rating
         if not metadata['pegi_rating']:
-            if 'pegi' in rating.lower():
-                numbers = re.findall(r'\d+', rating)
-                if numbers:
-                    metadata['pegi_rating'] = f"PEGI {numbers[0]}"
-                    result['filled_fields'].append('pegi_rating (TGDB)')
+            # The number after "PEGI": the string may name another board first.
+            age = re.search(r'pegi\D{0,3}(\d+)', rating, re.IGNORECASE)
+            value = _board_rating_value('pegi_rating', age.group(1)) if age else None
+            if value:
+                metadata['pegi_rating'] = value
+                result['filled_fields'].append('pegi_rating (TGDB)')
 
     # Pictures: only a field still empty is fetched, and never replaced. All
     # but the screenshots download together (PASS-59-699).
@@ -673,7 +699,7 @@ def apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result, fill_only=Fa
     if ss_urls:
         existing_screenshots = metadata['screenshots'].split(',') if metadata['screenshots'] else []
         existing_screenshots = [s.strip() for s in existing_screenshots if s.strip()]
-        start_num = len(existing_screenshots) + 1
+        start_num = _shot_start(existing_screenshots, 1)
         candidates, suffix_of = [], {}
         for i, url in enumerate(ss_urls[:5]):
             suffix = f'_ss{start_num + i}'
@@ -748,10 +774,12 @@ _BOARD_RATING_TEXT = {
 def _board_rating_value(field, text):
     """The stored value for a board's rating written as text ("PEGI 12",
     "E10+", "twelve"), or None when the board's table has no such rating."""
-    token = re.sub(r'^(?:ESRB|PEGI|CERO|USK|GRAC|CLASS_?IND|ACB)[\s_]*', '',
-                   str(text).strip().upper()).replace('+', '').strip()
+    bare = re.sub(r'^(?:ESRB|PEGI|CERO|USK|GRAC|CLASS_?IND|ACB)[\s_]*', '',
+                  str(text).strip().upper())
+    token = bare.replace('+', '').strip()
     token = _IGDB_RATING_WORDS.get(token, token)
-    return _BOARD_RATING_TEXT[field].get(token)
+    return (_BOARD_RATING_TEXT[field].get(token)
+            or RATING_ALIASES.get(field, {}).get(bare.strip().lower()))
 
 
 # ScreenScraper's classification type → the column it fills.
@@ -775,6 +803,14 @@ def _ss_rating_value(field, text):
     if field == 'pegi_rating' and text.isdigit():
         return f"PEGI {text}"
     return text if field == 'pegi_rating' else text.strip()
+
+
+def _ss_text(value):
+    """The words of a ScreenScraper entry, sent as {'text': ...} or as a bare
+    string; '' when it says nothing."""
+    if isinstance(value, dict):
+        value = value.get('text')
+    return str(value or '').strip()
 
 
 def _igdb_age_rating(rating):
@@ -861,8 +897,7 @@ def apply_igdb_to_metadata(metadata, igdb_data, db_game_id, result, fill_only=Fa
     if not metadata['title'] or not fill_only:
         if igdb_data.get('name'):
             metadata['title'] = normalize_title(igdb_data['name'])
-            if fill_only:
-                result['filled_fields'].append('title (IGDB)')
+            result['filled_fields'].append('title (IGDB)')
 
     # Alternate names — IGDB returns list of {name, comment?} where comment
     # is typically the region (e.g. "Japanese title") or platform variant.
@@ -999,7 +1034,7 @@ def apply_igdb_to_metadata(metadata, igdb_data, db_game_id, result, fill_only=Fa
         existing_screenshots = metadata['screenshots'].split(',') if metadata['screenshots'] else []
         existing_screenshots = [s.strip() for s in existing_screenshots if s.strip()]
 
-        start_num = len(existing_screenshots) + 1
+        start_num = _shot_start(existing_screenshots, 1)
         _candidates = []
         for i, ss in enumerate(screenshots[:5]):
             if ss.get('url'):
@@ -1157,7 +1192,7 @@ def apply_rawg_to_metadata(metadata, rawg_data, db_game_id, result, fill_only=Fa
         # was still in existing_ss and still went into games.screenshots. That
         # left a good screenshot gone from disk and dangling in the DB, which
         # the next scrape's stale prune then dropped from the DB too.
-        start_num = len(existing_ss) + 1
+        start_num = _shot_start(existing_ss, 1)
 
         _candidates = [
             (url, f"{db_game_id}_rawg_ss{start_num + i}{preferred_image_extension('screenshots', '.jpg')}")
@@ -1348,7 +1383,7 @@ def apply_mobygames_to_metadata(metadata, moby_data, db_game_id, result, fill_on
         screenshot_dir = os.path.join(IMAGE_PATH, 'screenshots')
         os.makedirs(screenshot_dir, exist_ok=True)
         existing_ss = [s.strip() for s in (metadata.get('screenshots') or '').split(',') if s.strip()]
-        start_num = len(existing_ss) + 1
+        start_num = _shot_start(existing_ss, 1)
         candidates = [
             (url, f"{db_game_id}_moby_ss{start_num + i}"
                   f"{preferred_image_extension('screenshots', _url_ext(url, 'png'))}")
@@ -1450,7 +1485,7 @@ def apply_steam_to_metadata(metadata, details, app_id, db_game_id, result, media
         existing = [s.strip() for s in (metadata['screenshots'] or '').split(',') if s.strip()]
         candidates = [
             (url, f"{db_game_id}_steam_ss{i}{preferred_image_extension('screenshots', '.jpg')}")
-            for i, url in enumerate(urls, start=len(existing) + 1)
+            for i, url in enumerate(urls, start=_shot_start(existing, 1))
         ]
         downloaded = _fetch_new_screenshots(
             db_game_id, existing, candidates, 'Steam',
@@ -1583,21 +1618,11 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
         _fill_regional_dates(metadata, screenscraper_regional_dates(dates), 'ScreenScraper', result)
 
     # Developer/Publisher - only fill if empty
-    if ss_data.get('developpeur') and not metadata['developer']:
-        dev = ss_data['developpeur']
-        if isinstance(dev, dict):
-            metadata['developer'] = dev.get('text', '')
-        else:
-            metadata['developer'] = str(dev)
-        result['filled_fields'].append('developer (ScreenScraper)')
-
-    if ss_data.get('editeur') and not metadata['publisher']:
-        pub = ss_data['editeur']
-        if isinstance(pub, dict):
-            metadata['publisher'] = pub.get('text', '')
-        else:
-            metadata['publisher'] = str(pub)
-        result['filled_fields'].append('publisher (ScreenScraper)')
+    for field, key in (('developer', 'developpeur'), ('publisher', 'editeur')):
+        company = _ss_text(ss_data.get(key))
+        if company and not metadata[field]:
+            metadata[field] = company
+            result['filled_fields'].append(f'{field} (ScreenScraper)')
 
     # Genre - only fill if empty
     genres = ss_data.get('genres', [])
@@ -1611,12 +1636,9 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
             fill_labels(metadata, result, 'genre', ', '.join(genre_names), 'ScreenScraper')
 
     # Players - only fill if empty
-    if ss_data.get('joueurs') and not metadata['players']:
-        players = ss_data['joueurs']
-        if isinstance(players, dict):
-            metadata['players'] = players.get('text', '')
-        else:
-            metadata['players'] = str(players)
+    players = _ss_text(ss_data.get('joueurs'))
+    if players and not metadata['players']:
+        metadata['players'] = players
         result['filled_fields'].append('players (ScreenScraper)')
 
     # Franchise/series (familles) - only fill if empty
@@ -1801,7 +1823,7 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
     # Screenshots - ALWAYS append, never replace
     existing_screenshots = metadata['screenshots'].split(',') if metadata['screenshots'] else []
     existing_screenshots = [s.strip() for s in existing_screenshots if s.strip()]
-    start_num = len(existing_screenshots)
+    start_num = _shot_start(existing_screenshots, 0)
 
     # Collect up to 5 candidate screenshot URLs from the medias list,
     # assigning a distinct indexed filename to each,

@@ -353,6 +353,9 @@ TGDB_SYSTEM_MAP = {
     'xbox360': 15, 'microsoft xbox 360': 15, 'xbox 360': 15,
     # Xbox One
     'xboxone': 4920, 'microsoft xbox one': 4920, 'xbox one': 4920,
+    # Xbox Series X|S
+    'xboxseriesx': 4981, 'microsoft xbox series x|s': 4981, 'xbox series x|s': 4981,
+    'microsoft xbox series x': 4981, 'xbox series x': 4981,
     # Atari 2600
     'atari2600': 22, 'atari 2600': 22,
     # Atari 5200
@@ -582,7 +585,10 @@ def _search_platform(title, system_name, system_id, limit):
                         if not region:
                             region_id = game.get('region_id')
                             if region_id:
-                                region_map = {1: 'USA', 2: 'Europe', 3: 'Japan', 4: 'World'}
+                                # Its /v1/Regions ids, which are video standards:
+                                # NTSC, NTSC-U, NTSC-C, NTSC-J, NTSC-K, PAL.
+                                region_map = {1: 'USA', 2: 'USA', 3: 'China', 4: 'Japan',
+                                              5: 'Korea', 6: 'Europe'}
                                 region = region_map.get(region_id)
 
                         if game_id:
@@ -618,6 +624,11 @@ def _search_platform(title, system_name, system_id, limit):
 # FETCH GAME DETAILS
 # =============================================================================
 
+def _as_dict(value):
+    """`value` if it is an object, else an empty one."""
+    return value if isinstance(value, dict) else {}
+
+
 def fetch_game_details(game_id):
     """Fetch detailed game information from TheGamesDB.
 
@@ -652,11 +663,11 @@ def fetch_game_details(game_id):
 
                     # Process boxart
                     boxart_url = None
-                    include_data = data.get('include', {})
-                    boxart_data = include_data.get('boxart', {})
+                    # TheGamesDB sends [] where an empty object is meant.
+                    boxart_data = _as_dict(_as_dict(data.get('include')).get('boxart'))
 
-                    base_url = boxart_data.get('base_url', {}).get('original', '')
-                    game_boxart = boxart_data.get('data', {}).get(str(game_id), [])
+                    base_url = _as_dict(boxart_data.get('base_url')).get('original', '')
+                    game_boxart = _as_dict(boxart_data.get('data')).get(str(game_id), [])
 
                     for art in game_boxart:
                         if art.get('side') == 'front':

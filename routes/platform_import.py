@@ -377,6 +377,8 @@ def api_steam_fetch_library():
 
     # Fetch library
     games = get_owned_games(steam_api_key, steam_id)
+    if games is None:
+        return error(_('Steam did not answer, or refused the request. Check your Steam key and try again later.'), 502)
     if not games:
         return error(_('No games found. Check that your Steam profile and game details are set to Public.'), 404)
 

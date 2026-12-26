@@ -65,7 +65,8 @@ def get_owned_games(api_key, steam_id):
 
     Returns:
         list: Game dicts with keys: appid, name, playtime_forever,
-              rtime_last_played, img_icon_url
+              rtime_last_played, img_icon_url. None when Steam did not answer
+              or refused the request, so an outage is not an empty library.
     """
     try:
         resp = http_get(f'{BASE_URL}/IPlayerService/GetOwnedGames/v1/', params={
@@ -76,15 +77,16 @@ def get_owned_games(api_key, steam_id):
             'format': 'json',
         }, timeout=30)
         if resp is None:
-            return []
+            return None
         resp.raise_for_status()
         data = resp.json().get('response', {})
         games = data.get('games', [])
         logger.info(f"Steam: Fetched {len(games)} owned games for user {steam_id}")
         return games
     except Exception as e:
-        logger.error(f"Steam get_owned_games error: {e}")
-        return []
+        # The error text carries the address, and the address carries the key.
+        logger.error(f"Steam get_owned_games error: {type(e).__name__}")
+        return None
 
 
 def get_player_achievements(api_key, steam_id, app_id, *, lang='english'):

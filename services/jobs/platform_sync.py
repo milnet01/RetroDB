@@ -661,7 +661,7 @@ class SteamSyncJob:
             owned_games = {}
             if has_account:
                 owned_games = {str(owned.get('appid')): owned
-                               for owned in get_owned_games(steam_api_key, steam_id)}
+                               for owned in get_owned_games(steam_api_key, steam_id) or []}
 
             answered = refused = 0
             sync_conn = _get_conn()

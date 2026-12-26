@@ -137,7 +137,8 @@ def alt_title_region(raw):
     if not r:
         return None, None
     if _CLDR_REGION_RE.match(r):
-        return r, None
+        # Two everyday codes are not CLDR's own.
+        return {'UK': 'GB', 'EU': '150'}.get(r, r), None
     if _SS_CODE_RE.match(r):
         if r in _SS_REGION_CODES:
             return _SS_REGION_CODES[r], None
@@ -200,7 +201,8 @@ def merge_alt_titles(existing, new_entries, primary_title=None):
             merged = []
     else:
         merged = []
-    merged = [_as_alt_entry(e) for e in merged]
+    # A stored title of only spaces makes no entry.
+    merged = [entry for entry in map(_as_alt_entry, merged) if entry]
 
     by_title = {e['title'].lower(): e for e in merged}
     primary = str(primary_title).strip().lower() if primary_title else None

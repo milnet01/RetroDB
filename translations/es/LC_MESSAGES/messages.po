@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 17:08+0200\n"
+"POT-Creation-Date: 2026-12-26 17:09+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -278,8 +278,8 @@ msgstr "No hay juegos con RetroAchievements en este sistema"
 msgid "Sync already in progress for %(name)s"
 msgstr "Ya hay una sincronización en curso para %(name)s"
 
-#: routes/achievements.py:390 routes/platform_import.py:477
-#: routes/platform_import.py:693 routes/ra_sync.py:140
+#: routes/achievements.py:390 routes/platform_import.py:479
+#: routes/platform_import.py:695 routes/ra_sync.py:140
 msgid "That job belongs to another user"
 msgstr "Esa tarea pertenece a otro usuario"
 
@@ -1632,8 +1632,8 @@ msgstr "El tiempo de juego con el que se abrió la ventana no es válido"
 msgid "No fields to update"
 msgstr "No hay campos que actualizar"
 
-#: routes/games.py:1319 routes/platform_import.py:434
-#: routes/platform_import.py:650 routes/platform_import.py:927
+#: routes/games.py:1319 routes/platform_import.py:436
+#: routes/platform_import.py:652 routes/platform_import.py:929
 #: routes/trophies.py:1328 templates/game_imports.html:622
 #: templates/game_imports.html:889
 msgid "No games selected"
@@ -2216,25 +2216,31 @@ msgstr ""
 
 #: routes/platform_import.py:381
 msgid ""
+"Steam did not answer, or refused the request. Check your Steam key and "
+"try again later."
+msgstr ""
+
+#: routes/platform_import.py:383
+msgid ""
 "No games found. Check that your Steam profile and game details are set to"
 " Public."
 msgstr ""
 "No se encontraron juegos. Comprueba que tu perfil de Steam y los detalles"
 " de los juegos estén configurados como Públicos."
 
-#: routes/platform_import.py:439
+#: routes/platform_import.py:441
 msgid "Could not create Windows system entry"
 msgstr "No se pudo crear la entrada del sistema Windows"
 
-#: routes/platform_import.py:497
+#: routes/platform_import.py:499
 msgid "Paste your OpenXBL key first."
 msgstr "Primero pega tu clave de OpenXBL."
 
-#: routes/platform_import.py:502
+#: routes/platform_import.py:504
 msgid "OpenXBL did not accept that key. Copy it again from xbl.io."
 msgstr "OpenXBL no aceptó esa clave. Vuelve a copiarla desde xbl.io."
 
-#: routes/platform_import.py:506 routes/platform_import.py:566
+#: routes/platform_import.py:508 routes/platform_import.py:568
 #: routes/xbox_achievements.py:133
 #, python-format
 msgid "OpenXBL's hourly limit was reached. Try again in %(minutes)s minutes."
@@ -2242,24 +2248,24 @@ msgstr ""
 "Se alcanzó el límite por hora de OpenXBL. Inténtalo de nuevo dentro de "
 "%(minutes)s minutos."
 
-#: routes/platform_import.py:508 routes/platform_import.py:568
+#: routes/platform_import.py:510 routes/platform_import.py:570
 msgid "OpenXBL did not answer. Try again later."
 msgstr "OpenXBL no respondió. Inténtalo de nuevo más tarde."
 
-#: routes/platform_import.py:560 routes/xbox_achievements.py:119
+#: routes/platform_import.py:562 routes/xbox_achievements.py:119
 #: services/jobs/platform_sync.py:965
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr "Primero añade tu clave de OpenXBL en Ajustes > Mi perfil."
 
-#: routes/platform_import.py:570
+#: routes/platform_import.py:572
 msgid "No games found in Xbox title history."
 msgstr "No se encontraron juegos en el historial de títulos de Xbox."
 
-#: routes/platform_import.py:768
+#: routes/platform_import.py:770
 msgid "PSN NPSSO not configured. Add it under Settings → My Profile."
 msgstr "El NPSSO de PSN no está configurado. Añádelo en Ajustes → Mi perfil."
 
-#: routes/platform_import.py:795
+#: routes/platform_import.py:797
 msgid "Failed to fetch PSN game list. Try syncing trophies first."
 msgstr ""
 "No se pudo obtener la lista de juegos de PSN. Prueba a sincronizar "

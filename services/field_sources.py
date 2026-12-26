@@ -7,11 +7,14 @@
 # =============================================================================
 
 import json
+import logging
 import re
 from datetime import datetime
 
 from scraper.field_vocabulary import VALIDATE_FIELDS
 from services.game_utils import RATING_SYSTEM_KEYS, RATING_SYSTEMS
+
+logger = logging.getLogger(__name__)
 
 _RATING_COLUMNS = tuple(RATING_SYSTEMS[k]['db_column'] for k in RATING_SYSTEM_KEYS)
 _CREDIT = re.compile(r'^(\w+) \((.*)\)$', re.DOTALL)
@@ -107,7 +110,11 @@ def hand_edit_history(history, old_values, new_values):
                if f in new_values and _text(new_values[f]) != _text(old_values.get(f))]
     if not changed:
         return None
-    return json.dumps(_entries(history) + [{
+    entries = _entries(history)
+    if history and not entries and str(history).strip() != '[]':
+        logger.warning('Scrape history could not be read, so it is left as it is')
+        return None
+    return json.dumps(entries + [{
         'timestamp': datetime.now().isoformat(),
         'primary_source': 'manual',
         'sources_used': ['Manual edit'],

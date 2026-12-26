@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 17:08+0200\n"
+"POT-Creation-Date: 2026-12-26 17:09+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nl\n"
@@ -278,8 +278,8 @@ msgstr "Geen games met RetroAchievements in dit systeem"
 msgid "Sync already in progress for %(name)s"
 msgstr "Synchronisatie al bezig voor %(name)s"
 
-#: routes/achievements.py:390 routes/platform_import.py:477
-#: routes/platform_import.py:693 routes/ra_sync.py:140
+#: routes/achievements.py:390 routes/platform_import.py:479
+#: routes/platform_import.py:695 routes/ra_sync.py:140
 msgid "That job belongs to another user"
 msgstr "Die taak is van een andere gebruiker"
 
@@ -1636,8 +1636,8 @@ msgstr "De speeltijd waarmee het venster werd geopend is ongeldig"
 msgid "No fields to update"
 msgstr "Geen velden om bij te werken"
 
-#: routes/games.py:1319 routes/platform_import.py:434
-#: routes/platform_import.py:650 routes/platform_import.py:927
+#: routes/games.py:1319 routes/platform_import.py:436
+#: routes/platform_import.py:652 routes/platform_import.py:929
 #: routes/trophies.py:1328 templates/game_imports.html:622
 #: templates/game_imports.html:889
 msgid "No games selected"
@@ -2224,27 +2224,33 @@ msgstr ""
 
 #: routes/platform_import.py:381
 msgid ""
+"Steam did not answer, or refused the request. Check your Steam key and "
+"try again later."
+msgstr ""
+
+#: routes/platform_import.py:383
+msgid ""
 "No games found. Check that your Steam profile and game details are set to"
 " Public."
 msgstr ""
 "Geen games gevonden. Controleer of je Steam-profiel en gamegegevens op "
 "Openbaar staan."
 
-#: routes/platform_import.py:439
+#: routes/platform_import.py:441
 msgid "Could not create Windows system entry"
 msgstr "Kon Windows-systeeminvoer niet aanmaken"
 
-#: routes/platform_import.py:497
+#: routes/platform_import.py:499
 msgid "Paste your OpenXBL key first."
 msgstr "Plak eerst je OpenXBL-sleutel."
 
-#: routes/platform_import.py:502
+#: routes/platform_import.py:504
 msgid "OpenXBL did not accept that key. Copy it again from xbl.io."
 msgstr ""
 "OpenXBL heeft die sleutel niet geaccepteerd. Kopieer hem opnieuw van "
 "xbl.io."
 
-#: routes/platform_import.py:506 routes/platform_import.py:566
+#: routes/platform_import.py:508 routes/platform_import.py:568
 #: routes/xbox_achievements.py:133
 #, python-format
 msgid "OpenXBL's hourly limit was reached. Try again in %(minutes)s minutes."
@@ -2252,26 +2258,26 @@ msgstr ""
 "De uurlimiet van OpenXBL is bereikt. Probeer het over %(minutes)s minuten"
 " opnieuw."
 
-#: routes/platform_import.py:508 routes/platform_import.py:568
+#: routes/platform_import.py:510 routes/platform_import.py:570
 msgid "OpenXBL did not answer. Try again later."
 msgstr "OpenXBL gaf geen antwoord. Probeer het later opnieuw."
 
-#: routes/platform_import.py:560 routes/xbox_achievements.py:119
+#: routes/platform_import.py:562 routes/xbox_achievements.py:119
 #: services/jobs/platform_sync.py:965
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr "Voeg eerst je OpenXBL-sleutel toe in Instellingen > Mijn profiel."
 
-#: routes/platform_import.py:570
+#: routes/platform_import.py:572
 msgid "No games found in Xbox title history."
 msgstr "Geen games gevonden in Xbox-titelgeschiedenis."
 
-#: routes/platform_import.py:768
+#: routes/platform_import.py:770
 msgid "PSN NPSSO not configured. Add it under Settings → My Profile."
 msgstr ""
 "PSN NPSSO niet geconfigureerd. Voeg deze toe bij Instellingen → Mijn "
 "profiel."
 
-#: routes/platform_import.py:795
+#: routes/platform_import.py:797
 msgid "Failed to fetch PSN game list. Try syncing trophies first."
 msgstr ""
 "Ophalen van PSN-gamelijst mislukt. Probeer eerst trofeeën te "

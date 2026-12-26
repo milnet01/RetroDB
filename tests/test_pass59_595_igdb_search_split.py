@@ -48,13 +48,13 @@ def test_loose_score_tiers():
 
 
 def test_format_search_result_region_and_alt_titles():
-    game = {'id': 7, 'name': 'X', 'release_dates': [{'region': 5}, {'region': 8}],
+    game = {'id': 7, 'name': 'X', 'release_dates': [{'release_region': 5}, {'release_region': 8}],
             'alternative_names': [{'name': ' Ekusu ', 'comment': ' JP '}, {'name': ''}]}
     r = si._format_search_result(game, None)
     assert r['region'] == 'World'
     assert r['alternate_titles'] == [{'title': 'Ekusu', 'region': 'JP'}]
     assert r['platform_match'] is False
-    only_jp = si._format_search_result({'id': 8, 'release_dates': [{'region': 5}]}, None)
+    only_jp = si._format_search_result({'id': 8, 'release_dates': [{'release_region': 5}]}, None)
     assert only_jp['region'] == 'Japan'
 
 
