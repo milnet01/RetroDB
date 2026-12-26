@@ -2573,7 +2573,7 @@ async function drawRateLimits(resultEl) {
                     // Parse ISO reset time to readable format
                     try {
                         const resetDate = new Date(d.requests_reset);
-                        const resetStr = resetDate.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+                        const resetStr = resetDate.toLocaleTimeString(document.documentElement.lang || undefined, {hour: '2-digit', minute: '2-digit'});
                         details.push(t({{ _('Resets: {when}')|tojson }}, {when: resetStr}));
                     } catch(e) {
                         details.push(t({{ _('Resets: {when}')|tojson }}, {when: escapeHtml(d.requests_reset)}));

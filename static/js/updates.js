@@ -49,7 +49,7 @@
     function formatDate(iso) {
         if (!iso) return '';
         const d = new Date(iso);
-        return isNaN(d) ? '' : d.toLocaleDateString();
+        return isNaN(d) ? '' : d.toLocaleDateString(document.documentElement.lang || undefined);
     }
 
     // ---------------------------------------------------------------------

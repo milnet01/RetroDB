@@ -480,7 +480,7 @@ function formatDate(dateStr) {
     // A bad date makes an Invalid Date, not an error (L30-C09).
     const d = new Date(dateStr);
     if (isNaN(d)) return dateStr || '';
-    return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    return d.toLocaleDateString(document.documentElement.lang || undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
 

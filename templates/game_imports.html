@@ -987,7 +987,7 @@ function formatPlaytime(minutes) {
 function formatTimestamp(unix) {
     if (!unix) return '';
     const d = new Date(unix * 1000);
-    return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    return d.toLocaleDateString(document.documentElement.lang || undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
 function updateFilterCounts(platform) {

@@ -979,7 +979,7 @@ const DateUtils = {
     formatReadable(date) {
         const d = new Date(date);
         if (isNaN(d)) return '';
-        return d.toLocaleDateString(undefined, {
+        return d.toLocaleDateString(document.documentElement.lang || undefined, {
             year: 'numeric',
             month: 'short',
             day: 'numeric',

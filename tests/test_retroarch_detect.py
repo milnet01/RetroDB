@@ -86,7 +86,7 @@ def test_validate_binary_handles_empty():
     """An empty string is rejected (no binary configured)."""
     from routes.launch_settings import _validate_binary
     info = _validate_binary('')
-    assert info.get('error') == 'empty'
+    assert info.get('error') and not info['path']
 
 
 def test_validate_binary_rejects_nonexistent():
@@ -101,7 +101,7 @@ def test_validate_cores_dir_handles_empty():
     """An empty string is rejected (no cores dir configured)."""
     from routes.launch_settings import _validate_cores_dir
     info = _validate_cores_dir('')
-    assert info.get('error') == 'empty'
+    assert info.get('error') and not info['path']
 
 
 def test_validate_cores_dir_rejects_nondir(tmp_path):

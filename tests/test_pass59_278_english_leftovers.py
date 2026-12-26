@@ -92,3 +92,24 @@ def test_play_times_are_translated(pseudo):
 @pytest.mark.parametrize('value', [None, '', '--', '25½ Hours', '25h'])
 def test_other_play_time_text_is_left_alone(english, value):
     assert play_time_filter(value) == value
+
+
+def test_dates_follow_the_chosen_language_not_the_browsers():
+    """PASS-59-279: a script date names the page's language. The Swedish and
+    British forms are the fixed 2026-01-31 13:05 layout, not a language."""
+    wrong = []
+    sources = [p for p in (Path(REPO_ROOT) / 'static/js').glob('*.js') if 'bundle' not in p.name]
+    for path in sources + list(TEMPLATES.rglob('*.html')):
+        for call in re.findall(r"toLocale(?:Date|Time)String\(([^,)]*)", path.read_text(encoding='utf-8')):
+            if call not in ("document.documentElement.lang || undefined", "'sv-SE'", "'en-GB'"):
+                wrong.append((path.name, call))
+    assert wrong == []
+
+
+def test_the_retroarch_check_answers_in_the_readers_language(monkeypatch, tmp_path):
+    from routes import launch_settings
+    monkeypatch.setattr(launch_settings, '_', lambda text: 'T:' + text)
+    answers = [launch_settings._validate_binary(''), launch_settings._validate_binary('/no/such/file'),
+               launch_settings._validate_cores_dir(''), launch_settings._validate_cores_dir('/no/such/folder'),
+               launch_settings._validate_cores_dir(str(tmp_path))]
+    assert all(a['error'].startswith('T:') for a in answers)

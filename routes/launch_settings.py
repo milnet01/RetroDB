@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 from flask import Blueprint, request
+from flask_babel import gettext as _
 
 from services.api_helpers import handle_api_errors, success
 from services.auth import admin_required
@@ -82,17 +83,17 @@ def _probe_cores_dir(binary: str = '') -> str:
 
 def _validate_binary(path: str) -> dict:
     if not path:
-        return {'path': '', 'error': 'empty'}
+        return {'path': '', 'error': _('RetroArch was not found')}
     if path.startswith('flatpak run '):
         return {'path': path, 'version': 'flatpak'}
     if not Path(path).exists():
-        return {'path': path, 'error': 'not found'}
+        return {'path': path, 'error': _('RetroArch was not found there')}
     try:
         rv = subprocess.run([path, '--version'],
                             capture_output=True, text=True, timeout=5, env=host_env())
         out = (rv.stdout or '') + (rv.stderr or '')
         if 'RetroArch' not in out:
-            return {'path': path, 'error': 'binary did not report RetroArch'}
+            return {'path': path, 'error': _('that program is not RetroArch')}
         first = out.strip().split('\n', 1)[0]
         return {'path': path, 'version': first[:120]}
     except Exception as e:
@@ -101,14 +102,14 @@ def _validate_binary(path: str) -> dict:
 
 def _validate_cores_dir(path: str) -> dict:
     if not path:
-        return {'path': '', 'error': 'empty'}
+        return {'path': '', 'error': _('no cores folder was found')}
     p = Path(path).expanduser()
     if not p.is_dir():
-        return {'path': str(p), 'error': 'not a directory'}
+        return {'path': str(p), 'error': _('the cores folder was not found')}
     cores = list(p.glob('*_libretro.so')) + list(p.glob('*_libretro.dll')) + \
         list(p.glob('*_libretro.dylib'))
     if not cores:
-        return {'path': str(p), 'error': 'no *_libretro.* files'}
+        return {'path': str(p), 'error': _('the cores folder holds no cores')}
     return {'path': str(p), 'core_count': len(cores)}
 
 
