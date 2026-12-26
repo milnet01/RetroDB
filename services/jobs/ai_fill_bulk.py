@@ -21,6 +21,7 @@ import threading
 import time
 from datetime import datetime, timezone
 
+from services.log_redactor import redact
 from services.jobs.base import (
     _get_conn,
     persist_job_start, persist_job_complete,
@@ -229,7 +230,7 @@ class AiFillBulkJob:
         except Exception as e:
             # Games already filled keep what they got.
             logger.error(f"AI fill run stopped: {e}", exc_info=True)
-            status, error = 'failed', str(e)
+            status, error = 'failed', redact(str(e))
 
         with self._lock:
             self.completed = True

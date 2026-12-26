@@ -4,7 +4,7 @@
 > a `job_queue` table for crash recovery, an `fcntl.flock`-based cross-process
 > singleton, a `self.cancelled` cooperative-cancel flag, and a module-level
 > `shutdown_requested` Event for SIGTERM drain. New jobs subclass nothing —
-> they reuse the helpers, follow the seven invariants in §13, and add a test
+> they reuse the helpers, follow the invariants in §13, and add a test
 > using the `tests/test_bulk_scrape_job.py` patching stanza.
 
 Cross-references: [`CLAUDE.md`](../../CLAUDE.md) (project-level rules),
@@ -46,9 +46,11 @@ can be resumed (or surfaced) on the next start.
 | `museum_images.py` | `MuseumImageFetchJob` | `museum_images_job` | Fetches missing controller images for one system's Museum page (search, download, background removal). Not persisted. |
 | `player_cores.py` | `PlayerCoresJob` | `player_cores_job` | Downloads the bundled player's cores and the shader pack, from Play or Settings > Emulators (PASS-59-81 §4.4). A request for a queued core joins it. Not persisted. |
 | `ss_region_repair.py` | `SsRegionRepairJob` | `ss_region_repair_job` | ROM Tools > Fix Box and Manual Regions: looks up by its ScreenScraper id each game holding a box, 3D box or manual an old scrape named `<id>_ss_boxart.*`, `<id>_ss_boxart3d.*` or `<id>_ss_manual.*`, and swaps a file only where `ss_regions.by_region` no longer chooses the first listed entry, which is what the old scrape took (PASS-59-202). A swapped name gains its region, and the old file goes last; in a game not yet settled, a swapped file is looked at again only where the order no longer ranks its region. A game is asked about once: `games.ss_region_checked` marks it once every file is settled, and a game first scraped after the job's earliest `job_queue` row whose params carry `order: readable` is marked without asking (an earlier run chose by region alone). Stops when ScreenScraper says its daily limit is reached (`scrapers.md` §10). Its page, `/tools/box-regions`, reads its flat status reply, pauses, resumes and stops it, and lists every game holding a swapped file (`swapped_games()`); while a run goes, the list asks only for the games that run changed since its last look (`changes_since()`). Not resumable after a restart; a later run skips what is done. |
+| `box_build.py` | `BoxBuildJob` | `box_build_job` | Builds the 3D box face files for many games, one game at a time. |
+| `mobygames_catch_up.py` | `MobyGamesCatchUpJob` | `mobygames_catch_up_job` | Background fill from MobyGames for games an earlier scrape could not ask it about. |
 | `mame_names.py` | `MameNamesJob` | `mame_names_job` | Reads the MAME lists the user chose and gives each game in an arcade folder its real name, year, maker and category (PASS-59-227). |
 | `ai_fill_bulk.py` | `AiFillBulkJob` | `ai_fill_bulk_job` | ROM Tools > Bulk AI Fill: runs `services/ai_fill.fill_game` on every game of one system or all systems that has a switched-on field (`ai_fill.FIELD_GROUPS`) empty, writing only those fields. Resumable, with its switches: a restarted run skips games whose scrape history has an `ai_fill` entry (an answer with nothing new leaves one too), and with `include_done` skips those done since the run began. Its status reply is flat, for the AI Fill toast. Stops after `MAX_FAILURES_IN_A_ROW` games in a row get no answer. |
-| `webp_migrate.py` | `WebPMigrateJob` | `webp_migrate_job` | Bulk JPEG/PNG → WebP format migration for boxart / boxart_3d / fanart / screenshots (FU.3, v3.6.19). |
+| `webp_migrate.py` | `WebPMigrateJob` | `webp_migrate_job` | Bulk JPEG/PNG → WebP format migration for boxart / boxart_back / boxart_3d / fanart / screenshots / game_logo (FU.3, v3.6.19). |
 
 ## 3. Lifecycle / states
 
@@ -62,9 +64,9 @@ Two state planes, with distinct vocabularies:
    This is the **persistent** view used by the dashboard recovery banner.
 
 > Note: `paused` is an in-memory-only state. There is no `paused` value
-> persisted to `job_queue.status` — only `BulkScrapeJob` / `PSNRefreshJob`
-> implement pause/resume and they keep the persisted status at `running`
-> while paused.
+> persisted to `job_queue.status` — `BulkScrapeJob`, `PSNRefreshJob` and
+> `SsRegionRepairJob` implement pause/resume and keep the persisted status at
+> `running` while paused.
 
 State machine (one job's lifetime):
 
@@ -201,6 +203,8 @@ Lock-name → DB column-name mapping (used in routes / `request_shutdown`):
 | `alt_titles_backfill.lock` | `alt_titles_backfill_job` |
 | `hltb_bulk.lock` | `hltb_bulk_job` |
 | `ss_region_repair.lock` | `ss_region_repair_job` |
+| `box_build.lock` | `box_build_job` |
+| `mobygames_catch_up.lock` | `mobygames_catch_up_job` |
 | `mame_names.lock` | `mame_names_job` |
 | `museum_images.lock` | `museum_images_job` |
 | `player_cores.lock` | `player_cores_job` |
@@ -211,8 +215,8 @@ Lock-name → DB column-name mapping (used in routes / `request_shutdown`):
 
 - **Windows** — `fcntl` import fails; `acquire_job_singleton_lock` returns
   the sentinel `0` ("acquired, no real lock"). Same-process `self.running`
-  becomes the only guard. RetroDB's deployment target is Linux, so this is
-  a development-only mode.
+  becomes the only guard, which is enough for the one server process the
+  Windows launcher runs.
 - **NFS / flock-unsupported filesystems** — `flock()` raises `OSError`;
   the helper logs a warning and again returns `0`. The `data/` directory
   must be on a local filesystem for the cross-process guard to be real.
@@ -269,7 +273,8 @@ rule, and exists because the join in `_fetch_trophy_titles`
 (`services/jobs/psn_refresh.py`; `_run_refresh` passes `FETCH_TIMEOUT = 300`
 seconds) can time out — see Pass 41.6 in
 `roadmap.md`, sub-item (3) of the original plan ("`_fetch_titles` inner
-thread cancel event").
+thread cancel event"). The join is made in short steps, so a cancel or
+shutdown ends the wait while Sony is not answering.
 
 ## 7. `processing` field contract
 
@@ -350,11 +355,15 @@ PASS-59-243):
    `resume_rows`, both in `services/jobs/checkpoint.py`. The remaining
    singletons (`ImageResizeJob`, `AltTitlesBackfillJob`,
    `HLTBBulkLookupJob`, `WebPMigrateJob`, `MuseumImageFetchJob`,
-   `PlayerCoresJob`) have no
+   `PlayerCoresJob`, `MameNamesJob`, `BoxBuildJob`,
+   `MobyGamesCatchUpJob`) have no
    `resume_from_params` — they're idempotent and re-run from the top after
    `interrupted`. `MuseumImageFetchJob` writes no job row at all: a restart
    loses one system's fetch, which a second click redoes. Nor does
    `PlayerCoresJob`: a restart loses a download, and the next Play asks again.
+   `MobyGamesCatchUpJob` writes none either: its list is in the database.
+   The Xbox and RA resumes refuse when the account they need is gone, so the
+   saved progress is not given up for a run that cannot start.
 
 **`params` must include enough to resume.** Most jobs persist the full
 `game_ids` list in `params` so resume doesn't have to re-query — this
@@ -374,7 +383,7 @@ it. The fields and their consumers
 | `paused` | bool | bulk_scrape, psn_refresh, ss_region_repair | paused state |
 | `current` / `total` / `percent` | int | all jobs except: `ai_fill_bulk` and `player_cores` (no `current`; they send `processed`); `mame_names` (no `percent`) | progress bar fill |
 | `processed` / `processing` | int | bulk_scrape, ai_fill_bulk, museum (both); psn_refresh, image_resize, museum_images, player_cores (`processed` only) (§7) | counter strings above + below the bar |
-| `success` / `failed` / `skipped` | int | scrape / sync jobs (`ai_fill_bulk` sends `success_count`, `failed`, `skipped`) | result-breakdown line (icons + counts) |
+| `success` / `failed` / `skipped` | int | scrape / sync jobs (`bulk_scrape` and `ai_fill_bulk` send `success_count`, `failed`, `skipped`) | result-breakdown line (icons + counts) |
 | `current_game` | string | bulk_scrape, ra_*, psn_refresh, hltb_bulk | "currently being processed" line on most job types |
 | `current_file` | string | image_resize | same line, file-rather-than-game wording |
 | `current_system` | string | ra_refresh, alt_titles_backfill | shown as subtitle on ra-refresh / appended to single-line on image-resize fallback |
@@ -646,7 +655,8 @@ These are the contract; new jobs and refactors must keep them all true.
 8. **`params` passed to `persist_job_start` must include enough state for
    `resume_from_params` to reconstruct the work.** For game-walking jobs
    that means the full `game_ids` list, not just the system_id — the query
-   result can change between runs.
+   result can change between runs. `AiFillBulkJob` is the exception: it
+   resumes from the games' scrape history (§2).
 9. **Job-class state-machine transitions are reachable from `start()` and
    `cancel()` only.** Promote / demote / swap reuse `start()`-equivalent
    code paths; ad-hoc state mutation from outside the class is a layering

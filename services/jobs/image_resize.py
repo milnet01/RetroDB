@@ -11,6 +11,7 @@ import logging
 import time
 from datetime import datetime, timezone
 
+from services.log_redactor import redact
 from services.jobs.base import (
     persist_job_start,
     persist_job_progress,
@@ -338,7 +339,7 @@ class ImageResizeJob:
         except Exception as e:
             logger.error(f"Image resize worker error: {e}")
             with self._lock:
-                self.error_message = str(e)
+                self.error_message = redact(str(e))
             if persist_id:
                 persist_job_complete(persist_id, status='failed', error=str(e))
                 persist_id = None

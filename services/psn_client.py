@@ -163,8 +163,8 @@ def create_psn_client(npsso, user_id=None, allow_npsso_fallback=True, use_cache=
             if not allow_npsso_fallback:
                 if isinstance(e, (PSNAWPBadRequestError, PSNAWPUnauthorizedError)):
                     # Sony refused it, so it will never work again. Recording it
-                    # as expired brings up the re-link notice and stops the
-                    # keep-alive asking Sony on every server start.
+                    # as expired stops the keep-alive asking Sony on every
+                    # server start. No notice: the next sync uses the NPSSO.
                     save_psn_tokens({**cached_tokens, 'refresh_token_expires_at': 0},
                                      user_id=user_id)
                 return None, _('PSN cached-token refresh failed. Check the log for details.')

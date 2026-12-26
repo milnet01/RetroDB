@@ -11,6 +11,7 @@ import time
 from datetime import datetime, timezone
 
 from services import mame_names
+from services.log_redactor import redact
 from services.jobs.base import (
     _get_conn, _commit_with_retry,
     persist_job_start, persist_job_complete, resolve_terminal_status,
@@ -110,6 +111,14 @@ class MameNamesJob:
                 self.named_count += 'title' in changes
                 self.updated_count += bool(changes)
 
+    @staticmethod
+    def _drop_listing_caches():
+        """Lists and analytics read the fields this job writes."""
+        from services.analytics import invalidate_analytics_cache
+        from services.game_query import invalidate_filter_cache
+        invalidate_filter_cache()
+        invalidate_analytics_cache()
+
     def _worker(self, list_paths, category_path):
         persist_id = None
         try:
@@ -138,8 +147,7 @@ class MameNamesJob:
                 _commit_with_retry(conn)
             finally:
                 conn.close()
-            from services.game_query import invalidate_filter_cache
-            invalidate_filter_cache()
+            self._drop_listing_caches()
             with self._lock:
                 self.completed = True
                 self.running = False
@@ -150,11 +158,12 @@ class MameNamesJob:
             persist_job_complete(persist_id, status=final_status)
         except Exception as e:
             logger.error(f"MAME names error: {e}", exc_info=True)
+            self._drop_listing_caches()   # a failed run has committed batches too
             with self._lock:
                 self.completed = True
                 self.running = False
                 self.reading = False
-                self.error_message = str(e)
+                self.error_message = redact(str(e))
             release_singleton_fd(self)
             if persist_id:
                 persist_job_complete(persist_id, status='failed', error=str(e))

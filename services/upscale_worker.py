@@ -150,10 +150,14 @@ class _Remote:
             flags |= getattr(subprocess, 'BELOW_NORMAL_PRIORITY_CLASS', 0)
         # Its own session on POSIX, so a Ctrl-C in the server's terminal does
         # not reach it: it exits when the server's end of its stdin closes.
-        self._proc = subprocess.Popen(
-            self._argv(), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL, creationflags=flags,
-            start_new_session=os.name == 'posix')
+        try:
+            self._proc = subprocess.Popen(
+                self._argv(), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL, creationflags=flags,
+                start_new_session=os.name == 'posix')
+        except OSError as e:
+            # Not a crash: it turns neither the GPU nor the upscaler off.
+            raise RuntimeError(f"{self.NAME.lower()} helper did not start: {e}") from e
         self._lower_priority(self._proc.pid)
         # Collect its exit status as soon as it ends, idle or not, so it
         # does not linger as a zombie until the next upscale.

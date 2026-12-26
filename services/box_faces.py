@@ -247,7 +247,7 @@ def _parse_box_file(raw):
     colours = {}
     for key in COLOURS:
         value = colours_in.get(key)
-        if not isinstance(value, str) or not _COLOUR_RE.match(value):
+        if not isinstance(value, str) or not _COLOUR_RE.fullmatch(value):
             raise BoxImportError('bad_box_file', f'colours.{key} is not #RRGGBB')
         colours[key] = value.upper()
 

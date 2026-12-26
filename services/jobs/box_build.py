@@ -14,6 +14,7 @@ import threading
 import time
 from datetime import datetime, timezone
 
+from services.log_redactor import redact
 from services.jobs.base import (
     _get_conn, acquire_job_singleton_lock, persist_job_complete, persist_job_progress,
     persist_job_start, release_singleton_fd, resolve_terminal_status, shutdown_requested,
@@ -165,7 +166,7 @@ class BoxBuildJob:
         except Exception as e:
             logger.error(f'Build 3D boxes worker error: {e}')
             with self._lock:
-                self.error_message = str(e)
+                self.error_message = redact(str(e))
             if persist_id:
                 persist_job_complete(persist_id, status='failed', error=str(e))
                 persist_id = None

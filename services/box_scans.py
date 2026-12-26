@@ -213,10 +213,16 @@ def _backdrop(rgba):
     whether the backdrop is light), or None when the edge is not one plain
     colour."""
     import numpy as np
-    rgb = rgba[..., :3].astype(np.int16)
+    rgb = rgba[..., :3]
     edge = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
     colour = np.median(edge, axis=0)
-    near = (np.abs(rgb - colour).max(axis=2) <= _BACKDROP_TOLERANCE) | (rgba[..., 3] < 16)
+    # A channel at a time, in float32: one full-size float64 difference of all
+    # three took most of the memory on a large scan.
+    near = np.ones(rgb.shape[:2], bool)
+    for channel in range(3):
+        near &= (np.abs(rgb[..., channel] - np.float32(colour[channel]))
+                 <= _BACKDROP_TOLERANCE)
+    near |= rgba[..., 3] < 16
     edges = (near[0], near[-1], near[:, 0], near[:, -1])
     if np.concatenate(edges).mean() < _BACKDROP_EDGE_SHARE:
         return None
@@ -227,13 +233,16 @@ def _backdrop(rgba):
     while True:
         before = reached.copy()
         for axis in (0, 1):
-            index = np.indices(near.shape)[axis]
+            # One run of positions, stretched over the other axis by numpy:
+            # a full-size int64 array of them cost gigabytes on a large scan.
+            index = np.arange(near.shape[axis], dtype=np.int32).reshape(
+                (-1, 1) if axis == 0 else (1, -1))
             for flip in (False, True):
                 def turn(a, axis=axis, flip=flip):
                     return np.flip(a, axis) if flip else a
                 n, r, i = turn(near), turn(reached), turn(index)
                 if flip:
-                    i = i.max() - i
+                    i = near.shape[axis] - 1 - i
                 # Reached when a reached pixel lies on this run of backdrop
                 # behind it: none of the run broken since.
                 last_break = np.maximum.accumulate(np.where(n, -1, i), axis=axis)

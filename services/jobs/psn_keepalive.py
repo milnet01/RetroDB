@@ -24,6 +24,8 @@ import logging
 import threading
 import time
 
+from services.log_redactor import redact
+
 logger = logging.getLogger(__name__)
 
 # Refresh a session once its refresh token drops below this many days of runway.
@@ -72,37 +74,41 @@ def run_psn_keepalive(threshold_days=KEEPALIVE_THRESHOLD_DAYS, now=None):
     for row in rows:
         uid = row['uid']
         npsso = (row['npsso'] or '').strip()
-        tokens = load_tokens(uid, 'psn')
-        if not tokens:
-            continue
-        exp = tokens.get('refresh_token_expires_at', 0) or 0
-        if exp <= now:
-            # Already expired — DO NOT ping. The next sync signs in again from
-            # the stored NPSSO; the user is asked only if Sony refuses it.
-            skipped_expired += 1
-            continue
-        if exp > deadline:
-            continue  # plenty of runway; leave it untouched
-        # now < exp <= deadline → still valid, approaching expiry → re-arm it.
-        checked += 1
-        if not npsso:
-            # No NPSSO stored to construct the client; can't refresh this one.
-            logger.info(
-                "PSN keep-alive: user %s near expiry but no NPSSO stored", uid
+        try:
+            tokens = load_tokens(uid, 'psn')
+            if not tokens:
+                continue
+            exp = tokens.get('refresh_token_expires_at', 0) or 0
+            if exp <= now:
+                # Already expired — DO NOT ping. The next sync signs in again from
+                # the stored NPSSO; the user is asked only if Sony refuses it.
+                skipped_expired += 1
+                continue
+            if exp > deadline:
+                continue  # plenty of runway; leave it untouched
+            # now < exp <= deadline → still valid, approaching expiry → re-arm it.
+            checked += 1
+            if not npsso:
+                # No NPSSO stored to construct the client; can't refresh this one.
+                logger.info(
+                    "PSN keep-alive: user %s near expiry but no NPSSO stored", uid
+                )
+                failed += 1
+                continue
+            # allow_npsso_fallback=False → refresh-token path only; never pings with
+            # a (possibly stale) NPSSO even if the cached refresh fails.
+            _client, err = create_psn_client(
+                npsso, user_id=uid, allow_npsso_fallback=False
             )
+            if err:
+                logger.info("PSN keep-alive: user %s refresh failed: %s", uid, err)
+                failed += 1
+            else:
+                refreshed += 1
+                logger.info("PSN keep-alive: refreshed session for user %s", uid)
+        except Exception as e:  # one user's trouble must not skip the rest
+            logger.warning("PSN keep-alive: user %s failed: %s", uid, redact(str(e)))
             failed += 1
-            continue
-        # allow_npsso_fallback=False → refresh-token path only; never pings with
-        # a (possibly stale) NPSSO even if the cached refresh fails.
-        _client, err = create_psn_client(
-            npsso, user_id=uid, allow_npsso_fallback=False
-        )
-        if err:
-            logger.info("PSN keep-alive: user %s refresh failed: %s", uid, err)
-            failed += 1
-        else:
-            refreshed += 1
-            logger.info("PSN keep-alive: refreshed session for user %s", uid)
 
     if checked or skipped_expired:
         logger.info(

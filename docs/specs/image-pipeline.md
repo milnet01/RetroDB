@@ -248,7 +248,7 @@ helper exits after `IDLE_SECONDS` without work; the next upscale starts
 another. It runs at niceness 10 (below-normal priority on Windows), and
 onnxruntime uses at most half the CPU cores (PASS-59-395). A helper that crashes in an upscale is followed by a CPU-only
 one; a CPU-only helper that crashes turns upscaling off until the
-server restarts. Each failed image uses Lanczos. A GPU call that times
+server restarts. A helper that cannot be started is not a crash. Each failed image uses Lanczos. A GPU call that times
 out still holds the card and cannot be cancelled, so the helper exits
 (`GPU_HUNG_EXIT`) and the server counts it as a crash (PASS-59-156).
 Each call has `CALL_TIMEOUT`; a model download sends `wait` every
@@ -302,7 +302,9 @@ every boxart, 3D boxart, back cover and screenshot the game names (back
 covers since PASS-59-304), regenerates
 variants where the file changed or one is missing or older, and deletes
 the row. It logs one `Upscale queue:` line per game
-with the image count and seconds taken.
+with the image count and seconds taken. The row stays, for the next wake,
+when a picture could not be saved or the game came to name a new file while
+it was being worked on.
 
 - **Resume.** Rows live in the database, so games left listed at shutdown
   are processed on the next start. A scrape run outside the server lists

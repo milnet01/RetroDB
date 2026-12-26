@@ -171,6 +171,11 @@ class RASyncJob:
             logger.info("RA sync resume skipped: params missing user_id (pre-Pass-31 snapshot)")
             return False
 
+        # Refused before the old row is given up, so saved progress is kept.
+        if not all(_get_ra_credentials(user_id)):
+            logger.info("RA sync resume refused: RA API key or username not configured")
+            return False
+
         if resume_index > 0 and game_ids:
             remaining_ids = game_ids[resume_index:]
             system_name = params.get('system_name', 'Unknown System')
@@ -238,6 +243,7 @@ class RASyncJob:
                 games = resume_rows(conn, """
                     SELECT id, title, ra_game_id FROM games
                     WHERE id IN ({ids})
+                      AND ra_game_id IS NOT NULL AND ra_game_id != ''
                       AND (is_bonus_disc = 0 OR is_bonus_disc IS NULL)
                 """, game_ids)
                 conn.close()

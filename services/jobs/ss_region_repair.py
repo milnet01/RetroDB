@@ -38,6 +38,7 @@ from scraper.metadata_merger import (
 )
 from scraper.scrape_screenscraper import get_game_by_id, get_system_id
 from scraper.ss_regions import by_region, own_region, rank_order, readable_regions
+from services.log_redactor import redact
 from services.database import query
 from services.media_cleanup import delete_unshared_media
 from services.image_utils import preferred_image_extension
@@ -487,7 +488,7 @@ class SsRegionRepairJob:
             with self._lock:
                 self.completed = True
                 self.running = False
-                self.error_message = str(e)
+                self.error_message = redact(str(e))
             release_singleton_fd(self)
             if persist_id:
                 persist_job_complete(persist_id, status='failed', error=str(e))
