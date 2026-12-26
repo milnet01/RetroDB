@@ -194,6 +194,20 @@ def test_archive_tests_never_wait_for_a_password(tmp_path, monkeypatch):
     assert seen[0][0][2:4] == ['-P', ''] and '-p' in seen[1][0] and '-p-' in seen[2][0]
 
 
+@pytest.mark.parametrize('name,code,output', [
+    ('a.zip', 82, b''),
+    ('a.7z', 2, b'ERROR: Data Error in encrypted file. Wrong password? : a.bin'),
+    ('a.rar', 11, b''),
+])
+def test_a_locked_archive_is_not_called_damaged(tmp_path, monkeypatch, name, code, output):
+    monkeypatch.setattr(rom_tools.subprocess, 'run',
+                        lambda cmd, **kwargs: subprocess.CompletedProcess(cmd, code, b'', output))
+    scanner = ArchiveScanner(ROMToolsConfig())
+
+    assert scanner._verify_archive(tmp_path / name) is None
+    assert scanner._unchecked == [f'{name}: password-protected']
+
+
 def test_a_converted_game_takes_the_new_file_size(db, tmp_path):
     from routes.tools import _game_follows
     old, new = tmp_path / 'a.cue', tmp_path / 'a.chd'
