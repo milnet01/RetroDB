@@ -197,7 +197,8 @@ on write (400) and ignored on read. The table PASS-59-91 §4.6 creates holds
 the choices, with `emulator_id` the player's row. PASS-59-64 §4.4's player
 branch takes its `-L` path from this rule instead of from
 `system_emulators.retroarch_core` alone. The installer still writes that
-column (§4.4), so the Settings mapping table shows the system's core.
+column (§4.4), and a new system choice updates it, so the Settings mapping
+table shows the system's core, never one game's own.
 
 ### 4.4 Installing a core
 
@@ -225,7 +226,7 @@ def install(core: str) -> Path
 **After an install for a system**, in one transaction:
 
 - the player's `system_emulators` row for the system exists with
-  `retroarch_core = core_file_name(core)`;
+  `retroarch_core` naming the system's own core (§4.3), else the one installed;
 - it is made the default only when the row Play picks there (the default
   row, else the lowest-id row) does not resolve (PASS-59-91 §4.3), and then every other row for the
   system gets `is_default = 0` (PASS-59-64 §4.4);

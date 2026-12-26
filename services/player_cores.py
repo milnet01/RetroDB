@@ -39,7 +39,7 @@ from flask_babel import gettext as _
 
 import platform_utils
 from services import folder_swap, player
-from services.database import get_db_with_context, query
+from services.database import execute, get_db_with_context, query
 from services.launcher.base import LaunchResolutionError
 
 logger = logging.getLogger(__name__)
@@ -505,6 +505,23 @@ def fetch_info_once() -> bool:
     return fetch_info()
 
 
+_INFO_RETRY_S = 600
+_info_failed_at = None
+
+
+def fetch_info_backing_off() -> bool:
+    """fetch_info for a launch: after a failure it is not tried again for ten
+    minutes, so a blocked network does not slow every Play."""
+    global _info_failed_at
+    if any(info_dir().glob('*.info')):
+        return True
+    if _info_failed_at is not None and time.monotonic() - _info_failed_at < _INFO_RETRY_S:
+        return False
+    fetched = fetch_info()
+    _info_failed_at = None if fetched else time.monotonic()
+    return fetched
+
+
 def fetch_info() -> bool:
     """Download the buildbot's .info files once, keeping only those. True
     when they are there; a failure is logged and tried again next time."""
@@ -577,8 +594,21 @@ def install_shaders() -> Path:
 # The player's system rows (§4.4)
 # -----------------------------------------------------------------------------
 
+def sync_system_core(system_id) -> None:
+    """Make an existing player system row name the system's own core, so a
+    new choice for the system shows without a download."""
+    emu = player_row()
+    system = query("SELECT folder FROM systems WHERE id = ?", (system_id,), one=True)
+    core = emu and system and chosen_core(system['folder'], system_id, None, emu['id'])
+    if core:
+        execute("""UPDATE system_emulators SET retroarch_core = ?
+                   WHERE system_id = ? AND emulator_id = ?""",
+                (core_file_name(core), system_id, emu['id']))
+
+
 def map_system(system_id, core: str) -> None:
-    """The player's system row names the core; it becomes the default only
+    """The player's system row names the system's own core, else `core` (a
+    download for one game's choice must not show as the system's); it becomes the default only
     where the system has no default mapping that resolves (INV-5), and never
     on an achievements-only system (PASS-59-318); then the system cfg is
     written."""
@@ -588,6 +618,7 @@ def map_system(system_id, core: str) -> None:
     system = query("SELECT folder FROM systems WHERE id = ?", (system_id,), one=True)
     if not emu or not system:
         return
+    core = chosen_core(system['folder'], system_id, None, emu['id']) or core
     try:
         cur_emu, cur_row = _pick_mapping(system_id, None)
         make_default = (bool(cur_emu and cur_emu.get('is_player'))

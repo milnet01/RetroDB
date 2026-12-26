@@ -64,6 +64,13 @@ PROGRAMS = {
     'windows': 'RetroArch-Win64/retroarch.exe',
     'macos': 'RetroArch.app/Contents/MacOS/RetroArch',
 }
+# host: the folder under <profile>/app/ where the program keeps what a person
+# makes (screenshots, controller profiles): the Linux program's HOME, and the
+# Windows program's own folder. macOS keeps them outside app/.
+_USER_FOLDERS = {
+    'linux': f'{_LINUX_DIR}/{_LINUX_DIR}.AppImage.home',
+    'windows': 'RetroArch-Win64',
+}
 MAX_BYTES = 512 * 1024 * 1024
 _CHUNK = 1024 * 1024
 _RUN_TIMEOUT = 600
@@ -202,6 +209,22 @@ def _unpack(h: str, archive: Path, work: Path, staging: Path) -> None:
         _run([str(folder / f'{_LINUX_DIR}.AppImage'), '--appimage-extract'], cwd=folder)
 
 
+def _carry_over(old: Path, new: Path, folder: str) -> None:
+    """Copy into the new install what was made in the old one: each file of
+    `folder` the new one lacks, or that changed after the old install."""
+    marker = old / 'installed.json'
+    if not marker.is_file():
+        return
+    installed_at = marker.stat().st_mtime
+    for path in (old / folder).rglob('*'):
+        if path.is_symlink() or not path.is_file():
+            continue
+        target = new / path.relative_to(old)
+        if not target.exists() or path.stat().st_mtime > installed_at:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, target)
+
+
 def install() -> Path:
     """Download and install RetroArch into <profile>/app/, whole or not at
     all: an existing install stays until the new one is complete. Returns
@@ -224,6 +247,8 @@ def install() -> Path:
         (staging / 'installed.json').write_text(
             json.dumps({'version': VERSION, 'sha256': sha}), encoding='utf-8')
         dest = app_dir()
+        if h in _USER_FOLDERS:
+            _carry_over(dest, staging, _USER_FOLDERS[h])
         folder_swap.swap_into_place(staging, dest)
         staging = None
         logger.info("RetroArch %s installed in %s", VERSION, dest)

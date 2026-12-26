@@ -49,7 +49,7 @@ from typing import Optional
 from flask import g, has_request_context
 from flask_babel import gettext as _
 
-from services.atomic_io import atomic_write_text
+from services.atomic_io import atomic_write_bytes
 from services.child_env import host_env
 from services.database import query
 from services.disc_files import playlist_discs, sheet_tracks
@@ -195,7 +195,11 @@ def _vice_option_files(binary_str: str, core_path: str, rom_path: Path) -> list:
 def _merge_pad_defaults(target: Path) -> None:
     """Add _VICE_PAD_DEFAULTS to one options file, only where a key is absent
     or still "---"; write it only when that changed it."""
-    lines = target.read_text(encoding='utf-8').splitlines(True) if target.is_file() else []
+    # surrogateescape: bytes that are not UTF-8 are written back as they were.
+    def read():
+        return target.read_text(encoding='utf-8', errors='surrogateescape')
+
+    lines = read().splitlines(True) if target.is_file() else []
     todo = dict(_VICE_PAD_DEFAULTS)
     for i, line in enumerate(lines):
         km = LOOSE_CFG_LINE.match(line)
@@ -207,12 +211,12 @@ def _merge_pad_defaults(target: Path) -> None:
         lines[-1] += '\n'
     lines += [f'{k} = "{v}"\n' for k, v in todo.items()]
     text = ''.join(lines)
-    if not target.is_file() or target.read_text(encoding='utf-8') != text:
+    if not target.is_file() or read() != text:
         # The user's own file: replaced whole, never left half-written, with
         # its mode kept and a link followed (PASS-59-373).
         real = target.resolve()
         mode = stat.S_IMODE(real.stat().st_mode) if real.is_file() else 0o644
-        atomic_write_text(real, text, mode=mode)
+        atomic_write_bytes(real, text.encode('utf-8', 'surrogateescape'), mode=mode)
 
 
 def _vice_pad_defaults(binary_str: str, core_path: str, rom_path: Path) -> None:
@@ -328,7 +332,11 @@ def _resolve_binary(emu_row, sys_emu_row) -> str:
     INV-1)."""
     if emu_row.get('binary_path_override'):
         path = emu_row['binary_path_override']
-        if not os.access(path, os.X_OK):
+        if os.path.isdir(path) and path.rstrip('/').lower().endswith('.app'):
+            # Imported here: emulator_adapters imports this module at load time.
+            from services.emulator_adapters import app_program
+            path = str(app_program(Path(path)) or path)      # a macOS bundle
+        if not (os.path.isfile(path) and os.access(path, os.X_OK)):
             raise LaunchResolutionError(
                 _('The binary path override is not a program that can run: %(path)s.',
                   path=path) + ' ' + _fix_hint())
@@ -399,8 +407,12 @@ def _mapping_resolves(emu, sys_emu) -> bool:
         flatpak = shutil.which('flatpak')
         if not flatpak:
             return False
-        done = subprocess.run([flatpak, 'info', binary_str.split()[2]],
-                              capture_output=True, timeout=10, check=False, env=host_env())
+        try:
+            done = subprocess.run([flatpak, 'info', binary_str.split()[2]],
+                                  capture_output=True, timeout=10, check=False, env=host_env())
+        except (OSError, subprocess.TimeoutExpired) as e:
+            logger.warning('flatpak info did not answer: %s', e)
+            return False
         if done.returncode != 0:
             return False
     elif not (os.path.isfile(binary_str) and os.access(binary_str, os.X_OK)):
@@ -697,6 +709,7 @@ def _player_context(game, emu, sys_emu, binary_argv_prefix, rom_path_obj) -> Lau
         quit_port=port if player.uses_network_quit() else None,
         command_port=port,
         on_exit=lambda: player.after_session(game['id'], rom_abs, token),
+        on_start=lambda pid: player.note_session(game['id'], rom_abs, token, pid),
         save_check=player.save_watch(rom_abs),
     )
 

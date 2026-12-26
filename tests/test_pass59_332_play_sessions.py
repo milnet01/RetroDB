@@ -195,8 +195,8 @@ def test_session_recorded_without_polling(db):
     gid = _game(db, 'Unpolled')
     launcher, token = _launch(ALICE['id'], gid, [sys.executable, '-c', 'pass'])
     entry = launcher._registry.get(token)
-    entry.drain.join(timeout=10)
-    assert not entry.drain.is_alive()
+    entry.watcher.join(timeout=10)
+    assert not entry.watcher.is_alive()
     assert entry.exit_time is None                 # nothing polled it
     rows = db.conn.execute("SELECT user_id, seconds FROM play_sessions WHERE game_id = ?",
                            (gid,)).fetchall()
@@ -234,8 +234,8 @@ def test_recording_failure_is_contained(db, monkeypatch):
     launcher, token = _launch(ALICE['id'], gid, [sys.executable, '-c', 'pass'],
                               on_exit=lambda: ran.append(1))
     entry = launcher._registry.get(token)
-    entry.drain.join(timeout=10)
-    assert calls and calls[0][0] == ALICE['id'], 'the drain never reached record_session'
+    entry.watcher.join(timeout=10)
+    assert calls and calls[0][0] == ALICE['id'], 'the watcher never reached record_session'
     assert errors == []
     assert launcher.status(token).state == 'exited'
     assert ran == [1]

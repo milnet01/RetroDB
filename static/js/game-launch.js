@@ -240,7 +240,8 @@
                 closeScreen();
                 const relaunch = await new Promise((resolve) => showConfirm(
                     t('Confirm Action'),
-                    t('This game is already running.  Kill the existing process and relaunch?'),
+                    // body.confirm names the other game the player is running.
+                    body.confirm || t('This game is already running.  Kill the existing process and relaunch?'),
                     () => resolve(true), () => resolve(false)));
                 if (relaunch) {
                     openScreen(btn);

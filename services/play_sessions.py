@@ -1,7 +1,7 @@
 # =============================================================================
 # RETRODB - The end of a Play-button session
 # =============================================================================
-# PASS-59-332 §4.3. LocalLauncher's stderr thread calls session_ended() once
+# PASS-59-332 §4.3. LocalLauncher's watcher thread calls session_ended() once
 # the emulator has exited. It works out whether the session showed real
 # play — a save file changed (the built-in player only) or a
 # RetroAchievement was earned during it — and hands the session to
@@ -21,12 +21,13 @@ logger = logging.getLogger(__name__)
 _RA_LATE_S = 120
 
 
-def session_ended(entry, ended_at: float) -> None:
-    """Record the session a registry entry ran. A failed save check or
-    database write raises: the caller catches it, logs it and skips the
-    session (INV-8), as LocalLauncher._drain_stderr does."""
+def session_ended(entry, ended_at: float, seconds: float | None = None) -> None:
+    """Record the session a registry entry ran. `seconds` is its length on a
+    steady clock, so a time sync during play cannot change it. A failed save
+    check or database write raises: the caller catches it, logs it and skips
+    the session (INV-8), as LocalLauncher._watch does."""
     h = entry.handle
-    seconds = max(0, int(ended_at - h.started_at))
+    seconds = max(0, int(ended_at - h.started_at if seconds is None else seconds))
     save_changed = bool(entry.save_check and entry.save_check())
     achievement = (not save_changed and seconds >= game_status.MIN_PLAY_SECONDS
                    and _achievement_earned(entry.user_id, h.game_id, h.started_at, ended_at))

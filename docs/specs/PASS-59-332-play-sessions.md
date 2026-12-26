@@ -121,10 +121,10 @@ takes `completion_status` out of its shared `UPDATE games` and calls
 
 - `LaunchContext` and the registry entry gain `user_id`, set in
   `routes/launch.py::_launch_game` from `g.user['id']`, and `save_check`.
-- `LocalLauncher._drain_stderr` already runs one daemon thread per launch.
-  After stderr closes, for a launch with a `user_id`, it calls `proc.wait()`,
-  takes `time.time()` as the end, and calls
-  `services/play_sessions.py::session_ended(entry, ended_at)`. This runs for
+- `LocalLauncher._watch` runs one daemon thread per launch. It calls
+  `proc.wait()` and, for a launch with a `user_id`, calls
+  `services/play_sessions.py::session_ended(entry, ended_at, seconds)`, where
+  `seconds` is measured on a steady clock. This runs for
   every kind of launch, polled or not. `on_exit` and its timing
   (PASS-59-64 "When the hook runs") are unchanged.
 - **Save change, built-in player only.** At launch,
@@ -197,12 +197,15 @@ takes `completion_status` out of its shared `UPDATE games` and calls
   never stops the launcher or the player's `on_exit`; the session is logged
   and skipped.
   *Test:* same file, `test_recording_failure_is_contained`.
-  *Breaks when:* `session_ended` raises out of the drain thread.
+  *Breaks when:* `session_ended` raises out of the watcher thread.
 
 ## 6. Failure modes
 
 - RetroDB stops while a game runs: the daemon thread dies, and that session
-  is not recorded. Accepted; nothing else is lost.
+  is not recorded. Accepted. The player's end-of-session clean-up still runs
+  later (PASS-59-64 §4.5, "A restart during play").
+- `play_sessions.achievement` is 0 whenever `save_changed` is 1: a changed
+  save already counts, so RetroAchievements is not asked.
 - RetroAchievements does not answer: the achievement is counted as not
   earned, so the session falls to the save check or the question.
 - A Flatpak or a launcher script that forks and exits early: the session

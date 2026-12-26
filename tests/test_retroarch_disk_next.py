@@ -136,7 +136,12 @@ def test_disk_next_route_says_how_to_turn_commands_on(app_module, monkeypatch, r
     ('/roms/psx/Game (1996).m3u', 0, 1, True),    # the player (PASS-59-139)
     ('/roms/psx/Game (1996).cue', 0, 1, False),
 ])
-def test_game_info_flags_retroarch_m3u_only(app_module, rom, is_retroarch, is_player, swap):
+def test_game_info_flags_retroarch_m3u_only(app_module, rom, is_retroarch, is_player, swap,
+                                            monkeypatch):
+    # A player launch with a .m3u listens on its own port (PASS-59-139).
+    launcher = MagicMock()
+    launcher.command_port.return_value = 40000
+    monkeypatch.setattr('routes.launch.get_launcher', lambda: launcher)
     from routes.launch import _game_info
     from services.database import execute
     emu = execute("INSERT INTO emulators (name, binary_name, args_template, is_retroarch, "
@@ -149,6 +154,10 @@ def test_game_info_flags_retroarch_m3u_only(app_module, rom, is_retroarch, is_pl
     try:
         info = _game_info(MagicMock(game_id=game, emulator_id=emu))
         assert info == {'title': 'Disk Test Game', 'disk_swap': swap}
+        # A player launch with no command port offers no disk swap (PASS-59-845).
+        launcher.command_port.return_value = None
+        assert _game_info(MagicMock(game_id=game, emulator_id=emu))['disk_swap'] == (
+            swap and not is_player)
     finally:
         execute("DELETE FROM games WHERE id = ?", (game,))
         execute("DELETE FROM systems WHERE id = ?", (sys_id,))

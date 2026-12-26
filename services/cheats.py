@@ -62,6 +62,7 @@ PACKS = {
 _EXT = {'retroarch': '.cht', 'duckstation': '.cht', 'pcsx2': '.pnach', 'fbneo': '.ini'}
 MAX_PACK_BYTES = 1024 * 1024 * 1024    # unpacked, as the shader pack (§13)
 MAX_FILE_BYTES = 8 * 1024 * 1024       # one cheat file an import or the panel reads
+_MAX_CHEATS = 10_000                   # rows one RetroArch list may hold
 _CHUNK = 1024 * 1024
 
 # DuckStation's emulator id, main settings file, and the section holding
@@ -214,6 +215,8 @@ def download_pack(pack) -> int:
                 with zf.open(info) as src, open(dest, 'wb') as out:
                     shutil.copyfileobj(src, out, _CHUNK)
                 count += 1
+        if not count:   # a changed layout must not replace a good pack
+            raise CheatError(f'the {pack} pack holds no cheat files')
         folder_swap.swap_into_place(staging, packs / pack)
         staging = None
         sources = pack_sources()
@@ -315,7 +318,7 @@ def import_folder(path) -> dict:
     if mame is not None:
         try:
             result['copied']['mame'] = _import_mame(mame)
-        except CheatError as e:
+        except (CheatError, OSError, zipfile.BadZipFile) as e:
             result['skipped'].append({'file': str(mame), 'reason': str(e)})
     folders = _known_folders()
     for f in sorted(src.rglob('*')):
@@ -515,11 +518,14 @@ def _index_mame(tool: str, seven: Path, dest: Path) -> int:
         con.execute('CREATE TABLE cheats (game TEXT PRIMARY KEY, names TEXT NOT NULL, '
                     'switches TEXT NOT NULL) WITHOUT ROWID')
         for path, size in entries:
+            if size > MAX_FILE_BYTES:
+                _pass_over(proc.stdout, size)
+                continue
             data = proc.stdout.read(size)
             if len(data) != size:
                 raise CheatError(_('cheat.7z could not be read.'))
             parts = re.split(r'[\\/]', path)   # 7-Zip on Windows lists with backslashes
-            if len(parts) != 1 or not path.lower().endswith('.xml') or size > MAX_FILE_BYTES:
+            if len(parts) != 1 or not path.lower().endswith('.xml'):
                 continue
             names, switches = _cheat_list(data, path)
             if names:
@@ -538,6 +544,15 @@ def _index_mame(tool: str, seven: Path, dest: Path) -> int:
     return count
 
 
+def _pass_over(stream, size) -> None:
+    """Read `size` bytes off the archive's stream without keeping them."""
+    while size > 0:
+        chunk = stream.read(min(size, _CHUNK))
+        if not chunk:
+            raise CheatError(_('cheat.7z could not be read.'))
+        size -= len(chunk)
+
+
 def _cheat_list(xml, label) -> tuple:
     """(names, switches) of one MAME cheat file: the `desc` names once each,
     and those of plain on/off cheats, which have a run or off script and no
@@ -545,7 +560,7 @@ def _cheat_list(xml, label) -> tuple:
     import defusedxml.ElementTree as ET
     try:
         root = ET.fromstring(xml)
-    except ET.ParseError as e:
+    except (ET.ParseError, ValueError) as e:   # ValueError: defusedxml's refusals
         logger.warning("cheats: %s not read: %s", label, e)
         return [], []
     names, switches = [], []
@@ -756,9 +771,22 @@ def parse_cht(text) -> list:
         m = _CHT_KEY.match(line)
         if m:
             (desc if m.group(2) == 'desc' else enable)[int(m.group(1))] = m.group(3)
-    return [{'name': desc.get(i) or f'Cheat {i + 1}',
-             'enabled': enable.get(i, '').lower() == 'true'}
-            for i in range(int(count.group(1)) if count else 0)]
+    # The count comes from a downloaded file: no more rows than the file
+    # names, and never more than _MAX_CHEATS.
+    total = min(int(count.group(1)) if count else 0,
+                max([-1, *desc, *enable]) + 1, _MAX_CHEATS)
+    # Each cheat has its own switch, so a repeated description is numbered.
+    names, used = [], set()
+    for i in range(total):
+        name = base = desc.get(i) or f'Cheat {i + 1}'
+        n = 1
+        while name in used:
+            n += 1
+            name = f'{base} ({n})'
+        used.add(name)
+        names.append(name)
+    return [{'name': name, 'enabled': enable.get(i, '').lower() == 'true'}
+            for i, name in enumerate(names)]
 
 
 def _set_cht(text, enabled) -> str:
@@ -873,11 +901,25 @@ def _player_view(game, view) -> dict:
     if path is None:
         view['reason'] = str(_('No cheats were found for this game.'))
         return view
-    view['cheats'] = [dict(c, locked=False) for c in parse_cht(_read_text(path))]
+    try:
+        view['cheats'] = [dict(c, locked=False) for c in parse_cht(_read_text(path))]
+    except CheatError as e:     # too large: the person can still pick another
+        view['reason'] = str(e)
     return view
 
 
 def _player_save(game, enabled, source) -> None:
+    from services import player
+    from services.launcher import get_launcher
+    # The session's end copies RetroArch's own file over the game's list, so
+    # a choice saved meanwhile would be lost.
+    if any(h.game_id == game['id'] for h in get_launcher().active()):
+        raise CheatError(_('This game is running. Change its cheats after you close it.'))
+    with player.record_lock:
+        _save_player_list(game, enabled, source)
+
+
+def _save_player_list(game, enabled, source) -> None:
     from services import player
     if not cheats_folder(game['system_folder']):
         raise CheatError(_('The player has no cheats for this system.'))
@@ -926,9 +968,10 @@ def place_for_launch(game_id, core, rom_path: Path, profile: Path, system: Path)
         own = player._game_file(game_id, 'cht')
         # take_back reads only this folder: another game with the same file
         # name may have left a copy under another core (PASS-59-244).
-        rec = player._record(game_id)
-        rec['cheats_library'] = library
-        player._save_record(game_id, rec)
+        with player.record_lock:
+            rec = player._record(game_id)
+            rec['cheats_library'] = library
+            player._save_record(game_id, rec)
         if own.exists():
             _copy(own, dest)
         else:
