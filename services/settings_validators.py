@@ -209,7 +209,9 @@ def _retroarch_binary_validator(value):
         return True, None, ''
     if _FLATPAK_RUN_RE.match(stripped):
         return True, None, stripped
-    if _safe_path(stripped) and os.path.isabs(stripped):
+    # This value is run as a program, so no `..` segment may move it elsewhere.
+    if (_safe_path(stripped) and os.path.isabs(stripped)
+            and '..' not in _re.split(r'[\\/]', stripped)):
         return True, None, stripped
     return False, 'must be empty, an absolute path, or "flatpak run <app-id>"', None
 

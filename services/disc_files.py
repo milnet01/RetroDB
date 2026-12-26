@@ -10,13 +10,13 @@ import shutil
 
 SHEETS = ('.cue', '.gdi')
 
-# A quoted name, or an unquoted one that runs up to the final type word and may
-# hold spaces ("FILE Game Name.bin BINARY"). Groups: quoted name, its type,
-# unquoted name, its type.
-_CUE_TYPES = r'BINARY|MOTOROLA|AIFF|WAVE|MP3'
+# A quoted name and its type, or else the rest of the line: an unquoted name
+# runs up to the final type word and may hold spaces
+# ("FILE Game Name.bin BINARY"). _unquoted_file splits that in code, as one
+# pattern doing it backtracks for minutes on a long run of blanks.
+_CUE_TYPES = ('BINARY', 'MOTOROLA', 'AIFF', 'WAVE', 'MP3')
 _CUE_FILE = re.compile(
-    r'^[ \t]*FILE[ \t]+(?:"([^"]+)"[ \t]*(\w*)'
-    r'|(.+?)(?:[ \t]+(' + _CUE_TYPES + r'))?[ \t\r]*$)',
+    r'^[ \t]*FILE[ \t]+(?:"([^"]+)"[ \t]*(\w*)|(.+))',
     re.IGNORECASE | re.MULTILINE)
 # A .gdi track line: number, start sector, type, sector size, file name, offset.
 _GDI_TRACK = re.compile(r'^\s*\d+\s+\d+\s+\d+\s+\d+\s+(?:"([^"]+)"|(\S+))')
@@ -33,11 +33,23 @@ def _read(path):
         return None
 
 
+def _unquoted_file(rest):
+    """(name, type) of an unquoted FILE line's text after the word FILE."""
+    rest = rest.rstrip(' \t\r')
+    words = rest.rsplit(None, 1)
+    if len(words) == 2 and words[1].upper() in _CUE_TYPES:
+        return words[0], words[1]
+    return rest, ''
+
+
 def cue_files(text):
     """(name, type) of each FILE line of a .cue's text, in sheet order; the
     type is upper case, or '' when the line has none."""
-    return [((m.group(1) or m.group(3)).strip(), (m.group(2) or m.group(4) or '').upper())
-            for m in _CUE_FILE.finditer(text)]
+    found = []
+    for m in _CUE_FILE.finditer(text):
+        name, kind = (m.group(1), m.group(2)) if m.group(1) else _unquoted_file(m.group(3))
+        found.append((name.strip(), kind.upper()))
+    return found
 
 
 def track_names(text, ext):

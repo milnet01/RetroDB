@@ -13,6 +13,9 @@
 # =============================================================================
 
 import os
+import re
+
+from services.security import is_protected_root
 
 
 # PASS-59-63 — the three methods the /api/rom-tools duplicate-finder scan implements.
@@ -150,9 +153,22 @@ def _unwanted_patterns_validator(value):
     return True, None, cleaned
 
 
+def _temp_path_validator(value):
+    """RetroDB creates a folder under this one and moves archives into it, so
+    no `..` segment and no system root."""
+    ok, reason, cleaned = _path_string_validator(allow_empty=True)(value)
+    if not ok or not cleaned:
+        return ok, reason, cleaned
+    if '..' in re.split(r'[\\/]', cleaned):
+        return False, 'path must not contain traversal segments', None
+    if is_protected_root(os.path.realpath(cleaned)):
+        return False, 'path is a protected system directory', None
+    return True, None, cleaned
+
+
 _VALIDATORS = {
     'roms_path':                _path_string_validator(allow_empty=True),
-    'temp_path':                _path_string_validator(allow_empty=True),
+    'temp_path':                _temp_path_validator,
     'recursive_scan':           _bool_validator,
     'unwanted_patterns':        _unwanted_patterns_validator,
     'excluded_paths':           _string_list_validator(max_items=128, max_len=4096),
