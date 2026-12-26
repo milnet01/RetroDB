@@ -1287,8 +1287,14 @@ body:has(.game-fanart-bg.active)::before {
     
     .hero-info {
         text-align: center;
+        max-width: 100%;   /* centred, so anything wider is cut at both edges */
     }
-    
+
+    .achievement-item-row {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
     .quick-tags, .key-details {
         justify-content: center;
     }

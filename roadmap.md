@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=874 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=875 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -237,6 +237,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
     paragraphs (step 7).
 
   ---
+  Progress (2026-12-26): the bulk refresh's progress line and errors are in
+  the reader's language too (547aee57), and the server's sign-in error
+  already was. Left: one real sign-in by the user, to judge how it feels.
   **Layman:** Renewing your PlayStation Network sign-in takes a few clicks instead of a hunt for a token.
   Kind: implement.
   Lanes: psn, ui.
@@ -5252,6 +5255,18 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   (PASS-59-351). First step: list the redesigns with the photos each needs,
   for the user to pick from; they said on 2026-12-02 to choose after the
   PASS-59-351 list is done.
+  List for the user to pick from, 2026-12-26 (from general knowledge; each
+  one's details are checked against photos before it is built).
+  Recommended first ten: PSone, PS2 Slim, Game Boy Pocket, Game Boy
+  Advance SP, DS Lite, NES top-loader, Mega Drive II, Atari 2600 Jr, Wii
+  Mini, Xbox One S.
+  Others: Master System II, Saturn model 2, Genesis 3, SNES Jr, AV Famicom,
+  Game Boy Light, Game Boy Micro, DSi, 3DS XL, 2DS, Switch Lite, Switch
+  OLED, PSP Go, PS Vita 2000, PS4 Slim, PS4 Pro, PS5 Slim, PS5 Pro, Xbox One
+  X, Atari Lynx II, Intellivision II, Commodore 64C.
+  Photos each needs: front, back, both sides, top, underside, and a sharp
+  close-up of the label; a folding one also open and closed.
+  Waiting-on: the user's choice.
   **Layman:** A console that was redesigned could show each of its looks in 3D, not only the first one.
   Kind: feature.
   Source: user-request-2026-12-02.
@@ -13434,6 +13449,16 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** One Pillow warning is skipped because no fixed version exists yet; update Pillow and remove the skip when one does.
   Kind: security.
   Source: Pre-push gate 2026-12-22.
+
+- 📋 [PASS-59-875] **Check 7-Zip and chdman themselves on a Windows PC (investigate, LOW).**
+  The first full test run on a real Windows PC (2026-12-26) had neither
+  program installed, and nothing may be installed there without the user.
+  Check: a .7z whose members have accented names lists and unpacks; a real
+  chdman conversion and a failed verify keep or replace the disc rightly;
+  Get RetroArch, a core download and one real Play.
+  **Layman:** The Windows test PC has neither 7-Zip nor chdman, so archives with accented names and real disc conversions were only checked with stand-ins.
+  Kind: investigate.
+  Source: Windows test run, 2026-12-26.
 
 ## Desktop milestone 1 — browse and play
 
