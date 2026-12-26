@@ -654,6 +654,7 @@
                 <tr><td>IGDB</td><td>Evet</td><td>Modern oyunlar, ayrıntılı bilgi, türler, derecelendirmeler</td></tr>
                 <tr><td>RAWG.io</td><td>Evet</td><td>Kullanıcı puanları, açıklamalar, ekran görüntüleri</td></tr>
                 <tr><td>ScreenScraper</td><td>Evet</td><td>Bölgesel varyantlar, 3D kutu resmi, videolar, kılavuzlar</td></tr>
+                <tr><td>Wikipedia</td><td>Hayır</td><td>Her konsolun en çok satan oyunlar listesinden satılan kopya sayısı. RetroDB listeyi ister, oyunlarınız hakkında asla soru sormaz</td></tr>
                 <tr><td>MobyGames</td><td>Evet</td><td>Katkıda bulunanlar, kutunun ön ve arka yüzü ile 3D kutu için gerçek kutunun, sırtın, diskin ve kılavuzun taramaları</td></tr>
             </tbody>
         </table>
@@ -915,6 +916,9 @@
             <li><strong>Açıklama</strong> &mdash; Oyun açıklama metni</li>
             <li><strong>Özel Resimler</strong> &mdash; Özel kutu resmi (2D), 3D kutu resmi, kutunun arkası, fanart ve bir logo yükleyin. Yeniden veri çekmeye izin vermek için mevcut görselleri temizleyin.</li>
             <li><strong>3D kutu içe aktar</strong> &mdash; Özel Resimler bölümünde de var. Değişiklikleri Kaydet gerekmeden hemen kaydedilir. Slipcase'in kaydettiği <code>.box.json</code> dosyasını resimleriyle birlikte seçin (klasörün tamamını seçmek de olur). Slipcase 1.4.0 veya daha yenisi bu dosyayı dışa aktarılan her resmin yanına kaydeder. RetroDB kutunun yüzlerini bu oyun için saklar; ardından kapağa tıklamak kutuyu 3D olarak gösterir, sürükleyerek veya ok tuşlarıyla çevirebilirsiniz. 3D kutu kapağı resminiz değişmez. Zaten yüzleri olan bir oyun, onları değiştirmeden önce sorar; <strong>Kaldır</strong> onları siler.</li>
+            <li><strong>3D kutunun içi</strong> &mdash; Bu da Özel Resimler bölümünde. Kapağın içi, disk ya da kartuş veya kılavuz için kendi resminizi ekleyin; açılan 3D kutu kazınan resim yerine onu gösterir. Hemen kaydedilir ve kazıma onu asla değiştirmez. <strong>Kaldır</strong> kazınan resmi geri getirir.</li>
+            <li><strong>Oluşturulan 3D kutu</strong> &mdash; Kapağı olan bir oyun kazındığında, konsoluna ve bölgesine ait gerçek kutu üzerinde kendiliğinden bir 3D kutu alır: plastik oyun kutusu, CD kutusu, karton kutu ya da kapaklı plastik kutu. RetroDB bulduğu ön, arka ve sırt taramalarını kullanır; sırt taranmamışsa bir sırt basar. Daha önce kazınan oyunlar için ROM Araçları'ndaki <strong>3D Kutuları Oluştur</strong> seçeneğini kullanın. 3D kutu resmi olmayan bir oyun, bir kazıma gerçeğini bulana kadar kendi kutusundan çizilmiş bir resim alır. İçe aktarılan bir kutu bununla asla değiştirilmez; bir kutu içe aktarmak, oluşturulan kutunun yerini sormadan alır. <strong>Temizle</strong> oluşturulan kutuyu kaldırır ama içe aktarılanı tutar.</li>
+            <li><strong>Kutuyu aç</strong> &mdash; 3D kutunun altındadır ya da O tuşuna basın. Kapak, gerçek kutudaki gibi menteşesinden açılır ve içindekileri gösterir: göbeğindeki disk ya da yuvasındaki kartuş, klipslerin altındaki kılavuz ve kapağın içi; bunlar MobyGames'teki kutu taramalarından alınır. Altta bu taramalardan bir şerit görünür; birine tıklayınca büyük görürsünüz.</li>
             <li><strong>Video / Fragman</strong> &mdash; Bir video fragmanı yükleyin veya bağlayın</li>
         </ul>
 
@@ -1456,6 +1460,10 @@
             <tbody>
                 <tr><td><strong>Standart Dışı Adlar</strong></td><td>Adlandırma kurallarıyla eşleşmeyen dosya adlarına sahip ROM'lar. Geçerli dosya adını, tespit edilen sorunları ve önerilen düzeltilmiş adı gösterir.</td></tr>
                 <tr><td><strong>Ad Uyuşmazlıkları</strong></td><td>Dosya adı, veri çekilen metadata başlığıyla eşleşmeyen ROM'lar. Geçerli dosya adını, veri çekilen başlıkla, bölgeyle, yılla karşılaştırmalı olarak ve hangilerinin farklı olduğunu gösterir.</td></tr>
+                <tr><td><strong>İşaretli Kopyalar</strong></td><td>Dosya adı <code>[b1]</code> ya da <code>(Beta)</code> gibi bozuk döküm, fazla döküm, hack, trainer, korsan kopya, beta, prototip veya demo olduğunu gösteren ROM'lar. Yalnızca listeler; hiçbir şey değiştirilmez.</td></tr>
+                <tr><td><strong>Atlanan Dosyalar</strong></td><td>ROM klasörlerinizde kütüphane taramasının görmediği dosyalar: sistemin <code>systeminfo.txt</code> dosyasında listelemediği bir dosya türü, hiçbir oynatma listesinin göstermediği bir klasör içindeki oyunlar ya da hiçbir dosya türü listelenmemiş bir sistem klasörü. Ayrıntılar sistemin hangi türleri okuduğunu ve dosyayı yalnızca birkaç sistem okuyorsa hangilerinin okuduğunu söyler.</td></tr>
+                <tr><td><strong>Bozuk Diskler</strong></td><td>Bir oyunun başlamasını engelleyecek disk dosyaları: olmayan bir parçayı gösteren <code>.cue</code> veya <code>.gdi</code>, olmayan bir diski gösteren <code>.m3u</code> oynatma listesi, <code>.cue</code> dosyası olmayan <code>.bin</code> ve boş oyun klasörleri.</td></tr>
+                <tr><td><strong>Depolama</strong></td><td>Her sistemde kaç dosya olduğu, kapladıkları alan, bunun ne kadarının zaten sıkıştırılmış olduğu, boş disk alanınız ve diskleri CHD'ye dönüştürmenin ne kadar yer kazandıracağına dair bir tahmin.</td></tr>
             </tbody>
         </table>
 
@@ -1482,7 +1490,7 @@
         <p><em>Gerektirir: 7z veya unzip</em></p>
 
         <h3>CHD Dönüştürücü</h3>
-        <p>Disk görüntülerini (ISO, BIN/CUE, GDI) sıkıştırılmış CHD biçimine dönüştürün. Emülatörleri CHD okuyamayan sistemler (GameCube, Wii, Wii U, Xbox, Xbox 360 ve sonrası, PS3 ve sonrası) ile .mds görüntüleri atlanır ve sonuç nedenini söyler. PS2 ve PSP görüntüleri DVD biçimini kullanır. Dönüştürme duraklatılıp sürdürülebilir.</p>
+        <p>Disk görüntülerini (ISO, BIN/CUE, GDI) sıkıştırılmış CHD biçimine dönüştürün. Emülatörleri CHD okuyamayan sistemler (GameCube, Wii, Wii U, Xbox, Xbox 360 ve sonrası, PS3 ve sonrası) ile .mds görüntüleri atlanır ve sonuç nedenini söyler. PS2 ve PSP görüntüleri DVD biçimini kullanır. Bir dönüştürmeyi geri almak için <strong>Yapılacak işlem</strong> ayarını <strong>CHD'yi disk dosyalarına geri dönüştür</strong> yapın: dosyalar her CHD'nin yanına yazılır, CHD kalır ve hiçbir şeyin üzerine yazılmaz. Her ikisi de duraklatılıp sürdürülebilir.</p>
         <p><em>Gerektirir: chdman (mame-tools'tan)</em></p>
 
         <h3>CHD Doğrulama</h3>
@@ -1564,6 +1572,9 @@
             <li>Düşük güvenilirlik, alternatif başlık ve platform uyuşmazlığı eşleşmeleri için <strong>filtre sekmeleri</strong>.</li>
             <li><strong>Onayla</strong> oynanış süresi tahminini yazar; <strong>Reddet</strong> adayı düşürür ve arama kuyruğunu temiz tutar.</li>
         </ul>
+
+        <h3>Geri Dönüşüm Kutusu</h3>
+        <p>Yalnızca yöneticiler. CHD Dönüştürücü, Kopya Bulucu ve Arşiv Tarayıcı'nın sildiği ROM dosyaları burada 30 gün bekler, sonra kalıcı olarak silinir. <strong>Geri yükle</strong> onları eski yerlerine koyar; <strong>Kalıcı olarak sil</strong> ve <strong>Geri Dönüşüm Kutusunu Boşalt</strong> disk alanını hemen açar. Bir arşivden dosya kaldırıldıktan sonra kutu arşivin önceki halini tutar. Gün sayısını Araç Ayarları'ndan belirleyin; 0 hemen siler. Silinen ekran görüntüleri buraya gelmez.</p>
 
         <h3>Araç Ayarları</h3>
         <p>Yolları, araç konumlarını, istenmeyen dosya uzantılarını, hariç tutulan klasörleri ve CHD Dönüştürücü ile Kopya Bulucu için varsayılanları yapılandırın.</p>

@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=846 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=849 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -12584,6 +12584,19 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   (631 ms, about halved the same day), version suggestions (557 ms) and the
   maintenance previews (190 to 300 ms). Recommendation: drop the
   stored-figures plan. Waiting for the user's decision.
+  User, 2026-12-26: defers to the recommendation. The recommendation to
+  drop rested on 59,770 games; the same day the user set the size to plan
+  for at 100,000 to 200,000. So: measure the everyday pages at 200,000
+  first, fix what is slow there, and drop the rest.
+  Measured 2026-12-26 at 203,218 games (this library copied 17 times, test
+  client, median of 3): Library 0.79 s, a Library search 0.70 s, Dashboard
+  0.66 s, game ids 0.52 s, a console 0.31 s, trophies 0.22 s, a game 0.03 s.
+  First visits: Analytics 7.7 s, Library 4.1 s, a console 1.4 s. Tools:
+  version suggestions 19 s, bonus-disc detection 8 s, name mismatches 6 s,
+  release-date and label previews 5 s, Fix Box Regions 4 s and 20 MB of
+  page. So the plan stands, aimed at these: the Library's count and
+  version-group query first (0.63 of its 0.65 s is SQL), then the
+  Dashboard's play-time sum, then the tools.
   **Layman:** Pages that add up or search the whole library each time they open get their answers kept in the database instead, so they stay fast as the library grows.
   Kind: perf.
   Source: user-request-2026-12-10.
@@ -12855,6 +12868,10 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Fixed 2026-12-24 in a139214b, checked with the build command stubbed.
   The item stays open for the user's answer above, and until the next real
   standalone build has been looked at.
+  Answered 2026-12-26 (user): not aware of any filled key or of ever
+  sharing a self-built copy. Checked the same day: every key and secret
+  field in the working config.py is empty. Left: look at the config.py
+  inside the next real standalone build.
   **Layman:** A package built on the developer machine would contain that machine's own settings file.
   Kind: security.
   Source: review-code 2026-12-23, confirmed by finding-checker 2026-12-24.
@@ -12977,6 +12994,138 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** RetroDB could look inside a misplaced game file to say which console it belongs to.
   Kind: feature.
   Source: Later step of PASS-59-767, 2026-12-26.
+
+- 📋 [PASS-12-5] **— FTS5 virtual table for `games.title` + `alternate_titles` (MEDIUM, L)**
+  - **Target**: search endpoints (`routes/games_search.py::api_games_find`
+    and similar), plus filter pages doing `WHERE title LIKE '%q%'`.
+  - **Why**: `LIKE '%q%'` on a 10k-row games table with no index is an
+    O(N) scan every time.  SQLite FTS5 with a porter tokeniser brings
+    this to sub-20 ms on the same dataset.
+  - **Plan**:
+    1. Define a virtual table `games_fts(title, alternate_titles, content='games', content_rowid='id')`.
+    2. Populate from `games` and keep in sync via INSERT/UPDATE/DELETE triggers.
+    3. Replace `WHERE title LIKE` with `WHERE id IN (SELECT rowid FROM games_fts WHERE games_fts MATCH ?)`.
+  - **Caveat**: FTS5 doesn't replace prefix LIKE for all cases (autocomplete,
+    substring mid-word).  Keep LIKE where required.
+  - **Source**: <https://www.sqlite.org/fts5.html>
+  - **Status**: deferred — L-sized; gated on a benchmark run that confirms
+    `WHERE title LIKE '%q%'` is actually the hot path on a realistic
+    10k-row library.  `RETRODB_SLOW_QUERY_MS=100` (Pass 12.4) is the
+    instrument to collect that data.
+  Moved to 5.0.0 as a note for the native app (user, 2026-11-20); not
+  for the web version.
+  Reviewed 2026-12-26, left as considered. The measurement it waited for:
+  on 11,954 games the title search takes 1 ms, and title plus alternate
+  titles 11 to 12 ms (median of 7, sqlite3 directly on a library copy). An
+  index would save nothing a person can notice, and would miss text in the
+  middle of a word. Recommendation: drop it.
+  User, 2026-12-26: do not drop it. RetroDB is for everyone, and a
+  library may hold 100,000 to 200,000 games, so size it for that, not for
+  this library. Planned for 4.0.x. First step: measure title search at
+  200,000 games. FTS5's trigram tokenizer finds text in the middle of a
+  word, for three letters or more, which the caveat above did not count on.
+  Measured 2026-12-26 at 203,218 games: the game search box answers in
+  0.16 s. A Library search takes 0.70 s, but the Library with no search
+  takes 0.79 s, so its shared query (PASS-59-718) comes first.
+  **Layman:** Faster title search on very large libraries.
+  Kind: implement.
+
+- 📋 [PASS-14-2] **— Gradual type hints on high-risk modules (LOW, L)**
+  - **Target**: `scraper/metadata_merger.py`, `services/game_query.py`,
+    `routes/games.py`.
+  - **Why**: largest / most-called modules in the codebase. Type hints on
+    function signatures make IDE autocomplete and `mypy` checks meaningful.
+    Currently the codebase has ~0% type coverage.
+  - **Plan**: adopt one module at a time.  Start with signatures (`-> dict`,
+    `-> list[dict]`, `int | None`) then internal variables only where
+    they help.  Add `mypy` as a CI-only check (not pre-commit) with
+    `--ignore-missing-imports`.
+  - **Status**: deferred (LOW priority, L sized — its own pass)
+
+  ---
+  Moved to 5.0.0 as a note for the native app (user, 2026-11-20); not
+  for the web version.
+  Planned 2026-12-26 (user). Nothing blocks it. Of 116 functions in the
+  three target files, none has a return type today. It helps the web code
+  only; the Rust app would not use it.
+  Moved to 4.0.x (user, 2026-12-26).
+  **Layman:** Add type labels to the biggest code files so mistakes show up sooner.
+  Kind: implement.
+
+- 📋 [PASS-55-4] **Overlap whole games in the bulk scrape (PERF, L) — NOT STARTED**
+  - **Status**: considered, not started 2026-07-05. `BulkScrapeManager._run_scrape`
+    processes games one at a time on a single daemon thread; a small worker pool
+    (e.g. 3-4 games in flight) is the largest theoretical win. Risk is real:
+    ScreenScraper enforces per-account daily quotas + concurrent-thread caps
+    (already hard-stops on the daily limit), RAWG self-throttles, and DB writes
+    serialise under WAL. Needs quota-aware bounded concurrency, not a blind pool —
+    held pending user appetite for the extra complexity.
+
+  ---
+  Moved to 5.0.0 as a note for the native app (user, 2026-11-20); not
+  for the web version.
+  Planned 2026-12-26 (user). The quota-aware limits it waited for exist
+  (PASS-59-215, service_limits.wait_for_turn). The loop is now
+  services/jobs/bulk_scrape.py _run_scrape. First step: measure how much of
+  a game's time is waiting on a service's own spacing, which overlap cannot
+  shorten.
+  Moved to 4.0.x (user, 2026-12-26).
+  **Layman:** Scrape several games at once to finish a bulk scrape sooner.
+  Kind: implement.
+
+- 📋 [PASS-59-135] **Scrape speed: fetch by stored IGDB or ScreenScraper ID instead of searching (LOW, M).**
+  - **Status**: deferred
+  - **Where**: `hybrid_scraper.py` writes `igdb_id` and `screenscraper_id`
+    but no scrape reads them to skip a search; only
+    `services/version_groups.py` does.
+  - **Held**: PASS-59-124 found 111 games whose stored IDs pointed at the
+    wrong game. Using IDs would repeat those mistakes on every re-scrape.
+    Consider only for normal (fill) mode, never Full Re-scrape, and only once
+    PASS-59-125 makes the search use the filename.
+
+  ---
+  Moved to 5.0.0 as a note for the native app (user, 2026-11-20); not
+  for the web version.
+  Planned 2026-12-26 (user). Both holds are gone: PASS-59-124 fixed the
+  wrong stored IDs and PASS-59-125 searches by file name. About half the
+  library holds an ID (5,561 IGDB, 5,776 ScreenScraper of 11,954).
+  Fill mode only, never Full Re-scrape.
+  Moved to 4.0.x (user, 2026-12-26).
+  **Layman:** Look up games by their saved IGDB or ScreenScraper ID instead of searching again.
+  Kind: implement.
+
+- 📋 [PASS-59-847] **The scan reads a playlist whose files its system can read (fix, S).**
+  skipped_files lists 21 .m3u files on this library whose system does not
+  list .m3u (20 zxspectrum, 1 gba), though every file they name is a type
+  the system reads. Make the scan take such a playlist as the game, and
+  make Play hand a core that lists no m3u in its .info the first file that
+  exists (_content_path covers three core names today; fuse_libretro is not
+  one). Skip macOS leftovers (__MACOSX, ._*) when choosing it: Wario Land 4's
+  playlist names one first.
+  **Layman:** Playlists of tape sides on systems such as the ZX Spectrum show up in the library as games.
+  Kind: fix.
+  Source: user-request-2026-12-26.
+
+- 📋 [PASS-59-848] **Broken Discs can repair a playlist whose files were renamed (feature, S).**
+  Found on Armored Core - Nexus (the folder was renamed) and Forza
+  Motorsport 4 (the files were). When the playlist's own folder, or the
+  folder of its name, holds as many disc files as the playlist names and
+  they pair up by file name or disc number, show the new lines and rewrite
+  on a yes; otherwise offer nothing. Keep the old text for undo.
+  **Layman:** One button points a playlist at its renamed disc files, so the game starts again.
+  Kind: feature.
+  Source: user-request-2026-12-26.
+
+- 📋 [PASS-59-849] **Skipped Files can unpack an archive its system does not read (feature, M).**
+  17 .rar and 4 .7z files here. Unpack through the archive reader ROM Tools
+  has, only when the archive holds one file the system reads (a multi-disc
+  set needs a playlist); send the archive to the Recycle Bin only after the
+  unpacked file is checked. When the unpacked game is already there, as with
+  Call of Duty - Black Ops II (Xbox 360), offer the Recycle Bin alone. Check
+  free space first.
+  **Layman:** One button unpacks a .rar or .7z that the console cannot read, so the game appears in the library.
+  Kind: feature.
+  Source: user-request-2026-12-26.
 
 ## Desktop milestone 1 — browse and play
 
@@ -13429,94 +13578,6 @@ The desktop app ships once, as 5.0.0, when it is finished (user, 2026-11-21). Th
 
   ---
   **Layman:** RetroDB becomes a desktop and Android app instead of a web page.
-  Kind: implement.
-
-- 💭 [PASS-12-5] **— FTS5 virtual table for `games.title` + `alternate_titles` (MEDIUM, L)**
-  - **Target**: search endpoints (`routes/games_search.py::api_games_find`
-    and similar), plus filter pages doing `WHERE title LIKE '%q%'`.
-  - **Why**: `LIKE '%q%'` on a 10k-row games table with no index is an
-    O(N) scan every time.  SQLite FTS5 with a porter tokeniser brings
-    this to sub-20 ms on the same dataset.
-  - **Plan**:
-    1. Define a virtual table `games_fts(title, alternate_titles, content='games', content_rowid='id')`.
-    2. Populate from `games` and keep in sync via INSERT/UPDATE/DELETE triggers.
-    3. Replace `WHERE title LIKE` with `WHERE id IN (SELECT rowid FROM games_fts WHERE games_fts MATCH ?)`.
-  - **Caveat**: FTS5 doesn't replace prefix LIKE for all cases (autocomplete,
-    substring mid-word).  Keep LIKE where required.
-  - **Source**: <https://www.sqlite.org/fts5.html>
-  - **Status**: deferred — L-sized; gated on a benchmark run that confirms
-    `WHERE title LIKE '%q%'` is actually the hot path on a realistic
-    10k-row library.  `RETRODB_SLOW_QUERY_MS=100` (Pass 12.4) is the
-    instrument to collect that data.
-  Moved to 5.0.0 as a note for the native app (user, 2026-11-20); not
-  for the web version.
-  Reviewed 2026-12-26, left as considered. The measurement it waited for:
-  on 11,954 games the title search takes 1 ms, and title plus alternate
-  titles 11 to 12 ms (median of 7, sqlite3 directly on a library copy). An
-  index would save nothing a person can notice, and would miss text in the
-  middle of a word. Recommendation: drop it.
-  **Layman:** Faster title search on very large libraries.
-  Kind: implement.
-
-- 📋 [PASS-14-2] **— Gradual type hints on high-risk modules (LOW, L)**
-  - **Target**: `scraper/metadata_merger.py`, `services/game_query.py`,
-    `routes/games.py`.
-  - **Why**: largest / most-called modules in the codebase. Type hints on
-    function signatures make IDE autocomplete and `mypy` checks meaningful.
-    Currently the codebase has ~0% type coverage.
-  - **Plan**: adopt one module at a time.  Start with signatures (`-> dict`,
-    `-> list[dict]`, `int | None`) then internal variables only where
-    they help.  Add `mypy` as a CI-only check (not pre-commit) with
-    `--ignore-missing-imports`.
-  - **Status**: deferred (LOW priority, L sized — its own pass)
-
-  ---
-  Moved to 5.0.0 as a note for the native app (user, 2026-11-20); not
-  for the web version.
-  Planned 2026-12-26 (user). Nothing blocks it. Of 116 functions in the
-  three target files, none has a return type today. It helps the web code
-  only; the Rust app would not use it.
-  **Layman:** Add type labels to the biggest code files so mistakes show up sooner.
-  Kind: implement.
-
-- 📋 [PASS-55-4] **Overlap whole games in the bulk scrape (PERF, L) — NOT STARTED**
-  - **Status**: considered, not started 2026-07-05. `BulkScrapeManager._run_scrape`
-    processes games one at a time on a single daemon thread; a small worker pool
-    (e.g. 3-4 games in flight) is the largest theoretical win. Risk is real:
-    ScreenScraper enforces per-account daily quotas + concurrent-thread caps
-    (already hard-stops on the daily limit), RAWG self-throttles, and DB writes
-    serialise under WAL. Needs quota-aware bounded concurrency, not a blind pool —
-    held pending user appetite for the extra complexity.
-
-  ---
-  Moved to 5.0.0 as a note for the native app (user, 2026-11-20); not
-  for the web version.
-  Planned 2026-12-26 (user). The quota-aware limits it waited for exist
-  (PASS-59-215, service_limits.wait_for_turn). The loop is now
-  services/jobs/bulk_scrape.py _run_scrape. First step: measure how much of
-  a game's time is waiting on a service's own spacing, which overlap cannot
-  shorten.
-  **Layman:** Scrape several games at once to finish a bulk scrape sooner.
-  Kind: implement.
-
-- 📋 [PASS-59-135] **Scrape speed: fetch by stored IGDB or ScreenScraper ID instead of searching (LOW, M).**
-  - **Status**: deferred
-  - **Where**: `hybrid_scraper.py` writes `igdb_id` and `screenscraper_id`
-    but no scrape reads them to skip a search; only
-    `services/version_groups.py` does.
-  - **Held**: PASS-59-124 found 111 games whose stored IDs pointed at the
-    wrong game. Using IDs would repeat those mistakes on every re-scrape.
-    Consider only for normal (fill) mode, never Full Re-scrape, and only once
-    PASS-59-125 makes the search use the filename.
-
-  ---
-  Moved to 5.0.0 as a note for the native app (user, 2026-11-20); not
-  for the web version.
-  Planned 2026-12-26 (user). Both holds are gone: PASS-59-124 fixed the
-  wrong stored IDs and PASS-59-125 searches by file name. About half the
-  library holds an ID (5,561 IGDB, 5,776 ScreenScraper of 11,954).
-  Fill mode only, never Full Re-scrape.
-  **Layman:** Look up games by their saved IGDB or ScreenScraper ID instead of searching again.
   Kind: implement.
 
 ## Ideas, not planned

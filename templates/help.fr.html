@@ -654,6 +654,7 @@
                 <tr><td>IGDB</td><td>Oui</td><td>Jeux modernes, informations détaillées, genres, classifications</td></tr>
                 <tr><td>RAWG.io</td><td>Oui</td><td>Notes des utilisateurs, descriptions, captures d'écran</td></tr>
                 <tr><td>ScreenScraper</td><td>Oui</td><td>Variantes régionales, jaquettes 3D, vidéos, manuels</td></tr>
+                <tr><td>Wikipedia</td><td>Non</td><td>Exemplaires vendus, d'après sa liste des jeux les plus vendus de chaque console. RetroDB demande la liste, jamais rien sur vos jeux</td></tr>
                 <tr><td>MobyGames</td><td>Oui</td><td>Crédits, recto et verso de la boîte, et scans de la vraie boîte, du dos, du disque et du manuel pour la boîte 3D</td></tr>
             </tbody>
         </table>
@@ -915,6 +916,9 @@
             <li><strong>Description</strong> &mdash; Texte de description du jeu</li>
             <li><strong>Images personnalisées</strong> &mdash; Téléversez une jaquette personnalisée (2D), une jaquette 3D, le dos de la boîte, un fanart et un logo. Effacez les images existantes pour autoriser une nouvelle récupération.</li>
             <li><strong>Importer une boîte 3D</strong> &mdash; Également dans Images personnalisées. L'enregistrement est immédiat, sans passer par Enregistrer les modifications. Choisissez le fichier <code>.box.json</code> enregistré par Slipcase, avec ses images (choisir tout le dossier convient). Slipcase 1.4.0 ou plus récent enregistre ce fichier à côté de chaque image exportée. RetroDB conserve les faces de la boîte pour ce jeu ; cliquer sur la jaquette montre alors la boîte en 3D, à faire glisser ou à tourner avec les flèches du clavier. Votre image de jaquette 3D n'est pas modifiée. Un jeu qui a déjà des faces demande avant de les remplacer, et <strong>Supprimer</strong> les efface.</li>
+            <li><strong>Dans la boîte 3D</strong> &mdash; Également dans Images personnalisées. Ajoutez votre propre image de l'intérieur de la jaquette, du disque ou de la cartouche, ou du manuel, et la boîte 3D ouverte la montre à la place d'une image récupérée. L'enregistrement est immédiat, et une récupération ne la remplace jamais. <strong>Supprimer</strong> ramène l'image récupérée.</li>
+            <li><strong>Boîte 3D créée</strong> &mdash; Un jeu avec une jaquette reçoit de lui-même une boîte 3D quand il est récupéré, sur le vrai boîtier de sa console et de sa région : un boîtier keep case, un boîtier jewel case, une boîte en carton ou un boîtier coquille. RetroDB utilise les numérisations de la face, du dos et de la tranche qu'il a trouvées, et imprime une tranche quand aucune n'a été numérisée. Pour les jeux récupérés auparavant, utilisez <strong>Créer des boîtes 3D</strong> dans les Outils ROM. Un jeu sans image de boîte 3D en reçoit une dessinée à partir de sa boîte, jusqu'à ce qu'une récupération en trouve une vraie. Une boîte importée n'est jamais modifiée par cela ; en importer une remplace une boîte créée sans demander. <strong>Effacer</strong> retire une boîte créée mais garde une boîte importée.</li>
+            <li><strong>Ouvrir la boîte</strong> &mdash; Sous la boîte 3D, ou appuyez sur O. Le couvercle s'ouvre sur sa charnière, comme sur le vrai boîtier, et montre ce qu'il contient : le disque sur son axe ou la cartouche dans son logement, le manuel sous ses attaches et l'intérieur de la jaquette, tirés des numérisations de boîte que possédait MobyGames. Une bande de ces numérisations apparaît en dessous ; cliquez sur l'une d'elles pour la voir en grand.</li>
             <li><strong>Vidéo / Bande-annonce</strong> &mdash; Téléversez ou liez une bande-annonce vidéo</li>
         </ul>
 
@@ -1455,6 +1459,10 @@
             <tbody>
                 <tr><td><strong>Noms non standard</strong></td><td>ROM dont les noms de fichiers ne respectent pas les conventions de nommage. Affiche le nom de fichier actuel, les problèmes détectés et le nom corrigé suggéré.</td></tr>
                 <tr><td><strong>Incohérences de noms</strong></td><td>ROM dont le nom de fichier ne correspond pas au titre des métadonnées récupérées. Affiche le nom de fichier actuel par rapport au titre récupéré, à la région et à l'année, et indique lesquels diffèrent.</td></tr>
+                <tr><td><strong>Copies marquées</strong></td><td>ROM dont le nom de fichier les signale comme mauvais dump, surdump, hack, trainer, copie pirate, bêta, prototype ou démo, par exemple <code>[b1]</code> ou <code>(Beta)</code>. Elles sont seulement listées ; rien n'est modifié.</td></tr>
+                <tr><td><strong>Fichiers ignorés</strong></td><td>Fichiers de vos dossiers de ROM qu'une analyse de la bibliothèque ne voit pas : un type de fichier que le système n'indique pas dans son <code>systeminfo.txt</code>, des jeux dans un dossier qu'aucune liste de lecture ne mentionne, ou un dossier de système sans type de fichier indiqué. Les détails disent quels types le système lit et, quand seuls quelques systèmes lisent le fichier, lesquels.</td></tr>
+                <tr><td><strong>Disques défectueux</strong></td><td>Fichiers de disque qui empêcheraient un jeu de démarrer : un <code>.cue</code> ou <code>.gdi</code> mentionnant une piste absente, une liste de lecture <code>.m3u</code> mentionnant un disque absent, un <code>.bin</code> sans <code>.cue</code>, et les dossiers de jeu vides.</td></tr>
+                <tr><td><strong>Stockage</strong></td><td>Le nombre de fichiers de chaque système, l'espace qu'ils occupent, la part déjà compressée, votre espace disque libre et une estimation de ce que ferait gagner la conversion des disques en CHD.</td></tr>
             </tbody>
         </table>
 
@@ -1481,7 +1489,7 @@
         <p><em>Requiert : 7z ou unzip</em></p>
 
         <h3>Convertisseur CHD</h3>
-        <p>Convertissez les images de disque (ISO, BIN/CUE, GDI) au format compressé CHD. Les systèmes dont les émulateurs ne lisent pas le CHD (GameCube, Wii, Wii U, Xbox, Xbox 360 et suivantes, PS3 et suivantes) et les images .mds sont ignorés, et le résultat en donne la raison. Les images PS2 et PSP utilisent le format DVD. La conversion peut être mise en pause puis reprise.</p>
+        <p>Convertissez les images de disque (ISO, BIN/CUE, GDI) au format compressé CHD. Les systèmes dont les émulateurs ne lisent pas le CHD (GameCube, Wii, Wii U, Xbox, Xbox 360 et suivantes, PS3 et suivantes) et les images .mds sont ignorés, et le résultat en donne la raison. Les images PS2 et PSP utilisent le format DVD. Réglez <strong>Que faire</strong> sur <strong>Reconvertir les CHD en fichiers de disque</strong> pour annuler une conversion : les fichiers sont écrits à côté de chaque CHD, le CHD est conservé et rien n'est écrasé. Les deux opérations peuvent être mises en pause puis reprises.</p>
         <p><em>Requiert : chdman (de mame-tools)</em></p>
 
         <h3>Vérification CHD</h3>
@@ -1563,6 +1571,9 @@
             <li><strong>Onglets de filtre</strong> pour les correspondances à faible confiance, à titre alternatif et à incohérence de plateforme.</li>
             <li><strong>Approuver</strong> écrit l'estimation de durée ; <strong>Rejeter</strong> abandonne le candidat et garde la file de recherche propre.</li>
         </ul>
+
+        <h3>Corbeille</h3>
+        <p>Réservé aux administrateurs. Les fichiers ROM supprimés par le Convertisseur CHD, le Détecteur de doublons et l'Analyseur d'archives attendent ici 30 jours, puis sont supprimés définitivement. <strong>Restaurer</strong> les remet à leur place ; <strong>Supprimer définitivement</strong> et <strong>Vider la corbeille</strong> libèrent l'espace disque tout de suite. Quand des fichiers sont retirés d'une archive, la corbeille conserve l'archive telle qu'elle était. Fixez le nombre de jours dans Paramètres des outils ; 0 supprime immédiatement. Les captures d'écran supprimées n'arrivent pas ici.</p>
 
         <h3>Paramètres des outils</h3>
         <p>Configurez les chemins, les emplacements des outils, les extensions de fichiers indésirables, les dossiers exclus et les valeurs par défaut du Convertisseur CHD et du Détecteur de doublons.</p>

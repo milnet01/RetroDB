@@ -654,6 +654,7 @@
                 <tr><td>IGDB</td><td>是</td><td>现代游戏、详细信息、类型、分级</td></tr>
                 <tr><td>RAWG.io</td><td>是</td><td>用户评分、简介、截图</td></tr>
                 <tr><td>ScreenScraper</td><td>是</td><td>地区版本、3D 封面、视频、说明书</td></tr>
+                <tr><td>Wikipedia</td><td>否</td><td>销量，来自各主机的畅销游戏列表。RetroDB 只请求列表，从不询问有关您游戏的任何信息</td></tr>
                 <tr><td>MobyGames</td><td>是</td><td>制作人员名单、盒子正面和背面，以及用于 3D 盒子的真实盒子、书脊、光盘和说明书的扫描图</td></tr>
             </tbody>
         </table>
@@ -915,6 +916,9 @@
             <li><strong>简介</strong> &mdash; 游戏简介文本</li>
             <li><strong>自定义图片</strong> &mdash; 上传自定义封面（2D）、3D 封面、盒子背面、同人图和徽标。清除现有图片以允许重新抓取。</li>
             <li><strong>导入 3D 盒子</strong> &mdash; 也在“自定义图片”中。无需点“保存更改”，会立即保存。选择 Slipcase 保存的 <code>.box.json</code> 文件及其图片（选择整个文件夹也可以）。Slipcase 1.4.0 或更新版本会在每张导出的图片旁保存此文件。RetroDB 会为此游戏保存盒子的各个面；之后点击封面就会以 3D 形式显示盒子，可拖动或用方向键转动。你的 3D 封面图片不会被改动。已有各面的游戏会在替换前询问，<strong>移除</strong>会删除它们。</li>
+            <li><strong>3D 盒子内部</strong> &mdash; 同样在“自定义图片”中。添加你自己的封面内侧、光盘或卡带、说明书图片，打开的 3D 盒子就会显示它，而不是抓取的图片。会立即保存，抓取永远不会替换它。<strong>移除</strong>会换回抓取的图片。</li>
+            <li><strong>构建的 3D 盒子</strong> &mdash; 有封面的游戏在抓取时会自动获得一个 3D 盒子，按其主机和地区的真实盒型制作：塑料盒、CD 盒、纸盒或翻盖盒。RetroDB 使用它找到的正面、背面和侧脊扫描图，没有侧脊扫描时会印制一个侧脊。以前抓取过的游戏，请使用 ROM 工具中的<strong>构建 3D 盒子</strong>。没有 3D 盒子图片的游戏会得到一张根据其盒子绘制的图片，直到抓取找到真实图片。导入的盒子永远不会因此改变；导入盒子会直接替换构建的盒子，不再询问。<strong>清除</strong>会移除构建的盒子，但保留导入的盒子。</li>
+            <li><strong>打开盒子</strong> &mdash; 在 3D 盒子下方，或按 O 键。盒盖像真实盒子一样沿铰链打开，显示里面的内容：卡在中心扣上的光盘或放在卡座里的卡带、夹在卡扣下的说明书，以及封面内侧，这些取自 MobyGames 提供的盒子扫描图。下方会出现一排这些扫描图；点击任一张可放大查看。</li>
             <li><strong>视频 / 预告片</strong> &mdash; 上传或链接视频预告</li>
         </ul>
 
@@ -1456,6 +1460,10 @@
             <tbody>
                 <tr><td><strong>非标准名称</strong></td><td>文件名不符合命名规范的 ROM。显示当前文件名、检测到的问题，以及建议的更正名称。</td></tr>
                 <tr><td><strong>名称不匹配</strong></td><td>文件名与抓取的元数据标题不匹配的 ROM。显示当前文件名与抓取的标题、地区、年份，以及其中哪些不同。</td></tr>
+                <tr><td><strong>带标记的副本</strong></td><td>文件名标明为坏转储、过量转储、破解修改版、修改器、盗版、测试版、原型版或试玩版的 ROM，例如 <code>[b1]</code> 或 <code>(Beta)</code>。只列出它们，不做任何更改。</td></tr>
+                <tr><td><strong>跳过的文件</strong></td><td>ROM 文件夹中游戏库扫描看不到的文件：系统未在其 <code>systeminfo.txt</code> 中列出的文件类型、没有任何播放列表引用的文件夹内游戏，或未列出文件类型的系统文件夹。详情会说明该系统读取哪些类型；如果只有少数系统能读取该文件，还会说明是哪些。</td></tr>
+                <tr><td><strong>损坏的光盘</strong></td><td>会导致游戏无法启动的光盘文件：引用了不存在音轨的 <code>.cue</code> 或 <code>.gdi</code>、引用了不存在光盘的 <code>.m3u</code> 播放列表、没有 <code>.cue</code> 的 <code>.bin</code>，以及空的游戏文件夹。</td></tr>
+                <tr><td><strong>存储</strong></td><td>每个系统有多少文件、占用多少空间、其中有多少已压缩、你的可用磁盘空间，以及将光盘转换为 CHD 预计可节省多少空间。</td></tr>
             </tbody>
         </table>
 
@@ -1482,7 +1490,7 @@
         <p><em>需要：7z 或 unzip</em></p>
 
         <h3>CHD 转换器</h3>
-        <p>将光盘镜像（ISO、BIN/CUE、GDI）转换为压缩的 CHD 格式。模拟器无法读取 CHD 的系统（GameCube、Wii、Wii U、Xbox、Xbox 360 及更新机型、PS3 及更新机型）和 .mds 镜像会被跳过，结果中会说明原因。PS2 和 PSP 镜像使用 DVD 格式。转换可以暂停和继续。</p>
+        <p>将光盘镜像（ISO、BIN/CUE、GDI）转换为压缩的 CHD 格式。模拟器无法读取 CHD 的系统（GameCube、Wii、Wii U、Xbox、Xbox 360 及更新机型、PS3 及更新机型）和 .mds 镜像会被跳过，结果中会说明原因。PS2 和 PSP 镜像使用 DVD 格式。要撤销转换，请把<strong>要执行的操作</strong>设为<strong>将 CHD 转回光盘文件</strong>：文件会写在每个 CHD 旁边，CHD 保留，不会覆盖任何内容。两种操作都可以暂停和继续。</p>
         <p><em>需要：chdman（来自 mame-tools）</em></p>
 
         <h3>CHD 校验</h3>
@@ -1564,6 +1572,9 @@
             <li>针对低置信度、备用标题和平台不匹配等匹配的 <strong>筛选标签页</strong>。</li>
             <li><strong>批准</strong> 会写入游玩时长估算；<strong>拒绝</strong> 会丢弃该候选项并保持查询队列整洁。</li>
         </ul>
+
+        <h3>回收站</h3>
+        <p>仅限管理员。CHD 转换器、重复查找器和压缩包扫描器删除的 ROM 文件会在这里保留 30 天，之后永久删除。<strong>恢复</strong>会把它们放回原处；<strong>永久删除</strong>和<strong>清空回收站</strong>会立即释放磁盘空间。从压缩包中移除文件后，回收站保存移除前的原压缩包。天数在工具设置中设定；0 表示立即删除。删除的截图不会进入这里。</p>
 
         <h3>工具设置</h3>
         <p>配置路径、工具位置、不需要的文件扩展名、排除的文件夹，以及 CHD 转换器和重复查找器的默认设置。</p>

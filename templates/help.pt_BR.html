@@ -654,6 +654,7 @@
                 <tr><td>IGDB</td><td>Sim</td><td>Jogos modernos, informações detalhadas, gêneros, classificações</td></tr>
                 <tr><td>RAWG.io</td><td>Sim</td><td>Avaliações de usuários, descrições, capturas de tela</td></tr>
                 <tr><td>ScreenScraper</td><td>Sim</td><td>Variantes regionais, capas 3D, vídeos, manuais</td></tr>
+                <tr><td>Wikipedia</td><td>Não</td><td>Cópias vendidas, segundo a lista de jogos mais vendidos de cada console. O RetroDB pede a lista, nunca pergunta sobre os seus jogos</td></tr>
                 <tr><td>MobyGames</td><td>Sim</td><td>Créditos, frente e verso da caixa, e digitalizações da caixa real, da lombada, do disco e do manual para a caixa 3D</td></tr>
             </tbody>
         </table>
@@ -915,6 +916,9 @@
             <li><strong>Descrição</strong> &mdash; Texto de descrição do jogo</li>
             <li><strong>Imagens personalizadas</strong> &mdash; Envie capa personalizada (2D), capa 3D, o verso da caixa, fanart e um logotipo. Limpe as imagens existentes para permitir uma nova coleta.</li>
             <li><strong>Importar caixa 3D</strong> &mdash; Também em Imagens personalizadas. Isso é salvo na hora, sem Salvar Alterações. Escolha o arquivo <code>.box.json</code> que o Slipcase salvou, junto com as imagens dele (pode escolher a pasta inteira). O Slipcase 1.4.0 ou mais recente salva este arquivo ao lado de cada imagem exportada. O RetroDB guarda as faces da caixa para este jogo; clicar na capa passa a mostrar a caixa em 3D, para arrastar ou girar com as setas do teclado. A sua imagem de capa 3D não é alterada. Um jogo que já tem faces pergunta antes de substituí-las, e <strong>Remover</strong> as apaga.</li>
+            <li><strong>Dentro da caixa 3D</strong> &mdash; Também em Imagens personalizadas. Adicione a sua própria imagem do interior da capa, do disco ou cartucho, ou do manual, e a caixa 3D aberta a mostra no lugar de uma obtida pela busca. Isso é salvo na hora, e uma busca nunca a substitui. <strong>Remover</strong> traz de volta a obtida pela busca.</li>
+            <li><strong>Caixa 3D criada</strong> &mdash; Um jogo com capa ganha sozinho uma caixa 3D quando é buscado, no estojo real do seu console e região: um estojo keep case, um estojo jewel case, uma caixa de papelão ou um estojo tipo concha. O RetroDB usa as digitalizações da frente, do verso e da lombada que encontrou, e imprime uma lombada quando nenhuma foi digitalizada. Para jogos buscados antes, use <strong>Criar caixas 3D</strong> nas Ferramentas de ROM. Um jogo sem imagem de caixa 3D recebe uma desenhada a partir da sua caixa, até que uma busca encontre uma real. Uma caixa importada nunca é alterada por isso; importar uma substitui uma caixa criada sem perguntar. <strong>Limpar</strong> remove uma caixa criada, mas mantém uma importada.</li>
+            <li><strong>Abrir a caixa</strong> &mdash; Embaixo da caixa 3D, ou pressione O. A tampa se abre na dobradiça, como no estojo real, e mostra o que há dentro: o disco no seu eixo ou o cartucho no seu suporte, o manual sob as presilhas e o interior da capa, tirados das digitalizações da caixa que o MobyGames tinha. Uma faixa com essas digitalizações aparece abaixo; clique em uma para vê-la grande.</li>
             <li><strong>Vídeo / Trailer</strong> &mdash; Envie ou vincule um vídeo de trailer</li>
         </ul>
 
@@ -1456,6 +1460,10 @@
             <tbody>
                 <tr><td><strong>Nomes Fora do Padrão</strong></td><td>ROMs com nomes de arquivo que não correspondem às convenções de nomenclatura. Mostra o nome atual, os problemas detectados e o nome corrigido sugerido.</td></tr>
                 <tr><td><strong>Divergências de Nome</strong></td><td>ROMs em que o nome do arquivo não corresponde ao título dos metadados coletados. Mostra o nome atual do arquivo vs o título coletado, região, ano e quais deles diferem.</td></tr>
+                <tr><td><strong>Cópias Marcadas</strong></td><td>ROMs cujo nome de arquivo as marca como dump ruim, overdump, hack, trainer, cópia pirata, beta, protótipo ou demo, como <code>[b1]</code> ou <code>(Beta)</code>. Elas são apenas listadas; nada é alterado.</td></tr>
+                <tr><td><strong>Arquivos Ignorados</strong></td><td>Arquivos nas suas pastas de ROMs que uma verificação da biblioteca não vê: um tipo de arquivo que o sistema não lista no seu <code>systeminfo.txt</code>, jogos dentro de uma pasta que nenhuma playlist cita, ou uma pasta de sistema sem tipos de arquivo listados. Os detalhes dizem quais tipos o sistema lê e, quando só alguns sistemas leem o arquivo, quais são.</td></tr>
+                <tr><td><strong>Discos com Defeito</strong></td><td>Arquivos de disco que impediriam um jogo de iniciar: um <code>.cue</code> ou <code>.gdi</code> que cita uma faixa que não existe ali, uma playlist <code>.m3u</code> que cita um disco que não existe ali, um <code>.bin</code> sem <code>.cue</code>, e pastas de jogo vazias.</td></tr>
+                <tr><td><strong>Armazenamento</strong></td><td>Quantos arquivos cada sistema tem, o espaço que ocupam, quanto disso já está compactado, seu espaço livre em disco e uma estimativa de quanto a conversão de discos para CHD economizaria.</td></tr>
             </tbody>
         </table>
 
@@ -1482,7 +1490,7 @@
         <p><em>Requer: 7z ou unzip</em></p>
 
         <h3>Conversor de CHD</h3>
-        <p>Converta imagens de disco (ISO, BIN/CUE, GDI) para o formato comprimido CHD. Sistemas cujos emuladores não leem CHD (GameCube, Wii, Wii U, Xbox, Xbox 360 e posteriores, PS3 e posteriores) e imagens .mds são ignorados, e o resultado diz o motivo. Imagens de PS2 e PSP usam o formato DVD. A conversão pode ser pausada e retomada.</p>
+        <p>Converta imagens de disco (ISO, BIN/CUE, GDI) para o formato comprimido CHD. Sistemas cujos emuladores não leem CHD (GameCube, Wii, Wii U, Xbox, Xbox 360 e posteriores, PS3 e posteriores) e imagens .mds são ignorados, e o resultado diz o motivo. Imagens de PS2 e PSP usam o formato DVD. Defina <strong>O que fazer</strong> como <strong>Converter CHD de volta em arquivos de disco</strong> para desfazer uma conversão: os arquivos são gravados ao lado de cada CHD, o CHD permanece e nada é sobrescrito. As duas operações podem ser pausadas e retomadas.</p>
         <p><em>Requer: chdman (do mame-tools)</em></p>
 
         <h3>Verificar CHD</h3>
@@ -1564,6 +1572,9 @@
             <li><strong>Abas de filtro</strong> para correspondências de baixa confiança, de título alternativo e de divergência de plataforma.</li>
             <li><strong>Aprovar</strong> grava a estimativa de tempo de jogo; <strong>Rejeitar</strong> descarta o candidato e mantém a fila de consulta limpa.</li>
         </ul>
+
+        <h3>Lixeira</h3>
+        <p>Somente administradores. Os arquivos ROM que o Conversor de CHD, o Localizador de Duplicatas e o Verificador de Arquivos Compactados excluem ficam aqui por 30 dias e depois são excluídos definitivamente. <strong>Restaurar</strong> os devolve ao lugar de antes; <strong>Excluir definitivamente</strong> e <strong>Esvaziar Lixeira</strong> liberam o espaço em disco já. Depois que arquivos são removidos de um arquivo compactado, a lixeira guarda o arquivo compactado como era. Defina o número de dias em Configurações da Ferramenta; 0 exclui na hora. Capturas de tela excluídas não vêm para cá.</p>
 
         <h3>Configurações da Ferramenta</h3>
         <p>Configure caminhos, localizações de ferramentas, extensões de arquivos indesejados, pastas excluídas e padrões para o Conversor de CHD e o Localizador de Duplicatas.</p>

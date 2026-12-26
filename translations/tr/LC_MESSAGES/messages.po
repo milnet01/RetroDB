@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 18:13+0200\n"
+"POT-Creation-Date: 2026-12-26 18:42+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: tr\n"
@@ -1805,7 +1805,7 @@ msgstr "Oynatıcı zaten başka bir oyun çalıştırıyor"
 #: routes/launch.py:138
 #, python-format
 msgid "%(title)s is running in the player. Stop it and start this game?"
-msgstr ""
+msgstr "%(title)s oynatıcıda çalışıyor. Durdurulup bu oyun başlatılsın mı?"
 
 #: routes/launch.py:152
 msgid "This game is already running"
@@ -2224,6 +2224,8 @@ msgid ""
 "Steam did not answer, or refused the request. Check your Steam key and "
 "try again later."
 msgstr ""
+"Steam yanıt vermedi ya da isteği reddetti. Steam anahtarınızı kontrol "
+"edip daha sonra yeniden deneyin."
 
 #: routes/platform_import.py:383
 msgid ""
@@ -2303,45 +2305,47 @@ msgstr "Bu iş artık beklemiyor"
 #: routes/reports.py:415
 #, python-format
 msgid "%(names)s and %(more)d more"
-msgstr ""
+msgstr "%(names)s ve %(more)d tane daha"
 
 #: routes/reports.py:422
 #, python-format
 msgid "This system reads: %(types)s"
-msgstr ""
+msgstr "Bu sistemin okuduğu türler: %(types)s"
 
 #: routes/reports.py:424
 #, python-format
 msgid "Read by: %(systems)s"
-msgstr ""
+msgstr "Okuyan sistemler: %(systems)s"
 
 #: routes/reports.py:427
 #, python-format
 msgid "Not in a playlist, and scans do not open folders: %(names)s"
-msgstr ""
+msgstr "Bir oynatma listesinde değil ve taramalar klasörleri açmaz: %(names)s"
 
 #: routes/reports.py:429
 msgid "systeminfo.txt is missing or lists no file types"
-msgstr ""
+msgstr "systeminfo.txt eksik ya da hiçbir dosya türü listelemiyor"
 
 #: routes/reports.py:431
 #, python-format
 msgid "Not found: %(names)s"
-msgstr ""
+msgstr "Bulunamadı: %(names)s"
 
 #: routes/reports.py:433
 msgid "No .cue or .gdi file names this file"
-msgstr ""
+msgstr "Hiçbir .cue veya .gdi dosyası bu dosyayı göstermiyor"
 
 #: routes/reports.py:434
 msgid "This folder has nothing in it"
-msgstr ""
+msgstr "Bu klasörde hiçbir şey yok"
 
 #: routes/reports.py:443 routes/tools.py:1696
 msgid ""
 "ROM folder not found. Check the drive is connected, or set it in Settings"
 " → Paths."
 msgstr ""
+"ROM klasörü bulunamadı. Sürücünün bağlı olduğunu kontrol edin ya da "
+"Ayarlar → Yollar bölümünden ayarlayın."
 
 #: routes/reports.py:650
 msgid "Unknown system"
@@ -2530,11 +2534,11 @@ msgstr "RAWG API anahtarı yapılandırılmamış"
 #: routes/scraper.py:844
 #, python-format
 msgid "RAWG answered HTTP %(code)s"
-msgstr ""
+msgstr "RAWG HTTP %(code)s yanıtı verdi"
 
 #: routes/scraper.py:866
 msgid "Could not reach RAWG."
-msgstr ""
+msgstr "RAWG'ye ulaşılamadı."
 
 #: routes/scraper.py:872
 msgid "RetroAchievements does not publish rate limits."
@@ -2837,20 +2841,24 @@ msgstr "İşlem sırasında bir hata oluştu"
 #: routes/tools.py:1675
 msgid "A file with that name is there again. Move it away first, then restore."
 msgstr ""
+"Aynı adlı bir dosya yine orada. Önce onu başka yere taşıyın, sonra geri "
+"yükleyin."
 
 #: routes/tools.py:1676
 msgid ""
 "The archive has changed since, so it was not replaced. Move it away "
 "first, then restore."
 msgstr ""
+"Arşiv o zamandan beri değişti, bu yüzden üzerine yazılmadı. Önce onu "
+"başka yere taşıyın, sonra geri yükleyin."
 
 #: routes/tools.py:1678
 msgid "That is no longer in the recycle bin."
-msgstr ""
+msgstr "O öğe artık geri dönüşüm kutusunda değil."
 
 #: routes/tools.py:1713
 msgid "The files could not be moved back. They are still in the recycle bin."
-msgstr ""
+msgstr "Dosyalar geri taşınamadı. Hâlâ geri dönüşüm kutusundalar."
 
 #: routes/tools.py:1955
 msgid "This system has no screenshot check"
@@ -3035,6 +3043,8 @@ msgid ""
 "The archive could not be copied to the recycle bin, so nothing was "
 "removed. Check the free disk space."
 msgstr ""
+"Arşiv geri dönüşüm kutusuna kopyalanamadı, bu yüzden hiçbir şey "
+"kaldırılmadı. Boş disk alanını kontrol edin."
 
 #: scraper/rom_tools.py:1087
 msgid "File deletion not supported for this archive type"
@@ -3200,7 +3210,7 @@ msgstr "Oynatıcının bu sistem için hilesi yok."
 
 #: services/cheats.py:917
 msgid "This game is running. Change its cheats after you close it."
-msgstr ""
+msgstr "Bu oyun çalışıyor. Hilelerini oyunu kapattıktan sonra değiştirin."
 
 #: services/cheats.py:931
 msgid "That cheat list is not one of this game's."
@@ -5713,11 +5723,11 @@ msgstr "Duraklatıldı - Devam etmek için Sürdür'e tıklayın"
 
 #: services/js_i18n_strings.py:1206
 msgid "Picture removed."
-msgstr ""
+msgstr "Resim kaldırıldı."
 
 #: services/js_i18n_strings.py:1207
 msgid "Picture saved."
-msgstr ""
+msgstr "Resim kaydedildi."
 
 #: services/js_i18n_strings.py:1208
 msgid "Platform not found"
@@ -5921,7 +5931,7 @@ msgstr "3D kutu kaldırılsın mı?"
 
 #: services/js_i18n_strings.py:1252
 msgid "Remove this picture?"
-msgstr ""
+msgstr "Bu resim kaldırılsın mı?"
 
 #: services/js_i18n_strings.py:1253
 msgid "Remove your OpenXBL key? Your imported games and achievements stay."
@@ -6348,7 +6358,7 @@ msgstr "{total} satırdan en yeni {shown} tanesi gösteriliyor"
 #: services/js_i18n_strings.py:1342
 #, python-brace-format
 msgid "Showing the first {shown} of {total} games with “{value}”"
-msgstr ""
+msgstr "“{value}” içeren {total} oyundan ilk {shown} tanesi gösteriliyor"
 
 #: services/js_i18n_strings.py:1343
 #, python-brace-format
@@ -6619,11 +6629,11 @@ msgstr "Son taramanın sonuçlarının süresi doldu. Yeni bir tarama başlatın
 
 #: services/js_i18n_strings.py:1394
 msgid "The picture could not be removed."
-msgstr ""
+msgstr "Resim kaldırılamadı."
 
 #: services/js_i18n_strings.py:1395
 msgid "The picture could not be saved."
-msgstr ""
+msgstr "Resim kaydedilemedi."
 
 #: services/js_i18n_strings.py:1396
 #, python-brace-format
@@ -7018,7 +7028,7 @@ msgstr ""
 
 #: services/js_i18n_strings.py:1472
 msgid "Your picture is deleted. A scraped one shows again if the game has one."
-msgstr ""
+msgstr "Resminiz silinir. Oyunun kazınmış bir resmi varsa o yeniden gösterilir."
 
 #: services/js_i18n_strings.py:1473
 msgid "found"
@@ -7375,7 +7385,7 @@ msgstr[0] "{n} oyun kaldırıldı:"
 #, python-brace-format
 msgid "Renamed {n} file."
 msgid_plural "Renamed {n} files."
-msgstr[0] ""
+msgstr[0] "{n} dosya yeniden adlandırıldı."
 
 #: services/js_i18n_strings.py:1631
 #, python-brace-format
@@ -7812,7 +7822,7 @@ msgstr[0] "{n} çekirdek"
 #, python-brace-format
 msgid "{n} failed."
 msgid_plural "{n} failed."
-msgstr[0] ""
+msgstr[0] "{n} başarısız."
 
 #: services/js_i18n_strings.py:1683
 #, python-brace-format
@@ -10232,6 +10242,10 @@ msgid ""
 "for disc images. It can reduce file sizes by %(saving)s while maintaining"
 " perfect compatibility with emulators like PCSX2, DuckStation and MAME."
 msgstr ""
+"CHD (Compressed Hunks of Data), disk görüntüleri için tasarlanmış "
+"kayıpsız bir sıkıştırma biçimidir. PCSX2, DuckStation ve MAME gibi "
+"emülatörlerle tam uyumluluğu korurken dosya boyutlarını %(saving)s "
+"azaltabilir."
 
 #: templates/chd_converter.html:67
 msgid "Source Files"
@@ -10239,21 +10253,23 @@ msgstr "Kaynak Dosyalar"
 
 #: templates/chd_converter.html:71
 msgid "What to do"
-msgstr ""
+msgstr "Yapılacak işlem"
 
 #: templates/chd_converter.html:73
 msgid "Turn disc files into CHD"
-msgstr ""
+msgstr "Disk dosyalarını CHD'ye dönüştür"
 
 #: templates/chd_converter.html:74
 msgid "Turn CHD back into disc files"
-msgstr ""
+msgstr "CHD'yi disk dosyalarına geri dönüştür"
 
 #: templates/chd_converter.html:76
 msgid ""
 "The disc files are written beside each CHD. The CHD stays, and nothing is"
 " overwritten."
 msgstr ""
+"Disk dosyaları her CHD'nin yanına yazılır. CHD kalır ve hiçbir şeyin "
+"üzerine yazılmaz."
 
 #: templates/chd_converter.html:80 templates/chd_verify.html:99
 #: templates/duplicate_finder.html:182
@@ -10376,23 +10392,23 @@ msgstr "Dönüştürülüyor"
 #: templates/chd_converter.html:226
 #, python-brace-format
 msgid "Extracting: {file}"
-msgstr ""
+msgstr "Çıkarılıyor: {file}"
 
 #: templates/chd_converter.html:227
 msgid "Extracting"
-msgstr ""
+msgstr "Çıkarılıyor"
 
 #: templates/chd_converter.html:228
 msgid "Extracted"
-msgstr ""
+msgstr "Çıkarıldı"
 
 #: templates/chd_converter.html:229
 msgid "No CHD files found that still need extracting"
-msgstr ""
+msgstr "Çıkarılması gereken CHD dosyası bulunamadı"
 
 #: templates/chd_converter.html:231
 msgid "Start Extraction"
-msgstr ""
+msgstr "Çıkarmayı Başlat"
 
 #: templates/chd_converter.html:233
 #, python-brace-format
@@ -11464,6 +11480,9 @@ msgid ""
 "\n"
 "You can restore them for this many days: {days}"
 msgstr ""
+"Bu dosyalar ({count}) geri dönüşüm kutusuna taşınsın mı?\n"
+"\n"
+"Şu kadar gün boyunca geri yükleyebilirsiniz: {days}"
 
 #: templates/duplicate_finder.html:621
 #, python-brace-format
@@ -11495,6 +11514,8 @@ msgid ""
 "Files moved to the recycle bin: {deleted}. Space freed once it is "
 "emptied: {size}"
 msgstr ""
+"Geri dönüşüm kutusuna taşınan dosyalar: {deleted}. Kutu boşaltıldığında "
+"açılacak alan: {size}"
 
 #: templates/duplicate_finder.html:639
 #, python-brace-format
@@ -13698,7 +13719,7 @@ msgstr "Oyun bağlantısı kaldırılamadı"
 #: templates/_macros/nav_tabs.html:66 templates/recycle_bin.html:5
 #: templates/rom_tools_hub.html:248
 msgid "Recycle Bin"
-msgstr ""
+msgstr "Geri Dönüşüm Kutusu"
 
 #: templates/recycle_bin.html:29
 #, python-format
@@ -13713,48 +13734,54 @@ msgid_plural ""
 "Converter, the Duplicate Finder and the Archive Scanner delete come here;"
 " screenshots do not."
 msgstr[0] ""
+"ROM Araçları'nın sildiği dosyalar burada %(count)s gün bekler, sonra "
+"kalıcı olarak silinir. O zamana kadar disk alanı kullanırlar. CHD "
+"Dönüştürücü, Kopya Bulucu ve Arşiv Tarayıcı'nın sildiği dosyalar buraya "
+"gelir; ekran görüntüleri gelmez."
 
 #: templates/recycle_bin.html:31
 msgid "The recycle bin is off, so files ROM Tools deletes are gone at once."
 msgstr ""
+"Geri dönüşüm kutusu kapalı, bu yüzden ROM Araçları'nın sildiği dosyalar "
+"hemen yok olur."
 
 #: templates/recycle_bin.html:33
 msgid "Change this in Tool Settings"
-msgstr ""
+msgstr "Bunu Araç Ayarları'ndan değiştirin"
 
 #: templates/recycle_bin.html:37 templates/recycle_bin.html:139
 msgid "Empty Recycle Bin"
-msgstr ""
+msgstr "Geri Dönüşüm Kutusunu Boşalt"
 
 #: templates/recycle_bin.html:44
 msgid "Deleted by"
-msgstr ""
+msgstr "Silen araç"
 
 #: templates/recycle_bin.html:45
 msgid "Deleted on"
-msgstr ""
+msgstr "Silinme tarihi"
 
 #: templates/recycle_bin.html:47
 msgid "Days left"
-msgstr ""
+msgstr "Kalan gün"
 
 #: templates/recycle_bin.html:76
 #, python-brace-format
 msgid "Disk space in use: {size}"
-msgstr ""
+msgstr "Kullanılan disk alanı: {size}"
 
 #: templates/recycle_bin.html:78 templates/recycle_bin.html:141
 msgid "The recycle bin is empty."
-msgstr ""
+msgstr "Geri dönüşüm kutusu boş."
 
 #: templates/recycle_bin.html:86
 msgid "The archive as it was before files were removed from it"
-msgstr ""
+msgstr "İçinden dosya kaldırılmadan önceki haliyle arşiv"
 
 #: templates/recycle_bin.html:92
 #, python-brace-format
 msgid "Restore {name}"
-msgstr ""
+msgstr "{name} öğesini geri yükle"
 
 #: templates/recycle_bin.html:92 templates/settings.html:1886
 msgid "Restore"
@@ -13763,35 +13790,37 @@ msgstr "Geri yükle"
 #: templates/recycle_bin.html:93
 #, python-brace-format
 msgid "Delete {name} for good"
-msgstr ""
+msgstr "{name} öğesini kalıcı olarak sil"
 
 #: templates/recycle_bin.html:93 templates/recycle_bin.html:133
 msgid "Delete for good"
-msgstr ""
+msgstr "Kalıcı olarak sil"
 
 #: templates/recycle_bin.html:107
 msgid "The recycle bin could not be read."
-msgstr ""
+msgstr "Geri dönüşüm kutusu okunamadı."
 
 #: templates/recycle_bin.html:127
 msgid "Restoring..."
-msgstr ""
+msgstr "Geri yükleniyor..."
 
 #: templates/recycle_bin.html:129
 msgid "Restored. Scan your library if the game is not listed."
-msgstr ""
+msgstr "Geri yüklendi. Oyun listede yoksa kütüphanenizi tarayın."
 
 #: templates/recycle_bin.html:134
 msgid "Delete these files for good? This cannot be undone."
-msgstr ""
+msgstr "Bu dosyalar kalıcı olarak silinsin mi? Bu geri alınamaz."
 
 #: templates/recycle_bin.html:135
 msgid "Deleted for good."
-msgstr ""
+msgstr "Kalıcı olarak silindi."
 
 #: templates/recycle_bin.html:140
 msgid "Delete everything in the recycle bin for good? This cannot be undone."
 msgstr ""
+"Geri dönüşüm kutusundaki her şey kalıcı olarak silinsin mi? Bu geri "
+"alınamaz."
 
 #: templates/reports.html:12
 msgid "Missing Region"
@@ -13799,7 +13828,7 @@ msgstr "Eksik Bölge"
 
 #: templates/reports.html:12
 msgid "No Region"
-msgstr ""
+msgstr "Bölge Yok"
 
 #: templates/reports.html:13
 msgid "Missing Year"
@@ -13807,7 +13836,7 @@ msgstr "Eksik Yıl"
 
 #: templates/reports.html:13
 msgid "No Year"
-msgstr ""
+msgstr "Yıl Yok"
 
 #: templates/reports.html:14
 msgid "Missing Publisher"
@@ -13815,7 +13844,7 @@ msgstr "Eksik Yayıncı"
 
 #: templates/reports.html:14
 msgid "No Publisher"
-msgstr ""
+msgstr "Yayıncı Yok"
 
 #: templates/reports.html:15
 msgid "Invalid Characters"
@@ -13823,7 +13852,7 @@ msgstr "Geçersiz Karakterler"
 
 #: templates/reports.html:15
 msgid "Bad Characters"
-msgstr ""
+msgstr "Hatalı Karakterler"
 
 #: templates/reports.html:16
 msgid "Contains Underscores"
@@ -13831,7 +13860,7 @@ msgstr "Alt Çizgi İçeriyor"
 
 #: templates/reports.html:16
 msgid "Underscore"
-msgstr ""
+msgstr "Alt çizgi"
 
 #: templates/reports.html:17
 msgid "Wrong Brackets"
@@ -13839,7 +13868,7 @@ msgstr "Yanlış Parantez"
 
 #: templates/reports.html:17
 msgid "Brackets"
-msgstr ""
+msgstr "Parantezler"
 
 #: templates/reports.html:18
 msgid "Moved Article"
@@ -13847,97 +13876,103 @@ msgstr "Taşınmış Tanımlık"
 
 #: templates/reports.html:18
 msgid "Article"
-msgstr ""
+msgstr "Artikel"
 
 #: templates/reports.html:24
 msgid "Bad dump"
-msgstr ""
+msgstr "Bozuk döküm"
 
 #: templates/reports.html:25
 msgid "Overdump"
-msgstr ""
+msgstr "Fazla döküm"
 
 #: templates/reports.html:26
 msgid "Hack"
-msgstr ""
+msgstr "Hack"
 
 #: templates/reports.html:27
 msgid "Trainer"
-msgstr ""
+msgstr "Trainer"
 
 #: templates/reports.html:28
 msgid "Pirate copy"
-msgstr ""
+msgstr "Korsan kopya"
 
 #: templates/reports.html:29
 msgid "Beta"
-msgstr ""
+msgstr "Beta"
 
 #: templates/reports.html:30
 msgid "Prototype"
-msgstr ""
+msgstr "Prototip"
 
 #: templates/reports.html:31
 msgid "Demo"
-msgstr ""
+msgstr "Demo"
 
 #: templates/reports.html:39
 msgid "Marked Copies"
-msgstr ""
+msgstr "İşaretli Kopyalar"
 
 #: templates/reports.html:40
 msgid ""
 "Click \"Scan All ROMs\" to list files whose names mark them as a bad "
 "dump, a hack, a beta or a prototype."
 msgstr ""
+"Adı bozuk döküm, hack, beta ya da prototip olduğunu gösteren dosyaları "
+"listelemek için \"Tüm ROM'ları Tara\" düğmesine tıklayın."
 
 #: templates/reports.html:41
 msgid "Skipped Files"
-msgstr ""
+msgstr "Atlanan Dosyalar"
 
 #: templates/reports.html:42
 msgid "Wrong file type"
-msgstr ""
+msgstr "Yanlış dosya türü"
 
 #: templates/reports.html:43
 msgid "Inside a folder"
-msgstr ""
+msgstr "Bir klasörün içinde"
 
 #: templates/reports.html:44
 msgid "No file types listed"
-msgstr ""
+msgstr "Listelenen dosya türü yok"
 
 #: templates/reports.html:45
 msgid ""
 "Click \"Scan All ROMs\" to list files in your ROM folders that a library "
 "scan does not see."
 msgstr ""
+"ROM klasörlerinizde kütüphane taramasının görmediği dosyaları listelemek "
+"için \"Tüm ROM'ları Tara\" düğmesine tıklayın."
 
 #: templates/reports.html:46
 msgid "Broken Discs"
-msgstr ""
+msgstr "Bozuk Diskler"
 
 #: templates/reports.html:47
 msgid "Missing track"
-msgstr ""
+msgstr "Eksik parça"
 
 #: templates/reports.html:48
 msgid "Missing disc"
-msgstr ""
+msgstr "Eksik disk"
 
 #: templates/reports.html:49
 msgid "No .cue file"
-msgstr ""
+msgstr ".cue dosyası yok"
 
 #: templates/reports.html:50
 msgid "Empty folder"
-msgstr ""
+msgstr "Boş klasör"
 
 #: templates/reports.html:51
 msgid ""
 "Click \"Scan All ROMs\" to find disc files that would stop a game "
 "starting."
 msgstr ""
+"Bir oyunun başlamasını engelleyecek disk dosyalarını bulmak için \"Tüm "
+"ROM'ları Tara\" düğmesine tıklayın."
 
 #: templates/reports.html:337 templates/rom_tools_hub.html:236
 msgid "Analyze ROM filenames against naming standards and scraped metadata"
@@ -14055,23 +14090,23 @@ msgstr ""
 
 #: templates/reports.html:556
 msgid "Type:"
-msgstr ""
+msgstr "Tür:"
 
 #: templates/reports.html:584
 msgid "Details"
-msgstr ""
+msgstr "Ayrıntılar"
 
 #: templates/reports.html:608
 msgid "ROM files"
-msgstr ""
+msgstr "ROM dosyaları"
 
 #: templates/reports.html:612
 msgid "Free disk space"
-msgstr ""
+msgstr "Boş disk alanı"
 
 #: templates/reports.html:616
 msgid "Could be saved with CHD"
-msgstr ""
+msgstr "CHD ile kazanılabilir"
 
 #: templates/reports.html:619
 #, python-format
@@ -14080,18 +14115,23 @@ msgid ""
 "the same system, or %(pct)s where there are none. Only discs the CHD "
 "Converter can convert are counted."
 msgstr ""
+"CHD kazancı bir tahmindir: aynı sistemdeki kendi CHD dosyalarınızın "
+"sağladığı kazancı, hiç yoksa %(pct)s değerini kullanır. Yalnızca CHD "
+"Dönüştürücü'nün dönüştürebildiği diskler sayılır."
 
 #: templates/reports.html:635
 msgid "Already compressed"
-msgstr ""
+msgstr "Zaten sıkıştırılmış"
 
 #: templates/reports.html:638
 msgid "Possible CHD saving"
-msgstr ""
+msgstr "Olası CHD kazancı"
 
 #: templates/reports.html:647
 msgid "Click \"Scan All ROMs\" to see how much disk space each system takes."
 msgstr ""
+"Her sistemin ne kadar disk alanı kapladığını görmek için \"Tüm ROM'ları "
+"Tara\" düğmesine tıklayın."
 
 #: templates/reports.html:666
 msgid ""
@@ -14123,15 +14163,15 @@ msgstr "Yeniden Adlandırmayı Başlat"
 
 #: templates/reports.html:736
 msgid "No marked copies found."
-msgstr ""
+msgstr "İşaretli kopya bulunamadı."
 
 #: templates/reports.html:740
 msgid "No skipped files found: a library scan sees every game file."
-msgstr ""
+msgstr "Atlanan dosya bulunamadı: kütüphane taraması her oyun dosyasını görüyor."
 
 #: templates/reports.html:744
 msgid "No broken disc files found."
-msgstr ""
+msgstr "Bozuk disk dosyası bulunamadı."
 
 #: templates/reports.html:923
 msgid "Cleared"
@@ -14163,7 +14203,7 @@ msgstr ""
 
 #: templates/reports.html:1422
 msgid "No files match the current filter."
-msgstr ""
+msgstr "Geçerli filtreyle eşleşen dosya yok."
 
 #: templates/_modals/rename_modal.html:20 templates/reports.html:1476
 msgid "Rename File"
@@ -14222,7 +14262,7 @@ msgstr "ROM Dosyasını Yeniden Adlandır"
 
 #: templates/reports.html:1635
 msgid "Batch Rename Mismatches"
-msgstr ""
+msgstr "Uyuşmazlıkları Toplu Yeniden Adlandır"
 
 #: templates/reports.html:1665
 msgid "No Items"
@@ -14251,7 +14291,7 @@ msgstr "ROM koleksiyonunuzu yönetmek, dönüştürmek ve düzenlemek için ara�
 
 #: templates/rom_tools_hub.html:145
 msgid "Your ROM files"
-msgstr ""
+msgstr "ROM dosyalarınız"
 
 #: templates/rom_tools_hub.html:154
 msgid ""
@@ -14266,7 +14306,7 @@ msgstr ""
 #: templates/rom_tools_hub.html:209 templates/rom_tools_hub.html:224
 #: templates/rom_tools_hub.html:238
 msgid "Can move, rename or delete ROM files"
-msgstr ""
+msgstr "ROM dosyalarını taşıyabilir, yeniden adlandırabilir veya silebilir"
 
 #: templates/rom_tools_hub.html:159
 msgid "Tools available"
@@ -14335,6 +14375,8 @@ msgid ""
 "Put back ROM files these tools deleted, or delete them for good to free "
 "the disk space."
 msgstr ""
+"Bu araçların sildiği ROM dosyalarını geri koyun ya da disk alanı açmak "
+"için kalıcı olarak silin."
 
 #: templates/rom_tools_hub.html:263
 msgid "Tool Settings"
@@ -14350,7 +14392,7 @@ msgstr ""
 
 #: templates/rom_tools_hub.html:278
 msgid "Game information"
-msgstr ""
+msgstr "Oyun bilgileri"
 
 #: templates/rom_tools_hub.html:286
 msgid ""
@@ -14507,7 +14549,7 @@ msgstr "İnceleme gerektirir"
 
 #: templates/rom_tools_hub.html:433
 msgid "Pictures"
-msgstr ""
+msgstr "Resimler"
 
 #: templates/_macros/nav_tabs.html:60 templates/rom_tools_hub.html:438
 #: templates/screenshot_dedup.html:5
@@ -14826,13 +14868,16 @@ msgstr "chdman çalıştırılabilir dosyasının yolu (PATH içindeyse \"chdman
 
 #: templates/rom_tools_settings.html:262
 msgid "Keep deleted ROM files (days)"
-msgstr ""
+msgstr "Silinen ROM dosyalarını saklama süresi (gün)"
 
 #: templates/rom_tools_settings.html:264
 msgid ""
 "Files the tools delete wait in the Recycle Bin this long and can be "
 "restored. They use disk space until then. 0 deletes them at once."
 msgstr ""
+"Araçların sildiği dosyalar Geri Dönüşüm Kutusu'nda bu kadar süre bekler "
+"ve geri yüklenebilir. O zamana kadar disk alanı kullanırlar. 0 hemen "
+"siler."
 
 #: templates/rom_tools_settings.html:271
 msgid "Archive Scanner Settings"
@@ -17951,7 +17996,7 @@ msgstr "Özel 3D Kutu Kapağı"
 
 #: templates/_modals/edit_modal.html:355
 msgid "Drawn by RetroDB from the 3D box, until a scrape finds a real one."
-msgstr ""
+msgstr "Bir kazıma gerçeğini bulana kadar RetroDB tarafından 3D kutudan çizildi."
 
 #: templates/_modals/edit_modal.html:355
 msgid "One flat picture of the box."
@@ -17979,13 +18024,15 @@ msgstr "Değişiklikleri Kaydet gerekmeden hemen kaydedilir."
 
 #: templates/_modals/edit_modal.html:382
 msgid "Inside the 3D box"
-msgstr ""
+msgstr "3D kutunun içi"
 
 #: templates/_modals/edit_modal.html:392
 msgid ""
 "Your own pictures for the opened 3D box. They show instead of scraped "
 "ones, and a scrape never replaces them."
 msgstr ""
+"Açılan 3D kutu için kendi resimleriniz. Kazınanların yerine gösterilir ve"
+" kazıma onları asla değiştirmez."
 
 #: templates/_modals/edit_modal.html:398
 msgid "3D box case"

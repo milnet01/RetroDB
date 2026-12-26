@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 18:13+0200\n"
+"POT-Creation-Date: 2026-12-26 18:42+0200\n"
 "PO-Revision-Date: 2026-07-01 09:16+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hans\n"
@@ -1772,7 +1772,7 @@ msgstr "播放器正在运行另一个游戏"
 #: routes/launch.py:138
 #, python-format
 msgid "%(title)s is running in the player. Stop it and start this game?"
-msgstr ""
+msgstr "%(title)s 正在播放器中运行。要停止它并开始这款游戏吗？"
 
 #: routes/launch.py:152
 msgid "This game is already running"
@@ -2180,7 +2180,7 @@ msgstr "无法解析 Steam 个性网址“%(steam_id)s”。请改用你的 17 �
 msgid ""
 "Steam did not answer, or refused the request. Check your Steam key and "
 "try again later."
-msgstr ""
+msgstr "Steam 没有响应或拒绝了请求。请检查您的 Steam 密钥，稍后再试。"
 
 #: routes/platform_import.py:383
 msgid ""
@@ -2254,45 +2254,45 @@ msgstr "该任务已不在等待中"
 #: routes/reports.py:415
 #, python-format
 msgid "%(names)s and %(more)d more"
-msgstr ""
+msgstr "%(names)s 以及另外 %(more)d 个"
 
 #: routes/reports.py:422
 #, python-format
 msgid "This system reads: %(types)s"
-msgstr ""
+msgstr "此系统读取：%(types)s"
 
 #: routes/reports.py:424
 #, python-format
 msgid "Read by: %(systems)s"
-msgstr ""
+msgstr "可读取的系统：%(systems)s"
 
 #: routes/reports.py:427
 #, python-format
 msgid "Not in a playlist, and scans do not open folders: %(names)s"
-msgstr ""
+msgstr "不在任何播放列表中，而扫描不会打开文件夹：%(names)s"
 
 #: routes/reports.py:429
 msgid "systeminfo.txt is missing or lists no file types"
-msgstr ""
+msgstr "systeminfo.txt 缺失或未列出任何文件类型"
 
 #: routes/reports.py:431
 #, python-format
 msgid "Not found: %(names)s"
-msgstr ""
+msgstr "未找到：%(names)s"
 
 #: routes/reports.py:433
 msgid "No .cue or .gdi file names this file"
-msgstr ""
+msgstr "没有 .cue 或 .gdi 文件引用此文件"
 
 #: routes/reports.py:434
 msgid "This folder has nothing in it"
-msgstr ""
+msgstr "此文件夹中没有任何内容"
 
 #: routes/reports.py:443 routes/tools.py:1696
 msgid ""
 "ROM folder not found. Check the drive is connected, or set it in Settings"
 " → Paths."
-msgstr ""
+msgstr "找不到 ROM 文件夹。请检查驱动器是否已连接，或在设置 → 路径中指定。"
 
 #: routes/reports.py:650
 msgid "Unknown system"
@@ -2463,11 +2463,11 @@ msgstr "未配置 RAWG API 密钥"
 #: routes/scraper.py:844
 #, python-format
 msgid "RAWG answered HTTP %(code)s"
-msgstr ""
+msgstr "RAWG 返回了 HTTP %(code)s"
 
 #: routes/scraper.py:866
 msgid "Could not reach RAWG."
-msgstr ""
+msgstr "无法连接到 RAWG。"
 
 #: routes/scraper.py:872
 msgid "RetroAchievements does not publish rate limits."
@@ -2755,21 +2755,21 @@ msgstr "处理过程中出现错误"
 
 #: routes/tools.py:1675
 msgid "A file with that name is there again. Move it away first, then restore."
-msgstr ""
+msgstr "那里又有了一个同名文件。请先把它移开，再恢复。"
 
 #: routes/tools.py:1676
 msgid ""
 "The archive has changed since, so it was not replaced. Move it away "
 "first, then restore."
-msgstr ""
+msgstr "该压缩包此后已发生变化，因此没有替换它。请先把它移开，再恢复。"
 
 #: routes/tools.py:1678
 msgid "That is no longer in the recycle bin."
-msgstr ""
+msgstr "该项目已不在回收站中。"
 
 #: routes/tools.py:1713
 msgid "The files could not be moved back. They are still in the recycle bin."
-msgstr ""
+msgstr "无法将文件移回原处。它们仍在回收站中。"
 
 #: routes/tools.py:1955
 msgid "This system has no screenshot check"
@@ -2947,7 +2947,7 @@ msgstr "无法读取压缩包；未移除任何内容"
 msgid ""
 "The archive could not be copied to the recycle bin, so nothing was "
 "removed. Check the free disk space."
-msgstr ""
+msgstr "无法将压缩包复制到回收站，因此没有移除任何内容。请检查可用磁盘空间。"
 
 #: scraper/rom_tools.py:1087
 msgid "File deletion not supported for this archive type"
@@ -3109,7 +3109,7 @@ msgstr "播放器没有此系统的金手指。"
 
 #: services/cheats.py:917
 msgid "This game is running. Change its cheats after you close it."
-msgstr ""
+msgstr "此游戏正在运行。请关闭游戏后再更改金手指。"
 
 #: services/cheats.py:931
 msgid "That cheat list is not one of this game's."
@@ -5576,11 +5576,11 @@ msgstr "已暂停 - 点击“继续”以恢复"
 
 #: services/js_i18n_strings.py:1206
 msgid "Picture removed."
-msgstr ""
+msgstr "图片已移除。"
 
 #: services/js_i18n_strings.py:1207
 msgid "Picture saved."
-msgstr ""
+msgstr "图片已保存。"
 
 #: services/js_i18n_strings.py:1208
 msgid "Platform not found"
@@ -5780,7 +5780,7 @@ msgstr "移除 3D 盒子？"
 
 #: services/js_i18n_strings.py:1252
 msgid "Remove this picture?"
-msgstr ""
+msgstr "移除此图片？"
 
 #: services/js_i18n_strings.py:1253
 msgid "Remove your OpenXBL key? Your imported games and achievements stay."
@@ -6191,7 +6191,7 @@ msgstr "显示最新的 {shown} 行（共 {total} 行）"
 #: services/js_i18n_strings.py:1342
 #, python-brace-format
 msgid "Showing the first {shown} of {total} games with “{value}”"
-msgstr ""
+msgstr "正在显示含“{value}”的 {total} 款游戏中的前 {shown} 款"
 
 #: services/js_i18n_strings.py:1343
 #, python-brace-format
@@ -6450,11 +6450,11 @@ msgstr "上次扫描的结果已过期。请重新扫描。"
 
 #: services/js_i18n_strings.py:1394
 msgid "The picture could not be removed."
-msgstr ""
+msgstr "无法移除图片。"
 
 #: services/js_i18n_strings.py:1395
 msgid "The picture could not be saved."
-msgstr ""
+msgstr "无法保存图片。"
 
 #: services/js_i18n_strings.py:1396
 #, python-brace-format
@@ -6814,7 +6814,7 @@ msgstr "您的批量抓取已加入队列（位置 {position}）。当前抓取�
 
 #: services/js_i18n_strings.py:1472
 msgid "Your picture is deleted. A scraped one shows again if the game has one."
-msgstr ""
+msgstr "您的图片将被删除。如果游戏有抓取的图片，它会重新显示。"
 
 #: services/js_i18n_strings.py:1473
 msgid "found"
@@ -7161,7 +7161,7 @@ msgstr[0] "已移除 {n} 个游戏："
 #, python-brace-format
 msgid "Renamed {n} file."
 msgid_plural "Renamed {n} files."
-msgstr[0] ""
+msgstr[0] "已重命名 {n} 个文件。"
 
 #: services/js_i18n_strings.py:1631
 #, python-brace-format
@@ -7574,7 +7574,7 @@ msgstr[0] "{n} 个核心"
 #, python-brace-format
 msgid "{n} failed."
 msgid_plural "{n} failed."
-msgstr[0] ""
+msgstr[0] "{n} 个失败。"
 
 #: services/js_i18n_strings.py:1683
 #, python-brace-format
@@ -9916,6 +9916,8 @@ msgid ""
 "for disc images. It can reduce file sizes by %(saving)s while maintaining"
 " perfect compatibility with emulators like PCSX2, DuckStation and MAME."
 msgstr ""
+"CHD（Compressed Hunks of Data）是一种专为光盘镜像设计的无损压缩格式。它可以将文件大小减少 %(saving)s，同时与"
+" PCSX2、DuckStation 和 MAME 等模拟器保持完美兼容。"
 
 #: templates/chd_converter.html:67
 msgid "Source Files"
@@ -9923,21 +9925,21 @@ msgstr "源文件"
 
 #: templates/chd_converter.html:71
 msgid "What to do"
-msgstr ""
+msgstr "要执行的操作"
 
 #: templates/chd_converter.html:73
 msgid "Turn disc files into CHD"
-msgstr ""
+msgstr "将光盘文件转换为 CHD"
 
 #: templates/chd_converter.html:74
 msgid "Turn CHD back into disc files"
-msgstr ""
+msgstr "将 CHD 转回光盘文件"
 
 #: templates/chd_converter.html:76
 msgid ""
 "The disc files are written beside each CHD. The CHD stays, and nothing is"
 " overwritten."
-msgstr ""
+msgstr "光盘文件会写在每个 CHD 旁边。CHD 保留，不会覆盖任何内容。"
 
 #: templates/chd_converter.html:80 templates/chd_verify.html:99
 #: templates/duplicate_finder.html:182
@@ -10060,23 +10062,23 @@ msgstr "正在转换"
 #: templates/chd_converter.html:226
 #, python-brace-format
 msgid "Extracting: {file}"
-msgstr ""
+msgstr "正在提取：{file}"
 
 #: templates/chd_converter.html:227
 msgid "Extracting"
-msgstr ""
+msgstr "正在提取"
 
 #: templates/chd_converter.html:228
 msgid "Extracted"
-msgstr ""
+msgstr "已提取"
 
 #: templates/chd_converter.html:229
 msgid "No CHD files found that still need extracting"
-msgstr ""
+msgstr "没有找到仍需提取的 CHD 文件"
 
 #: templates/chd_converter.html:231
 msgid "Start Extraction"
-msgstr ""
+msgstr "开始提取"
 
 #: templates/chd_converter.html:233
 #, python-brace-format
@@ -11117,6 +11119,9 @@ msgid ""
 "\n"
 "You can restore them for this many days: {days}"
 msgstr ""
+"将这些文件（{count} 个）移到回收站？\n"
+"\n"
+"您可以在以下天数内恢复它们：{days}"
 
 #: templates/duplicate_finder.html:621
 #, python-brace-format
@@ -11144,7 +11149,7 @@ msgstr "删除文件"
 msgid ""
 "Files moved to the recycle bin: {deleted}. Space freed once it is "
 "emptied: {size}"
-msgstr ""
+msgstr "已移到回收站的文件：{deleted}。清空后可释放的空间：{size}"
 
 #: templates/duplicate_finder.html:639
 #, python-brace-format
@@ -13294,7 +13299,7 @@ msgstr "取消关联游戏失败"
 #: templates/_macros/nav_tabs.html:66 templates/recycle_bin.html:5
 #: templates/rom_tools_hub.html:248
 msgid "Recycle Bin"
-msgstr ""
+msgstr "回收站"
 
 #: templates/recycle_bin.html:29
 #, python-format
@@ -13309,48 +13314,50 @@ msgid_plural ""
 "Converter, the Duplicate Finder and the Archive Scanner delete come here;"
 " screenshots do not."
 msgstr[0] ""
+"ROM 工具删除的文件会在这里保留 %(count)s 天，之后永久删除。在此之前它们占用磁盘空间。CHD "
+"转换器、重复查找器和压缩包扫描器删除的文件会进入这里；截图不会。"
 
 #: templates/recycle_bin.html:31
 msgid "The recycle bin is off, so files ROM Tools deletes are gone at once."
-msgstr ""
+msgstr "回收站已关闭，因此 ROM 工具删除的文件会立即消失。"
 
 #: templates/recycle_bin.html:33
 msgid "Change this in Tool Settings"
-msgstr ""
+msgstr "在工具设置中更改"
 
 #: templates/recycle_bin.html:37 templates/recycle_bin.html:139
 msgid "Empty Recycle Bin"
-msgstr ""
+msgstr "清空回收站"
 
 #: templates/recycle_bin.html:44
 msgid "Deleted by"
-msgstr ""
+msgstr "删除来源"
 
 #: templates/recycle_bin.html:45
 msgid "Deleted on"
-msgstr ""
+msgstr "删除日期"
 
 #: templates/recycle_bin.html:47
 msgid "Days left"
-msgstr ""
+msgstr "剩余天数"
 
 #: templates/recycle_bin.html:76
 #, python-brace-format
 msgid "Disk space in use: {size}"
-msgstr ""
+msgstr "占用的磁盘空间：{size}"
 
 #: templates/recycle_bin.html:78 templates/recycle_bin.html:141
 msgid "The recycle bin is empty."
-msgstr ""
+msgstr "回收站是空的。"
 
 #: templates/recycle_bin.html:86
 msgid "The archive as it was before files were removed from it"
-msgstr ""
+msgstr "从中移除文件之前的原压缩包"
 
 #: templates/recycle_bin.html:92
 #, python-brace-format
 msgid "Restore {name}"
-msgstr ""
+msgstr "恢复 {name}"
 
 #: templates/recycle_bin.html:92 templates/settings.html:1886
 msgid "Restore"
@@ -13359,35 +13366,35 @@ msgstr "恢复"
 #: templates/recycle_bin.html:93
 #, python-brace-format
 msgid "Delete {name} for good"
-msgstr ""
+msgstr "永久删除 {name}"
 
 #: templates/recycle_bin.html:93 templates/recycle_bin.html:133
 msgid "Delete for good"
-msgstr ""
+msgstr "永久删除"
 
 #: templates/recycle_bin.html:107
 msgid "The recycle bin could not be read."
-msgstr ""
+msgstr "无法读取回收站。"
 
 #: templates/recycle_bin.html:127
 msgid "Restoring..."
-msgstr ""
+msgstr "正在恢复..."
 
 #: templates/recycle_bin.html:129
 msgid "Restored. Scan your library if the game is not listed."
-msgstr ""
+msgstr "已恢复。如果列表中没有该游戏，请扫描游戏库。"
 
 #: templates/recycle_bin.html:134
 msgid "Delete these files for good? This cannot be undone."
-msgstr ""
+msgstr "永久删除这些文件？此操作无法撤销。"
 
 #: templates/recycle_bin.html:135
 msgid "Deleted for good."
-msgstr ""
+msgstr "已永久删除。"
 
 #: templates/recycle_bin.html:140
 msgid "Delete everything in the recycle bin for good? This cannot be undone."
-msgstr ""
+msgstr "永久删除回收站中的所有内容？此操作无法撤销。"
 
 #: templates/reports.html:12
 msgid "Missing Region"
@@ -13395,7 +13402,7 @@ msgstr "缺失地区"
 
 #: templates/reports.html:12
 msgid "No Region"
-msgstr ""
+msgstr "无地区"
 
 #: templates/reports.html:13
 msgid "Missing Year"
@@ -13403,7 +13410,7 @@ msgstr "缺少年份"
 
 #: templates/reports.html:13
 msgid "No Year"
-msgstr ""
+msgstr "无年份"
 
 #: templates/reports.html:14
 msgid "Missing Publisher"
@@ -13411,7 +13418,7 @@ msgstr "缺少发行商"
 
 #: templates/reports.html:14
 msgid "No Publisher"
-msgstr ""
+msgstr "无发行商"
 
 #: templates/reports.html:15
 msgid "Invalid Characters"
@@ -13419,7 +13426,7 @@ msgstr "无效字符"
 
 #: templates/reports.html:15
 msgid "Bad Characters"
-msgstr ""
+msgstr "无效字符"
 
 #: templates/reports.html:16
 msgid "Contains Underscores"
@@ -13427,7 +13434,7 @@ msgstr "包含下划线"
 
 #: templates/reports.html:16
 msgid "Underscore"
-msgstr ""
+msgstr "下划线"
 
 #: templates/reports.html:17
 msgid "Wrong Brackets"
@@ -13435,7 +13442,7 @@ msgstr "括号错误"
 
 #: templates/reports.html:17
 msgid "Brackets"
-msgstr ""
+msgstr "括号"
 
 #: templates/reports.html:18
 msgid "Moved Article"
@@ -13443,97 +13450,97 @@ msgstr "冠词移位"
 
 #: templates/reports.html:18
 msgid "Article"
-msgstr ""
+msgstr "冠词"
 
 #: templates/reports.html:24
 msgid "Bad dump"
-msgstr ""
+msgstr "坏转储"
 
 #: templates/reports.html:25
 msgid "Overdump"
-msgstr ""
+msgstr "过量转储"
 
 #: templates/reports.html:26
 msgid "Hack"
-msgstr ""
+msgstr "破解修改版"
 
 #: templates/reports.html:27
 msgid "Trainer"
-msgstr ""
+msgstr "修改器"
 
 #: templates/reports.html:28
 msgid "Pirate copy"
-msgstr ""
+msgstr "盗版"
 
 #: templates/reports.html:29
 msgid "Beta"
-msgstr ""
+msgstr "测试版"
 
 #: templates/reports.html:30
 msgid "Prototype"
-msgstr ""
+msgstr "原型版"
 
 #: templates/reports.html:31
 msgid "Demo"
-msgstr ""
+msgstr "试玩版"
 
 #: templates/reports.html:39
 msgid "Marked Copies"
-msgstr ""
+msgstr "带标记的副本"
 
 #: templates/reports.html:40
 msgid ""
 "Click \"Scan All ROMs\" to list files whose names mark them as a bad "
 "dump, a hack, a beta or a prototype."
-msgstr ""
+msgstr "点击“扫描全部 ROM”，列出文件名标明为坏转储、破解修改版、测试版或原型版的文件。"
 
 #: templates/reports.html:41
 msgid "Skipped Files"
-msgstr ""
+msgstr "跳过的文件"
 
 #: templates/reports.html:42
 msgid "Wrong file type"
-msgstr ""
+msgstr "文件类型不对"
 
 #: templates/reports.html:43
 msgid "Inside a folder"
-msgstr ""
+msgstr "在文件夹内"
 
 #: templates/reports.html:44
 msgid "No file types listed"
-msgstr ""
+msgstr "未列出文件类型"
 
 #: templates/reports.html:45
 msgid ""
 "Click \"Scan All ROMs\" to list files in your ROM folders that a library "
 "scan does not see."
-msgstr ""
+msgstr "点击“扫描全部 ROM”，列出 ROM 文件夹中游戏库扫描看不到的文件。"
 
 #: templates/reports.html:46
 msgid "Broken Discs"
-msgstr ""
+msgstr "损坏的光盘"
 
 #: templates/reports.html:47
 msgid "Missing track"
-msgstr ""
+msgstr "缺少音轨"
 
 #: templates/reports.html:48
 msgid "Missing disc"
-msgstr ""
+msgstr "缺少光盘"
 
 #: templates/reports.html:49
 msgid "No .cue file"
-msgstr ""
+msgstr "没有 .cue 文件"
 
 #: templates/reports.html:50
 msgid "Empty folder"
-msgstr ""
+msgstr "空文件夹"
 
 #: templates/reports.html:51
 msgid ""
 "Click \"Scan All ROMs\" to find disc files that would stop a game "
 "starting."
-msgstr ""
+msgstr "点击“扫描全部 ROM”，查找会导致游戏无法启动的光盘文件。"
 
 #: templates/reports.html:337 templates/rom_tools_hub.html:236
 msgid "Analyze ROM filenames against naming standards and scraped metadata"
@@ -13645,23 +13652,23 @@ msgstr "点击“扫描所有 ROM”以查找与已抓取元数据不匹配的�
 
 #: templates/reports.html:556
 msgid "Type:"
-msgstr ""
+msgstr "类型："
 
 #: templates/reports.html:584
 msgid "Details"
-msgstr ""
+msgstr "详情"
 
 #: templates/reports.html:608
 msgid "ROM files"
-msgstr ""
+msgstr "ROM 文件"
 
 #: templates/reports.html:612
 msgid "Free disk space"
-msgstr ""
+msgstr "可用磁盘空间"
 
 #: templates/reports.html:616
 msgid "Could be saved with CHD"
-msgstr ""
+msgstr "使用 CHD 可节省"
 
 #: templates/reports.html:619
 #, python-format
@@ -13669,19 +13676,19 @@ msgid ""
 "The CHD saving is an estimate: it uses what your own CHD files saved on "
 "the same system, or %(pct)s where there are none. Only discs the CHD "
 "Converter can convert are counted."
-msgstr ""
+msgstr "CHD 节省量是估算值：使用您自己的 CHD 文件在同一系统上节省的比例，没有时按 %(pct)s 计算。只计算 CHD 转换器能转换的光盘。"
 
 #: templates/reports.html:635
 msgid "Already compressed"
-msgstr ""
+msgstr "已压缩"
 
 #: templates/reports.html:638
 msgid "Possible CHD saving"
-msgstr ""
+msgstr "CHD 可能节省的空间"
 
 #: templates/reports.html:647
 msgid "Click \"Scan All ROMs\" to see how much disk space each system takes."
-msgstr ""
+msgstr "点击“扫描全部 ROM”，查看每个系统占用多少磁盘空间。"
 
 #: templates/reports.html:666
 msgid ""
@@ -13711,15 +13718,15 @@ msgstr "开始重命名"
 
 #: templates/reports.html:736
 msgid "No marked copies found."
-msgstr ""
+msgstr "未找到带标记的副本。"
 
 #: templates/reports.html:740
 msgid "No skipped files found: a library scan sees every game file."
-msgstr ""
+msgstr "没有跳过的文件：游戏库扫描能看到所有游戏文件。"
 
 #: templates/reports.html:744
 msgid "No broken disc files found."
-msgstr ""
+msgstr "未找到损坏的光盘文件。"
 
 #: templates/reports.html:923
 msgid "Cleared"
@@ -13747,7 +13754,7 @@ msgstr "未发现名称不匹配！所有 ROM 文件名都与抓取的元数据�
 
 #: templates/reports.html:1422
 msgid "No files match the current filter."
-msgstr ""
+msgstr "没有符合当前筛选条件的文件。"
 
 #: templates/_modals/rename_modal.html:20 templates/reports.html:1476
 msgid "Rename File"
@@ -13804,7 +13811,7 @@ msgstr "重命名 ROM 文件"
 
 #: templates/reports.html:1635
 msgid "Batch Rename Mismatches"
-msgstr ""
+msgstr "批量重命名不匹配项"
 
 #: templates/reports.html:1665
 msgid "No Items"
@@ -13833,7 +13840,7 @@ msgstr "用于管理、转换和整理您的 ROM 合集的实用工具"
 
 #: templates/rom_tools_hub.html:145
 msgid "Your ROM files"
-msgstr ""
+msgstr "您的 ROM 文件"
 
 #: templates/rom_tools_hub.html:154
 msgid ""
@@ -13845,7 +13852,7 @@ msgstr "扫描 ROM 压缩包中的损坏、无用文件和多文件光盘镜像�
 #: templates/rom_tools_hub.html:209 templates/rom_tools_hub.html:224
 #: templates/rom_tools_hub.html:238
 msgid "Can move, rename or delete ROM files"
-msgstr ""
+msgstr "可能移动、重命名或删除 ROM 文件"
 
 #: templates/rom_tools_hub.html:159
 msgid "Tools available"
@@ -13902,7 +13909,7 @@ msgstr "将多光盘游戏整理为规范的文件夹结构，并生成 M3U 播�
 msgid ""
 "Put back ROM files these tools deleted, or delete them for good to free "
 "the disk space."
-msgstr ""
+msgstr "恢复这些工具删除的 ROM 文件，或永久删除它们以释放磁盘空间。"
 
 #: templates/rom_tools_hub.html:263
 msgid "Tool Settings"
@@ -13916,7 +13923,7 @@ msgstr "配置所有 ROM 工具共享的路径、外部工具位置、压缩包�
 
 #: templates/rom_tools_hub.html:278
 msgid "Game information"
-msgstr ""
+msgstr "游戏信息"
 
 #: templates/rom_tools_hub.html:286
 msgid ""
@@ -14049,7 +14056,7 @@ msgstr "需要审核"
 
 #: templates/rom_tools_hub.html:433
 msgid "Pictures"
-msgstr ""
+msgstr "图片"
 
 #: templates/_macros/nav_tabs.html:60 templates/rom_tools_hub.html:438
 #: templates/screenshot_dedup.html:5
@@ -14338,13 +14345,13 @@ msgstr "chdman 可执行文件的路径(如已在 PATH 中,请填写 \"chdman\")
 
 #: templates/rom_tools_settings.html:262
 msgid "Keep deleted ROM files (days)"
-msgstr ""
+msgstr "已删除 ROM 文件的保留天数"
 
 #: templates/rom_tools_settings.html:264
 msgid ""
 "Files the tools delete wait in the Recycle Bin this long and can be "
 "restored. They use disk space until then. 0 deletes them at once."
-msgstr ""
+msgstr "工具删除的文件会在回收站中保留这么久，期间可以恢复。在此之前它们占用磁盘空间。0 表示立即删除。"
 
 #: templates/rom_tools_settings.html:271
 msgid "Archive Scanner Settings"
@@ -17308,7 +17315,7 @@ msgstr "自定义 3D 封面"
 
 #: templates/_modals/edit_modal.html:355
 msgid "Drawn by RetroDB from the 3D box, until a scrape finds a real one."
-msgstr ""
+msgstr "由 RetroDB 根据 3D 盒子绘制，直到抓取找到真实图片为止。"
 
 #: templates/_modals/edit_modal.html:355
 msgid "One flat picture of the box."
@@ -17336,13 +17343,13 @@ msgstr "无需点“保存更改”，会立即保存。"
 
 #: templates/_modals/edit_modal.html:382
 msgid "Inside the 3D box"
-msgstr ""
+msgstr "3D 盒子内部"
 
 #: templates/_modals/edit_modal.html:392
 msgid ""
 "Your own pictures for the opened 3D box. They show instead of scraped "
 "ones, and a scrape never replaces them."
-msgstr ""
+msgstr "您为打开的 3D 盒子提供的图片。它们会代替抓取的图片显示，抓取永远不会替换它们。"
 
 #: templates/_modals/edit_modal.html:398
 msgid "3D box case"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 18:13+0200\n"
+"POT-Creation-Date: 2026-12-26 18:42+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -1807,6 +1807,8 @@ msgstr "El reproductor ya está ejecutando otro juego"
 #, python-format
 msgid "%(title)s is running in the player. Stop it and start this game?"
 msgstr ""
+"%(title)s se está ejecutando en el reproductor. ¿Quieres detenerlo e "
+"iniciar este juego?"
 
 #: routes/launch.py:152
 msgid "This game is already running"
@@ -2223,6 +2225,8 @@ msgid ""
 "Steam did not answer, or refused the request. Check your Steam key and "
 "try again later."
 msgstr ""
+"Steam no respondió o rechazó la solicitud. Revisa tu clave de Steam e "
+"inténtalo de nuevo más tarde."
 
 #: routes/platform_import.py:383
 msgid ""
@@ -2304,45 +2308,49 @@ msgstr "Esa tarea ya no está en espera"
 #: routes/reports.py:415
 #, python-format
 msgid "%(names)s and %(more)d more"
-msgstr ""
+msgstr "%(names)s y %(more)d más"
 
 #: routes/reports.py:422
 #, python-format
 msgid "This system reads: %(types)s"
-msgstr ""
+msgstr "Este sistema lee: %(types)s"
 
 #: routes/reports.py:424
 #, python-format
 msgid "Read by: %(systems)s"
-msgstr ""
+msgstr "Lo leen: %(systems)s"
 
 #: routes/reports.py:427
 #, python-format
 msgid "Not in a playlist, and scans do not open folders: %(names)s"
 msgstr ""
+"No está en ninguna lista de reproducción, y los escaneos no abren "
+"carpetas: %(names)s"
 
 #: routes/reports.py:429
 msgid "systeminfo.txt is missing or lists no file types"
-msgstr ""
+msgstr "systeminfo.txt falta o no indica ningún tipo de archivo"
 
 #: routes/reports.py:431
 #, python-format
 msgid "Not found: %(names)s"
-msgstr ""
+msgstr "No encontrado: %(names)s"
 
 #: routes/reports.py:433
 msgid "No .cue or .gdi file names this file"
-msgstr ""
+msgstr "Ningún archivo .cue ni .gdi menciona este archivo"
 
 #: routes/reports.py:434
 msgid "This folder has nothing in it"
-msgstr ""
+msgstr "Esta carpeta está vacía"
 
 #: routes/reports.py:443 routes/tools.py:1696
 msgid ""
 "ROM folder not found. Check the drive is connected, or set it in Settings"
 " → Paths."
 msgstr ""
+"No se encontró la carpeta de ROMs. Comprueba que la unidad esté conectada"
+" o indícala en Ajustes → Rutas."
 
 #: routes/reports.py:650
 msgid "Unknown system"
@@ -2531,11 +2539,11 @@ msgstr "No hay ninguna clave de API de RAWG configurada"
 #: routes/scraper.py:844
 #, python-format
 msgid "RAWG answered HTTP %(code)s"
-msgstr ""
+msgstr "RAWG respondió con HTTP %(code)s"
 
 #: routes/scraper.py:866
 msgid "Could not reach RAWG."
-msgstr ""
+msgstr "No se pudo conectar con RAWG."
 
 #: routes/scraper.py:872
 msgid "RetroAchievements does not publish rate limits."
@@ -2846,20 +2854,24 @@ msgstr "Se produjo un error durante el procesamiento"
 #: routes/tools.py:1675
 msgid "A file with that name is there again. Move it away first, then restore."
 msgstr ""
+"Vuelve a haber un archivo con ese nombre. Muévelo primero y luego "
+"restaura."
 
 #: routes/tools.py:1676
 msgid ""
 "The archive has changed since, so it was not replaced. Move it away "
 "first, then restore."
 msgstr ""
+"El archivo comprimido ha cambiado desde entonces, así que no se ha "
+"reemplazado. Muévelo primero y luego restaura."
 
 #: routes/tools.py:1678
 msgid "That is no longer in the recycle bin."
-msgstr ""
+msgstr "Eso ya no está en la papelera de reciclaje."
 
 #: routes/tools.py:1713
 msgid "The files could not be moved back. They are still in the recycle bin."
-msgstr ""
+msgstr "No se pudieron devolver los archivos. Siguen en la papelera de reciclaje."
 
 #: routes/tools.py:1955
 msgid "This system has no screenshot check"
@@ -3046,6 +3058,8 @@ msgid ""
 "The archive could not be copied to the recycle bin, so nothing was "
 "removed. Check the free disk space."
 msgstr ""
+"No se pudo copiar el archivo comprimido a la papelera de reciclaje, así "
+"que no se eliminó nada. Comprueba el espacio libre en disco."
 
 #: scraper/rom_tools.py:1087
 msgid "File deletion not supported for this archive type"
@@ -3218,7 +3232,7 @@ msgstr "RetroArch (RetroDB) no tiene trucos para este sistema."
 
 #: services/cheats.py:917
 msgid "This game is running. Change its cheats after you close it."
-msgstr ""
+msgstr "Este juego se está ejecutando. Cambia sus trucos después de cerrarlo."
 
 #: services/cheats.py:931
 msgid "That cheat list is not one of this game's."
@@ -5747,11 +5761,11 @@ msgstr "En pausa – Haga clic en «Reanudar» para continuar"
 
 #: services/js_i18n_strings.py:1206
 msgid "Picture removed."
-msgstr ""
+msgstr "Imagen eliminada."
 
 #: services/js_i18n_strings.py:1207
 msgid "Picture saved."
-msgstr ""
+msgstr "Imagen guardada."
 
 #: services/js_i18n_strings.py:1208
 msgid "Platform not found"
@@ -5955,7 +5969,7 @@ msgstr "¿Eliminar la caja 3D?"
 
 #: services/js_i18n_strings.py:1252
 msgid "Remove this picture?"
-msgstr ""
+msgstr "¿Eliminar esta imagen?"
 
 #: services/js_i18n_strings.py:1253
 msgid "Remove your OpenXBL key? Your imported games and achievements stay."
@@ -6381,7 +6395,7 @@ msgstr "Mostrando las {shown} más recientes de {total}"
 #: services/js_i18n_strings.py:1342
 #, python-brace-format
 msgid "Showing the first {shown} of {total} games with “{value}”"
-msgstr ""
+msgstr "Mostrando los primeros {shown} de {total} juegos con “{value}”"
 
 #: services/js_i18n_strings.py:1343
 #, python-brace-format
@@ -6653,11 +6667,11 @@ msgstr "Los resultados del último análisis han caducado. Inicia un análisis n
 
 #: services/js_i18n_strings.py:1394
 msgid "The picture could not be removed."
-msgstr ""
+msgstr "No se pudo eliminar la imagen."
 
 #: services/js_i18n_strings.py:1395
 msgid "The picture could not be saved."
-msgstr ""
+msgstr "No se pudo guardar la imagen."
 
 #: services/js_i18n_strings.py:1396
 #, python-brace-format
@@ -7046,7 +7060,7 @@ msgstr ""
 
 #: services/js_i18n_strings.py:1472
 msgid "Your picture is deleted. A scraped one shows again if the game has one."
-msgstr ""
+msgstr "Tu imagen se borra. Si el juego tiene una scrapeada, volverá a mostrarse."
 
 #: services/js_i18n_strings.py:1473
 msgid "found"
@@ -7433,8 +7447,8 @@ msgstr[1] "Se eliminaron {n} juegos:"
 #, python-brace-format
 msgid "Renamed {n} file."
 msgid_plural "Renamed {n} files."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Se renombró {n} archivo."
+msgstr[1] "Se renombraron {n} archivos."
 
 #: services/js_i18n_strings.py:1631
 #, python-brace-format
@@ -7967,8 +7981,8 @@ msgstr[1] "{n} núcleos"
 #, python-brace-format
 msgid "{n} failed."
 msgid_plural "{n} failed."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} con error."
+msgstr[1] "{n} con errores."
 
 #: services/js_i18n_strings.py:1683
 #, python-brace-format
@@ -10417,6 +10431,10 @@ msgid ""
 "for disc images. It can reduce file sizes by %(saving)s while maintaining"
 " perfect compatibility with emulators like PCSX2, DuckStation and MAME."
 msgstr ""
+"CHD (Compressed Hunks of Data) es un formato de compresión sin pérdidas "
+"pensado para imágenes de disco. Puede reducir el tamaño de los archivos "
+"un %(saving)s y mantiene una compatibilidad perfecta con emuladores como "
+"PCSX2, DuckStation y MAME."
 
 #: templates/chd_converter.html:67
 msgid "Source Files"
@@ -10424,21 +10442,23 @@ msgstr "Archivos de origen"
 
 #: templates/chd_converter.html:71
 msgid "What to do"
-msgstr ""
+msgstr "Qué hacer"
 
 #: templates/chd_converter.html:73
 msgid "Turn disc files into CHD"
-msgstr ""
+msgstr "Convertir archivos de disco a CHD"
 
 #: templates/chd_converter.html:74
 msgid "Turn CHD back into disc files"
-msgstr ""
+msgstr "Convertir CHD de nuevo en archivos de disco"
 
 #: templates/chd_converter.html:76
 msgid ""
 "The disc files are written beside each CHD. The CHD stays, and nothing is"
 " overwritten."
 msgstr ""
+"Los archivos de disco se escriben junto a cada CHD. El CHD se conserva y "
+"no se sobrescribe nada."
 
 #: templates/chd_converter.html:80 templates/chd_verify.html:99
 #: templates/duplicate_finder.html:182
@@ -10561,23 +10581,23 @@ msgstr "Convirtiendo"
 #: templates/chd_converter.html:226
 #, python-brace-format
 msgid "Extracting: {file}"
-msgstr ""
+msgstr "Extrayendo: {file}"
 
 #: templates/chd_converter.html:227
 msgid "Extracting"
-msgstr ""
+msgstr "Extrayendo"
 
 #: templates/chd_converter.html:228
 msgid "Extracted"
-msgstr ""
+msgstr "Extraídos"
 
 #: templates/chd_converter.html:229
 msgid "No CHD files found that still need extracting"
-msgstr ""
+msgstr "No se encontraron archivos CHD pendientes de extraer"
 
 #: templates/chd_converter.html:231
 msgid "Start Extraction"
-msgstr ""
+msgstr "Iniciar extracción"
 
 #: templates/chd_converter.html:233
 #, python-brace-format
@@ -11661,6 +11681,9 @@ msgid ""
 "\n"
 "You can restore them for this many days: {days}"
 msgstr ""
+"¿Mover estos archivos ({count}) a la papelera de reciclaje?\n"
+"\n"
+"Podrás restaurarlos durante este número de días: {days}"
 
 #: templates/duplicate_finder.html:621
 #, python-brace-format
@@ -11692,6 +11715,8 @@ msgid ""
 "Files moved to the recycle bin: {deleted}. Space freed once it is "
 "emptied: {size}"
 msgstr ""
+"Archivos movidos a la papelera de reciclaje: {deleted}. Espacio que se "
+"libera al vaciarla: {size}"
 
 #: templates/duplicate_finder.html:639
 #, python-brace-format
@@ -13902,7 +13927,7 @@ msgstr "No se pudo desvincular el juego"
 #: templates/_macros/nav_tabs.html:66 templates/recycle_bin.html:5
 #: templates/rom_tools_hub.html:248
 msgid "Recycle Bin"
-msgstr ""
+msgstr "Papelera de reciclaje"
 
 #: templates/recycle_bin.html:29
 #, python-format
@@ -13917,49 +13942,61 @@ msgid_plural ""
 "Converter, the Duplicate Finder and the Archive Scanner delete come here;"
 " screenshots do not."
 msgstr[0] ""
+"Los archivos que eliminan las Herramientas ROM esperan aquí %(count)s día"
+" y después se eliminan definitivamente. Hasta entonces ocupan espacio en "
+"disco. Aquí llegan los archivos que eliminan el Conversor CHD, el "
+"Buscador de duplicados y el Escáner de archivos comprimidos; las capturas"
+" de pantalla, no."
 msgstr[1] ""
+"Los archivos que eliminan las Herramientas ROM esperan aquí %(count)s "
+"días y después se eliminan definitivamente. Hasta entonces ocupan espacio"
+" en disco. Aquí llegan los archivos que eliminan el Conversor CHD, el "
+"Buscador de duplicados y el Escáner de archivos comprimidos; las capturas"
+" de pantalla, no."
 
 #: templates/recycle_bin.html:31
 msgid "The recycle bin is off, so files ROM Tools deletes are gone at once."
 msgstr ""
+"La papelera de reciclaje está desactivada, así que los archivos que "
+"eliminan las Herramientas ROM desaparecen al instante."
 
 #: templates/recycle_bin.html:33
 msgid "Change this in Tool Settings"
-msgstr ""
+msgstr "Cambia esto en Ajustes de herramientas"
 
 #: templates/recycle_bin.html:37 templates/recycle_bin.html:139
 msgid "Empty Recycle Bin"
-msgstr ""
+msgstr "Vaciar papelera de reciclaje"
 
 #: templates/recycle_bin.html:44
 msgid "Deleted by"
-msgstr ""
+msgstr "Eliminado por"
 
 #: templates/recycle_bin.html:45
 msgid "Deleted on"
-msgstr ""
+msgstr "Fecha de eliminación"
 
 #: templates/recycle_bin.html:47
 msgid "Days left"
-msgstr ""
+msgstr "Días restantes"
 
 #: templates/recycle_bin.html:76
 #, python-brace-format
 msgid "Disk space in use: {size}"
-msgstr ""
+msgstr "Espacio en disco ocupado: {size}"
 
 #: templates/recycle_bin.html:78 templates/recycle_bin.html:141
 msgid "The recycle bin is empty."
-msgstr ""
+msgstr "La papelera de reciclaje está vacía."
 
 #: templates/recycle_bin.html:86
 msgid "The archive as it was before files were removed from it"
-msgstr ""
+msgstr "El archivo comprimido tal como estaba antes de quitarle archivos"
 
 #: templates/recycle_bin.html:92
 #, python-brace-format
 msgid "Restore {name}"
-msgstr ""
+msgstr "Restaurar {name}"
 
 #: templates/recycle_bin.html:92 templates/settings.html:1886
 msgid "Restore"
@@ -13968,35 +14005,37 @@ msgstr "Restaurar"
 #: templates/recycle_bin.html:93
 #, python-brace-format
 msgid "Delete {name} for good"
-msgstr ""
+msgstr "Eliminar {name} definitivamente"
 
 #: templates/recycle_bin.html:93 templates/recycle_bin.html:133
 msgid "Delete for good"
-msgstr ""
+msgstr "Eliminar definitivamente"
 
 #: templates/recycle_bin.html:107
 msgid "The recycle bin could not be read."
-msgstr ""
+msgstr "No se pudo leer la papelera de reciclaje."
 
 #: templates/recycle_bin.html:127
 msgid "Restoring..."
-msgstr ""
+msgstr "Restaurando..."
 
 #: templates/recycle_bin.html:129
 msgid "Restored. Scan your library if the game is not listed."
-msgstr ""
+msgstr "Restaurado. Escanea tu biblioteca si el juego no aparece."
 
 #: templates/recycle_bin.html:134
 msgid "Delete these files for good? This cannot be undone."
-msgstr ""
+msgstr "¿Eliminar definitivamente estos archivos? Esto no se puede deshacer."
 
 #: templates/recycle_bin.html:135
 msgid "Deleted for good."
-msgstr ""
+msgstr "Eliminado definitivamente."
 
 #: templates/recycle_bin.html:140
 msgid "Delete everything in the recycle bin for good? This cannot be undone."
 msgstr ""
+"¿Eliminar definitivamente todo lo que hay en la papelera de reciclaje? "
+"Esto no se puede deshacer."
 
 #: templates/reports.html:12
 msgid "Missing Region"
@@ -14004,7 +14043,7 @@ msgstr "Región ausente"
 
 #: templates/reports.html:12
 msgid "No Region"
-msgstr ""
+msgstr "Sin región"
 
 #: templates/reports.html:13
 msgid "Missing Year"
@@ -14012,7 +14051,7 @@ msgstr "Año ausente"
 
 #: templates/reports.html:13
 msgid "No Year"
-msgstr ""
+msgstr "Sin año"
 
 #: templates/reports.html:14
 msgid "Missing Publisher"
@@ -14020,7 +14059,7 @@ msgstr "Distribuidora ausente"
 
 #: templates/reports.html:14
 msgid "No Publisher"
-msgstr ""
+msgstr "Sin distribuidora"
 
 #: templates/reports.html:15
 msgid "Invalid Characters"
@@ -14028,7 +14067,7 @@ msgstr "Caracteres no válidos"
 
 #: templates/reports.html:15
 msgid "Bad Characters"
-msgstr ""
+msgstr "Caracteres incorrectos"
 
 #: templates/reports.html:16
 msgid "Contains Underscores"
@@ -14036,7 +14075,7 @@ msgstr "Contiene guiones bajos"
 
 #: templates/reports.html:16
 msgid "Underscore"
-msgstr ""
+msgstr "Guion bajo"
 
 #: templates/reports.html:17
 msgid "Wrong Brackets"
@@ -14044,7 +14083,7 @@ msgstr "Corchetes incorrectos"
 
 #: templates/reports.html:17
 msgid "Brackets"
-msgstr ""
+msgstr "Corchetes"
 
 #: templates/reports.html:18
 msgid "Moved Article"
@@ -14052,97 +14091,103 @@ msgstr "Artículo desplazado"
 
 #: templates/reports.html:18
 msgid "Article"
-msgstr ""
+msgstr "Artículo"
 
 #: templates/reports.html:24
 msgid "Bad dump"
-msgstr ""
+msgstr "Volcado defectuoso"
 
 #: templates/reports.html:25
 msgid "Overdump"
-msgstr ""
+msgstr "Sobrevolcado"
 
 #: templates/reports.html:26
 msgid "Hack"
-msgstr ""
+msgstr "Hack"
 
 #: templates/reports.html:27
 msgid "Trainer"
-msgstr ""
+msgstr "Trainer"
 
 #: templates/reports.html:28
 msgid "Pirate copy"
-msgstr ""
+msgstr "Copia pirata"
 
 #: templates/reports.html:29
 msgid "Beta"
-msgstr ""
+msgstr "Beta"
 
 #: templates/reports.html:30
 msgid "Prototype"
-msgstr ""
+msgstr "Prototipo"
 
 #: templates/reports.html:31
 msgid "Demo"
-msgstr ""
+msgstr "Demo"
 
 #: templates/reports.html:39
 msgid "Marked Copies"
-msgstr ""
+msgstr "Copias marcadas"
 
 #: templates/reports.html:40
 msgid ""
 "Click \"Scan All ROMs\" to list files whose names mark them as a bad "
 "dump, a hack, a beta or a prototype."
 msgstr ""
+"Haz clic en \"Escanear todas las ROMs\" para ver los archivos cuyo nombre"
+" los marca como volcado defectuoso, hack, beta o prototipo."
 
 #: templates/reports.html:41
 msgid "Skipped Files"
-msgstr ""
+msgstr "Archivos omitidos"
 
 #: templates/reports.html:42
 msgid "Wrong file type"
-msgstr ""
+msgstr "Tipo de archivo incorrecto"
 
 #: templates/reports.html:43
 msgid "Inside a folder"
-msgstr ""
+msgstr "Dentro de una carpeta"
 
 #: templates/reports.html:44
 msgid "No file types listed"
-msgstr ""
+msgstr "Sin tipos de archivo indicados"
 
 #: templates/reports.html:45
 msgid ""
 "Click \"Scan All ROMs\" to list files in your ROM folders that a library "
 "scan does not see."
 msgstr ""
+"Haz clic en \"Escanear todas las ROMs\" para ver los archivos de tus "
+"carpetas de ROMs que un escaneo de la biblioteca no ve."
 
 #: templates/reports.html:46
 msgid "Broken Discs"
-msgstr ""
+msgstr "Discos dañados"
 
 #: templates/reports.html:47
 msgid "Missing track"
-msgstr ""
+msgstr "Falta una pista"
 
 #: templates/reports.html:48
 msgid "Missing disc"
-msgstr ""
+msgstr "Falta un disco"
 
 #: templates/reports.html:49
 msgid "No .cue file"
-msgstr ""
+msgstr "Sin archivo .cue"
 
 #: templates/reports.html:50
 msgid "Empty folder"
-msgstr ""
+msgstr "Carpeta vacía"
 
 #: templates/reports.html:51
 msgid ""
 "Click \"Scan All ROMs\" to find disc files that would stop a game "
 "starting."
 msgstr ""
+"Haz clic en \"Escanear todas las ROMs\" para buscar archivos de disco que"
+" impedirían que un juego arranque."
 
 #: templates/reports.html:337 templates/rom_tools_hub.html:236
 msgid "Analyze ROM filenames against naming standards and scraped metadata"
@@ -14260,23 +14305,23 @@ msgstr ""
 
 #: templates/reports.html:556
 msgid "Type:"
-msgstr ""
+msgstr "Tipo:"
 
 #: templates/reports.html:584
 msgid "Details"
-msgstr ""
+msgstr "Detalles"
 
 #: templates/reports.html:608
 msgid "ROM files"
-msgstr ""
+msgstr "Archivos ROM"
 
 #: templates/reports.html:612
 msgid "Free disk space"
-msgstr ""
+msgstr "Espacio libre en disco"
 
 #: templates/reports.html:616
 msgid "Could be saved with CHD"
-msgstr ""
+msgstr "Se podría ahorrar con CHD"
 
 #: templates/reports.html:619
 #, python-format
@@ -14285,18 +14330,23 @@ msgid ""
 "the same system, or %(pct)s where there are none. Only discs the CHD "
 "Converter can convert are counted."
 msgstr ""
+"El ahorro con CHD es una estimación: usa lo que ahorraron tus propios "
+"archivos CHD en el mismo sistema, o %(pct)s donde no hay ninguno. Solo se"
+" cuentan los discos que el Conversor CHD puede convertir."
 
 #: templates/reports.html:635
 msgid "Already compressed"
-msgstr ""
+msgstr "Ya comprimido"
 
 #: templates/reports.html:638
 msgid "Possible CHD saving"
-msgstr ""
+msgstr "Ahorro posible con CHD"
 
 #: templates/reports.html:647
 msgid "Click \"Scan All ROMs\" to see how much disk space each system takes."
 msgstr ""
+"Haz clic en \"Escanear todas las ROMs\" para ver cuánto espacio en disco "
+"ocupa cada sistema."
 
 #: templates/reports.html:666
 msgid ""
@@ -14328,15 +14378,17 @@ msgstr "Iniciar renombrado"
 
 #: templates/reports.html:736
 msgid "No marked copies found."
-msgstr ""
+msgstr "No se encontraron copias marcadas."
 
 #: templates/reports.html:740
 msgid "No skipped files found: a library scan sees every game file."
 msgstr ""
+"No se encontraron archivos omitidos: un escaneo de la biblioteca ve todos"
+" los archivos de juegos."
 
 #: templates/reports.html:744
 msgid "No broken disc files found."
-msgstr ""
+msgstr "No se encontraron archivos de disco dañados."
 
 #: templates/reports.html:923
 msgid "Cleared"
@@ -14370,7 +14422,7 @@ msgstr ""
 
 #: templates/reports.html:1422
 msgid "No files match the current filter."
-msgstr ""
+msgstr "Ningún archivo coincide con el filtro actual."
 
 #: templates/_modals/rename_modal.html:20 templates/reports.html:1476
 msgid "Rename File"
@@ -14431,7 +14483,7 @@ msgstr "Renombrar archivo ROM"
 
 #: templates/reports.html:1635
 msgid "Batch Rename Mismatches"
-msgstr ""
+msgstr "Renombrar discrepancias por lotes"
 
 #: templates/reports.html:1665
 msgid "No Items"
@@ -14460,7 +14512,7 @@ msgstr "Utilidades para gestionar, convertir y organizar tu colección de ROMs"
 
 #: templates/rom_tools_hub.html:145
 msgid "Your ROM files"
-msgstr ""
+msgstr "Tus archivos ROM"
 
 #: templates/rom_tools_hub.html:154
 msgid ""
@@ -14475,7 +14527,7 @@ msgstr ""
 #: templates/rom_tools_hub.html:209 templates/rom_tools_hub.html:224
 #: templates/rom_tools_hub.html:238
 msgid "Can move, rename or delete ROM files"
-msgstr ""
+msgstr "Puede mover, renombrar o eliminar archivos ROM"
 
 #: templates/rom_tools_hub.html:159
 msgid "Tools available"
@@ -14544,6 +14596,8 @@ msgid ""
 "Put back ROM files these tools deleted, or delete them for good to free "
 "the disk space."
 msgstr ""
+"Recupera los archivos ROM que estas herramientas eliminaron, o elimínalos"
+" definitivamente para liberar espacio en disco."
 
 #: templates/rom_tools_hub.html:263
 msgid "Tool Settings"
@@ -14560,7 +14614,7 @@ msgstr ""
 
 #: templates/rom_tools_hub.html:278
 msgid "Game information"
-msgstr ""
+msgstr "Información de los juegos"
 
 #: templates/rom_tools_hub.html:286
 msgid ""
@@ -14718,7 +14772,7 @@ msgstr "Requiere revisión"
 
 #: templates/rom_tools_hub.html:433
 msgid "Pictures"
-msgstr ""
+msgstr "Imágenes"
 
 #: templates/_macros/nav_tabs.html:60 templates/rom_tools_hub.html:438
 #: templates/screenshot_dedup.html:5
@@ -15043,13 +15097,16 @@ msgstr "Ruta del ejecutable de chdman (usa \"chdman\" si está en PATH)"
 
 #: templates/rom_tools_settings.html:262
 msgid "Keep deleted ROM files (days)"
-msgstr ""
+msgstr "Conservar los archivos ROM eliminados (días)"
 
 #: templates/rom_tools_settings.html:264
 msgid ""
 "Files the tools delete wait in the Recycle Bin this long and can be "
 "restored. They use disk space until then. 0 deletes them at once."
 msgstr ""
+"Los archivos que eliminan las herramientas esperan este tiempo en la "
+"Papelera de reciclaje y se pueden restaurar. Hasta entonces ocupan "
+"espacio en disco. Con 0 se eliminan al instante."
 
 #: templates/rom_tools_settings.html:271
 msgid "Archive Scanner Settings"
@@ -18187,6 +18244,8 @@ msgstr "Carátula 3D personalizada"
 #: templates/_modals/edit_modal.html:355
 msgid "Drawn by RetroDB from the 3D box, until a scrape finds a real one."
 msgstr ""
+"Dibujada por RetroDB a partir de la caja 3D, hasta que un scraping "
+"encuentre una real."
 
 #: templates/_modals/edit_modal.html:355
 msgid "One flat picture of the box."
@@ -18214,13 +18273,15 @@ msgstr "Se guarda al instante, sin pulsar Guardar cambios."
 
 #: templates/_modals/edit_modal.html:382
 msgid "Inside the 3D box"
-msgstr ""
+msgstr "Dentro de la caja 3D"
 
 #: templates/_modals/edit_modal.html:392
 msgid ""
 "Your own pictures for the opened 3D box. They show instead of scraped "
 "ones, and a scrape never replaces them."
 msgstr ""
+"Tus propias imágenes para la caja 3D abierta. Se muestran en lugar de las"
+" scrapeadas, y un scraping nunca las reemplaza."
 
 #: templates/_modals/edit_modal.html:398
 msgid "3D box case"

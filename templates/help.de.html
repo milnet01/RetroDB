@@ -654,6 +654,7 @@
                 <tr><td>IGDB</td><td>Ja</td><td>Moderne Spiele, detaillierte Infos, Genres, Bewertungen</td></tr>
                 <tr><td>RAWG.io</td><td>Ja</td><td>Nutzerbewertungen, Beschreibungen, Screenshots</td></tr>
                 <tr><td>ScreenScraper</td><td>Ja</td><td>Regionale Varianten, 3D-Boxart, Videos, Handbücher</td></tr>
+                <tr><td>Wikipedia</td><td>Nein</td><td>Verkaufte Exemplare, aus der Liste der meistverkauften Spiele je Konsole. RetroDB ruft die Liste ab und fragt nie nach Ihren Spielen</td></tr>
                 <tr><td>MobyGames</td><td>Ja</td><td>Mitwirkende, Box-Vorder- und -Rückseite sowie Scans der echten Box, des Rückens, der Disc und des Handbuchs für die 3D-Box</td></tr>
             </tbody>
         </table>
@@ -915,6 +916,9 @@
             <li><strong>Beschreibung</strong> &mdash; Beschreibungstext des Spiels</li>
             <li><strong>Eigene Bilder</strong> &mdash; Eigene Boxart (2D), 3D-Boxart, die Rückseite der Box, Fanart und ein Logo hochladen. Löschen Sie vorhandene Bilder, um erneutes Scraping zu ermöglichen.</li>
             <li><strong>3D-Box importieren</strong> &mdash; Ebenfalls in Eigene Bilder. Das wird sofort gespeichert, ohne „Änderungen speichern“. Wählen Sie die <code>.box.json</code>-Datei, die Slipcase gespeichert hat, zusammen mit ihren Bildern (den ganzen Ordner zu wählen ist in Ordnung). Slipcase 1.4.0 oder neuer speichert diese Datei neben jedem exportierten Bild. RetroDB behält die Seiten der Box für dieses Spiel; ein Klick auf das Cover zeigt die Box dann in 3D, zum Ziehen oder Drehen mit den Pfeiltasten. Ihr 3D-Boxart-Bild wird nicht geändert. Ein Spiel, das schon Seiten hat, fragt vor dem Ersetzen nach, und <strong>Entfernen</strong> löscht sie.</li>
+            <li><strong>Im Inneren der 3D-Box</strong> &mdash; Ebenfalls in Eigene Bilder. Fügen Sie Ihr eigenes Bild von der Innenseite des Covers, von der Disc oder dem Modul oder vom Handbuch hinzu, und die geöffnete 3D-Box zeigt es anstelle eines gescrapten. Das wird sofort gespeichert, und ein Scrape ersetzt es nie. <strong>Entfernen</strong> holt das gescrapte zurück.</li>
+            <li><strong>Gebaute 3D-Box</strong> &mdash; Ein Spiel mit Cover bekommt beim Scrapen von selbst eine 3D-Box, auf der echten Hülle für seine Konsole und Region: eine Keep-Case-Hülle, ein Jewelcase, ein Pappkarton oder eine Klappbox. RetroDB verwendet die gefundenen Scans von Vorderseite, Rückseite und Rücken und druckt einen Rücken, wenn keiner gescannt wurde. Für früher gescrapte Spiele nutzen Sie <strong>3D-Boxen bauen</strong> in den ROM-Werkzeugen. Ein Spiel ohne 3D-Box-Bild bekommt eines, das aus seiner Box gezeichnet wird, bis ein Scrape ein echtes findet. Eine importierte Box wird dadurch nie geändert; das Importieren einer Box ersetzt eine gebaute ohne Nachfrage. <strong>Löschen</strong> entfernt eine gebaute Box, behält aber eine importierte.</li>
+            <li><strong>Box öffnen</strong> &mdash; Unter der 3D-Box, oder drücken Sie O. Der Deckel klappt am Scharnier auf, wie bei der echten Hülle, und zeigt, was darin ist: die Disc auf ihrer Halterung oder das Modul in seiner Halterung, das Handbuch unter seinen Clips und die Innenseite des Covers, aus den Box-Scans, die MobyGames hatte. Darunter erscheint ein Streifen mit diesen Scans; klicken Sie einen an, um ihn groß zu sehen.</li>
             <li><strong>Video / Trailer</strong> &mdash; Ein Video-Trailer hochladen oder verlinken</li>
         </ul>
 
@@ -1455,6 +1459,10 @@
             <tbody>
                 <tr><td><strong>Nicht-Standard-Namen</strong></td><td>ROMs mit Dateinamen, die nicht den Benennungskonventionen entsprechen. Zeigt den aktuellen Dateinamen, erkannte Probleme und einen Korrekturvorschlag.</td></tr>
                 <tr><td><strong>Namensabweichungen</strong></td><td>ROMs, bei denen der Dateiname nicht zum gescrapten Metadatentitel passt. Zeigt aktuellen Dateinamen vs. gescrapten Titel, Region, Jahr und was davon abweicht.</td></tr>
+                <tr><td><strong>Markierte Kopien</strong></td><td>ROMs, deren Dateiname sie als fehlerhaften Dump, Overdump, Hack, Trainer, Raubkopie, Beta, Prototyp oder Demo kennzeichnet, etwa <code>[b1]</code> oder <code>(Beta)</code>. Sie werden nur aufgelistet; nichts wird geändert.</td></tr>
+                <tr><td><strong>Übersprungene Dateien</strong></td><td>Dateien in Ihren ROM-Ordnern, die ein Bibliotheksscan nicht sieht: ein Dateityp, den das System nicht in seiner <code>systeminfo.txt</code> aufführt, Spiele in einem Ordner, den keine Playlist nennt, oder ein Systemordner ohne aufgeführte Dateitypen. Die Details nennen, welche Typen das System liest, und, wenn nur wenige Systeme die Datei lesen, welche.</td></tr>
+                <tr><td><strong>Defekte Discs</strong></td><td>Disc-Dateien, die den Start eines Spiels verhindern würden: eine <code>.cue</code>- oder <code>.gdi</code>-Datei, die einen nicht vorhandenen Track nennt, eine <code>.m3u</code>-Playlist, die eine nicht vorhandene Disc nennt, eine <code>.bin</code> ohne <code>.cue</code> und leere Spielordner.</td></tr>
+                <tr><td><strong>Speicher</strong></td><td>Wie viele Dateien jedes System hat, wie viel Platz sie belegen, wie viel davon bereits komprimiert ist, Ihr freier Speicherplatz und eine Schätzung, wie viel das Konvertieren von Discs in CHD sparen würde.</td></tr>
             </tbody>
         </table>
 
@@ -1481,7 +1489,7 @@
         <p><em>Benötigt: 7z oder unzip</em></p>
 
         <h3>CHD-Konverter</h3>
-        <p>Konvertieren Sie Disc-Images (ISO, BIN/CUE, GDI) in das komprimierte CHD-Format. Systeme, deren Emulatoren CHD nicht lesen können (GameCube, Wii, Wii U, Xbox, Xbox 360 und neuer, PS3 und neuer), sowie .mds-Images werden übersprungen, und das Ergebnis nennt den Grund. PS2- und PSP-Images verwenden das DVD-Format. Die Konvertierung lässt sich pausieren und fortsetzen.</p>
+        <p>Konvertieren Sie Disc-Images (ISO, BIN/CUE, GDI) in das komprimierte CHD-Format. Systeme, deren Emulatoren CHD nicht lesen können (GameCube, Wii, Wii U, Xbox, Xbox 360 und neuer, PS3 und neuer), sowie .mds-Images werden übersprungen, und das Ergebnis nennt den Grund. PS2- und PSP-Images verwenden das DVD-Format. Stellen Sie <strong>Was tun</strong> auf <strong>CHD zurück in Disc-Dateien umwandeln</strong>, um eine Konvertierung rückgängig zu machen: Die Dateien werden neben jede CHD geschrieben, die CHD bleibt erhalten, und nichts wird überschrieben. Beides lässt sich pausieren und fortsetzen.</p>
         <p><em>Benötigt: chdman (aus mame-tools)</em></p>
 
         <h3>CHD prüfen</h3>
@@ -1563,6 +1571,9 @@
             <li><strong>Filter-Registerkarten</strong> für Treffer mit geringer Zuversicht, Alt-Titel und Plattformabweichung.</li>
             <li><strong>Genehmigen</strong> schreibt die Spielzeitschätzung; <strong>Ablehnen</strong> verwirft den Kandidaten und hält die Suchwarteschlange sauber.</li>
         </ul>
+
+        <h3>Papierkorb</h3>
+        <p>Nur für Admins. ROM-Dateien, die der CHD-Konverter, der Duplikat-Finder und der Archiv-Scanner löschen, warten hier 30 Tage und werden dann endgültig gelöscht. <strong>Wiederherstellen</strong> legt sie dorthin zurück, wo sie waren; <strong>Endgültig löschen</strong> und <strong>Papierkorb leeren</strong> geben den Speicherplatz sofort frei. Nachdem Dateien aus einem Archiv entfernt wurden, enthält der Papierkorb das Archiv, wie es war. Legen Sie die Anzahl der Tage in den Werkzeug-Einstellungen fest; 0 löscht sofort. Gelöschte Screenshots kommen nicht hierher.</p>
 
         <h3>Werkzeug-Einstellungen</h3>
         <p>Konfigurieren Sie Pfade, Werkzeugorte, unerwünschte Dateiendungen, ausgeschlossene Ordner und Standardwerte für den CHD-Konverter und den Duplikat-Finder.</p>

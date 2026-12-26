@@ -654,6 +654,7 @@
                 <tr><td>IGDB</td><td>Ja</td><td>Moderne speletjies, gedetailleerde inligting, genres, graderings</td></tr>
                 <tr><td>RAWG.io</td><td>Ja</td><td>Gebruikergraderings, beskrywings, skermkiekies</td></tr>
                 <tr><td>ScreenScraper</td><td>Ja</td><td>Streekvariante, 3D-boekskyf, video's, handleidings</td></tr>
+                <tr><td>Wikipedia</td><td>Nee</td><td>Eksemplare verkoop, uit sy lys van topverkoper-speletjies vir elke konsole. RetroDB vra die lys, nooit oor jou speletjies nie</td></tr>
                 <tr><td>MobyGames</td><td>Ja</td><td>Krediete, boksvoor- en -agterkant, en skanderings van die egte boks, rug, skyf en handleiding vir die 3D-boks</td></tr>
             </tbody>
         </table>
@@ -915,6 +916,9 @@
             <li><strong>Beskrywing</strong> &mdash; Speletjiebeskrywingsteks</li>
             <li><strong>Pasgemaakte Beelde</strong> &mdash; Laai pasgemaakte boekskyf (2D), 3D-boekskyf, die agterkant van die boks, agtergrondkuns en 'n logo op. Maak bestaande beelde skoon om her-ontginning toe te laat.</li>
             <li><strong>Voer 3D-boks in</strong> &mdash; Ook in Pasgemaakte Beelde. Dit stoor dadelik, sonder Stoor veranderinge. Kies die <code>.box.json</code>-lêer wat Slipcase gestoor het, saam met sy prente (om die hele vouer te kies is goed). Slipcase 1.4.0 of nuwer stoor hierdie lêer langs elke uitgevoerde prent. RetroDB hou die boks se vlakke vir hierdie speletjie; as jy dan op die omslag klik, wys dit die boks in 3D, om te sleep of met die pyltjiesleutels te draai. Jou 3D-bokskunsprent word nie verander nie. 'n Speletjie wat reeds vlakke het, vra voordat dit hulle vervang, en <strong>Verwyder</strong> skrap hulle.</li>
+            <li><strong>Binne die 3D-boks</strong> &mdash; Ook in Pasgemaakte Beelde. Voeg jou eie prent by van die binnekant van die omslag, die skyf of kasset, of die handleiding, en die oop 3D-boks wys dit in plaas van 'n geskraapte een. Dit stoor dadelik, en 'n skraap vervang dit nooit. <strong>Verwyder</strong> bring die geskraapte een terug.</li>
+            <li><strong>Geboude 3D-boks</strong> &mdash; 'n Speletjie met 'n omslag kry vanself 'n 3D-boks wanneer dit geskraap word, op die regte houer vir sy konsole en streek: 'n keep case, 'n juweelkassie, 'n kartondoos of 'n klapdoos. RetroDB gebruik die skanderings van voorkant, agterkant en rug wat dit gevind het, en druk 'n rug wanneer geen geskandeer is nie. Vir speletjies wat vroeër geskraap is, gebruik <strong>Bou 3D-bokse</strong> in ROM-gereedskap. 'n Speletjie sonder 'n 3D-boksprent kry een wat van sy boks geteken word, totdat 'n skraap 'n egte een vind. 'n Ingevoerde boks word nooit hierdeur verander nie; om een in te voer vervang 'n geboude boks sonder om te vra. <strong>Maak skoon</strong> verwyder 'n geboude boks maar hou 'n ingevoerde een.</li>
+            <li><strong>Maak die boks oop</strong> &mdash; Onder die 3D-boks, of druk O. Die deksel swaai op sy skarnier oop, soos by die regte houer, en wys wat binne is: die skyf op sy naaf of die kasset in sy houer, die handleiding onder sy knippe en die binnekant van die omslag, geneem uit die boksskanderings wat MobyGames gehad het. 'n Strook van daardie skanderings verskyn onder; klik een om dit groot te sien.</li>
             <li><strong>Video / Voorskou</strong> &mdash; Laai 'n video-voorskou op of skakel daarna</li>
         </ul>
 
@@ -1455,6 +1459,10 @@
             <tbody>
                 <tr><td><strong>Nie-standaard Name</strong></td><td>ROM's met lêername wat nie by naamgewingskonvensies pas nie. Wys huidige lêernaam, bespeurde probleme, en 'n voorgestelde regstelling.</td></tr>
                 <tr><td><strong>Naam-teenstrydighede</strong></td><td>ROM's waar die lêernaam nie by die ontginde metadata-titel pas nie. Wys huidige lêernaam vs ontginde titel, streek, jaar, en watter van hulle verskil.</td></tr>
+                <tr><td><strong>Gemerkte kopieë</strong></td><td>ROM's waarvan die lêernaam hulle as 'n slegte dump, oordump, hack, trainer, roofkopie, beta, prototipe of demo merk, soos <code>[b1]</code> of <code>(Beta)</code>. Dit lys hulle net; niks word verander nie.</td></tr>
+                <tr><td><strong>Oorgeslane lêers</strong></td><td>Lêers in jou ROM-vouers wat 'n biblioteekskandering nie sien nie: 'n lêertipe wat die stelsel nie in sy <code>systeminfo.txt</code> lys nie, speletjies in 'n vouer wat geen snitlys noem nie, of 'n stelselvouer sonder gelyste lêertipes. Die besonderhede sê watter tipes die stelsel lees en, waar net 'n paar stelsels die lêer lees, watter.</td></tr>
+                <tr><td><strong>Stukkende skywe</strong></td><td>Skyflêers wat 'n speletjie sou keer om te begin: 'n <code>.cue</code> of <code>.gdi</code> wat 'n snit noem wat nie daar is nie, 'n <code>.m3u</code>-snitlys wat 'n skyf noem wat nie daar is nie, 'n <code>.bin</code> sonder 'n <code>.cue</code>, en leë speletjievouers.</td></tr>
+                <tr><td><strong>Berging</strong></td><td>Hoeveel lêers elke stelsel het, hoeveel spasie hulle opneem, hoeveel daarvan reeds saamgepers is, jou beskikbare skyfspasie, en 'n skatting van hoeveel die omskakeling van skywe na CHD sou bespaar.</td></tr>
             </tbody>
         </table>
 
@@ -1481,7 +1489,7 @@
         <p><em>Vereis: 7z of unzip</em></p>
 
         <h3>CHD-omskakelaar</h3>
-        <p>Skakel skyfbeelde (ISO, BIN/CUE, GDI) om na saamgeperste CHD-formaat. Stelsels waarvan die emulators nie CHD kan lees nie (GameCube, Wii, Wii U, Xbox, Xbox 360 en later, PS3 en later) en .mds-beelde word oorgeslaan, en die resultaat sê hoekom. PS2- en PSP-beelde gebruik die DVD-formaat. Die omskakeling kan gepouseer en hervat word.</p>
+        <p>Skakel skyfbeelde (ISO, BIN/CUE, GDI) om na saamgeperste CHD-formaat. Stelsels waarvan die emulators nie CHD kan lees nie (GameCube, Wii, Wii U, Xbox, Xbox 360 en later, PS3 en later) en .mds-beelde word oorgeslaan, en die resultaat sê hoekom. PS2- en PSP-beelde gebruik die DVD-formaat. Stel <strong>Wat om te doen</strong> op <strong>Skakel CHD terug na skyflêers</strong> om 'n omskakeling ongedaan te maak: die lêers word langs elke CHD geskryf, die CHD bly, en niks word oorskryf nie. Albei kan gepouseer en hervat word.</p>
         <p><em>Vereis: chdman (vanaf mame-tools)</em></p>
 
         <h3>CHD-verifieerder</h3>
@@ -1563,6 +1571,9 @@
             <li><strong>Filteroortjies</strong> vir lae-vertroue-, alt-titel-, en platform-teenstrydigheid-passings.</li>
             <li><strong>Keur Goed</strong> skryf die speeltyd-beraming; <strong>Maak toe</strong> laat vaar die kandidaat en hou die opsoektou skoon.</li>
         </ul>
+
+        <h3>Herwinningsdrom</h3>
+        <p>Slegs admins. ROM-lêers wat die CHD-omskakelaar, die Duplikaatvinder en die Argiefskandeerder skrap, wag 30 dae hier, en word dan vir altyd geskrap. <strong>Herstel</strong> sit hulle terug waar hulle was; <strong>Skrap vir altyd</strong> en <strong>Maak herwinningsdrom leeg</strong> maak die skyfspasie nou vry. Nadat lêers uit 'n argief verwyder is, hou die drom die argief soos dit was. Stel die aantal dae in Nutsprograminstellings; 0 skrap dadelik. Geskrapte skermkiekies kom nie hier nie.</p>
 
         <h3>Nutsprograminstellings</h3>
         <p>Stel paaie, nutsprogramliggings, ongewenste lêeruitbreidings, uitgesluit gidse, en verstekke vir die CHD-omskakelaar en Duplikaatvinder op.</p>

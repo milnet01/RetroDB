@@ -654,6 +654,7 @@
                 <tr><td>IGDB</td><td>Ja</td><td>Moderne spellen, gedetailleerde info, genres, beoordelingen</td></tr>
                 <tr><td>RAWG.io</td><td>Ja</td><td>Gebruikersbeoordelingen, beschrijvingen, screenshots</td></tr>
                 <tr><td>ScreenScraper</td><td>Ja</td><td>Regionale varianten, 3D-boxart, video's, handleidingen</td></tr>
+                <tr><td>Wikipedia</td><td>Nee</td><td>Verkochte exemplaren, uit de lijst met best verkochte games per console. RetroDB vraagt de lijst op en vraagt nooit naar uw games</td></tr>
                 <tr><td>MobyGames</td><td>Ja</td><td>Credits, voor- en achterkant van de doos, en scans van de echte doos, de rug, de schijf en de handleiding voor de 3D-doos</td></tr>
             </tbody>
         </table>
@@ -915,6 +916,9 @@
             <li><strong>Beschrijving</strong> &mdash; Speltekstbeschrijving</li>
             <li><strong>Aangepaste afbeeldingen</strong> &mdash; Upload aangepaste boxart (2D), 3D-boxart, de achterkant van de doos, fanart en een logo. Wis bestaande afbeeldingen om opnieuw scrapen mogelijk te maken.</li>
             <li><strong>3D-doos importeren</strong> &mdash; Ook in Aangepaste afbeeldingen. Dit wordt meteen opgeslagen, zonder Wijzigingen opslaan. Kies het <code>.box.json</code>-bestand dat Slipcase heeft opgeslagen, samen met de afbeeldingen (de hele map kiezen mag ook). Slipcase 1.4.0 of nieuwer slaat dit bestand op naast elke geëxporteerde afbeelding. RetroDB bewaart de zijden van de doos bij dit spel; klikt u daarna op de cover, dan ziet u de doos in 3D, om te slepen of met de pijltjestoetsen te draaien. Uw 3D-boxartafbeelding blijft ongewijzigd. Bij een spel dat al zijden heeft, wordt eerst gevraagd of ze vervangen mogen worden, en <strong>Verwijderen</strong> wist ze.</li>
+            <li><strong>Binnenkant van de 3D-doos</strong> &mdash; Ook in Aangepaste afbeeldingen. Voeg uw eigen afbeelding toe van de binnenkant van de cover, van de schijf of cartridge, of van de handleiding, en de geopende 3D-doos toont die in plaats van een gescrapete. Dit wordt meteen opgeslagen, en een scrape vervangt het nooit. <strong>Verwijderen</strong> haalt de gescrapete terug.</li>
+            <li><strong>Gebouwde 3D-doos</strong> &mdash; Een spel met een cover krijgt bij het scrapen vanzelf een 3D-doos, op de echte behuizing voor zijn console en regio: een keepcase, een jewelcase, een kartonnen doos of een clamshell. RetroDB gebruikt de gevonden scans van voorkant, achterkant en rug en drukt een rug af als er geen is gescand. Gebruik voor eerder gescrapete games <strong>3D-dozen bouwen</strong> in de ROM-tools. Een spel zonder afbeelding van een 3D-doos krijgt er een die van zijn doos is getekend, totdat een scrape een echte vindt. Een geïmporteerde doos wordt hierdoor nooit gewijzigd; er een importeren vervangt een gebouwde doos zonder te vragen. <strong>Wissen</strong> verwijdert een gebouwde doos maar bewaart een geïmporteerde.</li>
+            <li><strong>De doos openen</strong> &mdash; Onder de 3D-doos, of druk op O. Het deksel zwaait open op zijn scharnier, zoals bij de echte behuizing, en toont wat erin zit: de schijf op zijn naaf of de cartridge in zijn houder, de handleiding onder de klemmen en de binnenkant van de cover, uit de doosscans die MobyGames had. Daaronder verschijnt een strook met die scans; klik op een scan om hem groot te zien.</li>
             <li><strong>Video / trailer</strong> &mdash; Upload een videotrailer of koppel er een</li>
         </ul>
 
@@ -1456,6 +1460,10 @@
             <tbody>
                 <tr><td><strong>Niet-standaard namen</strong></td><td>ROMs met bestandsnamen die niet overeenkomen met de naamgevingsconventies. Toont de huidige bestandsnaam, gedetecteerde problemen en een voorgestelde gecorrigeerde naam.</td></tr>
                 <tr><td><strong>Naamafwijkingen</strong></td><td>ROMs waarbij de bestandsnaam niet overeenkomt met de gescrapete metadatatitel. Toont de huidige bestandsnaam tegenover de gescrapete titel, regio, jaar en welke daarvan verschillen.</td></tr>
+                <tr><td><strong>Gemarkeerde kopieën</strong></td><td>ROMs waarvan de bestandsnaam ze markeert als slechte dump, overdump, hack, trainer, illegale kopie, bèta, prototype of demo, zoals <code>[b1]</code> of <code>(Beta)</code>. Ze worden alleen getoond; er wordt niets gewijzigd.</td></tr>
+                <tr><td><strong>Overgeslagen bestanden</strong></td><td>Bestanden in uw ROM-mappen die een bibliotheekscan niet ziet: een bestandstype dat het systeem niet in zijn <code>systeminfo.txt</code> noemt, games in een map die geen afspeellijst noemt, of een systeemmap zonder genoemde bestandstypen. De details zeggen welke typen het systeem leest en, als maar enkele systemen het bestand lezen, welke dat zijn.</td></tr>
+                <tr><td><strong>Kapotte schijven</strong></td><td>Schijfbestanden die het starten van een spel zouden tegenhouden: een <code>.cue</code> of <code>.gdi</code> die een track noemt die er niet is, een <code>.m3u</code>-afspeellijst die een schijf noemt die er niet is, een <code>.bin</code> zonder <code>.cue</code>, en lege spelmappen.</td></tr>
+                <tr><td><strong>Opslag</strong></td><td>Hoeveel bestanden elk systeem heeft, de ruimte die ze innemen, hoeveel daarvan al gecomprimeerd is, uw vrije schijfruimte en een schatting van wat het converteren van schijven naar CHD zou besparen.</td></tr>
             </tbody>
         </table>
 
@@ -1482,7 +1490,7 @@
         <p><em>Vereist: 7z of unzip</em></p>
 
         <h3>CHD-converter</h3>
-        <p>Converteer schijfkopieën (ISO, BIN/CUE, GDI) naar het gecomprimeerde CHD-formaat. Systemen waarvan de emulators geen CHD kunnen lezen (GameCube, Wii, Wii U, Xbox, Xbox 360 en nieuwer, PS3 en nieuwer) en .mds-kopieën worden overgeslagen, en het resultaat zegt waarom. PS2- en PSP-kopieën gebruiken het dvd-formaat. De conversie kan worden gepauzeerd en hervat.</p>
+        <p>Converteer schijfkopieën (ISO, BIN/CUE, GDI) naar het gecomprimeerde CHD-formaat. Systemen waarvan de emulators geen CHD kunnen lezen (GameCube, Wii, Wii U, Xbox, Xbox 360 en nieuwer, PS3 en nieuwer) en .mds-kopieën worden overgeslagen, en het resultaat zegt waarom. PS2- en PSP-kopieën gebruiken het dvd-formaat. Zet <strong>Wat te doen</strong> op <strong>CHD terugzetten naar schijfbestanden</strong> om een conversie ongedaan te maken: de bestanden worden naast elke CHD geschreven, de CHD blijft bestaan, en niets wordt overschreven. Beide kunnen worden gepauzeerd en hervat.</p>
         <p><em>Vereist: chdman (uit mame-tools)</em></p>
 
         <h3>CHD verifiëren</h3>
@@ -1564,6 +1572,9 @@
             <li><strong>Filtertabbladen</strong> voor overeenkomsten met lage betrouwbaarheid, alternatieve titel en platformafwijking.</li>
             <li><strong>Goedkeuren</strong> schrijft de speeltijdschatting weg; <strong>Afwijzen</strong> laat de kandidaat vallen en houdt de opzoekwachtrij schoon.</li>
         </ul>
+
+        <h3>Prullenbak</h3>
+        <p>Alleen voor beheerders. ROM-bestanden die de CHD-converter, Duplicaten zoeken en de Archiefscanner verwijderen, wachten hier 30 dagen en worden dan definitief verwijderd. <strong>Herstellen</strong> zet ze terug waar ze stonden; <strong>Definitief verwijderen</strong> en <strong>Prullenbak legen</strong> maken de schijfruimte nu vrij. Nadat er bestanden uit een archief zijn verwijderd, bevat de prullenbak het archief zoals het was. Stel het aantal dagen in bij Tool-instellingen; 0 verwijdert meteen. Verwijderde screenshots komen hier niet.</p>
 
         <h3>Tool-instellingen</h3>
         <p>Configureer paden, locaties van hulpmiddelen, extensies van ongewenste bestanden, uitgesloten mappen en standaardwaarden voor de CHD-converter en Duplicaten zoeken.</p>

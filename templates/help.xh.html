@@ -654,6 +654,7 @@
                 <tr><td>IGDB</td><td>Ewe</td><td>Imidlalo yakutshanje, ulwazi oluneenkcukacha, ii-genre, izikali</td></tr>
                 <tr><td>RAWG.io</td><td>Ewe</td><td>Izikali zabasebenzisi, iinkcazo, ii-screenshot</td></tr>
                 <tr><td>ScreenScraper</td><td>Ewe</td><td>Iinguqu zengingqi, i-3D boxart, iividiyo, iincwadi zomyaleli</td></tr>
+                <tr><td>Wikipedia</td><td>Hayi</td><td>Iikopi ezithengisiweyo, kuluhlu lwayo lwemidlalo ethengiswa kakhulu kwikhonsoli nganye. I-RetroDB icela uluhlu, ayize ibuze ngemidlalo yakho</td></tr>
                 <tr><td>MobyGames</td><td>Ewe</td><td>Iikhredithi, ingaphambili nangasemva yebhokisi, kunye nokuskenwa kwebhokisi yokwenyani, umqolo, idiski kunye nencwadi yomyaleli kwibhokisi ye-3D</td></tr>
             </tbody>
         </table>
@@ -915,6 +916,9 @@
             <li><strong>Description</strong> &mdash; Umbhalo wenkcazo yomdlalo</li>
             <li><strong>Custom Images</strong> &mdash; Faka i-boxart yakho (2D), i-3D boxart, umva webhokisi, i-fanart nelogo. Coca imifanekiso ekhoyo ukuze uvumele ukuphinda-scrapa.</li>
             <li><strong>Ngenisa ibhokisi ye-3D</strong> &mdash; Nakwi-Custom Images. Oku kugcinwa kwangoko, ngaphandle kwe-Save Changes. Khetha ifayile ye-<code>.box.json</code> egcinwe yi-Slipcase, kunye nemifanekiso yayo (kulungile ukukhetha yonke ifolda). I-Slipcase 1.4.0 okanye entsha igcina le fayile ecaleni komfanekiso ngamnye othunyelwe ngaphandle. I-RetroDB igcina amacala ebhokisi alo mdlalo; emva koko ukucofa ikhava kubonisa ibhokisi ngo-3D, ukuze uyirhuqe okanye uyijikise ngezitshixo zotolo. Umfanekiso wakho we-boxart ye-3D awutshintshwa. Umdlalo osele unamacala uyabuza phambi kokuwabeka endaweni, kwaye u-<strong>Susa</strong> uyawacima.</li>
+            <li><strong>Ngaphakathi kwebhokisi ye-3D</strong> &mdash; Nakwi-Imifanekiso Eyenziwe Ngokwezicelo. Yongeza umfanekiso wakho wangaphakathi kwekhava, wedisc okanye wekhatriji, okanye wencwadi yomyaleli, kwaye ibhokisi ye-3D evuliweyo iyawubonisa endaweni yokhutshiweyo. Oku kugcinwa kwangoko, kwaye ukukhupha akuze kuwuthathele indawo. U-<strong>Susa</strong> ubuyisa okhutshiweyo.</li>
+            <li><strong>Ibhokisi ye-3D eyakhiweyo</strong> &mdash; Umdlalo onekhava ufumana ibhokisi ye-3D ngokwawo xa ukhutshwa, kwisiqulatho sokwenyani sekhonsoli nommandla wawo: ikeyisi yeplastiki, ikeyisi ye-jewel, ibhokisi yekhadibhodi okanye i-clamshell. I-RetroDB isebenzisa ukuskenwa kwangaphambili, kwangasemva nakomqolo ekufumeneyo, kwaye iprinta umqolo xa kungekho uskeniweyo. Kwimidlalo ekhutshiweyo ngaphambili, sebenzisa u-<strong>Yakha Iibhokisi ze-3D</strong> kwiZixhobo zeROM. Umdlalo ongenamfanekiso webhokisi ye-3D ufumana ozotywe kwibhokisi yawo, de ukukhupha kufumane eyokwenyani. Ibhokisi engenisiweyo ayize itshintshwe koku; ukungenisa enye kuthathela indawo ibhokisi eyakhiweyo ngaphandle kokubuza. U-<strong>Sula</strong> ususa ibhokisi eyakhiweyo kodwa ugcina engenisiweyo.</li>
+            <li><strong>Vula ibhokisi</strong> &mdash; Phantsi kwebhokisi ye-3D, okanye cinezela u-O. Isiciko sivuleka kwihenjisi yaso, njengakwisiqulatho sokwenyani, sibonise okungaphakathi: idiski kwisiseko sayo okanye ikhatriji kwisibambi sayo, incwadi yomyaleli phantsi kweziqhoboshi zayo nangaphakathi kwekhava, zithathwe kukuskenwa kwebhokisi i-MobyGames ebinako. Umgca wolo skeno uvela ngezantsi; cofa olunye ukuze ulubone lulukhulu.</li>
             <li><strong>Video / Trailer</strong> &mdash; Faka okanye udibanise i-trailer yevidiyo</li>
         </ul>
 
@@ -1456,6 +1460,10 @@
             <tbody>
                 <tr><td><strong>Amagama Angahambelaniyo Nemigangatho</strong></td><td>Ii-ROM ezinamagama eefayile angahambelaniyo neendlela zokunika amagama. Zibonisa igama lefayile langoku, iingxaki ezichongiweyo, negama elicetyiswayo elichanekileyo.</td></tr>
                 <tr><td><strong>Amagama Angahambelaniyo</strong></td><td>Ii-ROM apho igama lefayile lingahambelaniyo nesihloko semetadata escrapiweyo. Zibonisa igama lefayile langoku vs isihloko escrapiweyo, ingingqi, unyaka, nokuba yeyiphi eyahlukileyo.</td></tr>
+                <tr><td><strong>Iikopi Eziphawuliweyo</strong></td><td>Ii-ROM ezinamagama eefayile aziphawula njenge-dump embi, i-overdump, i-hack, i-trainer, ikopi yobuqhetseba, i-beta, imodeli yovavanyo okanye idemo, ezifana ne-<code>[b1]</code> okanye <code>(Beta)</code>. Ziyadweliswa kuphela; akukho nto itshintshwayo.</td></tr>
+                <tr><td><strong>Iifayile Ezitsityiweyo</strong></td><td>Iifayile kwiifolda zakho zeROM ezingabonwayo kukuskena kwethala: uhlobo lwefayile isistim engaludwelisiyo kwi-<code>systeminfo.txt</code> yayo, imidlalo engaphakathi kwefolda engakhankanywayo naluluphi uluhlu lokudlala, okanye ifolda yesistim engenazintlobo zeefayile zidwelisiweyo. Iinkcukacha zichaza ukuba sistim ifunda ziphi iintlobo, kwaye, apho zimbalwa iisistim ezifunda loo fayile, zeziphi.</td></tr>
+                <tr><td><strong>Iidiski Ezaphukileyo</strong></td><td>Iifayile ze-disc ezinokuthintela umdlalo ukuba uqale: i-<code>.cue</code> okanye <code>.gdi</code> ekhankanya umkhondo ongekhoyo, uluhlu lokudlala lwe-<code>.m3u</code> olukhankanya idiski engekhoyo, i-<code>.bin</code> engena-<code>.cue</code>, neefolda zemidlalo ezingenanto.</td></tr>
+                <tr><td><strong>Indawo Yokugcina</strong></td><td>Zingaphi iifayile isistim nganye enazo, indawo eziyithathayo, ingakanani kuyo esele icinezelwe, indawo yakho ekhululekileyo yediski, kunye noqikelelo lokuba ukuguqulela ii-disc kwi-CHD kungonga malini.</td></tr>
             </tbody>
         </table>
 
@@ -1482,7 +1490,7 @@
         <p><em>Kufuneka: 7z okanye unzip</em></p>
 
         <h3>Umguquli weCHD</h3>
-        <p>Guqula imifanekiso ye-disc (ISO, BIN/CUE, GDI) ibe yifomathi ye-CHD ecinyiweyo. Iisistim ezi-emulator zazo zingakwaziyo ukufunda i-CHD (GameCube, Wii, Wii U, Xbox, Xbox 360 nasemva koko, PS3 nasemva koko) nemifanekiso ye-.mds ziyadlulwa, kwaye isiphumo sichaza isizathu. Imifanekiso ye-PS2 ne-PSP isebenzisa ifomathi ye-DVD. Uguquko lunokumiswa luze luqhutyekeke.</p>
+        <p>Guqula imifanekiso ye-disc (ISO, BIN/CUE, GDI) ibe yifomathi ye-CHD ecinyiweyo. Iisistim ezi-emulator zazo zingakwaziyo ukufunda i-CHD (GameCube, Wii, Wii U, Xbox, Xbox 360 nasemva koko, PS3 nasemva koko) nemifanekiso ye-.mds ziyadlulwa, kwaye isiphumo sichaza isizathu. Imifanekiso ye-PS2 ne-PSP isebenzisa ifomathi ye-DVD. Misela <strong>Into omawuyenze</strong> ku-<strong>Buyisela i-CHD kwiifayile ze-disc</strong> ukuze urhoxise uguquko: iifayile zibhalwa ecaleni kwe-CHD nganye, i-CHD iyahlala, kwaye akukho nto ibhalwa phezu kwayo. Zombini zinokumiswa zize ziqhutyekekiswe.</p>
         <p><em>Kufuneka: chdman (isuka kwi-mame-tools)</em></p>
 
         <h3>Qinisekisa iCHD</h3>
@@ -1564,6 +1572,9 @@
             <li><strong>Ii-tab zohluzo</strong> zee-match ezithembeke kancinci, ezinesihloko esingezinye, nezingahambelaniyo neplatform.</li>
             <li><strong>Approve</strong> ibhala uqikelelo lwexesha lokudlala; <strong>Reject</strong> ilahla umgqatswa ize igcine umgca wokukhangela ucocekile.</li>
         </ul>
+
+        <h3>Umgqomo Wenkunkuma</h3>
+        <p>Ngabaphathi kuphela. Iifayile zeROM ezicinywa nguMguquli weCHD, uMfumani Weziphindaphindiweyo nesiKeni se-Archive zilinda apha iintsuku ezingama-30, emva koko zicinywa ngokusisigxina. U-<strong>Buyisela</strong> uzibuyisela apho bezikhona; u-<strong>Cima ngokusisigxina</strong> no-<strong>Khupha Umgqomo Wenkunkuma</strong> bakhulula indawo yediski kwangoko. Emva kokususa iifayile kwi-archive, umgqomo ubamba i-archive njengoko yayinjalo. Misela inani leentsuku kwiiSethingi Zesixhobo; u-0 ucima kwangoko. Ii-screenshot ezicinyiweyo azizi apha.</p>
 
         <h3>Iisethingi zeSixhobo</h3>
         <p>Cwangcisa iindlela, iindawo zezixhobo, izandiso zeefayile ezingafunekiyo, iifolda ezingabandakanywanga, neziseko zoMguquli weCHD noMfumani Weziphindaphindiweyo.</p>

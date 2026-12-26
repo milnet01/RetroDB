@@ -654,6 +654,7 @@
                 <tr><td>IGDB</td><td>Ja</td><td>Moderne spill, detaljert info, sjangre, aldersgrenser</td></tr>
                 <tr><td>RAWG.io</td><td>Ja</td><td>Brukervurderinger, beskrivelser, skjermbilder</td></tr>
                 <tr><td>ScreenScraper</td><td>Ja</td><td>Regionale varianter, 3D-boksbilder, videoer, manualer</td></tr>
+                <tr><td>Wikipedia</td><td>Nei</td><td>Solgte eksemplarer, fra listen over bestselgende spill for hver konsoll. RetroDB ber om listen, aldri om spillene dine</td></tr>
                 <tr><td>MobyGames</td><td>Ja</td><td>Kreditering, boksens for- og bakside, og skanninger av den ekte boksen, ryggen, platen og manualen til 3D-boksen</td></tr>
             </tbody>
         </table>
@@ -913,6 +914,9 @@
             <li><strong>Beskrivelse</strong> &mdash; Spillbeskrivelsestekst</li>
             <li><strong>Egendefinerte bilder</strong> &mdash; Last opp egendefinert boksbilde (2D), 3D-boksbilde, baksiden av esken, fanart og en logo. Fjern eksisterende bilder for å tillate ny scraping.</li>
             <li><strong>Importer 3D-boks</strong> &mdash; Også i Egendefinerte bilder. Dette lagres med en gang, uten Lagre endringer. Velg <code>.box.json</code>-filen Slipcase lagret, sammen med bildene som hører til (det går fint å velge hele mappen). Slipcase 1.4.0 eller nyere lagrer denne filen ved siden av hvert eksporterte bilde. RetroDB tar vare på boksens flater for dette spillet; når du klikker på omslaget, vises boksen i 3D, og du kan dra den eller snu den med piltastene. 3D-boksbildet ditt endres ikke. Et spill som allerede har flater, spør før de erstattes, og <strong>Fjern</strong> sletter dem.</li>
+            <li><strong>Inni 3D-boksen</strong> &mdash; Også i Egendefinerte bilder. Legg til ditt eget bilde av innsiden av omslaget, platen eller kassetten, eller manualen, så viser den åpnede 3D-boksen det i stedet for et skrapet. Dette lagres med en gang, og en skraping erstatter det aldri. <strong>Fjern</strong> henter tilbake det skrapede.</li>
+            <li><strong>Bygget 3D-boks</strong> &mdash; Et spill med omslag får en 3D-boks av seg selv når det skrapes, på det ekte etuiet for konsollen og regionen: et keep case, et jewel case, en pappeske eller et klappetui. RetroDB bruker skanningene av forside, bakside og rygg som det fant, og trykker en rygg når ingen ble skannet. For spill som er skrapet tidligere, bruker du <strong>Bygg 3D-esker</strong> i ROM-verktøy. Et spill uten 3D-boksbilde får ett tegnet ut fra esken, til en skraping finner et ekte. En importert boks endres aldri av dette; å importere en erstatter en bygget boks uten å spørre. <strong>Fjern</strong> fjerner en bygget boks, men beholder en importert.</li>
+            <li><strong>Åpne esken</strong> &mdash; Under 3D-boksen, eller trykk O. Lokket svinger opp på hengselet, som på det ekte etuiet, og viser hva som er inni: platen på navet eller kassetten i holderen, manualen under klemmene og innsiden av omslaget, hentet fra eskeskanningene MobyGames hadde. En stripe med disse skanningene vises under; klikk på en for å se den stor.</li>
             <li><strong>Video/trailer</strong> &mdash; Last opp eller lenk til en video-trailer</li>
         </ul>
 
@@ -1454,6 +1458,10 @@
             <tbody>
                 <tr><td><strong>Ikke-standard navn</strong></td><td>ROM-er med filnavn som ikke samsvarer med navngivingskonvensjoner. Viser gjeldende filnavn, oppdagede problemer og foreslått korrigert navn.</td></tr>
                 <tr><td><strong>Navneavvik</strong></td><td>ROM-er der filnavnet ikke samsvarer med den scrapede metadatatittelen. Viser gjeldende filnavn vs. scrapet tittel, region, år og hvilke av dem som avviker.</td></tr>
+                <tr><td><strong>Merkede kopier</strong></td><td>ROM-er der filnavnet merker dem som en dårlig dump, overdump, hack, trainer, piratkopi, beta, prototype eller demo, for eksempel <code>[b1]</code> eller <code>(Beta)</code>. De listes bare; ingenting endres.</td></tr>
+                <tr><td><strong>Utelatte filer</strong></td><td>Filer i ROM-mappene dine som en bibliotekskanning ikke ser: en filtype som systemet ikke har oppført i sin <code>systeminfo.txt</code>, spill i en mappe som ingen spilleliste navngir, eller en systemmappe uten oppførte filtyper. Detaljene sier hvilke typer systemet leser, og, der bare noen få systemer leser filen, hvilke.</td></tr>
+                <tr><td><strong>Ødelagte plater</strong></td><td>Platefiler som ville hindret et spill i å starte: en <code>.cue</code>- eller <code>.gdi</code>-fil som navngir et spor som ikke finnes, en <code>.m3u</code>-spilleliste som navngir en plate som ikke finnes, en <code>.bin</code> uten <code>.cue</code>, og tomme spillmapper.</td></tr>
+                <tr><td><strong>Lagringsplass</strong></td><td>Hvor mange filer hvert system har, plassen de tar, hvor mye av det som allerede er komprimert, ledig diskplass og et anslag over hva konvertering av disker til CHD ville spare.</td></tr>
             </tbody>
         </table>
 
@@ -1480,7 +1488,7 @@
         <p><em>Krever: 7z eller unzip</em></p>
 
         <h3>CHD-konverterer</h3>
-        <p>Konverter diskbilder (ISO, BIN/CUE, GDI) til komprimert CHD-format. Systemer der emulatorene ikke kan lese CHD (GameCube, Wii, Wii U, Xbox, Xbox 360 og nyere, PS3 og nyere) og .mds-bilder hoppes over, og resultatet sier hvorfor. PS2- og PSP-bilder bruker DVD-formatet. Konverteringen kan settes på pause og gjenopptas.</p>
+        <p>Konverter diskbilder (ISO, BIN/CUE, GDI) til komprimert CHD-format. Systemer der emulatorene ikke kan lese CHD (GameCube, Wii, Wii U, Xbox, Xbox 360 og nyere, PS3 og nyere) og .mds-bilder hoppes over, og resultatet sier hvorfor. PS2- og PSP-bilder bruker DVD-formatet. Sett <strong>Hva skal gjøres</strong> til <strong>Gjør CHD om til platefiler igjen</strong> for å angre en konvertering: filene skrives ved siden av hver CHD, CHD-filen beholdes, og ingenting overskrives. Begge kan settes på pause og gjenopptas.</p>
         <p><em>Krever: chdman (fra mame-tools)</em></p>
 
         <h3>CHD-verifisering</h3>
@@ -1558,6 +1566,9 @@
             <li><strong>Filterfaner</strong> for lav tillit, alternativ tittel og plattform-mismatch-treff.</li>
             <li><strong>Approve</strong> skriver spilletidsestimatet; <strong>Reject</strong> fjerner kandidaten og holder oppslagskøen ren.</li>
         </ul>
+
+        <h3>Papirkurv</h3>
+        <p>Bare for administratorer. ROM-filer som CHD-konvertereren, Duplikatsøkeren og Arkivskanneren sletter, venter her i 30 dager før de slettes for godt. <strong>Gjenopprett</strong> legger dem tilbake der de var; <strong>Slett for godt</strong> og <strong>Tøm papirkurven</strong> frigjør diskplassen nå. Etter at filer er fjernet fra et arkiv, har papirkurven arkivet slik det var. Velg antall dager i Verktøyinnstillinger; 0 sletter med en gang. Slettede skjermbilder havner ikke her.</p>
 
         <h3>Verktøyinnstillinger</h3>
         <p>Konfigurer stier, verktøyplasseringer, uønskede filendelser, ekskluderte mapper og standardverdier for CHD-konvertereren og Duplikatsøkeren.</p>

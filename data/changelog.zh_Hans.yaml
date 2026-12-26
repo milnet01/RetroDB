@@ -2,6 +2,87 @@
   date: '2026-12-09'
   tags:
   - type: security
+    label: "账户更安全了。管理员重置的密码不会再被同一时刻进行的更改覆盖，停用账户会让它彻底退出登录，即使以后重新启用也一样。成功登录不再移动统计错误密码的五分钟时间段。只有编辑者和管理员能继续 PlayStation 奖杯刷新或查询游玩时长，查看者和玩家不再能看到 ROM 工具设置、它的文件夹浏览器或压缩包里的内容"
+    en: "Accounts are safer. A password an admin resets can no longer be overwritten by a change made at the same moment, and deactivating an account signs it out for good, even if it is reactivated later. A successful sign-in no longer shifts the five-minute window for counting wrong passwords. Only editors and admins can resume a PlayStation trophy refresh or look up play times, and viewers and players no longer see the ROM Tools settings, its folder browser or what is inside archives"
+  - type: security
+    label: "对外透露的信息更少了。其他人能看到同步正在运行，但看不到正在处理哪款游戏或它的错误，模拟器的错误文字只显示给启动游戏的人或管理员。日志、后台任务错误和刮削器设置中会隐藏更多种类的密钥和令牌，从玩家菜单保存的 RetroAchievements 登录信息会在游戏关闭时移除"
+    en: "Less is given away. Others can see that a sync is running, but not which game it is on or its error, and an emulator's error text is shown only to the person who launched the game, or an admin. More kinds of keys and tokens are hidden in the logs, in background job errors and on the scraper settings, and a RetroAchievements sign-in saved from the player's menu is removed when the game closes"
+  - type: security
+    label: "设置中的文件夹现在会检查。Windows 系统文件夹会被拒绝，位于系统文件夹内的 RetroArch 临时文件夹或带 .. 的 RetroArch 路径也一样。格式错误的设置会得到清楚的拒绝说明，而不是服务器错误"
+    en: "Folders in Settings are checked. Windows system folders are refused, as is a RetroArch temporary folder inside a system folder or a RetroArch path with .. in it. Badly formed settings are refused with a clear answer instead of a server error"
+  - type: feature
+    label: "CHD 转换器、重复查找器和压缩包扫描器删除的 ROM 文件现在会进入回收站保留 30 天，您可以在那里恢复。ROM 工具中有它的页面，天数在工具设置中设定。在回收站清空之前，文件仍占用磁盘空间"
+    en: "ROM files that the CHD Converter, the Duplicate Finder and the Archive Scanner delete now go to a Recycle Bin for 30 days, where you can restore them. ROM Tools has a page for it, and Tool Settings sets the number of days. Until the bin empties, the files still take up disk space"
+  - type: feature
+    label: "ROM 报告新增四个标签页。带标记的副本列出文件名标明为坏转储、破解修改版、修改器、盗版、测试版、原型版或试玩版的文件。跳过的文件列出 ROM 文件夹中游戏库扫描看不到的文件及原因。损坏的光盘列出引用了缺失文件的播放列表和 .cue 文件、没有 .cue 的 .bin 文件以及空的游戏文件夹。存储显示每个系统占用的磁盘空间、其中已压缩的部分，以及把光盘转换为 CHD 能节省多少。该页面的徽标和批量重命名消息现在也已翻译，它的标签页不再遮住工具标签页"
+    en: "ROM Reports has four new tabs. Marked Copies lists files whose names mark them as a bad dump, hack, trainer, pirate copy, beta, prototype or demo. Skipped Files lists the files in your ROM folders that a library scan does not see, and why. Broken Discs lists playlists and .cue files that name missing files, .bin files with no .cue, and empty game folders. Storage shows the disk space each system takes, how much is already compressed, and what converting discs to CHD could save. The page's badges and batch rename messages are also translated now, and its tabs no longer hide the tool tabs"
+  - type: feature
+    label: "CHD 转换器可以把 CHD 转回原来的光盘文件，写在它旁边；CHD 保留。它的 ISO、CUE 和 GDI 开关现在决定列出哪些内容，以前它们不起任何作用；在手机上，CHD 页面会显示每个文件的名称，按钮也不再被截断"
+    en: "The CHD Converter can turn a CHD back into its original disc files, written beside it; the CHD stays. Its ISO, CUE and GDI switches now choose what is listed, where they did nothing before, and on a phone the CHD pages show each file's name and their buttons are no longer cut off"
+  - type: feature
+    label: "您可以在游戏的编辑窗口中添加自己的封面内侧、光盘或卡带、说明书图片。打开的 3D 盒子会显示它们，抓取永远不会替换它们"
+    en: "You can add your own pictures of the inside of a cover, a disc or cartridge, or a manual in a game's Edit window. The opened 3D box shows them, and a scrape never replaces them"
+  - type: feature
+    label: "任何来源都没有 3D 盒子图片的游戏，现在会得到一张根据它自己的盒子绘制的图片，风格和角度相同。以后找到真实图片时会替换它"
+    en: "A game that no source has a 3D box picture for now gets one drawn from its own box, in the same style and angle. A real picture found later replaces it"
+  - type: enhancement
+    label: "销量现在优先从 Wikipedia 的畅销游戏列表获取，完全免费。只有任何列表都没有的游戏才会询问 AI"
+    en: "Sales figures now come from Wikipedia's best-selling games lists first, free of charge. The AI is asked only about games that no list has"
+  - type: enhancement
+    label: "ROM 工具页面把工具分为您的 ROM 文件、游戏信息和图片三组，并标出可能更改您文件的工具"
+    en: "The ROM Tools page groups its tools under Your ROM files, Game information and Pictures, and marks the tools that can change your files"
+  - type: performance
+    label: "抓取和页面更快了。每次图片下载只发一个请求而不是两个，同一来源的图片会几张同时下载，愿望的首次搜索只询问它能使用的来源。游戏页面在多次访问之间保留样式和脚本，“修复包装盒和说明书地区”的打开时间缩短到三分之一，同步一款 PlayStation 游戏不再先从 Sony 读取您的整个奖杯列表，裁剪大型光盘和卡带扫描图使用的内存也少得多"
+    en: "Scrapes and pages are faster. Every picture download makes one request instead of two, one source's pictures download a few at a time, and a wish's first search asks only the sources it can use. The game page keeps its styles and script between visits, Fix Box and Manual Regions opens in a third of the time, syncing one PlayStation game no longer reads your whole trophy list from Sony first, and cutting out large disc and cartridge scans uses much less memory"
+  - type: enhancement
+    label: "RetroDB 有更多内容显示为您的语言：页面标题、列表页面、收藏家奖杯和等级、博物馆世代、系统类型、角色、游玩时长和消息。带数量的消息使用正确的复数形式，小数和文件大小按您语言的写法显示（例如法语中的 1,5 Go），奖杯和成就页面的日期使用您自己的时区"
+    en: "More of RetroDB is in your language: page titles, the Lists page, collector trophies and ranks, museum generations, system types, roles, play times and messages. Counted messages use the right plural form, decimal numbers and file sizes are written the way your language writes them, such as 1,5 Go in French, and dates on trophy and achievement pages use your own time zone"
+  - type: fix
+    label: "设置、日志和备份表现正常了。重置设置会立即生效，并在需要重启时说明，最低匹配分数 0 会被遵守。没有已保存设置的账户也能上传头像。设置向导会保留损坏的刮削器设置文件的副本，而不是覆盖它。超过 30 天的日志文件现在会在 RetroDB 启动时删除，某个文件消失时日志列表仍能打开。当 RetroDB 无法确认是否有任务正在运行时会拒绝恢复备份，并会等待 PlayStation 同步完成"
+    en: "Settings, logs and backups behave. Resetting settings takes effect at once and says when a restart is needed, and a minimum match score of 0 is honoured. Uploading an avatar works for an account with no saved settings. The setup wizard keeps a copy of a damaged scraper settings file instead of writing over it. Log files older than 30 days are now removed when RetroDB starts, and the log list still opens when one file has disappeared. Restoring a backup is refused when RetroDB cannot check whether a job is running, and waits for a PlayStation sync to finish"
+  - type: fix
+    label: "更新 RetroDB 更可靠了。更新失败时会说明原因，不再阻止下一次下载；检查失败不再隐藏已经发现的更新；即使有许多更新的桌面版本，也能找到网页版更新。更新会保留 config.py 中的 RPCS3 奖杯路径和 ScreenScraper 登录信息，PlayStation 表为空且没有管理员的旧数据库现在可以升级。启动器能找到绑定到单个网络地址的服务器，并忽略网络代理"
+    en: "Updating RetroDB is more reliable. A failed update says why and no longer blocks the next download, a failed check no longer hides an update already found, and web updates are found even when many desktop releases are newer. Updating keeps your RPCS3 trophy path and ScreenScraper sign-in in config.py, and an old database with empty PlayStation tables and no admin now upgrades. The launcher finds a server bound to one network address and ignores web proxies"
+  - type: fix
+    label: "后台任务恢复得更好。恢复的批量抓取再次中断时保留进度计数，一个损坏的已保存任务不再隐藏其他可恢复的任务，超大型同步在所有系统上都能恢复。RetroAchievements 或 Xbox 任务在缺少登录信息时保留已保存的进度，排队中的任务不再在服务器关闭时启动。清除某个主机的 RetroAchievements 数据失败后可以重试，从 RetroAchievements 取消关联的游戏不再计为失败。现在盒子和说明书地区修复被中断时会通知您，旧任务记录按时删除，批量查询游玩时长或运行 MAME 命名后，分析和游戏列表会立即更新"
+    en: "Background jobs recover better. A resumed bulk scrape that is interrupted again keeps its progress count, one damaged saved job no longer hides the others you could resume, and a very large sync resumes on every system. A RetroAchievements or Xbox job keeps its saved progress when its sign-in details are missing, and a queued one no longer starts while the server is closing. A failed clear of one console's RetroAchievements data can be tried again, and a game unlinked from RetroAchievements is no longer counted as a failure. You are now told when a box and manual region fix was interrupted, old job history is removed on time, and Analytics and game lists update straight after a bulk play-time lookup or MAME naming run"
+  - type: fix
+    label: "PlayStation、Steam 和 Xbox 同步能应对故障了。PSN 发送奖杯列表缓慢时取消功能仍然有效，一个人的 PSN 会话损坏不再阻止其他会话续期，PSN 个人资料请求失败不再重置您的奖杯等级和头像。有问题的 Steam 商店页面或不完整的 Xbox 成就不再让该游戏同步失败，失败的 Steam 请求会如实报告，而不是当作空游戏库。有两套 PlayStation 奖杯的游戏会显示进度最高的一套，而不是混合的数量"
+    en: "PlayStation, Steam and Xbox syncs cope with trouble. Cancel works while PSN is slow to send your trophy list, one person's broken PSN session no longer stops the others being renewed, and a failed PSN profile request no longer resets your trophy level and avatar. A faulty Steam store page or an incomplete Xbox achievement no longer makes that game's sync fail, and a failed Steam request is reported as such, not as an empty library. A game with two PlayStation trophy sets shows the most progressed one instead of a mixed count"
+  - type: fix
+    label: "图片更安全了。失败或中断的复制不再留下写了一半的图片、徽标、BIOS 文件、博物馆照片、金手指列表或核心信息文件，重新下载媒体时会保留旧文件直到新文件就位。上传截图永远不会覆盖磁盘上已有的图片，替换游戏视频会移除旧视频。放大处理时保存失败或期间被重命名的图片会重试，一时的失败不再让放大器切换到较慢的处理器模式或将其关闭"
+    en: "Pictures are safer. A failed or interrupted copy no longer leaves a half-written picture, logo, BIOS file, museum photo, cheat list or core information file, and re-downloading media keeps the old file until the new one is in place. Uploading screenshots never overwrites a picture already on disk, and replacing a game's video removes the old one. Pictures that fail to save during upscaling, or are renamed meanwhile, are tried again, and a passing failure no longer switches the upscaler to its slower processor mode or turns it off"
+  - type: fix
+    label: "ROM 工具更小心地对待您的文件。解压后列表中的某张光盘缺失时，创建 M3U 会失败，而不是漏掉光盘。两个同名的源文件不再互相覆盖 CHD，转换后的游戏显示新的文件大小。受密码保护的压缩包会立即报告为未检查，超时的压缩包清理不会留下临时文件。重命名游戏永远不会覆盖其他文件，引用其文件夹的所有播放列表仍然可用。合并到附赠光盘时，其他光盘仍归在主游戏下，光盘序列号使用 ROM 工具中保存的 chdman 程序读取"
+    en: "ROM Tools take more care with your files. Create M3U fails, instead of leaving discs out, when a listed disc is missing after unpacking. Two sources that share one name no longer overwrite each other's CHD, and a converted game shows its new file size. A password-protected archive is reported at once as not checked, and cleaning an archive that runs out of time leaves no temporary file behind. Renaming a game never overwrites another file, and every playlist that named its folder keeps working. Merging into a bonus disc keeps the other discs under the main game, and disc serials are read with the chdman program saved in ROM Tools"
+  - type: fix
+    label: "扫描和导入能读取更多内容。现在能从文件名读取更多国家以及 (Japan, Europe) 这样的标签，异常的 .cue 文件不会再让扫描卡住。一个错误条目不再导致整个 CLZ 导入失败，没有标题的条目会被跳过，损坏的 LZMA zip 不再引发错误"
+    en: "Scans and imports read more. More countries, and tags like (Japan, Europe), are read from file names, and an odd .cue file can no longer stall a scan. One bad entry no longer fails a whole CLZ import, entries with no title are skipped, and a damaged LZMA zip no longer causes an error"
+  - type: fix
+    label: "保存要么全部完成，要么完全不做。保存游戏、设置默认手柄、删除手柄、创建账户和清除数据现在要么完整执行，要么完全不执行。在其他操作运行时所做的更改（例如游玩状态、截图或奖杯组名称）不再被覆盖，保存游戏库的编辑窗口也不再撤销您打开它之后所做的更改"
+    en: "Saves are all or nothing. Saving a game, setting default controllers, deleting a controller, creating an account and clearing data now happen completely or not at all. A change made while something else is running, such as a play status, a screenshot or a trophy group name, is no longer overwritten, and saving the library's edit window no longer undoes changes made since you opened it"
+  - type: fix
+    label: "编辑标记和列表现在正确了。清除评分或添加游戏已有的值不再标记为由您编辑，批量添加多个发行商或类型时只添加缺少的项。被截断的筛选游戏列表会说明总共有多少款游戏，相似游戏查询失败时会如实说明，而不是显示没有找到。清除抓取的数据不再声称孤立媒体清理会删除您选择保留的文件"
+    en: "Editing marks and lists are right. Clearing a rating, or adding a value a game already has, no longer marks it as edited by you, and adding several publishers or genres in bulk adds only the missing ones. A filtered game list that is cut short says how many games there are in total, and a failed similar games lookup says so instead of finding none. Clear Scraped Data no longer says that Orphaned Media Cleanup will remove the files you chose to keep"
+  - type: fix
+    label: "抓取更常找到正确的游戏。用 & 或 and 拼写的名称、IGDB 上的日语标题以及带商标符号的名称现在都能匹配，破解版和附加内容不再把真正的游戏挤出 IGDB 的结果。Xbox Series X|S 游戏在 IGDB 和 TheGamesDB 上搜索，Mega CD、Mark III、Amiga 600 和 1200 以及其他文件夹在 MobyGames 或 RAWG 上搜索。第二来源的匹配会与您选择的游戏核对，锁定的游戏和街机游戏按其保存的标题搜索"
+    en: "Scraping finds the right game more often. Names spelled with & or and, Japanese titles on IGDB, and names with a trademark sign now match, and hacks and add-ons no longer push the real game out of IGDB's results. Xbox Series X|S games are searched on IGDB and TheGamesDB, and Mega CD, Mark III, Amiga 600 and 1200 and other folders on MobyGames or RAWG. A second source's match is checked against the game you picked, and locked and arcade games are searched by their stored title"
+  - type: fix
+    label: "抓取能更好地填充详细信息。ScreenScraper 发来空值时，抓取不再清空发行商或开发商。仅限在线的合作和分屏游戏不再标记为可以同屏一起玩。PEGI 和澳大利亚分级能正确读取，IGDB 和 TheGamesDB 结果显示正确的地区，ES-DE 评分和仅保存在 config.py 中的 RAWG 密钥也会使用。完整重新抓取会重试下载失败的截图，MobyGames 请求逐个发送，因此批量抓取期间的手动搜索需要排队等候"
+    en: "Scrapes fill in better details. A scrape no longer blanks a publisher or developer when ScreenScraper sends an empty one. Online-only co-op and split-screen games are no longer marked as playable on the same couch. PEGI and Australian ratings are read correctly, IGDB and TheGamesDB results show the right region, and ES-DE ratings and a RAWG key kept only in config.py are used. A Full Re-scrape retries a screenshot that failed to download, and MobyGames requests go one at a time, so a manual search during a bulk scrape waits its turn"
+  - type: fix
+    label: "AI 填充不再丢失或只读取一半分段到达或被截断的回答，AI 补成 1 月 1 日的发售日期只保存为年份。游玩时长也不再从名称相似的游戏借用"
+    en: "AI Fill no longer loses or half-reads an answer that arrives split or cut off, and release dates the AI pads to 1 January are stored as just the year. A game's play time is no longer borrowed from a similarly named game"
+  - type: fix
+    label: "游玩更稳定了。重启 RetroDB 不再让正在运行的游戏崩溃，播放器随后会清理该会话。当另一款游戏正在运行时，游玩提示会说出它的名称，缓慢的网络或 Flatpak 检查不再让游玩卡住。RetroArch 自己写入的核心选项不再把游戏标记为已自定义，重新安装 RetroArch 会保留您的截图和手柄配置。游戏运行时不能更改金手指，同名的金手指可分别开关，损坏的金手指包或 MAME 金手指文件不再替换好的金手指或中断整个导入"
+    en: "Play holds up better. Restarting RetroDB no longer crashes a running game, and the player tidies up that session afterwards. When another game is running, the Play prompt names it, and a slow network or Flatpak check no longer stalls Play. Core options that RetroArch writes by itself no longer mark a game as customised, and reinstalling RetroArch keeps your screenshots and controller profiles. Cheats cannot be changed while the game runs, cheats with the same name switch separately, and a broken cheat pack or MAME cheat file no longer replaces good cheats or stops the whole import"
+  - type: fix
+    label: "保存手柄时会进行检查。系统错误、发售年份不可能或默认手柄列表错误的手柄会得到清楚的拒绝说明，删除已不存在的手柄会提示未找到。为某个手柄更换照片不再改变与旧照片共用的已改名手柄，您自己选的照片也不再显示其他作者的署名"
+    en: "Controllers are checked when you save them. A controller with a bad system, an impossible release year or a bad default-controller list is refused with a clear message, and deleting one that no longer exists says it was not found. A new photo for one controller no longer changes a renamed controller that shared the old one, and a photo you chose yourself no longer shows another author's credit"
+  - type: fix
+    label: "博物馆更准确了。前十名每款游戏只列一次，并排除附赠光盘和 BIOS 合集；时间线不再把年份范围的最后一年显示为第二次发售；您自己添加的硬件图片会显示出来。Channel F、Super A'Can 和 Super Cassette Vision 归入各自的世代，Arcadia 的处理器名称已更正。在获取图片期间您设置的照片计为已跳过，以段落列表形式返回的 AI 历史会被保存，而不是失败"
+    en: "The museum is more accurate. A top ten lists each game once and leaves out bonus discs and BIOS sets, timelines no longer show the last year of a range as a second launch, and hardware pictures you added yourself appear. The Channel F, Super A'Can and Super Cassette Vision are grouped with their generations, and the Arcadia's processor is named correctly. A photo you set while images are being fetched is counted as skipped, and an AI history sent as a list of paragraphs is saved instead of failing"
+  - type: security
     label: "设置文件损坏或丢失时，首次运行设置不会再重新打开，并且现在需要管理员名称和密码。密码为 admin 的初始管理员账户只会在全新安装时创建，之后不会再次创建。以空格开头或结尾的密码现在会按你输入的原样保存，所以你始终可以用它登录"
     en: "First-run setup can no longer open again because the settings file is damaged or missing, and it now needs an admin name and password. The starting admin account, with the password admin, is now made only on a brand-new install, not again later. A password that starts or ends with a space is now kept exactly as typed, so you can always sign in with it"
   - type: security

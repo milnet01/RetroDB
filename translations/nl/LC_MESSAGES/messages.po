@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 18:13+0200\n"
+"POT-Creation-Date: 2026-12-26 18:42+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nl\n"
@@ -1814,7 +1814,7 @@ msgstr "De speler draait al een ander spel"
 #: routes/launch.py:138
 #, python-format
 msgid "%(title)s is running in the player. Stop it and start this game?"
-msgstr ""
+msgstr "%(title)s draait in de speler. Stoppen en dit spel starten?"
 
 #: routes/launch.py:152
 msgid "This game is already running"
@@ -2231,6 +2231,8 @@ msgid ""
 "Steam did not answer, or refused the request. Check your Steam key and "
 "try again later."
 msgstr ""
+"Steam reageerde niet of weigerde het verzoek. Controleer je Steam-sleutel"
+" en probeer het later opnieuw."
 
 #: routes/platform_import.py:383
 msgid ""
@@ -2316,45 +2318,47 @@ msgstr "Die taak wacht niet meer"
 #: routes/reports.py:415
 #, python-format
 msgid "%(names)s and %(more)d more"
-msgstr ""
+msgstr "%(names)s en nog %(more)d"
 
 #: routes/reports.py:422
 #, python-format
 msgid "This system reads: %(types)s"
-msgstr ""
+msgstr "Dit systeem leest: %(types)s"
 
 #: routes/reports.py:424
 #, python-format
 msgid "Read by: %(systems)s"
-msgstr ""
+msgstr "Wordt gelezen door: %(systems)s"
 
 #: routes/reports.py:427
 #, python-format
 msgid "Not in a playlist, and scans do not open folders: %(names)s"
-msgstr ""
+msgstr "Staat niet in een afspeellijst, en scans openen geen mappen: %(names)s"
 
 #: routes/reports.py:429
 msgid "systeminfo.txt is missing or lists no file types"
-msgstr ""
+msgstr "systeminfo.txt ontbreekt of noemt geen bestandstypen"
 
 #: routes/reports.py:431
 #, python-format
 msgid "Not found: %(names)s"
-msgstr ""
+msgstr "Niet gevonden: %(names)s"
 
 #: routes/reports.py:433
 msgid "No .cue or .gdi file names this file"
-msgstr ""
+msgstr "Geen .cue- of .gdi-bestand noemt dit bestand"
 
 #: routes/reports.py:434
 msgid "This folder has nothing in it"
-msgstr ""
+msgstr "Deze map is leeg"
 
 #: routes/reports.py:443 routes/tools.py:1696
 msgid ""
 "ROM folder not found. Check the drive is connected, or set it in Settings"
 " → Paths."
 msgstr ""
+"ROM-map niet gevonden. Controleer of het station is aangesloten, of stel "
+"de map in via Instellingen → Paden."
 
 #: routes/reports.py:650
 msgid "Unknown system"
@@ -2541,11 +2545,11 @@ msgstr "Geen RAWG API-sleutel geconfigureerd"
 #: routes/scraper.py:844
 #, python-format
 msgid "RAWG answered HTTP %(code)s"
-msgstr ""
+msgstr "RAWG antwoordde met HTTP %(code)s"
 
 #: routes/scraper.py:866
 msgid "Could not reach RAWG."
-msgstr ""
+msgstr "Kon RAWG niet bereiken."
 
 #: routes/scraper.py:872
 msgid "RetroAchievements does not publish rate limits."
@@ -2856,20 +2860,24 @@ msgstr "Er is een fout opgetreden tijdens de verwerking"
 #: routes/tools.py:1675
 msgid "A file with that name is there again. Move it away first, then restore."
 msgstr ""
+"Er staat daar weer een bestand met die naam. Verplaats dat eerst en "
+"herstel daarna."
 
 #: routes/tools.py:1676
 msgid ""
 "The archive has changed since, so it was not replaced. Move it away "
 "first, then restore."
 msgstr ""
+"Het archief is sindsdien veranderd en is daarom niet vervangen. Verplaats"
+" het eerst en herstel daarna."
 
 #: routes/tools.py:1678
 msgid "That is no longer in the recycle bin."
-msgstr ""
+msgstr "Dat staat niet meer in de prullenbak."
 
 #: routes/tools.py:1713
 msgid "The files could not be moved back. They are still in the recycle bin."
-msgstr ""
+msgstr "De bestanden konden niet worden teruggezet. Ze staan nog in de prullenbak."
 
 #: routes/tools.py:1955
 msgid "This system has no screenshot check"
@@ -3056,6 +3064,8 @@ msgid ""
 "The archive could not be copied to the recycle bin, so nothing was "
 "removed. Check the free disk space."
 msgstr ""
+"Het archief kon niet naar de prullenbak worden gekopieerd, dus er is "
+"niets verwijderd. Controleer de vrije schijfruimte."
 
 #: scraper/rom_tools.py:1087
 msgid "File deletion not supported for this archive type"
@@ -3227,7 +3237,7 @@ msgstr "De speler heeft geen cheats voor dit systeem."
 
 #: services/cheats.py:917
 msgid "This game is running. Change its cheats after you close it."
-msgstr ""
+msgstr "Dit spel draait. Wijzig de cheats nadat je het hebt afgesloten."
 
 #: services/cheats.py:931
 msgid "That cheat list is not one of this game's."
@@ -5754,11 +5764,11 @@ msgstr "Gepauzeerd - klik op Hervatten om door te gaan"
 
 #: services/js_i18n_strings.py:1206
 msgid "Picture removed."
-msgstr ""
+msgstr "Afbeelding verwijderd."
 
 #: services/js_i18n_strings.py:1207
 msgid "Picture saved."
-msgstr ""
+msgstr "Afbeelding opgeslagen."
 
 #: services/js_i18n_strings.py:1208
 msgid "Platform not found"
@@ -5962,7 +5972,7 @@ msgstr "De 3D-doos verwijderen?"
 
 #: services/js_i18n_strings.py:1252
 msgid "Remove this picture?"
-msgstr ""
+msgstr "Deze afbeelding verwijderen?"
 
 #: services/js_i18n_strings.py:1253
 msgid "Remove your OpenXBL key? Your imported games and achievements stay."
@@ -6390,7 +6400,7 @@ msgstr "De nieuwste {shown} van {total} worden getoond"
 #: services/js_i18n_strings.py:1342
 #, python-brace-format
 msgid "Showing the first {shown} of {total} games with “{value}”"
-msgstr ""
+msgstr "De eerste {shown} van {total} games met “{value}” worden getoond"
 
 #: services/js_i18n_strings.py:1343
 #, python-brace-format
@@ -6665,11 +6675,11 @@ msgstr "De resultaten van de laatste scan zijn verlopen. Start een nieuwe scan."
 
 #: services/js_i18n_strings.py:1394
 msgid "The picture could not be removed."
-msgstr ""
+msgstr "De afbeelding kon niet worden verwijderd."
 
 #: services/js_i18n_strings.py:1395
 msgid "The picture could not be saved."
-msgstr ""
+msgstr "De afbeelding kon niet worden opgeslagen."
 
 #: services/js_i18n_strings.py:1396
 #, python-brace-format
@@ -7059,6 +7069,8 @@ msgstr ""
 #: services/js_i18n_strings.py:1472
 msgid "Your picture is deleted. A scraped one shows again if the game has one."
 msgstr ""
+"Je afbeelding wordt verwijderd. Een gescrapete afbeelding verschijnt weer"
+" als het spel er een heeft."
 
 #: services/js_i18n_strings.py:1473
 msgid "found"
@@ -7445,8 +7457,8 @@ msgstr[1] "{n} games verwijderd:"
 #, python-brace-format
 msgid "Renamed {n} file."
 msgid_plural "Renamed {n} files."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} bestand hernoemd."
+msgstr[1] "{n} bestanden hernoemd."
 
 #: services/js_i18n_strings.py:1631
 #, python-brace-format
@@ -7983,8 +7995,8 @@ msgstr[1] "{n} cores"
 #, python-brace-format
 msgid "{n} failed."
 msgid_plural "{n} failed."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} mislukt."
+msgstr[1] "{n} mislukt."
 
 #: services/js_i18n_strings.py:1683
 #, python-brace-format
@@ -10420,6 +10432,10 @@ msgid ""
 "for disc images. It can reduce file sizes by %(saving)s while maintaining"
 " perfect compatibility with emulators like PCSX2, DuckStation and MAME."
 msgstr ""
+"CHD (Compressed Hunks of Data) is een verliesvrij compressieformaat voor "
+"schijfkopieën. Het kan de bestandsgrootte met %(saving)s verkleinen en "
+"blijft volledig compatibel met emulators zoals PCSX2, DuckStation en "
+"MAME."
 
 #: templates/chd_converter.html:67
 msgid "Source Files"
@@ -10427,21 +10443,23 @@ msgstr "Bronbestanden"
 
 #: templates/chd_converter.html:71
 msgid "What to do"
-msgstr ""
+msgstr "Wat te doen"
 
 #: templates/chd_converter.html:73
 msgid "Turn disc files into CHD"
-msgstr ""
+msgstr "Schijfbestanden omzetten naar CHD"
 
 #: templates/chd_converter.html:74
 msgid "Turn CHD back into disc files"
-msgstr ""
+msgstr "CHD terugzetten naar schijfbestanden"
 
 #: templates/chd_converter.html:76
 msgid ""
 "The disc files are written beside each CHD. The CHD stays, and nothing is"
 " overwritten."
 msgstr ""
+"De schijfbestanden worden naast elke CHD geschreven. De CHD blijft "
+"bestaan, en niets wordt overschreven."
 
 #: templates/chd_converter.html:80 templates/chd_verify.html:99
 #: templates/duplicate_finder.html:182
@@ -10564,23 +10582,23 @@ msgstr "Converteren"
 #: templates/chd_converter.html:226
 #, python-brace-format
 msgid "Extracting: {file}"
-msgstr ""
+msgstr "Uitpakken: {file}"
 
 #: templates/chd_converter.html:227
 msgid "Extracting"
-msgstr ""
+msgstr "Uitpakken"
 
 #: templates/chd_converter.html:228
 msgid "Extracted"
-msgstr ""
+msgstr "Uitgepakt"
 
 #: templates/chd_converter.html:229
 msgid "No CHD files found that still need extracting"
-msgstr ""
+msgstr "Geen CHD-bestanden gevonden die nog moeten worden uitgepakt"
 
 #: templates/chd_converter.html:231
 msgid "Start Extraction"
-msgstr ""
+msgstr "Uitpakken starten"
 
 #: templates/chd_converter.html:233
 #, python-brace-format
@@ -11662,6 +11680,9 @@ msgid ""
 "\n"
 "You can restore them for this many days: {days}"
 msgstr ""
+"Deze bestanden ({count}) naar de prullenbak verplaatsen?\n"
+"\n"
+"Je kunt ze zoveel dagen lang herstellen: {days}"
 
 #: templates/duplicate_finder.html:621
 #, python-brace-format
@@ -11693,6 +11714,8 @@ msgid ""
 "Files moved to the recycle bin: {deleted}. Space freed once it is "
 "emptied: {size}"
 msgstr ""
+"Bestanden naar de prullenbak verplaatst: {deleted}. Ruimte die vrijkomt "
+"als hij wordt geleegd: {size}"
 
 #: templates/duplicate_finder.html:639
 #, python-brace-format
@@ -13913,7 +13936,7 @@ msgstr "Game ontkoppelen mislukt"
 #: templates/_macros/nav_tabs.html:66 templates/recycle_bin.html:5
 #: templates/rom_tools_hub.html:248
 msgid "Recycle Bin"
-msgstr ""
+msgstr "Prullenbak"
 
 #: templates/recycle_bin.html:29
 #, python-format
@@ -13928,49 +13951,59 @@ msgid_plural ""
 "Converter, the Duplicate Finder and the Archive Scanner delete come here;"
 " screenshots do not."
 msgstr[0] ""
+"Bestanden die de ROM-tools verwijderen, wachten hier %(count)s dag en "
+"worden dan definitief verwijderd. Tot die tijd nemen ze schijfruimte in. "
+"Bestanden die de CHD-converter, Duplicaten zoeken en de Archiefscanner "
+"verwijderen komen hier; screenshots niet."
 msgstr[1] ""
+"Bestanden die de ROM-tools verwijderen, wachten hier %(count)s dagen en "
+"worden dan definitief verwijderd. Tot die tijd nemen ze schijfruimte in. "
+"Bestanden die de CHD-converter, Duplicaten zoeken en de Archiefscanner "
+"verwijderen komen hier; screenshots niet."
 
 #: templates/recycle_bin.html:31
 msgid "The recycle bin is off, so files ROM Tools deletes are gone at once."
 msgstr ""
+"De prullenbak staat uit, dus bestanden die de ROM-tools verwijderen zijn "
+"meteen weg."
 
 #: templates/recycle_bin.html:33
 msgid "Change this in Tool Settings"
-msgstr ""
+msgstr "Wijzig dit in Tool-instellingen"
 
 #: templates/recycle_bin.html:37 templates/recycle_bin.html:139
 msgid "Empty Recycle Bin"
-msgstr ""
+msgstr "Prullenbak legen"
 
 #: templates/recycle_bin.html:44
 msgid "Deleted by"
-msgstr ""
+msgstr "Verwijderd door"
 
 #: templates/recycle_bin.html:45
 msgid "Deleted on"
-msgstr ""
+msgstr "Verwijderd op"
 
 #: templates/recycle_bin.html:47
 msgid "Days left"
-msgstr ""
+msgstr "Dagen resterend"
 
 #: templates/recycle_bin.html:76
 #, python-brace-format
 msgid "Disk space in use: {size}"
-msgstr ""
+msgstr "Gebruikte schijfruimte: {size}"
 
 #: templates/recycle_bin.html:78 templates/recycle_bin.html:141
 msgid "The recycle bin is empty."
-msgstr ""
+msgstr "De prullenbak is leeg."
 
 #: templates/recycle_bin.html:86
 msgid "The archive as it was before files were removed from it"
-msgstr ""
+msgstr "Het archief zoals het was voordat er bestanden uit werden verwijderd"
 
 #: templates/recycle_bin.html:92
 #, python-brace-format
 msgid "Restore {name}"
-msgstr ""
+msgstr "{name} herstellen"
 
 #: templates/recycle_bin.html:92 templates/settings.html:1886
 msgid "Restore"
@@ -13979,35 +14012,39 @@ msgstr "Herstellen"
 #: templates/recycle_bin.html:93
 #, python-brace-format
 msgid "Delete {name} for good"
-msgstr ""
+msgstr "{name} definitief verwijderen"
 
 #: templates/recycle_bin.html:93 templates/recycle_bin.html:133
 msgid "Delete for good"
-msgstr ""
+msgstr "Definitief verwijderen"
 
 #: templates/recycle_bin.html:107
 msgid "The recycle bin could not be read."
-msgstr ""
+msgstr "De prullenbak kon niet worden gelezen."
 
 #: templates/recycle_bin.html:127
 msgid "Restoring..."
-msgstr ""
+msgstr "Bezig met herstellen..."
 
 #: templates/recycle_bin.html:129
 msgid "Restored. Scan your library if the game is not listed."
-msgstr ""
+msgstr "Hersteld. Scan je bibliotheek als het spel niet in de lijst staat."
 
 #: templates/recycle_bin.html:134
 msgid "Delete these files for good? This cannot be undone."
 msgstr ""
+"Deze bestanden definitief verwijderen? Dit kan niet ongedaan worden "
+"gemaakt."
 
 #: templates/recycle_bin.html:135
 msgid "Deleted for good."
-msgstr ""
+msgstr "Definitief verwijderd."
 
 #: templates/recycle_bin.html:140
 msgid "Delete everything in the recycle bin for good? This cannot be undone."
 msgstr ""
+"Alles in de prullenbak definitief verwijderen? Dit kan niet ongedaan "
+"worden gemaakt."
 
 #: templates/reports.html:12
 msgid "Missing Region"
@@ -14015,7 +14052,7 @@ msgstr "Ontbrekende regio"
 
 #: templates/reports.html:12
 msgid "No Region"
-msgstr ""
+msgstr "Geen regio"
 
 #: templates/reports.html:13
 msgid "Missing Year"
@@ -14023,7 +14060,7 @@ msgstr "Ontbrekend jaar"
 
 #: templates/reports.html:13
 msgid "No Year"
-msgstr ""
+msgstr "Geen jaar"
 
 #: templates/reports.html:14
 msgid "Missing Publisher"
@@ -14031,7 +14068,7 @@ msgstr "Ontbrekende uitgever"
 
 #: templates/reports.html:14
 msgid "No Publisher"
-msgstr ""
+msgstr "Geen uitgever"
 
 #: templates/reports.html:15
 msgid "Invalid Characters"
@@ -14039,7 +14076,7 @@ msgstr "Ongeldige tekens"
 
 #: templates/reports.html:15
 msgid "Bad Characters"
-msgstr ""
+msgstr "Ongeldige tekens"
 
 #: templates/reports.html:16
 msgid "Contains Underscores"
@@ -14047,7 +14084,7 @@ msgstr "Bevat underscores"
 
 #: templates/reports.html:16
 msgid "Underscore"
-msgstr ""
+msgstr "Onderstrepingsteken"
 
 #: templates/reports.html:17
 msgid "Wrong Brackets"
@@ -14055,7 +14092,7 @@ msgstr "Onjuiste haakjes"
 
 #: templates/reports.html:17
 msgid "Brackets"
-msgstr ""
+msgstr "Haakjes"
 
 #: templates/reports.html:18
 msgid "Moved Article"
@@ -14063,97 +14100,103 @@ msgstr "Verplaatst lidwoord"
 
 #: templates/reports.html:18
 msgid "Article"
-msgstr ""
+msgstr "Lidwoord"
 
 #: templates/reports.html:24
 msgid "Bad dump"
-msgstr ""
+msgstr "Slechte dump"
 
 #: templates/reports.html:25
 msgid "Overdump"
-msgstr ""
+msgstr "Overdump"
 
 #: templates/reports.html:26
 msgid "Hack"
-msgstr ""
+msgstr "Hack"
 
 #: templates/reports.html:27
 msgid "Trainer"
-msgstr ""
+msgstr "Trainer"
 
 #: templates/reports.html:28
 msgid "Pirate copy"
-msgstr ""
+msgstr "Illegale kopie"
 
 #: templates/reports.html:29
 msgid "Beta"
-msgstr ""
+msgstr "Bèta"
 
 #: templates/reports.html:30
 msgid "Prototype"
-msgstr ""
+msgstr "Prototype"
 
 #: templates/reports.html:31
 msgid "Demo"
-msgstr ""
+msgstr "Demo"
 
 #: templates/reports.html:39
 msgid "Marked Copies"
-msgstr ""
+msgstr "Gemarkeerde kopieën"
 
 #: templates/reports.html:40
 msgid ""
 "Click \"Scan All ROMs\" to list files whose names mark them as a bad "
 "dump, a hack, a beta or a prototype."
 msgstr ""
+"Klik op Alle ROM's scannen om bestanden te tonen waarvan de naam ze als "
+"slechte dump, hack, bèta of prototype markeert."
 
 #: templates/reports.html:41
 msgid "Skipped Files"
-msgstr ""
+msgstr "Overgeslagen bestanden"
 
 #: templates/reports.html:42
 msgid "Wrong file type"
-msgstr ""
+msgstr "Verkeerd bestandstype"
 
 #: templates/reports.html:43
 msgid "Inside a folder"
-msgstr ""
+msgstr "In een map"
 
 #: templates/reports.html:44
 msgid "No file types listed"
-msgstr ""
+msgstr "Geen bestandstypen genoemd"
 
 #: templates/reports.html:45
 msgid ""
 "Click \"Scan All ROMs\" to list files in your ROM folders that a library "
 "scan does not see."
 msgstr ""
+"Klik op Alle ROM's scannen om bestanden in je ROM-mappen te tonen die een"
+" bibliotheekscan niet ziet."
 
 #: templates/reports.html:46
 msgid "Broken Discs"
-msgstr ""
+msgstr "Kapotte schijven"
 
 #: templates/reports.html:47
 msgid "Missing track"
-msgstr ""
+msgstr "Ontbrekende track"
 
 #: templates/reports.html:48
 msgid "Missing disc"
-msgstr ""
+msgstr "Ontbrekende schijf"
 
 #: templates/reports.html:49
 msgid "No .cue file"
-msgstr ""
+msgstr "Geen .cue-bestand"
 
 #: templates/reports.html:50
 msgid "Empty folder"
-msgstr ""
+msgstr "Lege map"
 
 #: templates/reports.html:51
 msgid ""
 "Click \"Scan All ROMs\" to find disc files that would stop a game "
 "starting."
 msgstr ""
+"Klik op Alle ROM's scannen om schijfbestanden te vinden die het starten "
+"van een spel zouden tegenhouden."
 
 #: templates/reports.html:337 templates/rom_tools_hub.html:236
 msgid "Analyze ROM filenames against naming standards and scraped metadata"
@@ -14271,23 +14314,23 @@ msgstr ""
 
 #: templates/reports.html:556
 msgid "Type:"
-msgstr ""
+msgstr "Type:"
 
 #: templates/reports.html:584
 msgid "Details"
-msgstr ""
+msgstr "Details"
 
 #: templates/reports.html:608
 msgid "ROM files"
-msgstr ""
+msgstr "ROM-bestanden"
 
 #: templates/reports.html:612
 msgid "Free disk space"
-msgstr ""
+msgstr "Vrije schijfruimte"
 
 #: templates/reports.html:616
 msgid "Could be saved with CHD"
-msgstr ""
+msgstr "Te besparen met CHD"
 
 #: templates/reports.html:619
 #, python-format
@@ -14296,18 +14339,23 @@ msgid ""
 "the same system, or %(pct)s where there are none. Only discs the CHD "
 "Converter can convert are counted."
 msgstr ""
+"De CHD-besparing is een schatting: ze gebruikt wat je eigen CHD-bestanden"
+" op hetzelfde systeem hebben bespaard, of %(pct)s waar die er niet zijn. "
+"Alleen schijven die de CHD-converter kan omzetten worden meegeteld."
 
 #: templates/reports.html:635
 msgid "Already compressed"
-msgstr ""
+msgstr "Al gecomprimeerd"
 
 #: templates/reports.html:638
 msgid "Possible CHD saving"
-msgstr ""
+msgstr "Mogelijke CHD-besparing"
 
 #: templates/reports.html:647
 msgid "Click \"Scan All ROMs\" to see how much disk space each system takes."
 msgstr ""
+"Klik op Alle ROM's scannen om te zien hoeveel schijfruimte elk systeem "
+"inneemt."
 
 #: templates/reports.html:666
 msgid ""
@@ -14339,15 +14387,17 @@ msgstr "Hernoemen starten"
 
 #: templates/reports.html:736
 msgid "No marked copies found."
-msgstr ""
+msgstr "Geen gemarkeerde kopieën gevonden."
 
 #: templates/reports.html:740
 msgid "No skipped files found: a library scan sees every game file."
 msgstr ""
+"Geen overgeslagen bestanden gevonden: een bibliotheekscan ziet elk "
+"spelbestand."
 
 #: templates/reports.html:744
 msgid "No broken disc files found."
-msgstr ""
+msgstr "Geen kapotte schijfbestanden gevonden."
 
 #: templates/reports.html:923
 msgid "Cleared"
@@ -14379,7 +14429,7 @@ msgstr ""
 
 #: templates/reports.html:1422
 msgid "No files match the current filter."
-msgstr ""
+msgstr "Geen bestanden passen bij het huidige filter."
 
 #: templates/_modals/rename_modal.html:20 templates/reports.html:1476
 msgid "Rename File"
@@ -14440,7 +14490,7 @@ msgstr "ROM-bestand hernoemen"
 
 #: templates/reports.html:1635
 msgid "Batch Rename Mismatches"
-msgstr ""
+msgstr "Afwijkingen in bulk hernoemen"
 
 #: templates/reports.html:1665
 msgid "No Items"
@@ -14471,7 +14521,7 @@ msgstr ""
 
 #: templates/rom_tools_hub.html:145
 msgid "Your ROM files"
-msgstr ""
+msgstr "Je ROM-bestanden"
 
 #: templates/rom_tools_hub.html:154
 msgid ""
@@ -14485,7 +14535,7 @@ msgstr ""
 #: templates/rom_tools_hub.html:209 templates/rom_tools_hub.html:224
 #: templates/rom_tools_hub.html:238
 msgid "Can move, rename or delete ROM files"
-msgstr ""
+msgstr "Kan ROM-bestanden verplaatsen, hernoemen of verwijderen"
 
 #: templates/rom_tools_hub.html:159
 msgid "Tools available"
@@ -14553,6 +14603,8 @@ msgid ""
 "Put back ROM files these tools deleted, or delete them for good to free "
 "the disk space."
 msgstr ""
+"Zet ROM-bestanden terug die deze tools hebben verwijderd, of verwijder ze"
+" definitief om schijfruimte vrij te maken."
 
 #: templates/rom_tools_hub.html:263
 msgid "Tool Settings"
@@ -14568,7 +14620,7 @@ msgstr ""
 
 #: templates/rom_tools_hub.html:278
 msgid "Game information"
-msgstr ""
+msgstr "Spelinformatie"
 
 #: templates/rom_tools_hub.html:286
 msgid ""
@@ -14727,7 +14779,7 @@ msgstr "Controle vereist"
 
 #: templates/rom_tools_hub.html:433
 msgid "Pictures"
-msgstr ""
+msgstr "Afbeeldingen"
 
 #: templates/_macros/nav_tabs.html:60 templates/rom_tools_hub.html:438
 #: templates/screenshot_dedup.html:5
@@ -15049,13 +15101,16 @@ msgstr ""
 
 #: templates/rom_tools_settings.html:262
 msgid "Keep deleted ROM files (days)"
-msgstr ""
+msgstr "Verwijderde ROM-bestanden bewaren (dagen)"
 
 #: templates/rom_tools_settings.html:264
 msgid ""
 "Files the tools delete wait in the Recycle Bin this long and can be "
 "restored. They use disk space until then. 0 deletes them at once."
 msgstr ""
+"Bestanden die de tools verwijderen, wachten zo lang in de Prullenbak en "
+"kunnen worden hersteld. Tot die tijd nemen ze schijfruimte in. 0 "
+"verwijdert ze meteen."
 
 #: templates/rom_tools_settings.html:271
 msgid "Archive Scanner Settings"
@@ -18181,7 +18236,7 @@ msgstr "Aangepaste 3D-boxart"
 
 #: templates/_modals/edit_modal.html:355
 msgid "Drawn by RetroDB from the 3D box, until a scrape finds a real one."
-msgstr ""
+msgstr "Door RetroDB getekend van de 3D-doos, totdat een scrape een echte vindt."
 
 #: templates/_modals/edit_modal.html:355
 msgid "One flat picture of the box."
@@ -18209,13 +18264,15 @@ msgstr "Dit wordt meteen opgeslagen, zonder Wijzigingen opslaan."
 
 #: templates/_modals/edit_modal.html:382
 msgid "Inside the 3D box"
-msgstr ""
+msgstr "Binnenkant van de 3D-doos"
 
 #: templates/_modals/edit_modal.html:392
 msgid ""
 "Your own pictures for the opened 3D box. They show instead of scraped "
 "ones, and a scrape never replaces them."
 msgstr ""
+"Je eigen afbeeldingen voor de geopende 3D-doos. Ze worden getoond in "
+"plaats van gescrapete, en een scrape vervangt ze nooit."
 
 #: templates/_modals/edit_modal.html:398
 msgid "3D box case"

@@ -654,6 +654,7 @@
                 <tr><td>IGDB</td><td>Ya</td><td>Game modern, info rinci, genre, rating</td></tr>
                 <tr><td>RAWG.io</td><td>Ya</td><td>Rating pengguna, deskripsi, screenshot</td></tr>
                 <tr><td>ScreenScraper</td><td>Ya</td><td>Varian regional, boxart 3D, video, manual</td></tr>
+                <tr><td>Wikipedia</td><td>Tidak</td><td>Jumlah salinan terjual, dari daftar game terlarisnya untuk tiap konsol. RetroDB meminta daftarnya, tidak pernah bertanya tentang game Anda</td></tr>
                 <tr><td>MobyGames</td><td>Ya</td><td>Kredit, sisi depan dan belakang kotak, serta pindaian kotak asli, punggung, disk, dan manual untuk kotak 3D</td></tr>
             </tbody>
         </table>
@@ -915,6 +916,9 @@
             <li><strong>Description</strong> &mdash; Teks deskripsi game</li>
             <li><strong>Custom Images</strong> &mdash; Unggah boxart kustom (2D), boxart 3D, sisi belakang boks, fanart, dan logo. Kosongkan gambar yang ada untuk mengizinkan pengambilan data ulang.</li>
             <li><strong>Impor kotak 3D</strong> &mdash; Juga di Custom Images. Ini langsung tersimpan, tanpa Simpan Perubahan. Pilih file <code>.box.json</code> yang disimpan Slipcase, beserta gambar-gambarnya (memilih seluruh folder juga boleh). Slipcase 1.4.0 atau yang lebih baru menyimpan file ini di samping setiap gambar yang diekspor. RetroDB menyimpan sisi-sisi kotak untuk game ini; mengeklik sampul kemudian menampilkan kotak dalam 3D, yang dapat diseret atau diputar dengan tombol panah. Gambar boxart 3D Anda tidak diubah. Game yang sudah memiliki sisi kotak akan bertanya sebelum menggantinya, dan <strong>Hapus</strong> akan menghapusnya.</li>
+            <li><strong>Di dalam kotak 3D</strong> &mdash; Juga di Gambar Khusus. Tambahkan gambar Anda sendiri untuk bagian dalam sampul, disk atau kartrid, atau buku manual, dan kotak 3D yang dibuka menampilkannya menggantikan hasil scrape. Ini langsung tersimpan, dan scrape tidak pernah menggantinya. <strong>Hapus</strong> mengembalikan yang hasil scrape.</li>
+            <li><strong>Kotak 3D buatan</strong> &mdash; Game yang punya sampul otomatis mendapat kotak 3D saat di-scrape, pada wadah asli untuk konsol dan wilayahnya: keep case, jewel case, kotak karton, atau clamshell. RetroDB memakai pindaian depan, belakang, dan punggung yang ditemukannya, dan mencetak punggung bila tidak ada yang dipindai. Untuk game yang di-scrape sebelumnya, gunakan <strong>Buat Boks 3D</strong> di Alat ROM. Game tanpa gambar kotak 3D mendapat gambar yang dibuat dari kotaknya, sampai scrape menemukan yang asli. Kotak yang diimpor tidak pernah diubah oleh ini; mengimpor kotak menggantikan kotak buatan tanpa bertanya. <strong>Hapus</strong> membuang kotak buatan tetapi mempertahankan yang diimpor.</li>
+            <li><strong>Buka boks</strong> &mdash; Di bawah kotak 3D, atau tekan O. Tutupnya berayun terbuka pada engselnya, seperti pada wadah asli, dan memperlihatkan isinya: disk di porosnya atau kartrid di dudukannya, buku manual di bawah penjepitnya, dan bagian dalam sampul, diambil dari pindaian kotak yang dimiliki MobyGames. Deretan pindaian itu muncul di bawah; klik salah satu untuk melihatnya besar.</li>
             <li><strong>Video / Trailer</strong> &mdash; Unggah atau tautkan video trailer</li>
         </ul>
 
@@ -1456,6 +1460,10 @@
             <tbody>
                 <tr><td><strong>Nama Non-Standar</strong></td><td>ROM dengan nama berkas yang tidak sesuai konvensi penamaan. Menampilkan nama berkas saat ini, masalah yang terdeteksi, dan saran nama yang sudah dikoreksi.</td></tr>
                 <tr><td><strong>Ketidakcocokan Nama</strong></td><td>ROM yang nama berkasnya tidak cocok dengan judul metadata hasil scraping. Menampilkan nama berkas saat ini dibandingkan judul hasil scraping, region, tahun, dan mana saja yang berbeda.</td></tr>
+                <tr><td><strong>Salinan Bertanda</strong></td><td>ROM yang nama berkasnya menandainya sebagai dump rusak, overdump, hack, trainer, salinan bajakan, beta, prototipe, atau demo, seperti <code>[b1]</code> atau <code>(Beta)</code>. Hanya didaftar; tidak ada yang diubah.</td></tr>
+                <tr><td><strong>Berkas yang Dilewati</strong></td><td>Berkas di folder ROM Anda yang tidak terlihat oleh pemindaian pustaka: jenis berkas yang tidak dicantumkan sistem di <code>systeminfo.txt</code>-nya, game di dalam folder yang tidak disebut playlist mana pun, atau folder sistem tanpa jenis berkas yang dicantumkan. Detailnya menyebutkan jenis apa yang dibaca sistem dan, bila hanya beberapa sistem yang membaca berkas itu, sistem mana saja.</td></tr>
+                <tr><td><strong>Disk Rusak</strong></td><td>Berkas disk yang akan membuat game tidak bisa dimulai: <code>.cue</code> atau <code>.gdi</code> yang menyebut track yang tidak ada, playlist <code>.m3u</code> yang menyebut disk yang tidak ada, <code>.bin</code> tanpa <code>.cue</code>, dan folder game kosong.</td></tr>
+                <tr><td><strong>Penyimpanan</strong></td><td>Berapa banyak berkas yang dimiliki tiap sistem, ruang yang dipakainya, berapa banyak yang sudah terkompresi, ruang disk kosong Anda, dan perkiraan ruang yang akan dihemat dengan mengonversi disk ke CHD.</td></tr>
             </tbody>
         </table>
 
@@ -1482,7 +1490,7 @@
         <p><em>Memerlukan: 7z atau unzip</em></p>
 
         <h3>Konverter CHD</h3>
-        <p>Ubah citra disk (ISO, BIN/CUE, GDI) ke format CHD terkompresi. Sistem yang emulatornya tidak bisa membaca CHD (GameCube, Wii, Wii U, Xbox, Xbox 360 dan yang lebih baru, PS3 dan yang lebih baru) serta citra .mds dilewati, dan hasilnya menyebutkan alasannya. Citra PS2 dan PSP memakai format DVD. Konversi dapat dijeda dan dilanjutkan.</p>
+        <p>Ubah citra disk (ISO, BIN/CUE, GDI) ke format CHD terkompresi. Sistem yang emulatornya tidak bisa membaca CHD (GameCube, Wii, Wii U, Xbox, Xbox 360 dan yang lebih baru, PS3 dan yang lebih baru) serta citra .mds dilewati, dan hasilnya menyebutkan alasannya. Citra PS2 dan PSP memakai format DVD. Atur <strong>Yang akan dilakukan</strong> ke <strong>Kembalikan CHD ke berkas disk</strong> untuk membatalkan konversi: berkas ditulis di samping setiap CHD, CHD tetap ada, dan tidak ada yang ditimpa. Keduanya dapat dijeda dan dilanjutkan.</p>
         <p><em>Memerlukan: chdman (dari mame-tools)</em></p>
 
         <h3>Verifikasi CHD</h3>
@@ -1564,6 +1572,9 @@
             <li><strong>Tab filter</strong> untuk kecocokan keyakinan rendah, judul alternatif, dan ketidakcocokan platform.</li>
             <li><strong>Approve</strong> menuliskan estimasi waktu bermain; <strong>Reject</strong> membuang kandidat tersebut dan menjaga antrean pencarian tetap bersih.</li>
         </ul>
+
+        <h3>Tempat Sampah</h3>
+        <p>Khusus admin. Berkas ROM yang dihapus Konverter CHD, Pencari Duplikat, dan Pemindai Arsip menunggu di sini selama 30 hari, lalu dihapus permanen. <strong>Pulihkan</strong> mengembalikannya ke tempat semula; <strong>Hapus permanen</strong> dan <strong>Kosongkan Tempat Sampah</strong> membebaskan ruang disk sekarang juga. Setelah berkas dihapus dari arsip, tempat sampah menyimpan arsip seperti sebelumnya. Atur jumlah hari di Pengaturan Alat; 0 berarti langsung dihapus. Screenshot yang dihapus tidak masuk ke sini.</p>
 
         <h3>Pengaturan Alat</h3>
         <p>Atur path, lokasi perkakas, ekstensi berkas yang tidak diinginkan, folder yang dikecualikan, serta nilai bawaan untuk Konverter CHD dan Pencari Duplikat.</p>

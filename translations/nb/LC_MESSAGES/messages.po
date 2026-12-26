@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 18:13+0200\n"
+"POT-Creation-Date: 2026-12-26 18:42+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nb\n"
@@ -1804,7 +1804,7 @@ msgstr "Spilleren kjører allerede et annet spill"
 #: routes/launch.py:138
 #, python-format
 msgid "%(title)s is running in the player. Stop it and start this game?"
-msgstr ""
+msgstr "%(title)s kjører i spilleren. Stoppe det og starte dette spillet?"
 
 #: routes/launch.py:152
 msgid "This game is already running"
@@ -2219,6 +2219,8 @@ msgid ""
 "Steam did not answer, or refused the request. Check your Steam key and "
 "try again later."
 msgstr ""
+"Steam svarte ikke, eller avviste forespørselen. Sjekk Steam-nøkkelen din "
+"og prøv igjen senere."
 
 #: routes/platform_import.py:383
 msgid ""
@@ -2298,45 +2300,47 @@ msgstr "Den jobben venter ikke lenger"
 #: routes/reports.py:415
 #, python-format
 msgid "%(names)s and %(more)d more"
-msgstr ""
+msgstr "%(names)s og %(more)d til"
 
 #: routes/reports.py:422
 #, python-format
 msgid "This system reads: %(types)s"
-msgstr ""
+msgstr "Dette systemet leser: %(types)s"
 
 #: routes/reports.py:424
 #, python-format
 msgid "Read by: %(systems)s"
-msgstr ""
+msgstr "Leses av: %(systems)s"
 
 #: routes/reports.py:427
 #, python-format
 msgid "Not in a playlist, and scans do not open folders: %(names)s"
-msgstr ""
+msgstr "Ikke i en spilleliste, og skanninger åpner ikke mapper: %(names)s"
 
 #: routes/reports.py:429
 msgid "systeminfo.txt is missing or lists no file types"
-msgstr ""
+msgstr "systeminfo.txt mangler eller viser ingen filtyper"
 
 #: routes/reports.py:431
 #, python-format
 msgid "Not found: %(names)s"
-msgstr ""
+msgstr "Ikke funnet: %(names)s"
 
 #: routes/reports.py:433
 msgid "No .cue or .gdi file names this file"
-msgstr ""
+msgstr "Ingen .cue- eller .gdi-fil navngir denne filen"
 
 #: routes/reports.py:434
 msgid "This folder has nothing in it"
-msgstr ""
+msgstr "Denne mappen er tom"
 
 #: routes/reports.py:443 routes/tools.py:1696
 msgid ""
 "ROM folder not found. Check the drive is connected, or set it in Settings"
 " → Paths."
 msgstr ""
+"Fant ikke ROM-mappen. Sjekk at stasjonen er koblet til, eller angi den "
+"under Innstillinger → Stier."
 
 #: routes/reports.py:650
 msgid "Unknown system"
@@ -2521,11 +2525,11 @@ msgstr "Ingen RAWG API-nøkkel konfigurert"
 #: routes/scraper.py:844
 #, python-format
 msgid "RAWG answered HTTP %(code)s"
-msgstr ""
+msgstr "RAWG svarte HTTP %(code)s"
 
 #: routes/scraper.py:866
 msgid "Could not reach RAWG."
-msgstr ""
+msgstr "Kunne ikke nå RAWG."
 
 #: routes/scraper.py:872
 msgid "RetroAchievements does not publish rate limits."
@@ -2832,20 +2836,24 @@ msgstr "Det oppstod en feil under behandlingen"
 #: routes/tools.py:1675
 msgid "A file with that name is there again. Move it away first, then restore."
 msgstr ""
+"Det ligger en fil med det navnet der igjen. Flytt den bort først, og "
+"gjenopprett deretter."
 
 #: routes/tools.py:1676
 msgid ""
 "The archive has changed since, so it was not replaced. Move it away "
 "first, then restore."
 msgstr ""
+"Arkivet er endret siden da, så det ble ikke erstattet. Flytt det bort "
+"først, og gjenopprett deretter."
 
 #: routes/tools.py:1678
 msgid "That is no longer in the recycle bin."
-msgstr ""
+msgstr "Det ligger ikke lenger i papirkurven."
 
 #: routes/tools.py:1713
 msgid "The files could not be moved back. They are still in the recycle bin."
-msgstr ""
+msgstr "Filene kunne ikke flyttes tilbake. De ligger fortsatt i papirkurven."
 
 #: routes/tools.py:1955
 msgid "This system has no screenshot check"
@@ -3028,6 +3036,8 @@ msgid ""
 "The archive could not be copied to the recycle bin, so nothing was "
 "removed. Check the free disk space."
 msgstr ""
+"Arkivet kunne ikke kopieres til papirkurven, så ingenting ble fjernet. "
+"Sjekk ledig diskplass."
 
 #: scraper/rom_tools.py:1087
 msgid "File deletion not supported for this archive type"
@@ -3193,7 +3203,7 @@ msgstr "Spilleren har ingen juksekoder for dette systemet."
 
 #: services/cheats.py:917
 msgid "This game is running. Change its cheats after you close it."
-msgstr ""
+msgstr "Dette spillet kjører. Endre juksekodene etter at du har lukket det."
 
 #: services/cheats.py:931
 msgid "That cheat list is not one of this game's."
@@ -5709,11 +5719,11 @@ msgstr "Pause - klikk Fortsett for å fortsette"
 
 #: services/js_i18n_strings.py:1206
 msgid "Picture removed."
-msgstr ""
+msgstr "Bildet er fjernet."
 
 #: services/js_i18n_strings.py:1207
 msgid "Picture saved."
-msgstr ""
+msgstr "Bildet er lagret."
 
 #: services/js_i18n_strings.py:1208
 msgid "Platform not found"
@@ -5917,7 +5927,7 @@ msgstr "Fjerne 3D-boksen?"
 
 #: services/js_i18n_strings.py:1252
 msgid "Remove this picture?"
-msgstr ""
+msgstr "Fjerne dette bildet?"
 
 #: services/js_i18n_strings.py:1253
 msgid "Remove your OpenXBL key? Your imported games and achievements stay."
@@ -6343,7 +6353,7 @@ msgstr "Viser de nyeste {shown} av {total}"
 #: services/js_i18n_strings.py:1342
 #, python-brace-format
 msgid "Showing the first {shown} of {total} games with “{value}”"
-msgstr ""
+msgstr "Viser de første {shown} av {total} spill med «{value}»"
 
 #: services/js_i18n_strings.py:1343
 #, python-brace-format
@@ -6613,11 +6623,11 @@ msgstr "Resultatene fra forrige skanning har utløpt. Start en ny skanning."
 
 #: services/js_i18n_strings.py:1394
 msgid "The picture could not be removed."
-msgstr ""
+msgstr "Bildet kunne ikke fjernes."
 
 #: services/js_i18n_strings.py:1395
 msgid "The picture could not be saved."
-msgstr ""
+msgstr "Bildet kunne ikke lagres."
 
 #: services/js_i18n_strings.py:1396
 #, python-brace-format
@@ -7007,7 +7017,7 @@ msgstr ""
 
 #: services/js_i18n_strings.py:1472
 msgid "Your picture is deleted. A scraped one shows again if the game has one."
-msgstr ""
+msgstr "Bildet ditt slettes. Et skrapet bilde vises igjen hvis spillet har et."
 
 #: services/js_i18n_strings.py:1473
 msgid "found"
@@ -7396,8 +7406,8 @@ msgstr[1] "Fjernet {n} spill:"
 #, python-brace-format
 msgid "Renamed {n} file."
 msgid_plural "Renamed {n} files."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ga {n} fil nytt navn."
+msgstr[1] "Ga {n} filer nytt navn."
 
 #: services/js_i18n_strings.py:1631
 #, python-brace-format
@@ -7924,8 +7934,8 @@ msgstr[1] "{n} kjerner"
 #, python-brace-format
 msgid "{n} failed."
 msgid_plural "{n} failed."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} mislyktes."
+msgstr[1] "{n} mislyktes."
 
 #: services/js_i18n_strings.py:1683
 #, python-brace-format
@@ -10347,6 +10357,9 @@ msgid ""
 "for disc images. It can reduce file sizes by %(saving)s while maintaining"
 " perfect compatibility with emulators like PCSX2, DuckStation and MAME."
 msgstr ""
+"CHD (Compressed Hunks of Data) er et tapsfritt komprimeringsformat laget "
+"for diskbilder. Det kan redusere filstørrelsen med %(saving)s og beholder"
+" full kompatibilitet med emulatorer som PCSX2, DuckStation og MAME."
 
 #: templates/chd_converter.html:67
 msgid "Source Files"
@@ -10354,21 +10367,23 @@ msgstr "Kildefiler"
 
 #: templates/chd_converter.html:71
 msgid "What to do"
-msgstr ""
+msgstr "Hva skal gjøres"
 
 #: templates/chd_converter.html:73
 msgid "Turn disc files into CHD"
-msgstr ""
+msgstr "Gjør platefiler om til CHD"
 
 #: templates/chd_converter.html:74
 msgid "Turn CHD back into disc files"
-msgstr ""
+msgstr "Gjør CHD om til platefiler igjen"
 
 #: templates/chd_converter.html:76
 msgid ""
 "The disc files are written beside each CHD. The CHD stays, and nothing is"
 " overwritten."
 msgstr ""
+"Platefilene skrives ved siden av hver CHD. CHD-filen beholdes, og "
+"ingenting overskrives."
 
 #: templates/chd_converter.html:80 templates/chd_verify.html:99
 #: templates/duplicate_finder.html:182
@@ -10491,23 +10506,23 @@ msgstr "Konverterer"
 #: templates/chd_converter.html:226
 #, python-brace-format
 msgid "Extracting: {file}"
-msgstr ""
+msgstr "Pakker ut: {file}"
 
 #: templates/chd_converter.html:227
 msgid "Extracting"
-msgstr ""
+msgstr "Pakker ut"
 
 #: templates/chd_converter.html:228
 msgid "Extracted"
-msgstr ""
+msgstr "Pakket ut"
 
 #: templates/chd_converter.html:229
 msgid "No CHD files found that still need extracting"
-msgstr ""
+msgstr "Fant ingen CHD-filer som fortsatt må pakkes ut"
 
 #: templates/chd_converter.html:231
 msgid "Start Extraction"
-msgstr ""
+msgstr "Start utpakking"
 
 #: templates/chd_converter.html:233
 #, python-brace-format
@@ -11580,6 +11595,9 @@ msgid ""
 "\n"
 "You can restore them for this many days: {days}"
 msgstr ""
+"Flytte disse filene ({count}) til papirkurven?\n"
+"\n"
+"Du kan gjenopprette dem i så mange dager: {days}"
 
 #: templates/duplicate_finder.html:621
 #, python-brace-format
@@ -11610,6 +11628,8 @@ msgid ""
 "Files moved to the recycle bin: {deleted}. Space freed once it is "
 "emptied: {size}"
 msgstr ""
+"Filer flyttet til papirkurven: {deleted}. Plass som frigjøres når den "
+"tømmes: {size}"
 
 #: templates/duplicate_finder.html:639
 #, python-brace-format
@@ -13817,7 +13837,7 @@ msgstr "Kunne ikke koble fra spillet"
 #: templates/_macros/nav_tabs.html:66 templates/recycle_bin.html:5
 #: templates/rom_tools_hub.html:248
 msgid "Recycle Bin"
-msgstr ""
+msgstr "Papirkurv"
 
 #: templates/recycle_bin.html:29
 #, python-format
@@ -13832,49 +13852,59 @@ msgid_plural ""
 "Converter, the Duplicate Finder and the Archive Scanner delete come here;"
 " screenshots do not."
 msgstr[0] ""
+"Filer som ROM-verktøyene sletter, venter her i %(count)s dag før de "
+"slettes for godt. De bruker diskplass til da. Filer som CHD-"
+"konvertereren, Duplikatsøkeren og Arkivskanneren sletter, havner her; "
+"skjermbilder gjør ikke det."
 msgstr[1] ""
+"Filer som ROM-verktøyene sletter, venter her i %(count)s dager før de "
+"slettes for godt. De bruker diskplass til da. Filer som CHD-"
+"konvertereren, Duplikatsøkeren og Arkivskanneren sletter, havner her; "
+"skjermbilder gjør ikke det."
 
 #: templates/recycle_bin.html:31
 msgid "The recycle bin is off, so files ROM Tools deletes are gone at once."
 msgstr ""
+"Papirkurven er av, så filer som ROM-verktøyene sletter, er borte med en "
+"gang."
 
 #: templates/recycle_bin.html:33
 msgid "Change this in Tool Settings"
-msgstr ""
+msgstr "Endre dette i Verktøyinnstillinger"
 
 #: templates/recycle_bin.html:37 templates/recycle_bin.html:139
 msgid "Empty Recycle Bin"
-msgstr ""
+msgstr "Tøm papirkurven"
 
 #: templates/recycle_bin.html:44
 msgid "Deleted by"
-msgstr ""
+msgstr "Slettet av"
 
 #: templates/recycle_bin.html:45
 msgid "Deleted on"
-msgstr ""
+msgstr "Slettet"
 
 #: templates/recycle_bin.html:47
 msgid "Days left"
-msgstr ""
+msgstr "Dager igjen"
 
 #: templates/recycle_bin.html:76
 #, python-brace-format
 msgid "Disk space in use: {size}"
-msgstr ""
+msgstr "Diskplass i bruk: {size}"
 
 #: templates/recycle_bin.html:78 templates/recycle_bin.html:141
 msgid "The recycle bin is empty."
-msgstr ""
+msgstr "Papirkurven er tom."
 
 #: templates/recycle_bin.html:86
 msgid "The archive as it was before files were removed from it"
-msgstr ""
+msgstr "Arkivet slik det var før filer ble fjernet fra det"
 
 #: templates/recycle_bin.html:92
 #, python-brace-format
 msgid "Restore {name}"
-msgstr ""
+msgstr "Gjenopprett {name}"
 
 #: templates/recycle_bin.html:92 templates/settings.html:1886
 msgid "Restore"
@@ -13883,35 +13913,35 @@ msgstr "Gjenopprett"
 #: templates/recycle_bin.html:93
 #, python-brace-format
 msgid "Delete {name} for good"
-msgstr ""
+msgstr "Slett {name} for godt"
 
 #: templates/recycle_bin.html:93 templates/recycle_bin.html:133
 msgid "Delete for good"
-msgstr ""
+msgstr "Slett for godt"
 
 #: templates/recycle_bin.html:107
 msgid "The recycle bin could not be read."
-msgstr ""
+msgstr "Papirkurven kunne ikke leses."
 
 #: templates/recycle_bin.html:127
 msgid "Restoring..."
-msgstr ""
+msgstr "Gjenoppretter..."
 
 #: templates/recycle_bin.html:129
 msgid "Restored. Scan your library if the game is not listed."
-msgstr ""
+msgstr "Gjenopprettet. Skann biblioteket hvis spillet ikke vises i listen."
 
 #: templates/recycle_bin.html:134
 msgid "Delete these files for good? This cannot be undone."
-msgstr ""
+msgstr "Slette disse filene for godt? Dette kan ikke angres."
 
 #: templates/recycle_bin.html:135
 msgid "Deleted for good."
-msgstr ""
+msgstr "Slettet for godt."
 
 #: templates/recycle_bin.html:140
 msgid "Delete everything in the recycle bin for good? This cannot be undone."
-msgstr ""
+msgstr "Slette alt i papirkurven for godt? Dette kan ikke angres."
 
 #: templates/reports.html:12
 msgid "Missing Region"
@@ -13919,7 +13949,7 @@ msgstr "Manglende region"
 
 #: templates/reports.html:12
 msgid "No Region"
-msgstr ""
+msgstr "Ingen region"
 
 #: templates/reports.html:13
 msgid "Missing Year"
@@ -13927,7 +13957,7 @@ msgstr "Manglende år"
 
 #: templates/reports.html:13
 msgid "No Year"
-msgstr ""
+msgstr "Ingen årstall"
 
 #: templates/reports.html:14
 msgid "Missing Publisher"
@@ -13935,7 +13965,7 @@ msgstr "Manglende utgiver"
 
 #: templates/reports.html:14
 msgid "No Publisher"
-msgstr ""
+msgstr "Ingen utgiver"
 
 #: templates/reports.html:15
 msgid "Invalid Characters"
@@ -13943,7 +13973,7 @@ msgstr "Ugyldige tegn"
 
 #: templates/reports.html:15
 msgid "Bad Characters"
-msgstr ""
+msgstr "Ugyldige tegn"
 
 #: templates/reports.html:16
 msgid "Contains Underscores"
@@ -13951,7 +13981,7 @@ msgstr "Inneholder understreker"
 
 #: templates/reports.html:16
 msgid "Underscore"
-msgstr ""
+msgstr "Understrek"
 
 #: templates/reports.html:17
 msgid "Wrong Brackets"
@@ -13959,7 +13989,7 @@ msgstr "Feil parenteser"
 
 #: templates/reports.html:17
 msgid "Brackets"
-msgstr ""
+msgstr "Klammer"
 
 #: templates/reports.html:18
 msgid "Moved Article"
@@ -13967,97 +13997,103 @@ msgstr "Flyttet artikkel"
 
 #: templates/reports.html:18
 msgid "Article"
-msgstr ""
+msgstr "Artikkel"
 
 #: templates/reports.html:24
 msgid "Bad dump"
-msgstr ""
+msgstr "Dårlig dump"
 
 #: templates/reports.html:25
 msgid "Overdump"
-msgstr ""
+msgstr "Overdump"
 
 #: templates/reports.html:26
 msgid "Hack"
-msgstr ""
+msgstr "Hack"
 
 #: templates/reports.html:27
 msgid "Trainer"
-msgstr ""
+msgstr "Trainer"
 
 #: templates/reports.html:28
 msgid "Pirate copy"
-msgstr ""
+msgstr "Piratkopi"
 
 #: templates/reports.html:29
 msgid "Beta"
-msgstr ""
+msgstr "Beta"
 
 #: templates/reports.html:30
 msgid "Prototype"
-msgstr ""
+msgstr "Prototype"
 
 #: templates/reports.html:31
 msgid "Demo"
-msgstr ""
+msgstr "Demo"
 
 #: templates/reports.html:39
 msgid "Marked Copies"
-msgstr ""
+msgstr "Merkede kopier"
 
 #: templates/reports.html:40
 msgid ""
 "Click \"Scan All ROMs\" to list files whose names mark them as a bad "
 "dump, a hack, a beta or a prototype."
 msgstr ""
+"Klikk på Skann alle ROM-er for å liste filer der navnet merker dem som en"
+" dårlig dump, en hack, en beta eller en prototype."
 
 #: templates/reports.html:41
 msgid "Skipped Files"
-msgstr ""
+msgstr "Utelatte filer"
 
 #: templates/reports.html:42
 msgid "Wrong file type"
-msgstr ""
+msgstr "Feil filtype"
 
 #: templates/reports.html:43
 msgid "Inside a folder"
-msgstr ""
+msgstr "Inne i en mappe"
 
 #: templates/reports.html:44
 msgid "No file types listed"
-msgstr ""
+msgstr "Ingen filtyper oppført"
 
 #: templates/reports.html:45
 msgid ""
 "Click \"Scan All ROMs\" to list files in your ROM folders that a library "
 "scan does not see."
 msgstr ""
+"Klikk på Skann alle ROM-er for å liste filer i ROM-mappene dine som en "
+"bibliotekskanning ikke ser."
 
 #: templates/reports.html:46
 msgid "Broken Discs"
-msgstr ""
+msgstr "Ødelagte plater"
 
 #: templates/reports.html:47
 msgid "Missing track"
-msgstr ""
+msgstr "Manglende spor"
 
 #: templates/reports.html:48
 msgid "Missing disc"
-msgstr ""
+msgstr "Manglende plate"
 
 #: templates/reports.html:49
 msgid "No .cue file"
-msgstr ""
+msgstr "Ingen .cue-fil"
 
 #: templates/reports.html:50
 msgid "Empty folder"
-msgstr ""
+msgstr "Tom mappe"
 
 #: templates/reports.html:51
 msgid ""
 "Click \"Scan All ROMs\" to find disc files that would stop a game "
 "starting."
 msgstr ""
+"Klikk på Skann alle ROM-er for å finne platefiler som ville hindret et "
+"spill i å starte."
 
 #: templates/reports.html:337 templates/rom_tools_hub.html:236
 msgid "Analyze ROM filenames against naming standards and scraped metadata"
@@ -14173,23 +14209,23 @@ msgstr ""
 
 #: templates/reports.html:556
 msgid "Type:"
-msgstr ""
+msgstr "Type:"
 
 #: templates/reports.html:584
 msgid "Details"
-msgstr ""
+msgstr "Detaljer"
 
 #: templates/reports.html:608
 msgid "ROM files"
-msgstr ""
+msgstr "ROM-filer"
 
 #: templates/reports.html:612
 msgid "Free disk space"
-msgstr ""
+msgstr "Ledig diskplass"
 
 #: templates/reports.html:616
 msgid "Could be saved with CHD"
-msgstr ""
+msgstr "Kan spares med CHD"
 
 #: templates/reports.html:619
 #, python-format
@@ -14198,18 +14234,21 @@ msgid ""
 "the same system, or %(pct)s where there are none. Only discs the CHD "
 "Converter can convert are counted."
 msgstr ""
+"CHD-besparelsen er et anslag: den bygger på det dine egne CHD-filer har "
+"spart på samme system, eller %(pct)s der det ikke finnes noen. Bare "
+"plater som CHD-konvertereren kan konvertere, telles med."
 
 #: templates/reports.html:635
 msgid "Already compressed"
-msgstr ""
+msgstr "Allerede komprimert"
 
 #: templates/reports.html:638
 msgid "Possible CHD saving"
-msgstr ""
+msgstr "Mulig CHD-besparelse"
 
 #: templates/reports.html:647
 msgid "Click \"Scan All ROMs\" to see how much disk space each system takes."
-msgstr ""
+msgstr "Klikk på Skann alle ROM-er for å se hvor mye diskplass hvert system tar."
 
 #: templates/reports.html:666
 msgid ""
@@ -14241,15 +14280,15 @@ msgstr "Start navneendring"
 
 #: templates/reports.html:736
 msgid "No marked copies found."
-msgstr ""
+msgstr "Fant ingen merkede kopier."
 
 #: templates/reports.html:740
 msgid "No skipped files found: a library scan sees every game file."
-msgstr ""
+msgstr "Fant ingen utelatte filer: en bibliotekskanning ser hver spillfil."
 
 #: templates/reports.html:744
 msgid "No broken disc files found."
-msgstr ""
+msgstr "Fant ingen ødelagte platefiler."
 
 #: templates/reports.html:923
 msgid "Cleared"
@@ -14277,7 +14316,7 @@ msgstr "Ingen navneavvik funnet! Alle ROM-filnavn samsvarer med skrapede metadat
 
 #: templates/reports.html:1422
 msgid "No files match the current filter."
-msgstr ""
+msgstr "Ingen filer samsvarer med gjeldende filter."
 
 #: templates/_modals/rename_modal.html:20 templates/reports.html:1476
 msgid "Rename File"
@@ -14338,7 +14377,7 @@ msgstr "Endre navn på ROM-fil"
 
 #: templates/reports.html:1635
 msgid "Batch Rename Mismatches"
-msgstr ""
+msgstr "Gi avvik nytt navn samlet"
 
 #: templates/reports.html:1665
 msgid "No Items"
@@ -14367,7 +14406,7 @@ msgstr "Verktøy for å administrere, konvertere og organisere ROM-samlingen din
 
 #: templates/rom_tools_hub.html:145
 msgid "Your ROM files"
-msgstr ""
+msgstr "ROM-filene dine"
 
 #: templates/rom_tools_hub.html:154
 msgid ""
@@ -14381,7 +14420,7 @@ msgstr ""
 #: templates/rom_tools_hub.html:209 templates/rom_tools_hub.html:224
 #: templates/rom_tools_hub.html:238
 msgid "Can move, rename or delete ROM files"
-msgstr ""
+msgstr "Kan flytte, gi nytt navn til eller slette ROM-filer"
 
 #: templates/rom_tools_hub.html:159
 msgid "Tools available"
@@ -14448,6 +14487,8 @@ msgid ""
 "Put back ROM files these tools deleted, or delete them for good to free "
 "the disk space."
 msgstr ""
+"Legg tilbake ROM-filer disse verktøyene har slettet, eller slett dem for "
+"godt for å frigjøre diskplass."
 
 #: templates/rom_tools_hub.html:263
 msgid "Tool Settings"
@@ -14463,7 +14504,7 @@ msgstr ""
 
 #: templates/rom_tools_hub.html:278
 msgid "Game information"
-msgstr ""
+msgstr "Spillinformasjon"
 
 #: templates/rom_tools_hub.html:286
 msgid ""
@@ -14621,7 +14662,7 @@ msgstr "Krever gjennomgang"
 
 #: templates/rom_tools_hub.html:433
 msgid "Pictures"
-msgstr ""
+msgstr "Bilder"
 
 #: templates/_macros/nav_tabs.html:60 templates/rom_tools_hub.html:438
 #: templates/screenshot_dedup.html:5
@@ -14937,13 +14978,15 @@ msgstr "Sti til chdman-programmet (bruk \"chdman\" hvis det ligger i PATH)"
 
 #: templates/rom_tools_settings.html:262
 msgid "Keep deleted ROM files (days)"
-msgstr ""
+msgstr "Behold slettede ROM-filer (dager)"
 
 #: templates/rom_tools_settings.html:264
 msgid ""
 "Files the tools delete wait in the Recycle Bin this long and can be "
 "restored. They use disk space until then. 0 deletes them at once."
 msgstr ""
+"Filer verktøyene sletter, venter så lenge i Papirkurven og kan "
+"gjenopprettes. De bruker diskplass til da. 0 sletter dem med en gang."
 
 #: templates/rom_tools_settings.html:271
 msgid "Archive Scanner Settings"
@@ -18034,7 +18077,7 @@ msgstr "Egendefinert 3D-omslagsbilde"
 
 #: templates/_modals/edit_modal.html:355
 msgid "Drawn by RetroDB from the 3D box, until a scrape finds a real one."
-msgstr ""
+msgstr "Tegnet av RetroDB ut fra 3D-boksen, til en skraping finner en ekte."
 
 #: templates/_modals/edit_modal.html:355
 msgid "One flat picture of the box."
@@ -18062,13 +18105,15 @@ msgstr "Dette lagres med en gang, uten Lagre endringer."
 
 #: templates/_modals/edit_modal.html:382
 msgid "Inside the 3D box"
-msgstr ""
+msgstr "Inni 3D-boksen"
 
 #: templates/_modals/edit_modal.html:392
 msgid ""
 "Your own pictures for the opened 3D box. They show instead of scraped "
 "ones, and a scrape never replaces them."
 msgstr ""
+"Dine egne bilder for den åpnede 3D-boksen. De vises i stedet for "
+"skrapede, og en skraping erstatter dem aldri."
 
 #: templates/_modals/edit_modal.html:398
 msgid "3D box case"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 18:13+0200\n"
+"POT-Creation-Date: 2026-12-26 18:42+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: uk\n"
@@ -1805,7 +1805,7 @@ msgstr "Плеєр уже запускає іншу гру"
 #: routes/launch.py:138
 #, python-format
 msgid "%(title)s is running in the player. Stop it and start this game?"
-msgstr ""
+msgstr "«%(title)s» запущена у плеєрі. Зупинити її та запустити цю гру?"
 
 #: routes/launch.py:152
 msgid "This game is already running"
@@ -2220,6 +2220,8 @@ msgid ""
 "Steam did not answer, or refused the request. Check your Steam key and "
 "try again later."
 msgstr ""
+"Steam не відповів або відхилив запит. Перевірте ключ Steam і спробуйте "
+"пізніше."
 
 #: routes/platform_import.py:383
 msgid ""
@@ -2301,45 +2303,47 @@ msgstr "Це завдання більше не очікує"
 #: routes/reports.py:415
 #, python-format
 msgid "%(names)s and %(more)d more"
-msgstr ""
+msgstr "%(names)s і ще %(more)d"
 
 #: routes/reports.py:422
 #, python-format
 msgid "This system reads: %(types)s"
-msgstr ""
+msgstr "Ця система читає: %(types)s"
 
 #: routes/reports.py:424
 #, python-format
 msgid "Read by: %(systems)s"
-msgstr ""
+msgstr "Читають: %(systems)s"
 
 #: routes/reports.py:427
 #, python-format
 msgid "Not in a playlist, and scans do not open folders: %(names)s"
-msgstr ""
+msgstr "Немає в жодному плейлисті, а в теки сканування не заходить: %(names)s"
 
 #: routes/reports.py:429
 msgid "systeminfo.txt is missing or lists no file types"
-msgstr ""
+msgstr "systeminfo.txt відсутній або не містить типів файлів"
 
 #: routes/reports.py:431
 #, python-format
 msgid "Not found: %(names)s"
-msgstr ""
+msgstr "Не знайдено: %(names)s"
 
 #: routes/reports.py:433
 msgid "No .cue or .gdi file names this file"
-msgstr ""
+msgstr "Жоден файл .cue чи .gdi не називає цей файл"
 
 #: routes/reports.py:434
 msgid "This folder has nothing in it"
-msgstr ""
+msgstr "У цій теці нічого немає"
 
 #: routes/reports.py:443 routes/tools.py:1696
 msgid ""
 "ROM folder not found. Check the drive is connected, or set it in Settings"
 " → Paths."
 msgstr ""
+"Теку ROM не знайдено. Перевірте, чи підключено диск, або вкажіть її в "
+"Налаштування → Шляхи."
 
 #: routes/reports.py:650
 msgid "Unknown system"
@@ -2526,11 +2530,11 @@ msgstr "Ключ API RAWG не налаштовано"
 #: routes/scraper.py:844
 #, python-format
 msgid "RAWG answered HTTP %(code)s"
-msgstr ""
+msgstr "RAWG відповів HTTP %(code)s"
 
 #: routes/scraper.py:866
 msgid "Could not reach RAWG."
-msgstr ""
+msgstr "Не вдалося зв’язатися з RAWG."
 
 #: routes/scraper.py:872
 msgid "RetroAchievements does not publish rate limits."
@@ -2836,21 +2840,23 @@ msgstr "Під час обробки сталася помилка"
 
 #: routes/tools.py:1675
 msgid "A file with that name is there again. Move it away first, then restore."
-msgstr ""
+msgstr "Там знову є файл із такою назвою. Спершу приберіть його, потім відновіть."
 
 #: routes/tools.py:1676
 msgid ""
 "The archive has changed since, so it was not replaced. Move it away "
 "first, then restore."
 msgstr ""
+"Архів відтоді змінився, тому його не замінено. Спершу приберіть його, "
+"потім відновіть."
 
 #: routes/tools.py:1678
 msgid "That is no longer in the recycle bin."
-msgstr ""
+msgstr "Цього вже немає в кошику."
 
 #: routes/tools.py:1713
 msgid "The files could not be moved back. They are still in the recycle bin."
-msgstr ""
+msgstr "Не вдалося повернути файли на місце. Вони досі в кошику."
 
 #: routes/tools.py:1955
 msgid "This system has no screenshot check"
@@ -3037,6 +3043,8 @@ msgid ""
 "The archive could not be copied to the recycle bin, so nothing was "
 "removed. Check the free disk space."
 msgstr ""
+"Не вдалося скопіювати архів у кошик, тому нічого не видалено. Перевірте "
+"вільне місце на диску."
 
 #: scraper/rom_tools.py:1087
 msgid "File deletion not supported for this archive type"
@@ -3202,7 +3210,7 @@ msgstr "Плеєр не має читів для цієї системи."
 
 #: services/cheats.py:917
 msgid "This game is running. Change its cheats after you close it."
-msgstr ""
+msgstr "Ця гра запущена. Змінюйте її чити після того, як закриєте її."
 
 #: services/cheats.py:931
 msgid "That cheat list is not one of this game's."
@@ -5714,11 +5722,11 @@ msgstr "Призупинено - натисніть «Відновити», що
 
 #: services/js_i18n_strings.py:1206
 msgid "Picture removed."
-msgstr ""
+msgstr "Зображення видалено."
 
 #: services/js_i18n_strings.py:1207
 msgid "Picture saved."
-msgstr ""
+msgstr "Зображення збережено."
 
 #: services/js_i18n_strings.py:1208
 msgid "Platform not found"
@@ -5922,7 +5930,7 @@ msgstr "Видалити 3D-коробку?"
 
 #: services/js_i18n_strings.py:1252
 msgid "Remove this picture?"
-msgstr ""
+msgstr "Видалити це зображення?"
 
 #: services/js_i18n_strings.py:1253
 msgid "Remove your OpenXBL key? Your imported games and achievements stay."
@@ -6346,7 +6354,7 @@ msgstr "Показано найновіші рядки: {shown} із {total}"
 #: services/js_i18n_strings.py:1342
 #, python-brace-format
 msgid "Showing the first {shown} of {total} games with “{value}”"
-msgstr ""
+msgstr "Показано перші {shown} з {total} ігор зі значенням «{value}»"
 
 #: services/js_i18n_strings.py:1343
 #, python-brace-format
@@ -6616,11 +6624,11 @@ msgstr "Результати останнього сканування заст�
 
 #: services/js_i18n_strings.py:1394
 msgid "The picture could not be removed."
-msgstr ""
+msgstr "Не вдалося видалити зображення."
 
 #: services/js_i18n_strings.py:1395
 msgid "The picture could not be saved."
-msgstr ""
+msgstr "Не вдалося зберегти зображення."
 
 #: services/js_i18n_strings.py:1396
 #, python-brace-format
@@ -7004,6 +7012,8 @@ msgstr ""
 #: services/js_i18n_strings.py:1472
 msgid "Your picture is deleted. A scraped one shows again if the game has one."
 msgstr ""
+"Ваше зображення видалено. Скраплене знову показуватиметься, якщо гра його"
+" має."
 
 #: services/js_i18n_strings.py:1473
 msgid "found"
@@ -7428,9 +7438,9 @@ msgstr[2] "Видалено {n} ігор:"
 #, python-brace-format
 msgid "Renamed {n} file."
 msgid_plural "Renamed {n} files."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Перейменовано {n} файл."
+msgstr[1] "Перейменовано {n} файли."
+msgstr[2] "Перейменовано {n} файлів."
 
 #: services/js_i18n_strings.py:1631
 #, python-brace-format
@@ -8056,9 +8066,9 @@ msgstr[2] "Ядер: {n}"
 #, python-brace-format
 msgid "{n} failed."
 msgid_plural "{n} failed."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "З помилкою: {n}."
+msgstr[1] "З помилкою: {n}."
+msgstr[2] "З помилкою: {n}."
 
 #: services/js_i18n_strings.py:1683
 #, python-brace-format
@@ -10489,6 +10499,10 @@ msgid ""
 "for disc images. It can reduce file sizes by %(saving)s while maintaining"
 " perfect compatibility with emulators like PCSX2, DuckStation and MAME."
 msgstr ""
+"CHD (Compressed Hunks of Data) — формат стиснення без втрат, створений "
+"для образів дисків. Він дає змогу зменшити розмір файлів на %(saving)s, "
+"зберігаючи повну сумісність з емуляторами, такими як PCSX2, DuckStation і"
+" MAME."
 
 #: templates/chd_converter.html:67
 msgid "Source Files"
@@ -10496,21 +10510,23 @@ msgstr "Вихідні файли"
 
 #: templates/chd_converter.html:71
 msgid "What to do"
-msgstr ""
+msgstr "Що зробити"
 
 #: templates/chd_converter.html:73
 msgid "Turn disc files into CHD"
-msgstr ""
+msgstr "Перетворити файли дисків на CHD"
 
 #: templates/chd_converter.html:74
 msgid "Turn CHD back into disc files"
-msgstr ""
+msgstr "Перетворити CHD назад на файли дисків"
 
 #: templates/chd_converter.html:76
 msgid ""
 "The disc files are written beside each CHD. The CHD stays, and nothing is"
 " overwritten."
 msgstr ""
+"Файли дисків записуються поруч із кожним CHD. CHD залишається, і нічого "
+"не перезаписується."
 
 #: templates/chd_converter.html:80 templates/chd_verify.html:99
 #: templates/duplicate_finder.html:182
@@ -10633,23 +10649,23 @@ msgstr "Конвертація"
 #: templates/chd_converter.html:226
 #, python-brace-format
 msgid "Extracting: {file}"
-msgstr ""
+msgstr "Видобування: {file}"
 
 #: templates/chd_converter.html:227
 msgid "Extracting"
-msgstr ""
+msgstr "Видобування"
 
 #: templates/chd_converter.html:228
 msgid "Extracted"
-msgstr ""
+msgstr "Видобуто"
 
 #: templates/chd_converter.html:229
 msgid "No CHD files found that still need extracting"
-msgstr ""
+msgstr "Не знайдено файлів CHD, які ще треба видобути"
 
 #: templates/chd_converter.html:231
 msgid "Start Extraction"
-msgstr ""
+msgstr "Почати видобування"
 
 #: templates/chd_converter.html:233
 #, python-brace-format
@@ -11726,6 +11742,9 @@ msgid ""
 "\n"
 "You can restore them for this many days: {days}"
 msgstr ""
+"Перемістити ці файли ({count}) у кошик?\n"
+"\n"
+"Їх можна відновити протягом такої кількості днів: {days}"
 
 #: templates/duplicate_finder.html:621
 #, python-brace-format
@@ -11756,6 +11775,8 @@ msgid ""
 "Files moved to the recycle bin: {deleted}. Space freed once it is "
 "emptied: {size}"
 msgstr ""
+"Переміщено файлів у кошик: {deleted}. Звільниться місця після його "
+"очищення: {size}"
 
 #: templates/duplicate_finder.html:639
 #, python-brace-format
@@ -13963,7 +13984,7 @@ msgstr "Не вдалося відв’язати гру"
 #: templates/_macros/nav_tabs.html:66 templates/recycle_bin.html:5
 #: templates/rom_tools_hub.html:248
 msgid "Recycle Bin"
-msgstr ""
+msgstr "Кошик"
 
 #: templates/recycle_bin.html:29
 #, python-format
@@ -13978,50 +13999,64 @@ msgid_plural ""
 "Converter, the Duplicate Finder and the Archive Scanner delete come here;"
 " screenshots do not."
 msgstr[0] ""
+"Файли, видалені інструментами ROM, чекають тут %(count)s день, а потім "
+"видаляються остаточно. До того вони займають місце на диску. Сюди "
+"потрапляють файли, видалені Конвертером CHD, Пошуком дублікатів і "
+"Сканером архівів; знімки екрана не потрапляють."
 msgstr[1] ""
+"Файли, видалені інструментами ROM, чекають тут %(count)s дні, а потім "
+"видаляються остаточно. До того вони займають місце на диску. Сюди "
+"потрапляють файли, видалені Конвертером CHD, Пошуком дублікатів і "
+"Сканером архівів; знімки екрана не потрапляють."
 msgstr[2] ""
+"Файли, видалені інструментами ROM, чекають тут %(count)s днів, а потім "
+"видаляються остаточно. До того вони займають місце на диску. Сюди "
+"потрапляють файли, видалені Конвертером CHD, Пошуком дублікатів і "
+"Сканером архівів; знімки екрана не потрапляють."
 
 #: templates/recycle_bin.html:31
 msgid "The recycle bin is off, so files ROM Tools deletes are gone at once."
 msgstr ""
+"Кошик вимкнено, тому файли, які видаляють інструменти ROM, зникають "
+"одразу."
 
 #: templates/recycle_bin.html:33
 msgid "Change this in Tool Settings"
-msgstr ""
+msgstr "Це можна змінити в розділі «Налаштування інструментів»"
 
 #: templates/recycle_bin.html:37 templates/recycle_bin.html:139
 msgid "Empty Recycle Bin"
-msgstr ""
+msgstr "Очистити кошик"
 
 #: templates/recycle_bin.html:44
 msgid "Deleted by"
-msgstr ""
+msgstr "Ким видалено"
 
 #: templates/recycle_bin.html:45
 msgid "Deleted on"
-msgstr ""
+msgstr "Коли видалено"
 
 #: templates/recycle_bin.html:47
 msgid "Days left"
-msgstr ""
+msgstr "Залишилося днів"
 
 #: templates/recycle_bin.html:76
 #, python-brace-format
 msgid "Disk space in use: {size}"
-msgstr ""
+msgstr "Зайнято на диску: {size}"
 
 #: templates/recycle_bin.html:78 templates/recycle_bin.html:141
 msgid "The recycle bin is empty."
-msgstr ""
+msgstr "Кошик порожній."
 
 #: templates/recycle_bin.html:86
 msgid "The archive as it was before files were removed from it"
-msgstr ""
+msgstr "Архів у тому вигляді, яким він був до видалення з нього файлів"
 
 #: templates/recycle_bin.html:92
 #, python-brace-format
 msgid "Restore {name}"
-msgstr ""
+msgstr "Відновити {name}"
 
 #: templates/recycle_bin.html:92 templates/settings.html:1886
 msgid "Restore"
@@ -14030,35 +14065,35 @@ msgstr "Відновити"
 #: templates/recycle_bin.html:93
 #, python-brace-format
 msgid "Delete {name} for good"
-msgstr ""
+msgstr "Видалити {name} назавжди"
 
 #: templates/recycle_bin.html:93 templates/recycle_bin.html:133
 msgid "Delete for good"
-msgstr ""
+msgstr "Видалити назавжди"
 
 #: templates/recycle_bin.html:107
 msgid "The recycle bin could not be read."
-msgstr ""
+msgstr "Не вдалося прочитати кошик."
 
 #: templates/recycle_bin.html:127
 msgid "Restoring..."
-msgstr ""
+msgstr "Відновлення..."
 
 #: templates/recycle_bin.html:129
 msgid "Restored. Scan your library if the game is not listed."
-msgstr ""
+msgstr "Відновлено. Якщо гри немає в списку, проскануйте бібліотеку."
 
 #: templates/recycle_bin.html:134
 msgid "Delete these files for good? This cannot be undone."
-msgstr ""
+msgstr "Видалити ці файли назавжди? Цю дію не можна скасувати."
 
 #: templates/recycle_bin.html:135
 msgid "Deleted for good."
-msgstr ""
+msgstr "Видалено назавжди."
 
 #: templates/recycle_bin.html:140
 msgid "Delete everything in the recycle bin for good? This cannot be undone."
-msgstr ""
+msgstr "Видалити все в кошику назавжди? Цю дію не можна скасувати."
 
 #: templates/reports.html:12
 msgid "Missing Region"
@@ -14066,7 +14101,7 @@ msgstr "Відсутній регіон"
 
 #: templates/reports.html:12
 msgid "No Region"
-msgstr ""
+msgstr "Без регіону"
 
 #: templates/reports.html:13
 msgid "Missing Year"
@@ -14074,7 +14109,7 @@ msgstr "Відсутній рік"
 
 #: templates/reports.html:13
 msgid "No Year"
-msgstr ""
+msgstr "Без року"
 
 #: templates/reports.html:14
 msgid "Missing Publisher"
@@ -14082,7 +14117,7 @@ msgstr "Відсутній видавець"
 
 #: templates/reports.html:14
 msgid "No Publisher"
-msgstr ""
+msgstr "Без видавця"
 
 #: templates/reports.html:15
 msgid "Invalid Characters"
@@ -14090,7 +14125,7 @@ msgstr "Недійсні символи"
 
 #: templates/reports.html:15
 msgid "Bad Characters"
-msgstr ""
+msgstr "Неприпустимі символи"
 
 #: templates/reports.html:16
 msgid "Contains Underscores"
@@ -14098,7 +14133,7 @@ msgstr "Містить підкреслення"
 
 #: templates/reports.html:16
 msgid "Underscore"
-msgstr ""
+msgstr "Підкреслення"
 
 #: templates/reports.html:17
 msgid "Wrong Brackets"
@@ -14106,7 +14141,7 @@ msgstr "Неправильні дужки"
 
 #: templates/reports.html:17
 msgid "Brackets"
-msgstr ""
+msgstr "Дужки"
 
 #: templates/reports.html:18
 msgid "Moved Article"
@@ -14114,97 +14149,103 @@ msgstr "Перенесений артикль"
 
 #: templates/reports.html:18
 msgid "Article"
-msgstr ""
+msgstr "Артикль"
 
 #: templates/reports.html:24
 msgid "Bad dump"
-msgstr ""
+msgstr "Поганий дамп"
 
 #: templates/reports.html:25
 msgid "Overdump"
-msgstr ""
+msgstr "Овердамп"
 
 #: templates/reports.html:26
 msgid "Hack"
-msgstr ""
+msgstr "Хак"
 
 #: templates/reports.html:27
 msgid "Trainer"
-msgstr ""
+msgstr "Трейнер"
 
 #: templates/reports.html:28
 msgid "Pirate copy"
-msgstr ""
+msgstr "Піратська копія"
 
 #: templates/reports.html:29
 msgid "Beta"
-msgstr ""
+msgstr "Бета"
 
 #: templates/reports.html:30
 msgid "Prototype"
-msgstr ""
+msgstr "Прототип"
 
 #: templates/reports.html:31
 msgid "Demo"
-msgstr ""
+msgstr "Демо"
 
 #: templates/reports.html:39
 msgid "Marked Copies"
-msgstr ""
+msgstr "Позначені копії"
 
 #: templates/reports.html:40
 msgid ""
 "Click \"Scan All ROMs\" to list files whose names mark them as a bad "
 "dump, a hack, a beta or a prototype."
 msgstr ""
+"Натисніть «Сканувати всі ROM», щоб отримати список файлів, назви яких "
+"позначають їх як поганий дамп, хак, бету чи прототип."
 
 #: templates/reports.html:41
 msgid "Skipped Files"
-msgstr ""
+msgstr "Пропущені файли"
 
 #: templates/reports.html:42
 msgid "Wrong file type"
-msgstr ""
+msgstr "Невідповідний тип файлу"
 
 #: templates/reports.html:43
 msgid "Inside a folder"
-msgstr ""
+msgstr "Всередині теки"
 
 #: templates/reports.html:44
 msgid "No file types listed"
-msgstr ""
+msgstr "Типи файлів не вказано"
 
 #: templates/reports.html:45
 msgid ""
 "Click \"Scan All ROMs\" to list files in your ROM folders that a library "
 "scan does not see."
 msgstr ""
+"Натисніть «Сканувати всі ROM», щоб отримати список файлів у теках ROM, "
+"яких не бачить сканування бібліотеки."
 
 #: templates/reports.html:46
 msgid "Broken Discs"
-msgstr ""
+msgstr "Пошкоджені диски"
 
 #: templates/reports.html:47
 msgid "Missing track"
-msgstr ""
+msgstr "Бракує доріжки"
 
 #: templates/reports.html:48
 msgid "Missing disc"
-msgstr ""
+msgstr "Бракує диска"
 
 #: templates/reports.html:49
 msgid "No .cue file"
-msgstr ""
+msgstr "Немає файлу .cue"
 
 #: templates/reports.html:50
 msgid "Empty folder"
-msgstr ""
+msgstr "Порожня тека"
 
 #: templates/reports.html:51
 msgid ""
 "Click \"Scan All ROMs\" to find disc files that would stop a game "
 "starting."
 msgstr ""
+"Натисніть «Сканувати всі ROM», щоб знайти файли дисків, через які гра не "
+"запуститься."
 
 #: templates/reports.html:337 templates/rom_tools_hub.html:236
 msgid "Analyze ROM filenames against naming standards and scraped metadata"
@@ -14322,23 +14363,23 @@ msgstr ""
 
 #: templates/reports.html:556
 msgid "Type:"
-msgstr ""
+msgstr "Тип:"
 
 #: templates/reports.html:584
 msgid "Details"
-msgstr ""
+msgstr "Подробиці"
 
 #: templates/reports.html:608
 msgid "ROM files"
-msgstr ""
+msgstr "ROM-файли"
 
 #: templates/reports.html:612
 msgid "Free disk space"
-msgstr ""
+msgstr "Вільне місце на диску"
 
 #: templates/reports.html:616
 msgid "Could be saved with CHD"
-msgstr ""
+msgstr "Можна заощадити з CHD"
 
 #: templates/reports.html:619
 #, python-format
@@ -14347,18 +14388,23 @@ msgid ""
 "the same system, or %(pct)s where there are none. Only discs the CHD "
 "Converter can convert are counted."
 msgstr ""
+"Економія від CHD — це оцінка: береться те, скільки заощадили ваші власні "
+"файли CHD на тій самій системі, або %(pct)s, якщо таких немає. "
+"Враховуються лише диски, які може перетворити Конвертер CHD."
 
 #: templates/reports.html:635
 msgid "Already compressed"
-msgstr ""
+msgstr "Уже стиснено"
 
 #: templates/reports.html:638
 msgid "Possible CHD saving"
-msgstr ""
+msgstr "Можлива економія з CHD"
 
 #: templates/reports.html:647
 msgid "Click \"Scan All ROMs\" to see how much disk space each system takes."
 msgstr ""
+"Натисніть «Сканувати всі ROM», щоб побачити, скільки місця на диску "
+"займає кожна система."
 
 #: templates/reports.html:666
 msgid ""
@@ -14390,15 +14436,17 @@ msgstr "Почати перейменування"
 
 #: templates/reports.html:736
 msgid "No marked copies found."
-msgstr ""
+msgstr "Позначених копій не знайдено."
 
 #: templates/reports.html:740
 msgid "No skipped files found: a library scan sees every game file."
 msgstr ""
+"Пропущених файлів не знайдено: сканування бібліотеки бачить усі файли "
+"ігор."
 
 #: templates/reports.html:744
 msgid "No broken disc files found."
-msgstr ""
+msgstr "Пошкоджених файлів дисків не знайдено."
 
 #: templates/reports.html:923
 msgid "Cleared"
@@ -14430,7 +14478,7 @@ msgstr ""
 
 #: templates/reports.html:1422
 msgid "No files match the current filter."
-msgstr ""
+msgstr "Немає файлів, що відповідають поточному фільтру."
 
 #: templates/_modals/rename_modal.html:20 templates/reports.html:1476
 msgid "Rename File"
@@ -14487,7 +14535,7 @@ msgstr "Перейменувати файл ROM"
 
 #: templates/reports.html:1635
 msgid "Batch Rename Mismatches"
-msgstr ""
+msgstr "Пакетне перейменування невідповідностей"
 
 #: templates/reports.html:1665
 msgid "No Items"
@@ -14516,7 +14564,7 @@ msgstr "Утиліти для керування, конвертації та в
 
 #: templates/rom_tools_hub.html:145
 msgid "Your ROM files"
-msgstr ""
+msgstr "Ваші ROM-файли"
 
 #: templates/rom_tools_hub.html:154
 msgid ""
@@ -14530,7 +14578,7 @@ msgstr ""
 #: templates/rom_tools_hub.html:209 templates/rom_tools_hub.html:224
 #: templates/rom_tools_hub.html:238
 msgid "Can move, rename or delete ROM files"
-msgstr ""
+msgstr "Може переміщувати, перейменовувати або видаляти ROM-файли"
 
 #: templates/rom_tools_hub.html:159
 msgid "Tools available"
@@ -14597,6 +14645,8 @@ msgid ""
 "Put back ROM files these tools deleted, or delete them for good to free "
 "the disk space."
 msgstr ""
+"Поверніть ROM-файли, видалені цими інструментами, або видаліть їх "
+"назавжди, щоб звільнити місце на диску."
 
 #: templates/rom_tools_hub.html:263
 msgid "Tool Settings"
@@ -14612,7 +14662,7 @@ msgstr ""
 
 #: templates/rom_tools_hub.html:278
 msgid "Game information"
-msgstr ""
+msgstr "Інформація про ігри"
 
 #: templates/rom_tools_hub.html:286
 msgid ""
@@ -14769,7 +14819,7 @@ msgstr "Потребує перегляду"
 
 #: templates/rom_tools_hub.html:433
 msgid "Pictures"
-msgstr ""
+msgstr "Зображення"
 
 #: templates/_macros/nav_tabs.html:60 templates/rom_tools_hub.html:438
 #: templates/screenshot_dedup.html:5
@@ -15087,13 +15137,15 @@ msgstr "Шлях до виконуваного файлу chdman (вкажіть
 
 #: templates/rom_tools_settings.html:262
 msgid "Keep deleted ROM files (days)"
-msgstr ""
+msgstr "Зберігати видалені ROM-файли (днів)"
 
 #: templates/rom_tools_settings.html:264
 msgid ""
 "Files the tools delete wait in the Recycle Bin this long and can be "
 "restored. They use disk space until then. 0 deletes them at once."
 msgstr ""
+"Файли, видалені інструментами, чекають у кошику стільки часу, і їх можна "
+"відновити. До того вони займають місце на диску. 0 видаляє їх одразу."
 
 #: templates/rom_tools_settings.html:271
 msgid "Archive Scanner Settings"
@@ -18208,7 +18260,7 @@ msgstr "Власна обкладинка 3D"
 
 #: templates/_modals/edit_modal.html:355
 msgid "Drawn by RetroDB from the 3D box, until a scrape finds a real one."
-msgstr ""
+msgstr "Намальовано RetroDB за 3D-коробкою, доки скрапінг не знайде справжнє."
 
 #: templates/_modals/edit_modal.html:355
 msgid "One flat picture of the box."
@@ -18236,13 +18288,15 @@ msgstr "Зберігається одразу, без кнопки «Збере�
 
 #: templates/_modals/edit_modal.html:382
 msgid "Inside the 3D box"
-msgstr ""
+msgstr "Всередині 3D-коробки"
 
 #: templates/_modals/edit_modal.html:392
 msgid ""
 "Your own pictures for the opened 3D box. They show instead of scraped "
 "ones, and a scrape never replaces them."
 msgstr ""
+"Ваші власні зображення для відкритої 3D-коробки. Вони показуються замість"
+" скраплених, і скрапінг ніколи їх не замінює."
 
 #: templates/_modals/edit_modal.html:398
 msgid "3D box case"

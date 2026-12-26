@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 18:13+0200\n"
+"POT-Creation-Date: 2026-12-26 18:42+0200\n"
 "PO-Revision-Date: 2026-06-30 14:26+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -1777,7 +1777,7 @@ msgstr "플레이어가 이미 다른 게임을 실행 중입니다"
 #: routes/launch.py:138
 #, python-format
 msgid "%(title)s is running in the player. Stop it and start this game?"
-msgstr ""
+msgstr "%(title)s이(가) 플레이어에서 실행 중입니다. 중지하고 이 게임을 시작할까요?"
 
 #: routes/launch.py:152
 msgid "This game is already running"
@@ -2185,7 +2185,7 @@ msgstr "Steam 커스텀 URL \"%(steam_id)s\"을(를) 확인할 수 없습니다.
 msgid ""
 "Steam did not answer, or refused the request. Check your Steam key and "
 "try again later."
-msgstr ""
+msgstr "Steam이 응답하지 않았거나 요청을 거부했습니다. Steam 키를 확인하고 나중에 다시 시도하세요."
 
 #: routes/platform_import.py:383
 msgid ""
@@ -2259,45 +2259,45 @@ msgstr "해당 작업은 더 이상 대기 중이 아닙니다"
 #: routes/reports.py:415
 #, python-format
 msgid "%(names)s and %(more)d more"
-msgstr ""
+msgstr "%(names)s 외 %(more)d개"
 
 #: routes/reports.py:422
 #, python-format
 msgid "This system reads: %(types)s"
-msgstr ""
+msgstr "이 시스템이 읽는 형식: %(types)s"
 
 #: routes/reports.py:424
 #, python-format
 msgid "Read by: %(systems)s"
-msgstr ""
+msgstr "읽는 시스템: %(systems)s"
 
 #: routes/reports.py:427
 #, python-format
 msgid "Not in a playlist, and scans do not open folders: %(names)s"
-msgstr ""
+msgstr "재생 목록에 없으며, 스캔은 폴더를 열지 않습니다: %(names)s"
 
 #: routes/reports.py:429
 msgid "systeminfo.txt is missing or lists no file types"
-msgstr ""
+msgstr "systeminfo.txt가 없거나 파일 형식이 하나도 적혀 있지 않습니다"
 
 #: routes/reports.py:431
 #, python-format
 msgid "Not found: %(names)s"
-msgstr ""
+msgstr "찾을 수 없음: %(names)s"
 
 #: routes/reports.py:433
 msgid "No .cue or .gdi file names this file"
-msgstr ""
+msgstr "이 파일을 가리키는 .cue 또는 .gdi 파일이 없습니다"
 
 #: routes/reports.py:434
 msgid "This folder has nothing in it"
-msgstr ""
+msgstr "이 폴더에는 아무것도 없습니다"
 
 #: routes/reports.py:443 routes/tools.py:1696
 msgid ""
 "ROM folder not found. Check the drive is connected, or set it in Settings"
 " → Paths."
-msgstr ""
+msgstr "ROM 폴더를 찾을 수 없습니다. 드라이브가 연결되어 있는지 확인하거나 설정 → 경로에서 지정하세요."
 
 #: routes/reports.py:650
 msgid "Unknown system"
@@ -2470,11 +2470,11 @@ msgstr "설정된 RAWG API 키가 없습니다"
 #: routes/scraper.py:844
 #, python-format
 msgid "RAWG answered HTTP %(code)s"
-msgstr ""
+msgstr "RAWG가 HTTP %(code)s로 응답했습니다"
 
 #: routes/scraper.py:866
 msgid "Could not reach RAWG."
-msgstr ""
+msgstr "RAWG에 연결할 수 없습니다."
 
 #: routes/scraper.py:872
 msgid "RetroAchievements does not publish rate limits."
@@ -2766,21 +2766,21 @@ msgstr "처리 중 오류가 발생했습니다"
 
 #: routes/tools.py:1675
 msgid "A file with that name is there again. Move it away first, then restore."
-msgstr ""
+msgstr "같은 이름의 파일이 다시 그 자리에 있습니다. 먼저 다른 곳으로 옮긴 뒤 복원하세요."
 
 #: routes/tools.py:1676
 msgid ""
 "The archive has changed since, so it was not replaced. Move it away "
 "first, then restore."
-msgstr ""
+msgstr "그 뒤로 아카이브가 변경되어 덮어쓰지 않았습니다. 먼저 다른 곳으로 옮긴 뒤 복원하세요."
 
 #: routes/tools.py:1678
 msgid "That is no longer in the recycle bin."
-msgstr ""
+msgstr "그 항목은 더 이상 휴지통에 없습니다."
 
 #: routes/tools.py:1713
 msgid "The files could not be moved back. They are still in the recycle bin."
-msgstr ""
+msgstr "파일을 원래 위치로 되돌릴 수 없습니다. 파일은 아직 휴지통에 있습니다."
 
 #: routes/tools.py:1955
 msgid "This system has no screenshot check"
@@ -2958,7 +2958,7 @@ msgstr "압축 파일을 읽을 수 없어 아무것도 제거하지 않았습�
 msgid ""
 "The archive could not be copied to the recycle bin, so nothing was "
 "removed. Check the free disk space."
-msgstr ""
+msgstr "아카이브를 휴지통에 복사할 수 없어 아무것도 제거하지 않았습니다. 디스크 여유 공간을 확인하세요."
 
 #: scraper/rom_tools.py:1087
 msgid "File deletion not supported for this archive type"
@@ -3120,7 +3120,7 @@ msgstr "플레이어에 이 시스템용 치트가 없습니다."
 
 #: services/cheats.py:917
 msgid "This game is running. Change its cheats after you close it."
-msgstr ""
+msgstr "이 게임은 실행 중입니다. 게임을 닫은 뒤 치트를 변경하세요."
 
 #: services/cheats.py:931
 msgid "That cheat list is not one of this game's."
@@ -5589,11 +5589,11 @@ msgstr "일시정지됨 - 계속하려면 재개를 클릭하세요"
 
 #: services/js_i18n_strings.py:1206
 msgid "Picture removed."
-msgstr ""
+msgstr "그림을 제거했습니다."
 
 #: services/js_i18n_strings.py:1207
 msgid "Picture saved."
-msgstr ""
+msgstr "그림을 저장했습니다."
 
 #: services/js_i18n_strings.py:1208
 msgid "Platform not found"
@@ -5793,7 +5793,7 @@ msgstr "3D 박스를 제거할까요?"
 
 #: services/js_i18n_strings.py:1252
 msgid "Remove this picture?"
-msgstr ""
+msgstr "이 그림을 제거할까요?"
 
 #: services/js_i18n_strings.py:1253
 msgid "Remove your OpenXBL key? Your imported games and achievements stay."
@@ -6204,7 +6204,7 @@ msgstr "전체 {total}줄 중 최신 {shown}줄 표시 중"
 #: services/js_i18n_strings.py:1342
 #, python-brace-format
 msgid "Showing the first {shown} of {total} games with “{value}”"
-msgstr ""
+msgstr "“{value}”에 해당하는 게임 {total}개 중 처음 {shown}개를 표시합니다"
 
 #: services/js_i18n_strings.py:1343
 #, python-brace-format
@@ -6466,11 +6466,11 @@ msgstr "마지막 스캔 결과가 만료되었습니다. 새로 스캔하세요
 
 #: services/js_i18n_strings.py:1394
 msgid "The picture could not be removed."
-msgstr ""
+msgstr "그림을 제거할 수 없습니다."
 
 #: services/js_i18n_strings.py:1395
 msgid "The picture could not be saved."
-msgstr ""
+msgstr "그림을 저장할 수 없습니다."
 
 #: services/js_i18n_strings.py:1396
 #, python-brace-format
@@ -6840,7 +6840,7 @@ msgstr "대량 스크래핑이 대기열에 추가되었습니다 (순번 {posit
 
 #: services/js_i18n_strings.py:1472
 msgid "Your picture is deleted. A scraped one shows again if the game has one."
-msgstr ""
+msgstr "내 그림이 삭제됩니다. 게임에 스크래핑한 그림이 있으면 다시 표시됩니다."
 
 #: services/js_i18n_strings.py:1473
 msgid "found"
@@ -7187,7 +7187,7 @@ msgstr[0] "게임 {n}개를 제거했습니다:"
 #, python-brace-format
 msgid "Renamed {n} file."
 msgid_plural "Renamed {n} files."
-msgstr[0] ""
+msgstr[0] "파일 {n}개의 이름을 바꿨습니다."
 
 #: services/js_i18n_strings.py:1631
 #, python-brace-format
@@ -7603,7 +7603,7 @@ msgstr[0] "코어 {n}개"
 #, python-brace-format
 msgid "{n} failed."
 msgid_plural "{n} failed."
-msgstr[0] ""
+msgstr[0] "{n}개가 실패했습니다."
 
 #: services/js_i18n_strings.py:1683
 #, python-brace-format
@@ -9958,6 +9958,8 @@ msgid ""
 "for disc images. It can reduce file sizes by %(saving)s while maintaining"
 " perfect compatibility with emulators like PCSX2, DuckStation and MAME."
 msgstr ""
+"CHD(Compressed Hunks of Data)는 디스크 이미지용으로 설계된 무손실 압축 형식입니다. PCSX2, "
+"DuckStation, MAME 같은 에뮬레이터와 완벽한 호환성을 유지하면서 파일 크기를 %(saving)s 줄일 수 있습니다."
 
 #: templates/chd_converter.html:67
 msgid "Source Files"
@@ -9965,21 +9967,21 @@ msgstr "원본 파일"
 
 #: templates/chd_converter.html:71
 msgid "What to do"
-msgstr ""
+msgstr "수행할 작업"
 
 #: templates/chd_converter.html:73
 msgid "Turn disc files into CHD"
-msgstr ""
+msgstr "디스크 파일을 CHD로 변환"
 
 #: templates/chd_converter.html:74
 msgid "Turn CHD back into disc files"
-msgstr ""
+msgstr "CHD를 디스크 파일로 되돌리기"
 
 #: templates/chd_converter.html:76
 msgid ""
 "The disc files are written beside each CHD. The CHD stays, and nothing is"
 " overwritten."
-msgstr ""
+msgstr "디스크 파일은 각 CHD 옆에 저장됩니다. CHD는 그대로 남으며 아무것도 덮어쓰지 않습니다."
 
 #: templates/chd_converter.html:80 templates/chd_verify.html:99
 #: templates/duplicate_finder.html:182
@@ -10102,23 +10104,23 @@ msgstr "변환 중"
 #: templates/chd_converter.html:226
 #, python-brace-format
 msgid "Extracting: {file}"
-msgstr ""
+msgstr "추출 중: {file}"
 
 #: templates/chd_converter.html:227
 msgid "Extracting"
-msgstr ""
+msgstr "추출 중"
 
 #: templates/chd_converter.html:228
 msgid "Extracted"
-msgstr ""
+msgstr "추출됨"
 
 #: templates/chd_converter.html:229
 msgid "No CHD files found that still need extracting"
-msgstr ""
+msgstr "아직 추출해야 할 CHD 파일이 없습니다"
 
 #: templates/chd_converter.html:231
 msgid "Start Extraction"
-msgstr ""
+msgstr "추출 시작"
 
 #: templates/chd_converter.html:233
 #, python-brace-format
@@ -11166,6 +11168,9 @@ msgid ""
 "\n"
 "You can restore them for this many days: {days}"
 msgstr ""
+"이 파일({count}개)을 휴지통으로 옮길까요?\n"
+"\n"
+"다음 일수 동안 복원할 수 있습니다: {days}"
 
 #: templates/duplicate_finder.html:621
 #, python-brace-format
@@ -11193,7 +11198,7 @@ msgstr "파일 삭제"
 msgid ""
 "Files moved to the recycle bin: {deleted}. Space freed once it is "
 "emptied: {size}"
-msgstr ""
+msgstr "휴지통으로 옮긴 파일: {deleted}. 휴지통을 비우면 확보되는 공간: {size}"
 
 #: templates/duplicate_finder.html:639
 #, python-brace-format
@@ -13350,7 +13355,7 @@ msgstr "게임 연결을 해제하지 못했습니다"
 #: templates/_macros/nav_tabs.html:66 templates/recycle_bin.html:5
 #: templates/rom_tools_hub.html:248
 msgid "Recycle Bin"
-msgstr ""
+msgstr "휴지통"
 
 #: templates/recycle_bin.html:29
 #, python-format
@@ -13365,48 +13370,50 @@ msgid_plural ""
 "Converter, the Duplicate Finder and the Archive Scanner delete come here;"
 " screenshots do not."
 msgstr[0] ""
+"ROM 도구가 삭제한 파일은 여기에 %(count)s일 동안 보관된 뒤 영구 삭제됩니다. 그때까지는 디스크 공간을 사용합니다. "
+"CHD 변환기, 중복 찾기, 아카이브 스캐너가 삭제한 파일은 여기로 오며, 스크린샷은 오지 않습니다."
 
 #: templates/recycle_bin.html:31
 msgid "The recycle bin is off, so files ROM Tools deletes are gone at once."
-msgstr ""
+msgstr "휴지통이 꺼져 있어 ROM 도구가 삭제한 파일은 바로 사라집니다."
 
 #: templates/recycle_bin.html:33
 msgid "Change this in Tool Settings"
-msgstr ""
+msgstr "도구 설정에서 변경"
 
 #: templates/recycle_bin.html:37 templates/recycle_bin.html:139
 msgid "Empty Recycle Bin"
-msgstr ""
+msgstr "휴지통 비우기"
 
 #: templates/recycle_bin.html:44
 msgid "Deleted by"
-msgstr ""
+msgstr "삭제한 도구"
 
 #: templates/recycle_bin.html:45
 msgid "Deleted on"
-msgstr ""
+msgstr "삭제한 날짜"
 
 #: templates/recycle_bin.html:47
 msgid "Days left"
-msgstr ""
+msgstr "남은 일수"
 
 #: templates/recycle_bin.html:76
 #, python-brace-format
 msgid "Disk space in use: {size}"
-msgstr ""
+msgstr "사용 중인 디스크 공간: {size}"
 
 #: templates/recycle_bin.html:78 templates/recycle_bin.html:141
 msgid "The recycle bin is empty."
-msgstr ""
+msgstr "휴지통이 비어 있습니다."
 
 #: templates/recycle_bin.html:86
 msgid "The archive as it was before files were removed from it"
-msgstr ""
+msgstr "파일을 제거하기 전 상태의 아카이브"
 
 #: templates/recycle_bin.html:92
 #, python-brace-format
 msgid "Restore {name}"
-msgstr ""
+msgstr "{name} 복원"
 
 #: templates/recycle_bin.html:92 templates/settings.html:1886
 msgid "Restore"
@@ -13415,35 +13422,35 @@ msgstr "복원"
 #: templates/recycle_bin.html:93
 #, python-brace-format
 msgid "Delete {name} for good"
-msgstr ""
+msgstr "{name} 영구 삭제"
 
 #: templates/recycle_bin.html:93 templates/recycle_bin.html:133
 msgid "Delete for good"
-msgstr ""
+msgstr "영구 삭제"
 
 #: templates/recycle_bin.html:107
 msgid "The recycle bin could not be read."
-msgstr ""
+msgstr "휴지통을 읽을 수 없습니다."
 
 #: templates/recycle_bin.html:127
 msgid "Restoring..."
-msgstr ""
+msgstr "복원 중..."
 
 #: templates/recycle_bin.html:129
 msgid "Restored. Scan your library if the game is not listed."
-msgstr ""
+msgstr "복원했습니다. 게임이 목록에 없으면 라이브러리를 스캔하세요."
 
 #: templates/recycle_bin.html:134
 msgid "Delete these files for good? This cannot be undone."
-msgstr ""
+msgstr "이 파일들을 영구 삭제할까요? 되돌릴 수 없습니다."
 
 #: templates/recycle_bin.html:135
 msgid "Deleted for good."
-msgstr ""
+msgstr "영구 삭제했습니다."
 
 #: templates/recycle_bin.html:140
 msgid "Delete everything in the recycle bin for good? This cannot be undone."
-msgstr ""
+msgstr "휴지통의 모든 항목을 영구 삭제할까요? 되돌릴 수 없습니다."
 
 #: templates/reports.html:12
 msgid "Missing Region"
@@ -13451,7 +13458,7 @@ msgstr "지역 누락"
 
 #: templates/reports.html:12
 msgid "No Region"
-msgstr ""
+msgstr "지역 없음"
 
 #: templates/reports.html:13
 msgid "Missing Year"
@@ -13459,7 +13466,7 @@ msgstr "연도 누락"
 
 #: templates/reports.html:13
 msgid "No Year"
-msgstr ""
+msgstr "연도 없음"
 
 #: templates/reports.html:14
 msgid "Missing Publisher"
@@ -13467,7 +13474,7 @@ msgstr "배급사 누락"
 
 #: templates/reports.html:14
 msgid "No Publisher"
-msgstr ""
+msgstr "배급사 없음"
 
 #: templates/reports.html:15
 msgid "Invalid Characters"
@@ -13475,7 +13482,7 @@ msgstr "잘못된 문자"
 
 #: templates/reports.html:15
 msgid "Bad Characters"
-msgstr ""
+msgstr "잘못된 문자"
 
 #: templates/reports.html:16
 msgid "Contains Underscores"
@@ -13483,7 +13490,7 @@ msgstr "밑줄 포함"
 
 #: templates/reports.html:16
 msgid "Underscore"
-msgstr ""
+msgstr "밑줄"
 
 #: templates/reports.html:17
 msgid "Wrong Brackets"
@@ -13491,7 +13498,7 @@ msgstr "잘못된 괄호"
 
 #: templates/reports.html:17
 msgid "Brackets"
-msgstr ""
+msgstr "괄호"
 
 #: templates/reports.html:18
 msgid "Moved Article"
@@ -13499,97 +13506,97 @@ msgstr "관사 이동"
 
 #: templates/reports.html:18
 msgid "Article"
-msgstr ""
+msgstr "관사"
 
 #: templates/reports.html:24
 msgid "Bad dump"
-msgstr ""
+msgstr "불량 덤프"
 
 #: templates/reports.html:25
 msgid "Overdump"
-msgstr ""
+msgstr "오버덤프"
 
 #: templates/reports.html:26
 msgid "Hack"
-msgstr ""
+msgstr "해킹"
 
 #: templates/reports.html:27
 msgid "Trainer"
-msgstr ""
+msgstr "트레이너"
 
 #: templates/reports.html:28
 msgid "Pirate copy"
-msgstr ""
+msgstr "불법 복제판"
 
 #: templates/reports.html:29
 msgid "Beta"
-msgstr ""
+msgstr "베타"
 
 #: templates/reports.html:30
 msgid "Prototype"
-msgstr ""
+msgstr "프로토타입"
 
 #: templates/reports.html:31
 msgid "Demo"
-msgstr ""
+msgstr "데모"
 
 #: templates/reports.html:39
 msgid "Marked Copies"
-msgstr ""
+msgstr "표시된 사본"
 
 #: templates/reports.html:40
 msgid ""
 "Click \"Scan All ROMs\" to list files whose names mark them as a bad "
 "dump, a hack, a beta or a prototype."
-msgstr ""
+msgstr "「모든 ROM 스캔」을 클릭하면 파일 이름에 불량 덤프, 해킹, 베타 또는 프로토타입으로 표시된 파일을 보여 줍니다."
 
 #: templates/reports.html:41
 msgid "Skipped Files"
-msgstr ""
+msgstr "건너뛴 파일"
 
 #: templates/reports.html:42
 msgid "Wrong file type"
-msgstr ""
+msgstr "잘못된 파일 형식"
 
 #: templates/reports.html:43
 msgid "Inside a folder"
-msgstr ""
+msgstr "폴더 안"
 
 #: templates/reports.html:44
 msgid "No file types listed"
-msgstr ""
+msgstr "적힌 파일 형식 없음"
 
 #: templates/reports.html:45
 msgid ""
 "Click \"Scan All ROMs\" to list files in your ROM folders that a library "
 "scan does not see."
-msgstr ""
+msgstr "「모든 ROM 스캔」을 클릭하면 ROM 폴더에서 라이브러리 스캔이 보지 못하는 파일을 보여 줍니다."
 
 #: templates/reports.html:46
 msgid "Broken Discs"
-msgstr ""
+msgstr "손상된 디스크"
 
 #: templates/reports.html:47
 msgid "Missing track"
-msgstr ""
+msgstr "트랙 누락"
 
 #: templates/reports.html:48
 msgid "Missing disc"
-msgstr ""
+msgstr "디스크 누락"
 
 #: templates/reports.html:49
 msgid "No .cue file"
-msgstr ""
+msgstr ".cue 파일 없음"
 
 #: templates/reports.html:50
 msgid "Empty folder"
-msgstr ""
+msgstr "빈 폴더"
 
 #: templates/reports.html:51
 msgid ""
 "Click \"Scan All ROMs\" to find disc files that would stop a game "
 "starting."
-msgstr ""
+msgstr "「모든 ROM 스캔」을 클릭하면 게임 실행을 막는 디스크 파일을 찾습니다."
 
 #: templates/reports.html:337 templates/rom_tools_hub.html:236
 msgid "Analyze ROM filenames against naming standards and scraped metadata"
@@ -13701,23 +13708,23 @@ msgstr "\"모든 ROM 스캔\"을 클릭하여 스크래핑된 메타데이터와
 
 #: templates/reports.html:556
 msgid "Type:"
-msgstr ""
+msgstr "유형:"
 
 #: templates/reports.html:584
 msgid "Details"
-msgstr ""
+msgstr "세부 정보"
 
 #: templates/reports.html:608
 msgid "ROM files"
-msgstr ""
+msgstr "ROM 파일"
 
 #: templates/reports.html:612
 msgid "Free disk space"
-msgstr ""
+msgstr "디스크 여유 공간"
 
 #: templates/reports.html:616
 msgid "Could be saved with CHD"
-msgstr ""
+msgstr "CHD로 절약 가능"
 
 #: templates/reports.html:619
 #, python-format
@@ -13726,18 +13733,20 @@ msgid ""
 "the same system, or %(pct)s where there are none. Only discs the CHD "
 "Converter can convert are counted."
 msgstr ""
+"CHD 절약량은 추정치입니다. 같은 시스템에서 내 CHD 파일이 절약한 비율을 사용하며, 그런 파일이 없으면 %(pct)s를 "
+"사용합니다. CHD 변환기가 변환할 수 있는 디스크만 계산합니다."
 
 #: templates/reports.html:635
 msgid "Already compressed"
-msgstr ""
+msgstr "이미 압축됨"
 
 #: templates/reports.html:638
 msgid "Possible CHD saving"
-msgstr ""
+msgstr "예상 CHD 절약량"
 
 #: templates/reports.html:647
 msgid "Click \"Scan All ROMs\" to see how much disk space each system takes."
-msgstr ""
+msgstr "「모든 ROM 스캔」을 클릭하면 각 시스템이 차지하는 디스크 공간을 보여 줍니다."
 
 #: templates/reports.html:666
 msgid ""
@@ -13767,15 +13776,15 @@ msgstr "이름 변경 시작"
 
 #: templates/reports.html:736
 msgid "No marked copies found."
-msgstr ""
+msgstr "표시된 사본이 없습니다."
 
 #: templates/reports.html:740
 msgid "No skipped files found: a library scan sees every game file."
-msgstr ""
+msgstr "건너뛴 파일이 없습니다. 라이브러리 스캔이 모든 게임 파일을 봅니다."
 
 #: templates/reports.html:744
 msgid "No broken disc files found."
-msgstr ""
+msgstr "손상된 디스크 파일이 없습니다."
 
 #: templates/reports.html:923
 msgid "Cleared"
@@ -13803,7 +13812,7 @@ msgstr "이름 불일치가 없습니다! 모든 ROM 파일 이름이 스크래�
 
 #: templates/reports.html:1422
 msgid "No files match the current filter."
-msgstr ""
+msgstr "현재 필터에 맞는 파일이 없습니다."
 
 #: templates/_modals/rename_modal.html:20 templates/reports.html:1476
 msgid "Rename File"
@@ -13860,7 +13869,7 @@ msgstr "ROM 파일 이름 변경"
 
 #: templates/reports.html:1635
 msgid "Batch Rename Mismatches"
-msgstr ""
+msgstr "불일치 일괄 이름 변경"
 
 #: templates/reports.html:1665
 msgid "No Items"
@@ -13889,7 +13898,7 @@ msgstr "ROM 컬렉션을 관리, 변환 및 정리하는 유틸리티"
 
 #: templates/rom_tools_hub.html:145
 msgid "Your ROM files"
-msgstr ""
+msgstr "내 ROM 파일"
 
 #: templates/rom_tools_hub.html:154
 msgid ""
@@ -13901,7 +13910,7 @@ msgstr "ROM 아카이브에서 손상, 불필요한 파일 및 다중 파일 디
 #: templates/rom_tools_hub.html:209 templates/rom_tools_hub.html:224
 #: templates/rom_tools_hub.html:238
 msgid "Can move, rename or delete ROM files"
-msgstr ""
+msgstr "ROM 파일을 이동, 이름 변경 또는 삭제할 수 있음"
 
 #: templates/rom_tools_hub.html:159
 msgid "Tools available"
@@ -13960,7 +13969,7 @@ msgstr "다중 디스크 게임을 적절한 폴더 구조로 정리하고 에�
 msgid ""
 "Put back ROM files these tools deleted, or delete them for good to free "
 "the disk space."
-msgstr ""
+msgstr "이 도구들이 삭제한 ROM 파일을 되돌리거나, 영구 삭제해 디스크 공간을 확보합니다."
 
 #: templates/rom_tools_hub.html:263
 msgid "Tool Settings"
@@ -13974,7 +13983,7 @@ msgstr "모든 ROM 도구에서 공유되는 경로, 외부 도구 위치, 아�
 
 #: templates/rom_tools_hub.html:278
 msgid "Game information"
-msgstr ""
+msgstr "게임 정보"
 
 #: templates/rom_tools_hub.html:286
 msgid ""
@@ -14113,7 +14122,7 @@ msgstr "검토 필요"
 
 #: templates/rom_tools_hub.html:433
 msgid "Pictures"
-msgstr ""
+msgstr "그림"
 
 #: templates/_macros/nav_tabs.html:60 templates/rom_tools_hub.html:438
 #: templates/screenshot_dedup.html:5
@@ -14408,13 +14417,13 @@ msgstr "chdman 실행 파일 경로 (PATH에 있으면 \"chdman\"을 입력)"
 
 #: templates/rom_tools_settings.html:262
 msgid "Keep deleted ROM files (days)"
-msgstr ""
+msgstr "삭제한 ROM 파일 보관 기간(일)"
 
 #: templates/rom_tools_settings.html:264
 msgid ""
 "Files the tools delete wait in the Recycle Bin this long and can be "
 "restored. They use disk space until then. 0 deletes them at once."
-msgstr ""
+msgstr "도구가 삭제한 파일은 이 기간 동안 휴지통에 남아 복원할 수 있습니다. 그때까지는 디스크 공간을 사용합니다. 0이면 바로 삭제합니다."
 
 #: templates/rom_tools_settings.html:271
 msgid "Archive Scanner Settings"
@@ -17409,7 +17418,7 @@ msgstr "사용자 지정 3D 박스아트"
 
 #: templates/_modals/edit_modal.html:355
 msgid "Drawn by RetroDB from the 3D box, until a scrape finds a real one."
-msgstr ""
+msgstr "스크래핑으로 실제 그림을 찾기 전까지 RetroDB가 3D 박스를 바탕으로 그린 그림입니다."
 
 #: templates/_modals/edit_modal.html:355
 msgid "One flat picture of the box."
@@ -17437,13 +17446,13 @@ msgstr "변경 사항 저장을 누르지 않아도 바로 저장됩니다."
 
 #: templates/_modals/edit_modal.html:382
 msgid "Inside the 3D box"
-msgstr ""
+msgstr "3D 박스 안쪽"
 
 #: templates/_modals/edit_modal.html:392
 msgid ""
 "Your own pictures for the opened 3D box. They show instead of scraped "
 "ones, and a scrape never replaces them."
-msgstr ""
+msgstr "열린 3D 박스에 쓸 내 그림입니다. 스크래핑한 그림 대신 표시되며, 스크래핑이 이를 바꾸지 않습니다."
 
 #: templates/_modals/edit_modal.html:398
 msgid "3D box case"
