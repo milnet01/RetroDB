@@ -26,7 +26,7 @@ class _Manager:
 
     def search_games(self, title, system_name=None, system_folder=None, limit=10, **kw):
         self.calls.append(kw)
-        if kw.get('sources'):
+        if len(kw.get('sources') or []) == 1:
             return [{'source': kw['sources'][0], 'id': 9, 'name': title, 'score': 90}]
         return [{'source': 'tgdb', 'id': 1, 'name': title, 'score': 100}]
 
@@ -51,7 +51,9 @@ def test_gap_fill_asks_only_the_wanted_source(env, monkeypatch):
     mgr, _ = env
     monkeypatch.setattr(ws, '_apply_source', lambda *a: True)
     ws.scrape_wishlist_item(5)
-    gap = [c for c in mgr.calls if c.get('sources')]
+    first, gap = mgr.calls[0], mgr.calls[1:]
+    # The first search asks only the sources it can use (PASS-59-700).
+    assert first['sources'] == ['tgdb', 'igdb', 'rawg']
     assert gap and all(len(c['sources']) == 1 for c in gap)
     assert {c['sources'][0] for c in gap} == {'igdb', 'rawg'}
 
@@ -66,7 +68,7 @@ def test_scrape_stops_once_the_three_sources_fields_are_filled(env, monkeypatch)
     monkeypatch.setattr(ws, '_apply_source', fill)
     ws.scrape_wishlist_item(5)
     # boxart_3d / video / manual stay empty, yet no gap-fill search runs
-    assert [c for c in mgr.calls if c.get('sources')] == []
+    assert len(mgr.calls) == 1
 
 
 def test_wishlist_scrape_defers_the_upscaler(env, monkeypatch):
