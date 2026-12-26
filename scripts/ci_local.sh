@@ -74,7 +74,7 @@ if [ ! -f config.py ]; then cp config.example.py config.py; fi
 # The tools each job installs; requirements-ci.txt holds their versions.
 packages_for() {
   case "$1" in
-    lint-and-smoke) echo "ruff pytest pytest-cov pytest-xdist pytest-randomly beautifulsoup4" ;;
+    lint-and-smoke) echo "ruff mypy pytest pytest-cov pytest-xdist pytest-randomly beautifulsoup4" ;;
     semgrep)        echo "semgrep" ;;
     pip-audit)      echo "pip-audit" ;;
     lockfile-drift) echo "uv" ;;
@@ -165,6 +165,10 @@ job_lint_and_smoke() {
   # Ruff (bugs only — E, F, B, S; config in pyproject.toml)
   step "Ruff lint  ·  Python $py  ·  ruff check ."
   if ruff check .; then ok "ruff (Python $py)"; else fail "ruff (Python $py)"; fi
+
+  # Type hints (the modules and strictness are in pyproject.toml's [tool.mypy])
+  step "Type check  ·  Python $py  ·  mypy"
+  if mypy; then ok "mypy (Python $py)"; else fail "mypy (Python $py)"; fi
 
   # ESLint (rules in eslint.config.js, version in package-lock.json). It
   # also fails on a syntax error, so no separate syntax check is needed.
@@ -315,9 +319,9 @@ if [ "${1:-}" = "--job" ]; then
 elif [ "$#" -gt 0 ]; then
   echo "unknown option: $1  (see the top of this script)"; exit 2
 else
-  # Four checks per Python version; then translations, semgrep, pip-audit, two
+  # Five checks per Python version; then translations, semgrep, pip-audit, two
   # lockfiles and the workflow lint.
-  tasks $(( ${#PYTHONS[@]} * 4 + 6 ))
+  tasks $(( ${#PYTHONS[@]} * 5 + 6 ))
   for py in "${PYTHONS[@]}"; do run_job lint-and-smoke "$py"; done
   for job in i18n-fresh semgrep pip-audit lockfile-drift; do run_job "$job" "$PRIMARY"; done
   workflow_lint
