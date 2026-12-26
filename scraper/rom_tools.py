@@ -146,7 +146,7 @@ def _run_extract(cmd, folder, max_bytes=None, timeout=300):
             pass
     try:
         proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                text=True, start_new_session=True, env=host_env())
+                                encoding='utf-8', errors='replace', start_new_session=True, env=host_env())
     except FileNotFoundError:
         return types.SimpleNamespace(returncode=127, stdout='', stderr=_missing_program(cmd[0]))
     collected = []
@@ -394,7 +394,7 @@ def convert_one_to_chd(
         _remove_stale_parts(dst)
 
         cmd = [chdman_path, *chd_command(src_path, system), "-i", str(src), "-o", str(tmp)]
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=convert_timeout, env=host_env())
+        proc = subprocess.run(cmd, capture_output=True, encoding='utf-8', errors='replace', timeout=convert_timeout, env=host_env())
 
         if proc.returncode != 0 or not tmp.exists():
             result["status"] = "failed"
@@ -404,7 +404,7 @@ def convert_one_to_chd(
         if do_verify:
             verify = subprocess.run(
                 [chdman_path, "verify", "-i", str(tmp)],
-                capture_output=True, text=True, timeout=verify_timeout, env=host_env(),
+                capture_output=True, encoding='utf-8', errors='replace', timeout=verify_timeout, env=host_env(),
             )
             reason = chd_verify_failure(verify, src)
             if reason is not None:
@@ -1065,7 +1065,7 @@ class ArchiveScanner:
             # "lt" and "-slt" print one "Key: value" or "Key = value" block per member.
             cmd = (["7z", "l", "-slt", str(archive_path)] if ext == ".7z"
                    else ["unrar", "lt", str(archive_path)])
-            result = subprocess.run(cmd, capture_output=True, text=True, timeout=60, env=host_env())
+            result = subprocess.run(cmd, capture_output=True, encoding='utf-8', errors='replace', timeout=60, env=host_env())
             if result.returncode != 0:
                 return None
             if ext == ".7z":
@@ -1137,7 +1137,7 @@ class ArchiveScanner:
             
             logger.info(f"Executing command: {cmd[0]} {cmd[1]} ... ({len(files_to_remove)} files)")
             logger.debug(f"Full command: {cmd}")
-            result = subprocess.run(cmd, capture_output=True, text=True, timeout=120, env=host_env())
+            result = subprocess.run(cmd, capture_output=True, encoding='utf-8', errors='replace', timeout=120, env=host_env())
             
             logger.info(f"Command return code: {result.returncode}")
             if result.stdout:

@@ -1240,7 +1240,7 @@ def api_chd_verify_verify():
                 file_size = os.path.getsize(file_path)
                 task['results']['total_size'] += file_size
                 result = subprocess.run([chdman_path, 'verify', '-i', file_path],
-                                      capture_output=True, text=True, timeout=600, env=host_env())
+                                      capture_output=True, encoding='utf-8', errors='replace', timeout=600, env=host_env())
                 reason = chd_verify_failure(result, Path(file_path))
                 status = 'valid' if reason is None else 'invalid'
                 task['results'][status] += 1

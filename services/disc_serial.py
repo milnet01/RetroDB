@@ -97,7 +97,7 @@ def _chd_reader(chd: Path) -> Optional[SectorReader]:
     if not chdman:
         return None
     info = subprocess.run([chdman, 'info', '-i', str(chd)], capture_output=True,
-                          text=True, timeout=30, check=False, env=host_env()).stdout
+                          encoding='utf-8', errors='replace', timeout=30, check=False, env=host_env()).stdout
     m = re.search(r'TYPE:(\w+)', info)
     if "Tag='DVD '" in info:  # createdvd: plain 2048-byte units, no track
         frame, offset = _SECTOR, 0

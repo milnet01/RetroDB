@@ -171,3 +171,41 @@ def test_an_archive_is_not_called_unreadable_when_its_program_is_missing(
         assert f'{program} is not installed' in reply['error']
     assert scanner._verify_archive(archive) is None
     assert f'{program} is not installed' in scanner._unchecked[0]
+
+
+# --- What a program prints ---------------------------------------------------
+
+def test_a_failed_check_is_seen_through_output_that_does_not_decode(tmp_path):
+    """On Windows Python drops output it cannot decode, so a wrong checksum,
+    which chdman reports with exit code 0, read as a good CHD."""
+    from scraper.rom_tools import convert_one_to_chd
+    fake = tmp_path / 'fake_chdman.py'
+    fake.write_text(
+        'import pathlib, sys\n'
+        'if "-o" in sys.argv:\n'
+        '    pathlib.Path(sys.argv[sys.argv.index("-o") + 1]).write_bytes(b"MComprHD")\n'
+        'else:\n'
+        '    sys.stderr.buffer.write(bytes([0x81, 0xff]) + b" Raw SHA1 in header = 0\\n")\n')
+    if os.name == 'nt':
+        chdman = tmp_path / 'chdman.bat'
+        chdman.write_text(f'@"{sys.executable}" "{fake}" %*\n')
+    else:
+        chdman = tmp_path / 'chdman'
+        chdman.write_text(f'#!/bin/sh\nexec "{sys.executable}" "{fake}" "$@"\n')
+        chdman.chmod(0o755)
+    disc = tmp_path / 'psx' / 'Game.iso'
+    disc.parent.mkdir()
+    disc.write_bytes(b'x' * 2048)
+    result = convert_one_to_chd(str(disc), str(chdman), system='psx', delete_original=True)
+    assert result.get('verify_failed') is True, result
+    assert 'SHA1 in header' in result['error']
+    assert disc.exists()
+
+
+def test_every_program_the_app_runs_is_read_as_utf_8():
+    """text=True alone decodes with the Windows code page."""
+    folders = ('routes', 'services', 'scraper')
+    found = [f'{f.relative_to(ROOT)}:{n}' for folder in folders for f in (ROOT / folder).rglob('*.py')
+             for n, line in enumerate(f.read_text(encoding='utf-8').splitlines(), 1)
+             if re.search(r'\btext=True', line)]
+    assert found == []

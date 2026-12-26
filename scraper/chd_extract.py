@@ -42,7 +42,7 @@ def existing_output(chd_path):
 
 
 def _run(cmd, src, timeout):
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env=host_env())
+    proc = subprocess.run(cmd, capture_output=True, encoding='utf-8', errors='replace', timeout=timeout, env=host_env())
     if proc.returncode != 0:
         raise ExtractError(_failure_reason(proc.stderr, src) or 'chdman failed')
     return proc.stdout or ''
