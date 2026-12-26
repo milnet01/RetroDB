@@ -591,25 +591,26 @@ def api_ss_region_repair_resume():
     return _region_job_reply(ss_region_repair_job.resume())
 
 
-def _ss_region_name(code):
-    """A ScreenScraper region code in words, else the code itself."""
-    names = {
+def _ss_region_names():
+    """{ScreenScraper region code: its name in words}. Built once per page: one
+    page lists thousands of changes (PASS-59-718)."""
+    return {
         'us': _('USA'), 'eu': _('Europe'), 'jp': _('Japan'), 'wor': _('World'),
         'uk': _('United Kingdom'), 'fr': _('France'), 'de': _('Germany'),
         'sp': _('Spain'), 'it': _('Italy'), 'au': _('Australia'),
         'br': _('Brazil'), 'kr': _('Korea'), 'cn': _('China'), 'asi': _('Asia'),
         'ss': _('Any region'),
     }
-    return names.get(code, code.upper())
 
 
 def _swapped_by_system():
     """Every game the region fix changed, grouped by console, its changes in words."""
     from services.jobs.ss_region_repair import swapped_games
     kind_names = {'boxart': _('Box'), 'boxart_3d': _('3D box'), 'manual': _('Manual')}
+    region_names = _ss_region_names()
     by_system = {}
     for game in swapped_games():
-        game['changes'] = [(kind_names[column], _ss_region_name(code))
+        game['changes'] = [(kind_names[column], region_names.get(code, code.upper()))
                            for column, code in game['changes']]
         by_system.setdefault(game['system_name'], []).append(game)
     return by_system
