@@ -59,9 +59,10 @@ def test_bulk_scrape_searches_by_filename_title(db_path, scrape_mode):
          patch('scraper.scraper_manager.scraper_manager.search_games', side_effect=fake_search):
         job._run_scrape()
 
-    assert searched == [
-        "Pitfall!: Pitfall Harry's Jungle Adventure",
+    # Games are scraped side by side, so the order is not fixed.
+    assert sorted(searched) == [
         'Outrun',
+        "Pitfall!: Pitfall Harry's Jungle Adventure",
         'Stored Title Only',  # no ROM file: the stored title is all there is
     ]
 
@@ -75,7 +76,8 @@ def test_a_source_switched_off_mid_run_is_off_for_the_next_game(db_path):
     job = BulkScrapeJob()
     job.game_ids = [1, 2, 3]
     job.scrape_mode = 'full_rescrape'
-    with patch.object(bulk_scrape_mod, '_get_conn', side_effect=lambda: _connect(db_path)), \
+    with patch.object(bulk_scrape_mod, 'GAMES_AT_ONCE', 1), \
+         patch.object(bulk_scrape_mod, '_get_conn', side_effect=lambda: _connect(db_path)), \
          patch.object(bulk_scrape_mod, 'persist_job_start', return_value=None), \
          patch.object(bulk_scrape_mod, 'persist_job_progress', return_value=None), \
          patch.object(bulk_scrape_mod, 'persist_job_complete', return_value=None), \

@@ -80,6 +80,7 @@ CATEGORY_LOGGERS = {
         'scraper.hltb_lookup',
         'services.jobs',
         'services.ai_fill',
+        'services.apply_progress',  # where each game's scrape time went
     ],
     'image_resize': [
         'services.jobs.image_resize',

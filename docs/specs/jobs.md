@@ -33,7 +33,7 @@ can be resumed (or surfaced) on the next start.
 
 | File | Class | Singleton name | What it does |
 |------|-------|----------------|--------------|
-| `bulk_scrape.py` | `BulkScrapeJob` | `bulk_scrape_job` | Bulk metadata fill / full re-scrape across a system or selection; has a per-process **queue** of follow-on jobs and pause/resume/promote/demote operations. |
+| `bulk_scrape.py` | `BulkScrapeJob` | `bulk_scrape_job` | Bulk metadata fill / full re-scrape across a system or selection; has a per-process **queue** of follow-on jobs and pause/resume/promote/demote operations. Scrapes `GAMES_AT_ONCE` games side by side, each on its own thread; the saved `current` counts only games with none unfinished before them, so a resume may repeat a game but never miss one. |
 | `ra_sync.py` | `RASyncJob` | `ra_sync_job` | Per-user RetroAchievements progress sync — pulls per-game earned/total achievements + points. |
 | `ra_refresh.py` | `RARefreshJob` | `ra_refresh_job` | Walks games to discover whether each has a RetroAchievements entry (populates `games.ra_game_id`). |
 | `ra_queue.py` | `RAQueue` | `ra_queue` | Not a job: RA Sync and RA Refresh share one account, so a request made while either runs waits here and starts when both are idle (PASS-59-268). A `start()` refused because one is already running replies with `code: RA_BUSY_CODE`, which the queue reads instead of the message. Routes call `submit()`, which starts the job or queues it under the queue's lock, so a request never jumps one already waiting; `/api/ra-queue` lists and cancels. |

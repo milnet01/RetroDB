@@ -29,6 +29,12 @@ logger = logging.getLogger(__name__)
 # Full Re-scrape, and its variant that keeps media already on disk (PASS-59-133).
 FULL_RESCRAPE_MODES = ('full_rescrape', 'full_rescrape_keep_media')
 
+# How many games a run scrapes at once (PASS-55-4). A game's half minute is nearly
+# all waiting on services. Each service still gets its calls at its own pace
+# (service_limits), and a game takes about 10 seconds of MobyGames' turns, so
+# more than three at once would only queue there.
+GAMES_AT_ONCE = 3
+
 # Every mode a run may have. An unknown one would skip the Fill Missing filter
 # and scrape every game (PASS-59-364).
 VALID_SCRAPE_MODES = ('fill_missing',) + FULL_RESCRAPE_MODES
@@ -185,6 +191,63 @@ def _extract_year_from_result(result):
 # Pass 59.83 — a process-wide sequence, not the queue length: the running job
 # (queue empty) and the first job queued in the same second both got `_0`.
 _JOB_SEQ = itertools.count()
+
+
+class _GamesUnderWay:
+    """The games one run is scraping now, and the place it can resume from.
+
+    Games start in list order but may end out of order. A run cut short is
+    resumed from `resume_point`, which counts a game only once every game before
+    it has ended too: resuming may repeat a finished game, never miss one."""
+
+    def __init__(self, done, success, failed, skipped):
+        self._slots = threading.Semaphore(GAMES_AT_ONCE)
+        self._threads = []
+        self._lock = threading.Lock()
+        self._ended = {}    # place in the list -> the counter it went to
+        self._done = done
+        self._counts = {'success_count': success, 'failed_count': failed,
+                        'skipped_count': skipped}
+
+    def wait_for_slot(self):
+        self._slots.acquire()
+
+    def start(self, work, *args):
+        """Scrape one game in the slot waited for; it is given back at the end."""
+        def run():
+            try:
+                work(*args)
+            finally:
+                self._slots.release()
+        # A daemon, as the run's own thread is: neither may hold up a shutdown.
+        thread = threading.Thread(target=run, daemon=True, name='bulk-scrape-game')
+        try:
+            thread.start()
+        except RuntimeError:  # no thread to be had: the caller counts it failed
+            self._slots.release()
+            raise
+        self._threads = [t for t in self._threads if t.is_alive()] + [thread]
+
+    def join(self):
+        for thread in self._threads:
+            thread.join()
+
+    def ended(self, place, counter):
+        """The game at this place in the list is done; `counter` may be None."""
+        with self._lock:
+            self._ended[place] = counter
+
+    def resume_point(self):
+        """The progress to save: every game before 'current' has ended."""
+        with self._lock:
+            while self._done in self._ended:
+                counter = self._ended.pop(self._done)
+                if counter:
+                    self._counts[counter] += 1
+                self._done += 1
+            return {'current': self._done, 'success': self._counts['success_count'],
+                    'failed': self._counts['failed_count'],
+                    'skipped': self._counts['skipped_count']}
 
 
 class BulkScrapeJob:
@@ -1138,22 +1201,65 @@ class BulkScrapeJob:
                 setattr(self, field, getattr(self, field) + 1)
                 if field == 'success_count' and game_id is not None:
                     self._recently_scraped.append(game_id)
+            _counters[game_id] = field
             if reason:  # a failed or skipped game goes on the list (PASS-59-338)
                 record_outcome(_job_id, game_id, title,
                                'failed' if field == 'failed_count' else 'skipped',
-                               reason, detail, conn=_progress_conn)
+                               reason, detail, conn=_run_conn())
 
         def _stamp(game_id):
-            # The worker's own connection, not a new one per game.
-            if _progress_conn is not None:
-                self._stamp_bulk_scraped(game_id, _progress_conn)
+            # The run's own connection when on its thread, so a run of skipped
+            # games opens none.
+            conn = _run_conn()
+            if conn is not None:
+                self._stamp_bulk_scraped(game_id, conn)
             else:
                 self._stamp_bulk_scraped(game_id)
 
-        def _no_match(game_id, title, reason):
-            # A source at its limit turns "nothing found" into a skip.
-            field = self._no_match_counter(game_id, enabled_scrapers)
-            _count(field, game_id, 'source_limit' if field == 'skipped_count' else reason, title)
+        def _run_conn():
+            # A connection serves only the thread that opened it.
+            return _progress_conn if threading.current_thread() is _run_thread else None
+
+        def _may_go_on():
+            """Wait while paused; False once the run is cancelled or replaced."""
+            while True:
+                with self._lock:
+                    if self.cancelled or _replaced():
+                        return False
+                    if not self.paused:
+                        return True
+                # Pass 48.4 — wait on shutdown_requested so a SIGTERM
+                # short-circuits the pause loop instead of leaving the daemon
+                # thread hanging until the next 0.2s tick (mirrors psn_refresh).
+                if shutdown_requested.wait(0.2):
+                    with self._lock:
+                        return not (self.cancelled or _replaced())
+
+        def _scrape_one(place, game_id, game_dict, title):
+            """One game, on its own thread."""
+            try:
+                # Read per game, as the search does, so a source switched
+                # off in Settings mid-run is off from the next game on.
+                enabled_scrapers = load_scraper_settings().get('enabled', {})
+
+                def _no_match(game_id, title, reason):
+                    # A source at its limit turns "nothing found" into a skip.
+                    field = self._no_match_counter(game_id, enabled_scrapers)
+                    _count(field, game_id,
+                           'source_limit' if field == 'skipped_count' else reason, title)
+
+                self._scrape_game(game_id, game_dict, title, _scrape_mode,
+                                  enabled_scrapers, match_settings,
+                                  _count, _stamp, _no_match)
+            except Exception as e:
+                logger.error(f"Error scraping game {game_id}: {e}")
+                _count('failed_count', game_id, 'error', title, str(e))
+            finally:
+                apply_progress.timing_end()
+                _under_way.ended(place, _counters.pop(game_id, None))
+
+        _run_thread = threading.current_thread()
+        _counters = {}  # game id -> the counter it went to, until its game ends
 
         logger.info(f"Starting bulk scrape job {_job_id} with {len(_game_ids)} games")
 
@@ -1170,14 +1276,12 @@ class BulkScrapeJob:
         # the first periodic save, it would otherwise restart its counts at 0.
         _restored = next((i for i, gid in enumerate(_game_ids) if gid is not None),
                          len(_game_ids))
+        with self._lock:
+            _under_way = _GamesUnderWay(_restored, self.success_count,
+                                        self.failed_count, self.skipped_count)
         if _restored:
-            with self._lock:
-                _progress = {
-                    'current': _restored, 'total': len(_game_ids),
-                    'success': self.success_count, 'failed': self.failed_count,
-                    'skipped': self.skipped_count,
-                }
-            persist_job_progress(persist_id, _progress)
+            persist_job_progress(persist_id, {**_under_way.resume_point(),
+                                              'total': len(_game_ids)})
         _last_persist_time = time.time()
         _last_optimize_time = _last_persist_time
 
@@ -1232,21 +1336,13 @@ class BulkScrapeJob:
                         break
                     self.current_index = i
 
-                # Read per game, as the search does, so a source switched
-                # off in Settings mid-run is off from the next game on.
-                enabled_scrapers = load_scraper_settings().get('enabled', {})
-
                 # Persist progress every 10 items or 30 seconds
                 _now = time.time()
                 if (i % 10 == 0 or _now - _last_persist_time >= 30) and i > 0:
-                    with self._lock:
-                        _progress = {
-                            'current': i, 'total': len(_game_ids),
-                            'success': self.success_count, 'failed': self.failed_count,
-                            'skipped': self.skipped_count,
-                            'current_item': self.current_game_title
-                        }
-                    persist_job_progress(persist_id, _progress, conn=_progress_conn)
+                    persist_job_progress(persist_id, {
+                        **_under_way.resume_point(), 'total': len(_game_ids),
+                        'current_item': self.current_game_title,
+                    }, conn=_progress_conn)
                     _last_persist_time = _now
                     # Periodic ANALYZE for stale-table stats on the long-lived
                     # connection.  Cheap after the 0x10002 hint in _get_conn().
@@ -1257,21 +1353,8 @@ class BulkScrapeJob:
                         except sqlite3.Error:
                             pass
 
-                # Check for pause - wait until resumed.
-                # Pass 48.4 — wait on shutdown_requested so a SIGTERM
-                # short-circuits the pause loop instead of leaving the daemon
-                # thread hanging until the next 0.2s tick (mirrors psn_refresh).
-                while True:
-                    with self._lock:
-                        if not self.paused or self.cancelled or _replaced():
-                            break
-                    if shutdown_requested.wait(0.2):
-                        break
-
-                # Double-check cancel after pause
-                with self._lock:
-                    if self.cancelled or _replaced():
-                        break
+                if not _may_go_on():
+                    break
 
                 # Skip placeholder IDs (used for restored partial progress)
                 if game_id is None:
@@ -1279,6 +1362,7 @@ class BulkScrapeJob:
 
                 # Fetch game info (use pre-fetched data, fall back to individual query)
                 title = None  # an error before the lookup lists the game by id
+                started = False
                 try:
                     game_dict = _prefetched_games.get(game_id) or self._fetch_game(game_id)
                     if not game_dict:
@@ -1287,22 +1371,27 @@ class BulkScrapeJob:
                         continue
                     title = game_dict.get('title', 'Unknown')
 
-                    with self._lock:
-                        if not _replaced():
-                            self.current_game_title = title
-
                     if self._skip_game(game_id, game_dict, title, _scrape_mode,
                                        _count, _stamp):
                         continue
-                    self._scrape_game(game_id, game_dict, title, _scrape_mode,
-                                      enabled_scrapers, match_settings,
-                                      _count, _stamp, _no_match)
+
+                    _under_way.wait_for_slot()
+                    # Paused or cancelled while it waited: this game has not begun.
+                    if not _may_go_on():
+                        break
+                    with self._lock:
+                        self.current_game_title = title
+                    _under_way.start(_scrape_one, i, game_id, game_dict, title)
+                    started = True
 
                 except Exception as e:
                     logger.error(f"Error scraping game {game_id}: {e}")
                     _count('failed_count', game_id, 'error', title, str(e))
                 finally:
-                    apply_progress.timing_end()
+                    if not started and game_id in _counters:
+                        _under_way.ended(i, _counters.pop(game_id))
+
+            _under_way.join()
 
             # Job complete — release prefetched data to free memory
             _prefetched_games.clear()
@@ -1350,6 +1439,7 @@ class BulkScrapeJob:
 
         except Exception as e:
             logger.error(f"Bulk scrape error: {e}")
+            _under_way.join()
             _prefetched_games.clear()
             self._close_progress_conn(_progress_conn)
             _progress_conn = None
