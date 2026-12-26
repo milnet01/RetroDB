@@ -11690,8 +11690,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: feature.
   Source: ROM Tools feature review 2026-12-21 (user approved).
 
-- 📋 [PASS-59-771] **ROM Tools hub groups its cards under Your ROM files, Game information and Pictures (feature, LOW).**
+- ✅ [PASS-59-771] **ROM Tools hub groups its cards under Your ROM files, Game information and Pictures (feature, LOW).**
   templates/rom_tools_hub.html: three headed groups; mark cards that change files. Fits PASS-59-762 and 716.
+  Shipped 2026-12-26: three headed groups, file tools first; the five
+  tools that can change ROM files say so to editors.
   **Layman:** The ROM Tools page puts your file tools first, grouped apart from game-information and picture tools.
   Kind: feature.
   Source: ROM Tools feature review 2026-12-21 (user approved).

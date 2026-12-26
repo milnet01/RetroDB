@@ -15,7 +15,20 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(var(--card-min), 100%), 1fr));
     gap: var(--card-gap);
-    margin-top: 1.5rem;
+}
+
+.tools-group {
+    margin-top: 2rem;
+}
+
+.tools-group-title {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--primary-cyan);
+    letter-spacing: 1px;
+    margin: 0 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .tool-card {
@@ -78,6 +91,11 @@
     flex: 1;
 }
 
+.tool-card-changes {
+    font-size: 0.8rem;
+    color: var(--status-warning);
+}
+
 .tool-card-status {
     display: flex;
     align-items: center;
@@ -123,8 +141,10 @@
     {% endif %}
 </div>
 
+<section class="tools-group" aria-labelledby="romFilesHeading">
+<h2 class="tools-group-title" id="romFilesHeading">{{ _('Your ROM files') }}</h2>
 <div class="tools-grid">
-    {% if has_perm('edit') %}{# PASS-59-684: scans and starts are editor-only #}
+    {% if has_perm('edit') %}
     <a href="{{ url_for('tools.archive_scanner') }}" class="tool-card">
         <div class="tool-card-header">
             <div class="tool-card-icon">📦</div>
@@ -133,6 +153,7 @@
         <div class="tool-card-desc">
             {{ _('Scan ROM archives for corruption, unwanted files, and multi-file disc images. Clean up and create M3U playlists automatically.') }}
         </div>
+        <div class="tool-card-changes">✏️ {{ _('Can move, rename or delete ROM files') }}</div>
         <div class="tool-card-status">
             {% if tool_status.tools.get('7z') or tool_status.tools.get('unzip') %}
             <span class="status-dot available"></span> {{ _('Tools available') }}
@@ -150,6 +171,7 @@
         <div class="tool-card-desc">
             {{ _('Convert disc images (ISO, CUE/BIN, GDI) to compressed CHD format. Save significant storage space while maintaining full compatibility.') }}
         </div>
+        <div class="tool-card-changes">✏️ {{ _('Can move, rename or delete ROM files') }}</div>
         <div class="tool-card-status">
             {% if tool_status.tools.get('chdman') %}
             <span class="status-dot available"></span> {{ _('chdman available') }}
@@ -184,13 +206,62 @@
         <div class="tool-card-desc">
             {{ _('Find duplicate ROMs by hash, filename, or both. Identify wasted storage from region variants and redundant copies.') }}
         </div>
+        <div class="tool-card-changes">✏️ {{ _('Can move, rename or delete ROM files') }}</div>
         <div class="tool-card-status">
             <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
         </div>
     </a>
     {% endif %}
 
+    <a href="{{ url_for('tools.multi_disc_organizer') }}" class="tool-card">
+        <div class="tool-card-header">
+            <div class="tool-card-icon">📀</div>
+            <div class="tool-card-title">{{ _('Multi-Disc Organizer') }}</div>
+        </div>
+        <div class="tool-card-desc">
+            {{ _('Organize multi-disc games into proper folder structures and generate M3U playlists for seamless disc-swapping in emulators.') }}
+        </div>
+        {% if has_perm('edit') %}<div class="tool-card-changes">✏️ {{ _('Can move, rename or delete ROM files') }}</div>{% endif %}
+        <div class="tool-card-status">
+            <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
+        </div>
+    </a>
+
+    <a href="{{ url_for('reports.reports') }}" class="tool-card">
+        <div class="tool-card-header">
+            <div class="tool-card-icon">📊</div>
+            <div class="tool-card-title">{{ _('ROM Reports') }}</div>
+        </div>
+        <div class="tool-card-desc">
+            {{ _('Analyze ROM filenames against naming standards and scraped metadata') }}
+        </div>
+        {% if has_perm('edit') %}<div class="tool-card-changes">✏️ {{ _('Can move, rename or delete ROM files') }}</div>{% endif %}
+        <div class="tool-card-status">
+            <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
+        </div>
+    </a>
+
     {% if has_perm('edit') %}
+    <a href="{{ url_for('tools.rom_tools_settings') }}" class="tool-card">
+        <div class="tool-card-header">
+            <div class="tool-card-icon">⚙️</div>
+            <div class="tool-card-title">{{ _('Tool Settings') }}</div>
+        </div>
+        <div class="tool-card-desc">
+            {{ _('Configure paths, external tool locations, archive types, and other preferences shared across all ROM tools.') }}
+        </div>
+        <div class="tool-card-status">
+            <span class="status-dot no-deps"></span> {{ _('Configuration') }}
+        </div>
+    </a>
+    {% endif %}
+</div>
+</section>
+
+{% if has_perm('edit') %}
+<section class="tools-group" aria-labelledby="gameInfoHeading">
+<h2 class="tools-group-title" id="gameInfoHeading">{{ _('Game information') }}</h2>
+<div class="tools-grid">
     <a href="{{ url_for('duplicate_entries.duplicate_entries_page') }}" class="tool-card">
         <div class="tool-card-header">
             <div class="tool-card-icon">👯</div>
@@ -203,9 +274,7 @@
             <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
         </div>
     </a>
-    {% endif %}
 
-    {% if has_perm('edit') %}
     <a href="{{ url_for('versions.versions_review') }}" class="tool-card">
         <div class="tool-card-header">
             <div class="tool-card-icon">🌐</div>
@@ -231,95 +300,8 @@
             <span class="status-dot no-deps"></span> {{ _('Needs an AI provider (Settings > Scraping)') }}
         </div>
     </a>
-    {% endif %}
-
-    <a href="{{ url_for('tools.multi_disc_organizer') }}" class="tool-card">
-        <div class="tool-card-header">
-            <div class="tool-card-icon">📀</div>
-            <div class="tool-card-title">{{ _('Multi-Disc Organizer') }}</div>
-        </div>
-        <div class="tool-card-desc">
-            {{ _('Organize multi-disc games into proper folder structures and generate M3U playlists for seamless disc-swapping in emulators.') }}
-        </div>
-        <div class="tool-card-status">
-            <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
-        </div>
-    </a>
-
-    {% if has_perm('edit') %}{# PASS-59-684: scans and starts are editor-only #}
-    <a href="{{ url_for('tools.screenshot_dedup') }}" class="tool-card">
-        <div class="tool-card-header">
-            <div class="tool-card-icon">📸</div>
-            <div class="tool-card-title">{{ _('Screenshot Dedup') }}</div>
-        </div>
-        <div class="tool-card-desc">
-            {{ _('Find and remove duplicate screenshots per game using exact file hash or visual similarity matching. Free up storage and clean up your media library.') }}
-        </div>
-        <div class="tool-card-status">
-            <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
-        </div>
-    </a>
-    {% endif %}
-
-    {% if has_perm('edit') %}
-    <a href="{{ url_for('tools.screenshot_review') }}" class="tool-card">
-        <div class="tool-card-header">
-            <div class="tool-card-icon">🎨</div>
-            <div class="tool-card-title">{{ _('Screenshot Review') }}</div>
-        </div>
-        <div class="tool-card-desc">
-            {{ _('Find screenshots that may show another system’s version of a game. ZX Spectrum, Commodore 64 and Game Boy shots are listed with the most suspicious first, and you decide what to remove.') }}
-        </div>
-        <div class="tool-card-status">
-            <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
-        </div>
-    </a>
-    {% endif %}
-
-    <a href="{{ url_for('reports.reports') }}" class="tool-card">
-        <div class="tool-card-header">
-            <div class="tool-card-icon">📊</div>
-            <div class="tool-card-title">{{ _('ROM Reports') }}</div>
-        </div>
-        <div class="tool-card-desc">
-            {{ _('Analyze ROM filenames against naming standards and scraped metadata') }}
-        </div>
-        <div class="tool-card-status">
-            <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
-        </div>
-    </a>
-
-    {% if current_user and current_user.role == 'admin' %}{# PASS-59-684: the action is admin-only #}
-    <button type="button" class="tool-card" data-on-click="startImageResize">
-        <div class="tool-card-header">
-            <div class="tool-card-icon">🖼️</div>
-            <div class="tool-card-title">{{ _('Image Resizer') }}</div>
-        </div>
-        <div class="tool-card-desc">
-            {{ _('Standardize all images to consistent sizes using AI upscaling (Real-ESRGAN) for small images and Lanczos downscaling for large ones. Targets 1080px height for boxart/screenshots and 1280px longest edge for controllers/hardware.') }}
-        </div>
-        <div class="tool-card-status">
-            <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
-        </div>
-    </button>
-    {% endif %}
 
     {% if current_user and current_user.role == 'admin' %}
-    <button type="button" class="tool-card" data-on-click="startBoxBuild">
-        <div class="tool-card-header">
-            <div class="tool-card-icon">&#128230;</div>
-            <div class="tool-card-title">{{ _('Build 3D Boxes') }}</div>
-        </div>
-        <div class="tool-card-desc">
-            {{ _('Builds a turning 3D box, on the real case for its console, for every scraped game with a cover. A scrape now does this by itself; this is for games scraped before. A box imported from Slipcase is never changed.') }}
-        </div>
-        <div class="tool-card-status">
-            <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
-        </div>
-    </button>
-    {% endif %}
-
-    {% if current_user and current_user.role == 'admin' %}{# PASS-59-684: the action is admin-only #}
     <button type="button" class="tool-card" data-on-click="startAltTitlesBackfill">
         <div class="tool-card-header">
             <div class="tool-card-icon">&#127760;</div>
@@ -332,24 +314,7 @@
             <span class="status-dot no-deps"></span> {{ _('Metadata only &middot; no media downloads') }}
         </div>
     </button>
-    {% endif %}
 
-    {% if has_perm('edit') %}{# PASS-59-684: scans and starts are editor-only #}
-    <a href="{{ url_for('maintenance.ss_region_repair_page') }}" class="tool-card">
-        <div class="tool-card-header">
-            <div class="tool-card-icon">&#128230;</div>
-            <div class="tool-card-title">{{ _('Fix Box and Manual Regions') }}</div>
-        </div>
-        <div class="tool-card-desc">
-            {{ _('Older ScreenScraper scrapes could give a game another region\'s box or manual, such as a European box on a USA game. This looks each one up again and swaps it for the right region. Pictures from anywhere else are left alone.') }}
-        </div>
-        <div class="tool-card-status">
-            {% if has_screenscraper_account %}<span class="status-dot available"></span> {{ _('ScreenScraper account found') }}{% else %}<span class="status-dot no-deps"></span> {{ _('Needs a ScreenScraper account') }}{% endif %}
-        </div>
-    </a>
-    {% endif %}
-
-    {% if current_user and current_user.role == 'admin' %}{# PASS-59-684: the action is admin-only #}
     <button type="button" class="tool-card" data-on-click="fixFileRegions">
         <div class="tool-card-header">
             <div class="tool-card-icon">&#127757;</div>
@@ -362,9 +327,7 @@
             <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
         </div>
     </button>
-    {% endif %}
 
-    {% if current_user and current_user.role == 'admin' %}{# PASS-59-684: the action is admin-only #}
     <button type="button" class="tool-card" data-on-click="fixLabels">
         <div class="tool-card-header">
             <div class="tool-card-icon">&#127991;</div>
@@ -377,9 +340,7 @@
             <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
         </div>
     </button>
-    {% endif %}
 
-    {% if current_user and current_user.role == 'admin' %}
     <a href="{{ url_for('mame_names.mame_names_page') }}" class="tool-card">
         <div class="tool-card-header">
             <div class="tool-card-icon">🕹️</div>
@@ -392,9 +353,7 @@
             <span class="status-dot no-deps"></span> {{ _('Needs a MAME list file') }}
         </div>
     </a>
-    {% endif %}
 
-    {% if current_user and current_user.role == 'admin' %}{# PASS-59-684: the action is admin-only #}
     <button type="button" class="tool-card" data-on-click="fixReleaseDates">
         <div class="tool-card-header">
             <div class="tool-card-icon">&#128197;</div>
@@ -410,7 +369,6 @@
     {% endif %}
 
     {# Editors review play times; only an admin starts the bulk lookup (PASS-59-669). #}
-    {% if has_perm('edit') %}
     <button type="button" class="tool-card" data-on-click="checkSavedPlayTimes">
         <div class="tool-card-header">
             <div class="tool-card-icon">&#9201;</div>
@@ -423,22 +381,6 @@
             <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
         </div>
     </button>
-    {% endif %}
-
-    {% if current_user and current_user.role == 'admin' %}{# PASS-59-684: the action is admin-only #}
-    <button type="button" class="tool-card" data-on-click="clearRawgCovers">
-        <div class="tool-card-header">
-            <div class="tool-card-icon">&#128444;</div>
-            <div class="tool-card-title">{{ _('Clear RAWG Pictures from Box Art') }}</div>
-        </div>
-        <div class="tool-card-desc">
-            {{ _('RAWG has no box art, so older scrapes saved a background picture or screenshot as the cover, and that blocks a real cover. This clears those pictures so a scrape can find real covers.') }}
-        </div>
-        <div class="tool-card-status" id="rawgCoversStatus">
-            <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
-        </div>
-    </button>
-    {% endif %}
 
     {% if current_user and current_user.role == 'admin' %}
     <button type="button" class="tool-card" data-on-click="startHltbBulk">
@@ -455,7 +397,6 @@
     </button>
     {% endif %}
 
-    {% if has_perm('edit') %}
     <a href="{{ url_for('games_hltb.hltb_review_page') }}" class="tool-card" id="hltbReviewCard" style="display:none;">
         <div class="tool-card-header">
             <div class="tool-card-icon">&#128214;</div>
@@ -468,23 +409,96 @@
             <span class="status-dot no-deps"></span> {{ _('Requires review') }}
         </div>
     </a>
-    {% endif %}
+</div>
+</section>
+{% endif %}
 
-    {% if has_perm('edit') %}
-    <a href="{{ url_for('tools.rom_tools_settings') }}" class="tool-card">
+{% if has_perm('edit') %}
+<section class="tools-group" aria-labelledby="picturesHeading">
+<h2 class="tools-group-title" id="picturesHeading">{{ _('Pictures') }}</h2>
+<div class="tools-grid">
+    <a href="{{ url_for('tools.screenshot_dedup') }}" class="tool-card">
         <div class="tool-card-header">
-            <div class="tool-card-icon">⚙️</div>
-            <div class="tool-card-title">{{ _('Tool Settings') }}</div>
+            <div class="tool-card-icon">📸</div>
+            <div class="tool-card-title">{{ _('Screenshot Dedup') }}</div>
         </div>
         <div class="tool-card-desc">
-            {{ _('Configure paths, external tool locations, archive types, and other preferences shared across all ROM tools.') }}
+            {{ _('Find and remove duplicate screenshots per game using exact file hash or visual similarity matching. Free up storage and clean up your media library.') }}
         </div>
         <div class="tool-card-status">
-            <span class="status-dot no-deps"></span> {{ _('Configuration') }}
+            <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
         </div>
     </a>
+
+    <a href="{{ url_for('tools.screenshot_review') }}" class="tool-card">
+        <div class="tool-card-header">
+            <div class="tool-card-icon">🎨</div>
+            <div class="tool-card-title">{{ _('Screenshot Review') }}</div>
+        </div>
+        <div class="tool-card-desc">
+            {{ _('Find screenshots that may show another system’s version of a game. ZX Spectrum, Commodore 64 and Game Boy shots are listed with the most suspicious first, and you decide what to remove.') }}
+        </div>
+        <div class="tool-card-status">
+            <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
+        </div>
+    </a>
+
+    <a href="{{ url_for('maintenance.ss_region_repair_page') }}" class="tool-card">
+        <div class="tool-card-header">
+            <div class="tool-card-icon">&#128230;</div>
+            <div class="tool-card-title">{{ _('Fix Box and Manual Regions') }}</div>
+        </div>
+        <div class="tool-card-desc">
+            {{ _('Older ScreenScraper scrapes could give a game another region\'s box or manual, such as a European box on a USA game. This looks each one up again and swaps it for the right region. Pictures from anywhere else are left alone.') }}
+        </div>
+        <div class="tool-card-status">
+            {% if has_screenscraper_account %}<span class="status-dot available"></span> {{ _('ScreenScraper account found') }}{% else %}<span class="status-dot no-deps"></span> {{ _('Needs a ScreenScraper account') }}{% endif %}
+        </div>
+    </a>
+
+    {% if current_user and current_user.role == 'admin' %}
+    <button type="button" class="tool-card" data-on-click="startImageResize">
+        <div class="tool-card-header">
+            <div class="tool-card-icon">🖼️</div>
+            <div class="tool-card-title">{{ _('Image Resizer') }}</div>
+        </div>
+        <div class="tool-card-desc">
+            {{ _('Standardize all images to consistent sizes using AI upscaling (Real-ESRGAN) for small images and Lanczos downscaling for large ones. Targets 1080px height for boxart/screenshots and 1280px longest edge for controllers/hardware.') }}
+        </div>
+        <div class="tool-card-status">
+            <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
+        </div>
+    </button>
+
+    <button type="button" class="tool-card" data-on-click="startBoxBuild">
+        <div class="tool-card-header">
+            <div class="tool-card-icon">&#128230;</div>
+            <div class="tool-card-title">{{ _('Build 3D Boxes') }}</div>
+        </div>
+        <div class="tool-card-desc">
+            {{ _('Builds a turning 3D box, on the real case for its console, for every scraped game with a cover. A scrape now does this by itself; this is for games scraped before. A box imported from Slipcase is never changed.') }}
+        </div>
+        <div class="tool-card-status">
+            <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
+        </div>
+    </button>
+
+    <button type="button" class="tool-card" data-on-click="clearRawgCovers">
+        <div class="tool-card-header">
+            <div class="tool-card-icon">&#128444;</div>
+            <div class="tool-card-title">{{ _('Clear RAWG Pictures from Box Art') }}</div>
+        </div>
+        <div class="tool-card-desc">
+            {{ _('RAWG has no box art, so older scrapes saved a background picture or screenshot as the cover, and that blocks a real cover. This clears those pictures so a scrape can find real covers.') }}
+        </div>
+        <div class="tool-card-status" id="rawgCoversStatus">
+            <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
+        </div>
+    </button>
     {% endif %}
 </div>
+</section>
+{% endif %}
 
 <script nonce="{{ csp_nonce }}">
 function startAltTitlesBackfill() {
