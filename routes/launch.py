@@ -53,11 +53,14 @@ def _handle_to_dict(h):
 
 
 def _status_to_dict(s):
+    # The emulator's error output holds server paths: it goes to the person
+    # who launched the game, or to whoever manages the settings.
+    own = s.user_id == g.user['id'] or has_permission('manage_settings')
     return {
         'state':       s.state,
         'exit_code':   s.exit_code,
         'runtime_s':   s.runtime_s,
-        'stderr_tail': s.stderr_tail,
+        'stderr_tail': s.stderr_tail if own else '',
     }
 
 
@@ -177,9 +180,7 @@ def _spawn(launcher, game_id, ctx):
         return error(_('Could not start %(program)s. The server log has the details.',
                        program=ctx.argv[0]), 500)
 
-    payload = _handle_to_dict(h)
-    payload['argv'] = ctx.argv
-    return success(payload), 202
+    return success(_handle_to_dict(h)), 202
 
 
 def _queue_shaders_if_needed(game_id):

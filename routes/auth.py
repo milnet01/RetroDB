@@ -75,6 +75,18 @@ def _start_session(user_id, password_hash, session_epoch):
     return session['_csrf_token']
 
 
+def _replace_password_hash(user_id, old_hash, new_hash, *, chosen_by_user=False):
+    """Store new_hash only while old_hash is still the stored one; False when
+    it is not. Hashing takes long enough for an admin's reset to land in
+    between, and the reset must win. `chosen_by_user` also ends the forced
+    change."""
+    flag = ', force_password_change = 0' if chosen_by_user else ''
+    with get_db_with_context() as conn:
+        return conn.execute(
+            f"UPDATE users SET password_hash = ?{flag} WHERE id = ? AND password_hash = ?",
+            (new_hash, user_id, old_hash)).rowcount == 1
+
+
 # =============================================================================
 # LOGIN / LOGOUT ROUTES
 # =============================================================================
@@ -147,9 +159,9 @@ def api_login():
     # We have the plaintext here, so this is the natural rehash point.
     password_hash = user['password_hash']
     if needs_rehash(password_hash):
-        password_hash = hash_password(password)
-        execute("UPDATE users SET password_hash = ? WHERE id = ?",
-                (password_hash, user['id']))
+        new_hash = hash_password(password)
+        if _replace_password_hash(user['id'], password_hash, new_hash):
+            password_hash = new_hash
 
     # Login successful. The per-IP failure count is NOT cleared: it ends with
     # its window. Clearing it let any household account holder reset the
@@ -295,6 +307,10 @@ def api_update_user(user_id):
     if 'is_active' in data:
         updates.append('is_active = ?')
         params.append(1 if data['is_active'] else 0)
+    if deactivated:
+        # A cookie from before must not work again if the account is
+        # reactivated within its lifetime.
+        updates.append('session_epoch = COALESCE(session_epoch, 0) + 1')
     
     raw_password = text_field(data, 'new_password')
     if raw_password:
@@ -464,6 +480,16 @@ def api_user_settings():
         'read_languages', 'hide_scanlines', 'museum_view',
     ]
 
+    # Stored as given, so a list or an object is refused here, not by SQLite
+    # or a membership test.
+    for field in ('ra_username', 'ra_api_key', 'psn_username', 'psn_npsso', 'steam_api_key',
+                  'theme_preference', 'locale_preference', 'museum_view', 'timezone'):
+        if data.get(field) is not None and not isinstance(data[field], str):
+            return error(_('Invalid value'), code=422, field=field)
+    per_page = data.get('items_per_page')
+    if per_page is not None and (isinstance(per_page, bool) or not isinstance(per_page, int)):
+        return error(_('Invalid value'), code=422, field='items_per_page')
+
     # The languages boxes and titles are chosen in; only people who scrape
     # have a say. Stored as comma-separated codes; empty means the screen
     # language (scraper.ss_regions.reading_languages).
@@ -494,9 +520,7 @@ def api_user_settings():
 
     # PASS-59-438 — a time zone the server knows, as the setup wizard checks;
     # empty falls back to UTC.
-    if 'timezone' in data and data['timezone'] and (
-            not isinstance(data['timezone'], str)
-            or data['timezone'] not in available_timezones()):
+    if data.get('timezone') and data['timezone'] not in available_timezones():
         return error(_('Unknown time zone'), code=422, field='timezone')
 
     # Pass 59.38 — the stored theme is emitted into every page's FOUC script,
@@ -528,8 +552,12 @@ def api_user_settings():
     if 'rpcs3_trophy_path' in data:
         ok, result = validate_settings_path(data['rpcs3_trophy_path'], allow_empty=True)
         if not ok:
-            return error(_('Invalid RPCS3 trophy folder: %(reason)s') % {'reason': result},
-                         code=422, field='rpcs3_trophy_path')
+            # The reasons tell which folders exist on the server, so only
+            # an admin reads them.
+            message = (_('Invalid RPCS3 trophy folder: %(reason)s') % {'reason': result}
+                       if has_permission('manage_settings')
+                       else _('That folder cannot be used as your RPCS3 trophy folder.'))
+            return error(message, code=422, field='rpcs3_trophy_path')
         data['rpcs3_trophy_path'] = result
 
     # A key box left showing its mask means "unchanged" (PASS-59-295).
@@ -601,7 +629,8 @@ def api_change_password():
 
     # Update password and clear force_password_change flag
     new_hash = hash_password(new_password)
-    execute("UPDATE users SET password_hash = ?, force_password_change = 0 WHERE id = ?", (new_hash, user_id))
+    if not _replace_password_hash(user_id, user['password_hash'], new_hash, chosen_by_user=True):
+        return error(_('Current password is incorrect'), code=403)
 
     record_login_attempt(rl_bucket, True)
 
@@ -636,8 +665,9 @@ def api_force_change_password():
     # Update password and clear force flag
     new_hash = hash_password(new_password)
     user_id = g.user['id']
-    execute("UPDATE users SET password_hash = ?, force_password_change = 0 WHERE id = ?",
-            (new_hash, user_id))
+    if not _replace_password_hash(user_id, g.user['password_hash'], new_hash, chosen_by_user=True):
+        # Reset again meanwhile: this session has ended with the old password.
+        return error(_('Not logged in'), 401)
 
     # Pass 33.5 — same session-rotation contract as api_change_password.
     # force-change-password is the first place a user touches after a
@@ -725,7 +755,10 @@ def api_upload_avatar():
     # rejected upload keeps it (PASS-59-248).
     _delete_custom_avatar(g.user['id'], keep=filename)
 
-    # Update user settings
+    # Update user settings. An account with no settings row would otherwise
+    # match nothing and still answer 200.
+    execute("INSERT OR IGNORE INTO user_settings (user_id) SELECT id FROM users WHERE id = ?",
+            (g.user['id'],))
     execute("UPDATE user_settings SET avatar = ? WHERE user_id = ?", (filename, g.user['id']))
 
     cache_bust = int(time.time())

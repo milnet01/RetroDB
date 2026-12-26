@@ -359,15 +359,15 @@ unless explicitly noted.
 | `/api/scraper-settings` | GET | n/a | `data/scraper_settings.json` |
 | `/api/scraper-settings` | POST | `validate_scraper_settings` (Pass 45.11) | `data/scraper_settings.json` |
 | `/api/scraper-api-keys` | POST | `validate_scraper_api_keys` (Pass 45.11) | `data/scraper_settings.json#api_keys` |
-| `/api/rom-tools/settings` | GET | n/a (login-required, not admin — scanner UI reads it) | `data/rom_tools_config.json` |
+| `/api/rom-tools/settings` | GET | n/a (`@editor_required`, not admin — scanner UI reads it) | `data/rom_tools_config.json` |
 | `/api/rom-tools/settings` | POST | `validate_rom_tools_value` per key (Pass 40.1) | `data/rom_tools_config.json` |
 | `/api/dropdown-options/<category>` | GET | n/a (`@login_required`, not admin — every edit form reads it) | DB (`dropdown_options`) |
 | `/api/dropdown-options/<category>` | POST | n/a — non-empty check only | DB (`dropdown_options`) |
 | `/api/dropdown-options/<int:option_id>` | DELETE | n/a — the `int` converter is the whole check | DB (`dropdown_options`) |
 
-The `/api/rom-tools/settings` GET is intentionally `@login_required` rather
-than `@admin_required` because the archive-scanner page (accessible to
-Player role) reads `roms_path`, `excluded_paths`, and `unwanted_patterns` to
+The `/api/rom-tools/settings` GET is `@editor_required` rather
+than `@admin_required` because the archive-scanner page (an editor page)
+reads `roms_path`, `excluded_paths`, and `unwanted_patterns` to
 populate its scan UI. POST is gated at the handler with an explicit role
 check (`g.user.get('role') != 'admin'`) — the only mutating-but-not-`@admin_required`
 endpoint in this surface.
@@ -528,13 +528,13 @@ difference is the one exception:
 
 - **`POST /api/rom-tools/settings` is admin-gated inside the handler**, not by
   the decorator (`g.user.get('role') != 'admin'` → 403). It shares a rule with a
-  GET that must stay reachable by the Player role, and a decorator gates the
+  GET that editors must reach, and a decorator gates the
   rule, not the method. It is the only mutating endpoint in this surface not
   decorated `@admin_required`; see API endpoints.
 
 The GETs that are **not** admin-gated:
 
-- `/api/rom-tools/settings` GET — `@login_required`, as above.
+- `/api/rom-tools/settings` GET — `@editor_required`, as above.
 - `/api/dropdown-options/<category>` GET — `@login_required`; every game edit
   form reads its vocabulary, so restricting it to admins would break the Player
   role's edit UI.

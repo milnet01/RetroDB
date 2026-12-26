@@ -538,6 +538,13 @@ def _user_config_values(path):
     return out
 
 
+def _create_private(path):
+    """An empty file at `path` that only this account can read."""
+    if os.path.lexists(path):
+        os.remove(path)
+    os.close(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600))
+
+
 def merged_config(example, old_config, out_path):
     """Write the new config.py to out_path: example with the user's values
     from old_config and the old file's permissions."""
@@ -547,6 +554,8 @@ def merged_config(example, old_config, out_path):
     for key, value in _user_config_values(old_config).items():
         text = re.sub(rf'^({key}[ \t]*=[ \t]*)(?:"[^"\n]*"|\'[^\'\n]*\'|True|False)',
                       lambda m, v=value: m.group(1) + repr(v), text, count=1, flags=re.M)
+    # It holds API keys: private until it has the old file's mode.
+    _create_private(out_path)
     with open(out_path, 'w', encoding='utf-8') as f:
         f.write(text)
     try:
@@ -832,6 +841,9 @@ def restore_database(plan, log):
     tmp = db + '.restore-partial'
     aside = []
     try:
+        # The copy holds password hashes and tokens: private from its first
+        # byte, until copy2 gives it the backup's own mode.
+        _create_private(tmp)
         shutil.copy2(backup, tmp)
         _fsync_file(tmp)
         # The -wal holds the live database's latest writes, and would be

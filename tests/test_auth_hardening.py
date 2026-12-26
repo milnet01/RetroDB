@@ -237,6 +237,7 @@ class TestPasswordPolicyAndRateLimit:
         import routes.auth as auth_mod
         monkeypatch.setattr(auth_mod, 'query', lambda *a, **k: None)
         monkeypatch.setattr(auth_mod, 'execute', lambda *a, **k: 1)
+        monkeypatch.setattr(auth_mod, '_replace_password_hash', lambda *a, **k: True)
         return auth_mod
 
     def test_create_user_needs_12_characters(self, admin_test_client, monkeypatch):
@@ -300,7 +301,7 @@ class TestPasswordPolicyAndRateLimit:
         self._stub_account_db(monkeypatch)
         client, csrf = admin_test_client(
             user={'id': 1, 'username': 'forced', 'role': 'admin',
-                  'force_password_change': 1})
+                  'force_password_change': 1, 'password_hash': 'h'})
 
         def post(pw):
             return client.post('/api/profile/force-change-password',

@@ -49,12 +49,13 @@ def _tab_hrefs(html):
 
 def test_viewer_tab_row_has_only_read_only_pages(admin_test_client):
     import app as app_module
-    html = _page(admin_test_client, '/tools/settings', VIEWER)
+    html = _page(admin_test_client, '/tools/multi-disc-organizer', VIEWER)
     hrefs = _tab_hrefs(html)
     with app_module.app.test_request_context():
-        gated = {app_module.app.url_for(ep) for ep in EDITOR_TABS}
+        gated = {app_module.app.url_for(ep) for ep in
+                 (*EDITOR_TABS, 'tools.rom_tools_settings')}
         shown = {app_module.app.url_for(ep) for ep in (
-            'tools.multi_disc_organizer', 'reports.reports', 'tools.rom_tools_settings')}
+            'tools.multi_disc_organizer', 'reports.reports')}
     assert not (hrefs & gated)
     assert shown <= hrefs
 

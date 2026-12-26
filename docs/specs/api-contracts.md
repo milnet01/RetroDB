@@ -88,11 +88,10 @@ status string. Actual shapes:
   The version is no new disclosure: the unauthenticated login page already
   shows it in the sidebar footer (`templates/base.html`).
 - `/ready` (DB probe pass) → `{"status": "ready"}` (HTTP 200).
-- `/ready` (DB probe fail) → `{"status": "not_ready", "error": str(e)}` (HTTP 503).
+- `/ready` (DB probe fail) → `{"status": "not_ready", "error": "database unavailable"}` (HTTP 503).
 
-The `str(e)` in the 503 failure body is a deliberate operator-debug carve-out
-— `/ready` is operator-facing, not a public `/api/*` endpoint, so the §13
-sanitisation rule does not apply. Do not copy this shape for new routes.
+The probe needs no sign-in, so the 503 body is fixed text; the exception goes
+to the log.
 
 ---
 
@@ -111,7 +110,7 @@ sanitisation rule does not apply. Do not copy this shape for new routes.
 | **409 Conflict** | A write would violate a uniqueness constraint or duplicate an in-flight job. Currently used sparingly; most write conflicts surface as 400 with a descriptive `error`. |
 | **413 Payload Too Large** | Werkzeug raises this from `MAX_CONTENT_LENGTH` before the handler runs. `app.py:560-575` converts it to the standard envelope for `/api/*`. |
 | **422 Unprocessable Entity** | Well-formed input that fails validation (e.g. password < 12 chars, an unknown locale). Pass a `field=` kwarg when the failure is field-scoped — see §3.2 below. |
-| **429 Too Many Requests** | Rate-limit triggered. Both the custom IP/user bucket (login + change-password) and Flask-Limiter use 429 as the status code. Envelope shape differs — the custom bucket returns the standard `error()` envelope; Flask-Limiter returns plain HTML/text (its built-in default). See §7.3. |
+| **429 Too Many Requests** | Rate-limit triggered. Both the custom IP/user bucket (login + change-password) and Flask-Limiter use 429 as the status code. Both return the standard `error()` envelope on `/api/*`. See §7.3. |
 | **500 Internal Server Error** | Unhandled exception. The `@handle_api_errors` decorator (§4) emits the standard envelope; the global 500 handler does the same for anything that escapes. |
 | **503 Service Unavailable** | `/ready` — DB probe failed. Also any other `/api/*` path before first-run setup is done: `app.check_first_time_setup` answers `{"success": false, "error": "Setup required", "setup_required": true}` instead of redirecting to `/setup`. |
 

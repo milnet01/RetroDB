@@ -97,7 +97,7 @@ from services.atomic_io import atomic_write_json
 from services.database import query
 from services.auth import (
     hash_password, get_current_user, get_user_settings,
-    has_permission, login_required, ROLE_PERMISSIONS, VALID_ROLES,
+    has_permission, login_required, ROLE_PERMISSIONS,
     MIN_PASSWORD_LENGTH,
 )
 from services.game_utils import (
@@ -164,8 +164,12 @@ def _get_secret_key():
                 key = f.read().strip()
                 if key:
                     return key
-    except (OSError, UnicodeDecodeError):
-        pass
+    except (OSError, UnicodeDecodeError) as e:
+        # Left as it is: writing a new key over it would sign everyone out
+        # for good.
+        logging.getLogger(__name__).warning(
+            "Could not read %s, so this run uses a temporary session key: %s", key_path, e)
+        return secrets.token_hex(32)
     # Generate new key
     key = secrets.token_hex(32)
     # Pass 45.5 — atomic_write_text chmods the tmpfile to 0o600 *before*
@@ -1453,8 +1457,8 @@ def index():
 #     `resume_job` route calls; the banner then offers Resume or Start. Without
 #     it the banner only offers Dismiss. The route looks it up at call time
 #     because `services.jobs` is not imported at the top of this file.
-#   `roles`: the roles the job's start route accepts, and so may resume or
-#     dismiss it; missing means admin only.
+#   `roles`: the roles that may start the job, and so may resume or dismiss
+#     it; missing means admin only.
 #   `always_interrupted`: the job starts running the moment it is requested
 #     and is never queued, so a row without a progress count means it was cut
 #     off, not that it was waiting. (ai_fill_bulk and mame_names save no
@@ -1464,15 +1468,14 @@ _JOB_TYPES = {
     'bulk_scrape': {'handler': 'bulk_scrape_job', 'roles': _EDITORS},
     'ra_refresh': {'handler': 'ra_refresh_job', 'roles': ('admin',)},
     'ra_sync': {'handler': 'ra_sync_job', 'roles': _EDITORS},
-    # login_required: any signed-in role
-    'psn_refresh': {'handler': 'psn_refresh_job', 'roles': VALID_ROLES},
+    'psn_refresh': {'handler': 'psn_refresh_job', 'roles': _EDITORS},
     'steam_sync': {'handler': 'steam_sync_job', 'roles': _EDITORS},
     'xbox_sync': {'handler': 'xbox_sync_job', 'roles': _EDITORS},
     'museum_generate': {'handler': 'museum_generate_job', 'roles': _EDITORS},
     'ai_fill_bulk': {'handler': 'ai_fill_bulk_job', 'roles': _EDITORS,
                      'always_interrupted': True},
     'mame_names': {'always_interrupted': True},
-    'ss_region_repair': {'always_interrupted': True},
+    'ss_region_repair': {'roles': _EDITORS, 'always_interrupted': True},
     'hltb_bulk': {},
     'alt_titles_backfill': {},
     'webp_migrate': {},
@@ -1891,8 +1894,7 @@ def setup_browse_folders():
     if _setup_is_done():
         return api_error(_('Setup has already been completed'), 403)
 
-    data = request.get_json() or {}
-    requested_path = data.get('path', '')
+    requested_path = text_field(json_body(), 'path')
 
     # Default to user's home directory
     home_dir = os.path.expanduser('~')

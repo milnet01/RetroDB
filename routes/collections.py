@@ -557,8 +557,11 @@ def api_get_list_games(list_id):
     if not lst:
         return error(_('List not found'), 404)
 
+    # Named columns: any role can add a game to its own list, and the whole
+    # row holds file paths and the game's launch arguments.
     games = query("""
-        SELECT g.*, s.name AS system_name, lg.position, lg.added_at AS list_added_at
+        SELECT g.id, g.title, g.system_id, g.boxart, s.name AS system_name,
+               lg.position, lg.added_at AS list_added_at
         FROM list_games lg
         JOIN games g ON g.id = lg.game_id
         LEFT JOIN systems s ON s.id = g.system_id

@@ -24,6 +24,7 @@ from services.jobs.base import (
     try_acquire_singleton_or_warn,
 )
 from services.jobs.ra_queue import RA_BUSY_CODE
+from services.log_redactor import redact
 
 logger = logging.getLogger(__name__)
 
@@ -399,7 +400,7 @@ class RARefreshJob:
             with self._lock:
                 self.completed = True
                 self.running = False
-                self.error_message = str(e)
+                self.error_message = redact(str(e))
             release_singleton_fd(self)
             if persist_id:
                 persist_job_complete(persist_id, status='failed', error=str(e))

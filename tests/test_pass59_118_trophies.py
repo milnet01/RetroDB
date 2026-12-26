@@ -103,7 +103,8 @@ def test_dashboard_achievement_totals_are_the_callers(ra_db):  # noqa: F811
     ('ra_refresh', {'system_id': None}, 'admin', True),
     ('steam_sync', {'user_id': 1}, 'player', False),           # editor job
     ('psn_refresh', {'user_id': 1}, 'player', False),          # someone else's job
-    ('psn_refresh', {'user_id': 2}, 'player', True),           # the caller's own
+    ('psn_refresh', {'user_id': 2}, 'editor', True),           # the caller's own
+    ('psn_refresh', {'user_id': 2}, 'player', False),          # editor job
 ])
 def test_resume_job_needs_the_starting_routes_rights(admin_test_client, monkeypatch,
                                                      job_type, params, role, allowed):

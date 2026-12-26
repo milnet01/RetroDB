@@ -88,6 +88,22 @@ SECRET_API_KEY_FIELDS = frozenset({
     'screenscraper_devpassword',
     'screenscraper_devid',
     'removebg_api_key',
+    'rawg_api_key',   # the older name rawg_key_from still reads
+})
+
+# The fields GET may send as they are. Any field on neither list is masked, so
+# a key an older or hand-edited file holds is not sent in plain text.
+PLAIN_API_KEY_FIELDS = frozenset({
+    'igdb_client_id',
+    'screenscraper_username',
+    'ra_username',
+    'steam_id',
+    'ai_provider',
+    'ai_gemini_model',
+    'ai_gemini_project_id',
+    'ai_openai_model',
+    'ai_claude_model',
+    'ai_claude_web_search',
 })
 
 # Passwords show no characters at all, not even the last four (PASS-59-362).
@@ -118,17 +134,17 @@ def is_masked_sentinel(value):
 
 
 def mask_api_keys_for_response(api_keys):
-    """Return a copy of `api_keys` with SECRET_API_KEY_FIELDS masked."""
+    """Return a copy of `api_keys` with all but PLAIN_API_KEY_FIELDS masked."""
     if not isinstance(api_keys, dict):
         return api_keys
     masked = {}
     for key, value in api_keys.items():
         if key in PASSWORD_FIELDS:
             masked[key] = MASKED_SENTINEL_PREFIX if value else ''
-        elif key in SECRET_API_KEY_FIELDS:
-            masked[key] = mask_api_key(value)
-        else:
+        elif key in PLAIN_API_KEY_FIELDS:
             masked[key] = value
+        else:
+            masked[key] = mask_api_key(value)
     return masked
 
 
@@ -564,13 +580,7 @@ def _check_screenscraper(api_keys, timeout):
     ss_devid = api_keys.get('screenscraper_devid', '')
     ss_devpassword = api_keys.get('screenscraper_devpassword', '')
 
-    # Pass 33.11: downgrade username/devid to DEBUG; INFO only sees
-    # booleans so routine check output never holds the raw credentials.
-    logger.debug(
-        f"ScreenScraper check - username: {ss_username}, "
-        f"has_password: {bool(ss_password)}, devid: {ss_devid}, "
-        f"has_devpass: {bool(ss_devpassword)}"
-    )
+    # Booleans only: the username and developer id are credentials.
     logger.info(
         "ScreenScraper check configured: "
         f"has_username={bool(ss_username)}, has_password={bool(ss_password)}, "

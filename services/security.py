@@ -5,6 +5,7 @@
 # and login rate limiting. Used across all route blueprints.
 # =============================================================================
 
+import ntpath
 import os
 import time
 import threading
@@ -45,10 +46,10 @@ def safe_filename(filename):
     if not filename or not isinstance(filename, str):
         return None
     if '..' in filename or '/' in filename or '\\' in filename:
-        logger.warning(f"Rejected unsafe filename: {filename}")
+        logger.warning("Rejected unsafe filename: %r", filename)
         return None
     if os.sep != '/' and os.sep != '\\' and os.sep in filename:
-        logger.warning(f"Rejected unsafe filename: {filename}")
+        logger.warning("Rejected unsafe filename: %r", filename)
         return None
     return filename
 
@@ -60,6 +61,23 @@ _FORBIDDEN_ROOTS = frozenset({
     '/', '/etc', '/boot', '/root', '/proc', '/sys', '/dev',
     '/bin', '/sbin', '/lib', '/lib64', '/usr',
 })
+
+
+def _is_windows_system_path(path, environ):
+    """True for the Windows system drive or the Windows folder itself."""
+    drive = environ.get('SystemDrive', 'C:')
+    roots = (drive + '\\', environ.get('SystemRoot', drive + '\\Windows'))
+
+    def same(p):
+        return ntpath.normcase(ntpath.normpath(p))
+    return same(path) in {same(root) for root in roots}
+
+
+def is_protected_root(canonical):
+    """True when the resolved path is a system root no setting may name."""
+    if canonical in _FORBIDDEN_ROOTS or canonical.rstrip('/') in _FORBIDDEN_ROOTS:
+        return True
+    return os.name == 'nt' and _is_windows_system_path(canonical, os.environ)
 
 
 def validate_settings_path(user_path, *, allow_empty=True):
@@ -95,7 +113,7 @@ def validate_settings_path(user_path, *, allow_empty=True):
     # is fine, and the resolved path is what is returned.
     if os.path.normpath(stripped.rstrip('/')) != canonical.rstrip('/') and os.path.islink(stripped.rstrip('/') or '/'):
         return False, 'path is a symlink that resolves elsewhere'
-    if canonical in _FORBIDDEN_ROOTS or canonical.rstrip('/') in _FORBIDDEN_ROOTS:
+    if is_protected_root(canonical):
         return False, 'path is a protected system directory'
     try:
         home = os.path.realpath(os.path.expanduser('~'))
@@ -132,7 +150,8 @@ def safe_path(user_path, allowed_base):
         # A drive root already ends with the separator (PASS-59-845).
         prefix = base if base.endswith(os.sep) else base + os.sep
         if not canonical.startswith(prefix) and canonical != base:
-            logger.warning(f"Rejected path traversal attempt: {user_path} (resolved to {canonical}, outside {base})")
+            logger.warning("Rejected path traversal attempt: %r (resolved to %r, outside %r)",
+                           user_path, canonical, base)
             return None
 
         return canonical
@@ -258,6 +277,10 @@ def release_login_attempt(key):
         entry = _login_attempts.get(key)
         if entry and entry['failures'] > 0:
             entry['failures'] -= 1
+            # No failure left: the window must run from the next one, not
+            # from this request (auth.md §9).
+            if not entry['failures']:
+                _login_attempts.pop(key, None)
 
 
 def record_login_attempt(key, success):

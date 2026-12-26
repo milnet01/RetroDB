@@ -69,19 +69,9 @@ All services live in-process (same Flask worker as the rest of RetroDB). `LocalL
 
 The launch feature introduces a coarse split between "edits the catalog" and "plays games" that the existing three-role structure doesn't cleanly express. Adding one new role (`Player`) and two new permissions (`launch`, `track_progress`) covers the household / multi-user case without RBAC sprawl.
 
-### `services/auth.py::ROLE_PERMISSIONS` — final shape after edit
+### `services/auth.py::ROLE_PERMISSIONS`
 
-```python
-ROLE_PERMISSIONS = {
-    'admin':  {'view', 'edit', 'delete_metadata', 'delete_rom', 'scrape',
-               'manage_users', 'manage_settings', 'system_functions',
-               'launch', 'track_progress'},                    # 2 added to existing
-    'editor': {'view', 'edit', 'delete_metadata', 'scrape',
-               'launch', 'track_progress'},                    # 2 added to existing
-    'player': {'view', 'launch', 'track_progress'},            # NEW ROLE
-    'viewer': {'view'},                                         # unchanged
-}
-```
+[`auth.md`](auth.md) §3 gives each role's permissions.
 
 Permission semantics:
 
@@ -90,7 +80,7 @@ Permission semantics:
 | `launch` | `POST /api/game/<id>/launch`, `POST /api/launch/<token>/kill`, `POST /api/launch/<token>/disk-next`, through `launch_required_permission`, whose default it is: the three check the same permission, so whoever may start a game may stop it. (`GET .../status` and `GET /api/launches/active` are `view`-only — same as a Viewer being able to see what someone else is doing.) |
 | `track_progress` | `POST /api/game/<id>/completion` (`routes/games.py:1101`), `POST /api/game/<id>/track-view` (`routes/games.py:1119`), and any future write-on-play endpoints (e.g. last-played timestamp, future `launch_sessions` playtime updater). |
 
-These are the **only** routes whose decorators change as part of this pass. Everything else keeps its current `@admin_required` / `@editor_required` decorator. In particular: Player **cannot** edit game metadata, manage scrape, manage users, or change settings. The two existing `track-view` / `completion` endpoints are upgraded from "any logged-in user" (current state) to "users with `track_progress` permission" — Editor and Admin retain access; Viewer loses it; Player gains it. Viewers losing this is intentional: you couldn't realistically track progress as a Viewer because you couldn't launch the game in the first place.
+These are the **only** routes whose decorators change as part of this pass. Everything else keeps its current `@admin_required` / `@editor_required` decorator. In particular: Player **cannot** edit game metadata, manage scrape, manage users, or change settings. The two existing `track-view` / `completion` endpoints need the `track_progress` permission; [`auth.md`](auth.md) §3 says which roles hold it.
 
 ### Decorator — already exists
 
@@ -314,9 +304,9 @@ class Launcher(Protocol):
 
 | Method | Path | Decorator | Behavior |
 |---|---|---|---|
-| POST | `/api/game/<int:game_id>/launch` | `@permission_required(settings["launch_required_permission"])` | Resolve + launch. **202** with `{token, pid, emulator: {id,name}, argv, started_at}`. **403** if user lacks the configured launch permission. **404** if game missing. **409** if same `game_id` already running and policy=`reject` (body includes `existing_token`). **422** on resolver failure (missing emulator, binary not found, rom missing, core missing). **500** on `OSError` from `Popen`. |
-| GET | `/api/launch/<token>/status` | `@permission_required('view')` | **200** `{state, exit_code, runtime_s, game_id, emulator_id}`. **404** if token unknown. Any logged-in user can poll status. |
-| POST | `/api/launch/<token>/kill` | `settings["launch_required_permission"]`, as launch | **200** with the post-kill `LaunchStatus`. **404** if unknown. **403** RBAC. Admin can additionally kill any token via the future "kill any" admin endpoint; v1 only allows kill if the caller holds the launch permission. |
+| POST | `/api/game/<int:game_id>/launch` | `@permission_required(settings["launch_required_permission"])` | Resolve + launch. **202** with `{token, pid, game_id, emulator_id, started_at}`; the command line is not sent. **403** if user lacks the configured launch permission. **404** if game missing. **409** if same `game_id` already running and policy=`reject` (body includes `existing_token`). **422** on resolver failure (missing emulator, binary not found, rom missing, core missing). **500** on `OSError` from `Popen`. |
+| GET | `/api/launch/<token>/status` | `@permission_required('view')` | **200** `{state, exit_code, runtime_s, stderr_tail}`. **404** if token unknown. Any logged-in user can poll status; `stderr_tail` (the emulator's error output, which holds server paths) is empty unless the caller launched the game or holds `manage_settings`. |
+| POST | `/api/launch/<token>/kill` | `settings["launch_required_permission"]`, as launch | **200** with the post-kill status, as the status route gives it. **404** if unknown. **403** RBAC. Admin can additionally kill any token via the future "kill any" admin endpoint; v1 only allows kill if the caller holds the launch permission. |
 | GET | `/api/launches/active` | `@permission_required('view')` | **200** `{launches: [LaunchHandle...]}`, each with the game's `title` and `disk_swap` (RetroArch launched with a `.m3u`). Used by the nav indicator. |
 | POST | `/api/launch/<token>/disk-next` | `@permission_required('launch')` | Sends `DISK_NEXT` to RetroArch's network command port (127.0.0.1:55355), after a `GET_STATUS` probe. **200** sent. **404** token not running. **409** the launch has no disk list, or RetroArch did not answer (Network Commands off). |
 | POST | `/api/settings/retroarch/detect?validate=true\|false` | `@admin_required` | Runs the auto-detect probe (see §RetroArch path auto-detect). **200** with `{binary: {...}, cores_dir: {...}}`. Admin-only since it writes settings. |
@@ -334,7 +324,7 @@ Three additions to existing pages — no new top-level nav.
 ### Game detail page (`templates/game_detail.html`)
 
 - New primary button next to "Edit": **▶ Play** (Bootstrap `btn-success`).
-- Right of it: a small label `via <emulator_name>`. Hovering it shows a tooltip with the resolved argv. Clicking opens the existing edit modal scrolled to the new "Launch" section.
+- Right of it: a small label `via <emulator_name>`. Clicking opens the existing edit modal scrolled to the new "Launch" section.
 
 ### Edit-game modal (`templates/_modals/...` — existing)
 
@@ -394,7 +384,7 @@ A small ▶ badge appears in the existing top-nav (next to the user menu) when `
   - `binary_name`: matches `^[a-zA-Z0-9._-]+$`.
   - `binary_path_override`: must be absolute, must exist, must be executable (`os.access(p, os.X_OK)`).
   - Special-cased: `retroarch_binary = "flatpak run <app-id>"` where `<app-id>` matches `^[a-zA-Z0-9._-]+$`.
-- **RBAC.** Launch endpoints check `has_permission(settings["launch_required_permission"])` (default `"launch"`). Viewer cannot launch; Player, Editor, Admin can. The `track_progress` endpoints (`completion`, `track-view`) tighten from "any logged-in user" to `track_progress`-permission only — Viewer loses access (intentional: they can't launch the game so progress tracking is meaningless), Player gains it.
+- **RBAC.** Launch endpoints check `has_permission(settings["launch_required_permission"])` (default `"launch"`). Viewer cannot launch; Player, Editor, Admin can. The `track_progress` endpoints (`completion`, `track-view`) need that permission ([`auth.md`](auth.md) §3).
 - **CSRF.** Existing RetroDB CSRF middleware (if present) covers the new POST endpoints. If RetroDB doesn't currently have CSRF on `POST /api/...` endpoints, this spec doesn't add it — note as a roadmap item.
 - **Rate-limit.** Out of scope for v1. A single-user instance with editor RBAC is sufficient. Note as a follow-on for multi-user public deployments.
 

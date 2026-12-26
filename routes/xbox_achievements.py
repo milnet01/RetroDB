@@ -163,7 +163,8 @@ def api_xbox_sync_single(game_id):
 def api_xbox_sync_status():
     """Get bulk Xbox achievement sync status."""
     from services.jobs import xbox_sync_job
-    return jsonify(xbox_sync_job.get_status())
+    from services.jobs.base import status_for_viewer
+    return jsonify(status_for_viewer(xbox_sync_job, g.user['id']))
 
 
 @bp.route('/api/xbox-achievements/sync-all', methods=['POST'])

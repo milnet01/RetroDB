@@ -10,6 +10,7 @@ import logging
 from datetime import datetime, timezone
 
 from services.jobs.checkpoint import resume_rows, sync_checkpoint
+from services.log_redactor import redact
 from services.jobs.base import (
     _get_conn, _commit_with_retry,
     persist_job_start, persist_job_progress, persist_job_complete,
@@ -769,7 +770,7 @@ class SteamSyncJob:
             with self._lock:
                 self.completed = True
                 self.running = False
-                self.error_message = str(e)
+                self.error_message = redact(str(e))
             release_singleton_fd(self)
             if persist_id:
                 persist_job_complete(persist_id, status='failed', error=str(e))
@@ -1104,7 +1105,7 @@ class XboxSyncJob:
             with self._lock:
                 self.completed = True
                 self.running = False
-                self.error_message = str(e)
+                self.error_message = redact(str(e))
             release_singleton_fd(self)
             if persist_id:
                 persist_job_complete(persist_id, status='failed', error=str(e))

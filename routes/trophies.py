@@ -609,8 +609,9 @@ def trophy_game(npwr_id):
 def api_scan_trophies():
     """Re-read the caller's own RPCS3 trophy folder into the cache.
 
-    Any signed-in user: it reads only their own folder and writes nothing
-    but the cache, which otherwise stays stale until a restart (PASS-59-241).
+    Any signed-in user: it reads their own folder, or the household's when
+    they have set none, and writes nothing but the cache, which otherwise
+    stays stale until a restart (PASS-59-241).
     """
     global _trophy_cache
 
@@ -1902,23 +1903,12 @@ def api_psn_bulk_refresh_status():
     """Get status of PSN bulk refresh job.
 
     The progress fields are shared -- any signed-in user may see THAT a
-    refresh is running, which the nav badge and toast both need. The two
-    identity fields are not: `current_game` / `current_npwr` name the game
-    another household member is refreshing right now. Pass 48.4 fixed
-    exactly this leak 900 lines up in this file for the per-game sync
-    states, and the bulk-refresh singleton was left carrying it.
-
-    Filtered here rather than in get_status(), which reports the job as it is
-    and does not know who is asking.
+    refresh is running, which the nav badge and toast both need. The game
+    being refreshed and the error are the owner's (status_for_viewer).
     """
     from services.jobs import psn_refresh_job
-    status = psn_refresh_job.get_status()
-    owner = getattr(psn_refresh_job, '_user_id', None)
-    if owner is not None and owner != g.user['id']:
-        status['current_game'] = None
-        status['current_npwr'] = None
-        # The error can quote the owner's PSN sign-in failure (PASS-59-240).
-        status['error'] = None
+    from services.jobs.base import status_for_viewer
+    status = status_for_viewer(psn_refresh_job, g.user['id'])
     # `success` is the reply flag; the job's success count goes out as
     # `success_count` (PASS-59-431).
     status['success_count'] = status.pop('success', 0)

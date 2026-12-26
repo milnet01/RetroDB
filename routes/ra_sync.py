@@ -13,7 +13,7 @@ from services.api_helpers import handle_api_errors, success, error, job_reply
 from services.auth import login_required, admin_required, editor_required
 from services.database import query, execute
 from services.jobs import ra_sync_job, ra_refresh_job, ra_queue
-from services.jobs.base import may_control
+from services.jobs.base import may_control, queue_for_viewer, status_for_viewer
 
 logger = logging.getLogger(__name__)
 
@@ -73,7 +73,8 @@ def api_refresh_retroachievements():
 @login_required
 def api_refresh_retroachievements_status():
     """Get status of the RA refresh background job"""
-    return jsonify({**ra_refresh_job.get_status(), 'ra_queue': ra_queue.items()})
+    return jsonify({**status_for_viewer(ra_refresh_job, g.user['id']),
+                    'ra_queue': queue_for_viewer(ra_queue.items(), g.user['id'])})
 
 
 @bp.route('/api/refresh-retroachievements/cancel', methods=['POST'])

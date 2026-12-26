@@ -36,8 +36,10 @@ def test_resumable_types_are_those_with_a_resume_handler():
     assert app_module._RESUMABLE_JOB_TYPES == with_handler
 
 
-def test_resume_roles_cover_exactly_the_resumable_types():
-    assert set(app_module._RESUME_ROLES) == app_module._RESUMABLE_JOB_TYPES
+def test_resume_roles_cover_the_resumable_types_and_the_region_repair():
+    # ss_region_repair cannot be resumed, but its editors may dismiss it.
+    assert set(app_module._RESUME_ROLES) == (
+        app_module._RESUMABLE_JOB_TYPES | {'ss_region_repair'})
 
 
 def test_banner_for_museum_job_uses_its_name(monkeypatch):

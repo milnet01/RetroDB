@@ -14,6 +14,7 @@ from services.database import query, get_db
 from services.auth import login_required, editor_required, get_user_ra_credentials
 from services.api_helpers import handle_api_errors, success, error, job_reply
 from services.jobs import ra_sync_job, ra_refresh_job, ra_queue
+from services.jobs.base import queue_for_viewer, status_for_viewer
 from services import ra_sign_in
 from routes.ra_sync import queued_reply
 
@@ -376,7 +377,8 @@ def api_sync_system_achievements(system_id):
 @login_required
 def api_achievements_sync_status():
     """Get current RA sync job status, with the RA jobs waiting behind it"""
-    return jsonify({**ra_sync_job.get_status(), 'ra_queue': ra_queue.items()})
+    return jsonify({**status_for_viewer(ra_sync_job, g.user['id']),
+                    'ra_queue': queue_for_viewer(ra_queue.items(), g.user['id'])})
 
 
 @bp.route('/api/achievements/sync-cancel', methods=['POST'])

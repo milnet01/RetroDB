@@ -613,6 +613,7 @@
         <div class="bottom-section">
             <h2 class="section-title-sm">⏱️ {{ _('Play Time') }}</h2>
             <div class="hltb-section" id="hltbSection">
+                {% if has_perm('edit') %}
                 <!-- Search Input -->
                 <input type="text"
                        id="hltbSearchQuery"
@@ -653,6 +654,8 @@
                     </div>
                 </div>
 
+                {% endif %}
+
                 <!-- Saved results -->
                 <div id="hltbSaved" style="{% if game.playtime_estimate %}display: block;{% else %}display: none;{% endif %}">
                     {% if game.hltb_match_name %}
@@ -682,9 +685,11 @@
                         {% endif %}
                     </div>
                     {{ play_time_source(game.playtime_source, game.playtime_reports) }}
+                    {% if has_perm('edit') %}
                     <div class="hltb-actions" style="margin-top: var(--spacing-sm);">
                         <button type="button" class="btn btn-sm btn-danger" data-on-click="clearHLTB">✕ {{ _('Clear') }}</button>
                     </div>
+                    {% endif %}
                 </div>
             </div>
         </div>

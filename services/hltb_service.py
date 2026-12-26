@@ -467,8 +467,8 @@ class HLTBLookup:
         if not q:
             raise HLTBError(_('No search query provided'))
 
-        # Capped (PASS-59-363): each title is an HLTB request, and any
-        # signed-in user can send the list.
+        # Capped (PASS-59-363): each title is a request to an outside service,
+        # and the caller chooses the list.
         alts = [str(t).strip()[:_MAX_ALT_TITLE_LEN]
                 for t in alternate_titles if str(t).strip()][:_MAX_ALT_TITLES] \
             if isinstance(alternate_titles, list) else []

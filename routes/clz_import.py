@@ -584,6 +584,15 @@ def api_clz_import():
     # A malformed entry fails alone.
     failed = sum(1 for game in games if not isinstance(game, dict))
     games = [game for game in games if isinstance(game, dict)]
+    for game in games:
+        system_id = game.get('system_id')
+        if isinstance(system_id, str) and system_id.isdecimal():
+            game['system_id'] = int(system_id)
+    # Any other kind of id would fail the whole import further down.
+    usable = [game for game in games
+              if game.get('system_id') is None or type(game['system_id']) is int]
+    failed += len(games) - len(usable)
+    games = usable
 
     # A system the preview named as new is created now, for an admin only.
     is_admin = bool(g.user and g.user.get('role') == 'admin')

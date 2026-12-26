@@ -271,8 +271,16 @@ callers. Routes MUST go through this module, not raw SQL. Pinned by
 `services.auth.get_user_ra_credentials()` prefers the logged-in user's
 per-account creds from `user_settings` and, on miss, delegates to
 `scraper.retroachievements.get_ra_credentials()`, which reads the install-wide
-fallback from `config.py` / `settings.json`. This is the **only** install-wide
-fallback permitted; every other read scopes by `g.user['id']` strictly.
+fallback from `config.py` / `settings.json`.
+
+There are three install-wide fallbacks; every other read scopes by
+`g.user['id']` strictly:
+
+- the RA credentials above, for everyone;
+- the RPCS3 trophy folder, for everyone who has set none
+  (`routes/trophies.py::get_user_trophy_path`);
+- the Steam API key and Steam ID, for admins who have saved no usable pair of
+  their own (`services/jobs/platform_sync.py::_get_steam_credentials`).
 
 ---
 
@@ -325,7 +333,8 @@ hash and the account's `users.session_epoch` under the app's secret key
 (epoch 0 leaves the hash alone). `get_current_user` answers None when the
 stamp does not match. Sign-out raises `session_epoch`, so a copy of the
 cookie stops working and the account is signed out on every device
-(PASS-59-361; user, 2026-12-07). A password change, a forced
+(PASS-59-361; user, 2026-12-07). Deactivating an account raises it too, so
+an old cookie stays dead if the account is reactivated. A password change, a forced
 change or an admin reset writes a new hash, so every other session of that
 account is signed out; the session that made the change gets a fresh stamp.
 A sign-in that upgrades an old-format hash (§8) also writes a new hash.
@@ -548,16 +557,18 @@ Contracts any new code / refactor MUST honour. Each is a bug if violated.
    on `POST` / `PUT` / `DELETE`. `@editor_required` for metadata
    mutation, `@admin_required` for user/settings management,
    `@permission_required(perm)` for finer grain. The only bare mutating
-   routes guard themselves in the body:
+   routes are these:
    - `auth.api_login` — before sign-in; rate limit and password (§9).
+   - `auth.logout` — ends only the caller's own session. CSRF still applies
+     (§10).
    - `auth.api_user_settings`, `auth.api_change_password`,
      `auth.api_force_change_password` — answer 401 when `g.user` is
      unset.
    - `setup_api`, `setup_browse_folders` — no sign-in; answer 403 once
      setup is complete or a ROM path is set. CSRF still applies (§10).
 2. **Read-only API routes still need `@login_required` (or stronger).**
-   Public exceptions are small and explicit (login, setup, static,
-   analytics).
+   Public exceptions are small and explicit: login, setup, static files,
+   `/`, `/changelog`, `/help`, `/health`, `/ready` and `/api/timezones`.
 3. **Per-user data is ALWAYS queried with `WHERE owner_id = ?` or
    `WHERE user_id = ?`.** Bare reads / writes on the §5 tables are
    cross-user leaks.
