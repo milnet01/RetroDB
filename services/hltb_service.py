@@ -624,6 +624,9 @@ class HLTBPendingQueue:
         rows = query(f"SELECT * FROM hltb_pending_matches {where}", params)
         applied = 0
         for r in rows or []:
+            # A time typed meanwhile takes its game's row off the queue.
+            if not query("SELECT 1 FROM hltb_pending_matches WHERE id = ?", (r['id'],), one=True):
+                continue
             self._apply(dict(r))
             applied += 1
         return applied

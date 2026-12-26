@@ -983,7 +983,8 @@ def sweep_old_job_history(retention_days=None):
                 "DELETE FROM job_queue "
                 "WHERE status IN ('completed', 'failed', 'dismissed', 'cancelled') "
                 "AND completed_at IS NOT NULL "
-                "AND completed_at < datetime('now', ?)",
+                # Stored as ISO with a T; datetime() puts both in one form.
+                "AND datetime(completed_at) < datetime('now', ?)",
                 (f'-{int(retention_days)} days',)
             )
             deleted = c.rowcount

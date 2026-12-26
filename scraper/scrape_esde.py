@@ -25,6 +25,7 @@ from scraper.title_normalizer import retry_without_accents
 # Import settings_manager for dynamic path resolution
 # (config.py has empty defaults; actual paths live in data/settings.json)
 import settings_manager
+from services.atomic_io import atomic_copy
 from services.media_paths import video_dir
 from services.release_dates import source_date
 
@@ -643,15 +644,8 @@ def _copy_media(db_game_id, src_path, dest_folder, stem):
         if os.path.getsize(src_path) > cap:
             logger.warning(f"  Not copying {dest_folder}: {src_path} is over {cap} bytes")
             return None
-        # Copied beside the target, then renamed over it: a failed
-        # copy never truncates the art already there (A09a#7).
-        tmp_path = os.path.join(dest_dir, f'.{filename}.part')
-        try:
-            shutil.copy2(src_path, tmp_path)
-            os.replace(tmp_path, dest_path)
-        finally:
-            if os.path.exists(tmp_path):
-                os.remove(tmp_path)
+        # In one step: a failed copy never truncates the art already there (A09a#7).
+        atomic_copy(src_path, dest_path)
         # Standardize image size for supported types
         if dest_folder in ('boxart', 'screenshots', 'boxart_3d', 'boxart_back'):
             try:
@@ -758,7 +752,7 @@ def copy_esde_media(db_game_id, game_data, system_folder=None, existing=None):
                 dest = os.path.join(box_scans.scans_dir(), name)
                 os.makedirs(box_scans.scans_dir(), exist_ok=True)
                 try:
-                    shutil.copyfile(src, dest)
+                    atomic_copy(src, dest)
                     finalize_downloaded_image(dest, 'box_scans')
                     copied['box_scans_media'] = name
                     logger.info(f"  Copied physical media: {os.path.basename(src)}")
@@ -852,7 +846,7 @@ def import_system_logos():
                         dest_path = os.path.join(dest_dir, f'{system_folder}{ext}')
                         if not os.path.exists(dest_path):
                             try:
-                                shutil.copy2(logo_path, dest_path)
+                                atomic_copy(logo_path, dest_path)
                                 logger.info(f"Imported logo for {system_folder} ({ext})")
                                 imported += 1
                             except Exception as e:
@@ -887,7 +881,7 @@ def import_system_logos():
                             dest_path = os.path.join(dest_dir, f'{system}{file_ext}')
                             if not os.path.exists(dest_path):
                                 try:
-                                    shutil.copy2(src_path, dest_path)
+                                    atomic_copy(src_path, dest_path)
                                     logger.info(f"Imported logo for {system} from theme ({file_ext})")
                                     imported += 1
                                 except Exception as e:

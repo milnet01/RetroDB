@@ -94,6 +94,9 @@ def test_an_install_drains_the_jobs_itself(monkeypatch):
     """On Windows os.kill ends the process at once, so app.py's handler, which
     drains the jobs elsewhere, never runs."""
     steps = []
+    # A helper an earlier test left running would be killed through the same
+    # os.kill this test records.
+    monkeypatch.setattr('services.upscale_worker.stop_all', lambda: None)
     monkeypatch.setattr('services.jobs.base.request_shutdown',
                         lambda timeout=None: steps.append('drain'))
     monkeypatch.setattr(updater.os, 'kill', lambda pid, sig: steps.append('kill'))

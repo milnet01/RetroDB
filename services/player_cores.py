@@ -511,21 +511,28 @@ def fetch_info() -> bool:
     folder = info_dir()
     if any(folder.glob('*.info')):
         return True
-    part = folder / '.info.zip.part'
+    part = folder.parent / '.info.zip.part'
+    staging = None
     try:
-        folder.mkdir(parents=True, exist_ok=True)
+        folder.parent.mkdir(parents=True, exist_ok=True)
         _download(INFO_URL, part)
+        # Unpacked aside, then moved in whole: one .info file counts as all.
+        staging = Path(tempfile.mkdtemp(dir=folder.parent, prefix='.info-'))
         with zipfile.ZipFile(part) as zf:
             for member in zf.infolist():
                 name = os.path.basename(member.filename)
                 if name.endswith('.info') and not member.is_dir() and member.file_size < 1 << 20:
-                    (folder / name).write_bytes(zf.read(member))
+                    (staging / name).write_bytes(zf.read(member))
+        folder_swap.swap_into_place(staging, folder)
+        staging = None
         return True
     except (CoreInstallError, OSError, zipfile.BadZipFile, requests.RequestException) as e:
         logger.warning("Core information files not downloaded: %s", e)
         return False
     finally:
         part.unlink(missing_ok=True)
+        if staging:
+            shutil.rmtree(staging, ignore_errors=True)
 
 
 def install_shaders() -> Path:

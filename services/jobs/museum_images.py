@@ -105,7 +105,7 @@ class MuseumImageFetchJob:
             # Lazy import: the fetch helpers live with the Museum routes.
             from routes.museum import (
                 _controller_dirs, _fetch_and_process_image, _get_removebg_key,
-                _store_controller_photo,
+                _store_controller_photo, own_photo_name,
             )
             conn = _get_conn()
             controllers = conn.execute(
@@ -139,7 +139,7 @@ class MuseumImageFetchJob:
                         f".fetch-{ctrl['id']}-{secrets.token_hex(4)}.webp")
                     if result:
                         folder = _controller_dirs()[0]
-                        fetched, final = os.path.join(folder, result), f"{ctrl['id']}.webp"
+                        fetched, final = os.path.join(folder, result), own_photo_name(ctrl['id'])
                         try:
                             # Fill-only: a photo the user set while this one
                             # was fetched is kept, and the file moves into

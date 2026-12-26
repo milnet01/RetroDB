@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Optional
 
 import settings_manager
+from services.atomic_io import atomic_copy
 
 logger = logging.getLogger(__name__)
 
@@ -76,7 +77,7 @@ def _place(target: Path, source: Path):
         if source.is_dir():
             logger.warning("BIOS: could not link folder %s; the player will not see it", source)
             return
-        shutil.copy2(source, target)
+        atomic_copy(source, target)
 
 
 def _own_folder(path: Path):

@@ -41,10 +41,12 @@ from typing import Optional
 from urllib.parse import urlparse
 
 import requests
+
 from flask_babel import lazy_gettext as _
 
 import config
 from services import folder_swap
+from services.atomic_io import atomic_write_text
 from services.child_env import host_env
 from services.disc_serial import SERIAL_RE
 from services.mame_names import rom_set_name
@@ -716,7 +718,14 @@ def _place_fbneo(game_id, rom_path: Path, system: Path) -> None:
         player_bios._own_folder(system / 'fbneo' / 'cheats')
     rec['fbneo_cheats'] = str(dest)
     player._save_record(game_id, rec)
-    _copy(src, dest)
+    try:
+        _copy(src, dest)
+    except OSError:
+        # Nothing was copied, so a file put there later is the user's.
+        if not dest.exists():
+            rec.pop('fbneo_cheats')
+            player._save_record(game_id, rec)
+        raise
 
 
 def _plays_in_fbneo(game) -> bool:
@@ -890,7 +899,7 @@ def _player_save(game, enabled, source) -> None:
         rec['cheat_source'] = current
         player._save_record(game['id'], rec)
     if enabled is not None:
-        own.write_text(_set_cht(_read_text(own), set(enabled)), encoding='utf-8')
+        atomic_write_text(str(own), _set_cht(_read_text(own), set(enabled)))
 
 
 def _save_pack_sources(sources):

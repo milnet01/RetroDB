@@ -8,7 +8,7 @@ from flask import Blueprint, request, render_template
 from flask_babel import gettext as _
 import logging
 
-from services.database import query, execute, get_db
+from services.database import query, execute, get_db, get_db_with_context
 from services.auth import login_required, editor_required, permission_required
 from services.api_helpers import handle_api_errors, success, error
 
@@ -186,16 +186,19 @@ def api_add_controller():
 @handle_api_errors
 def api_delete_controller(controller_id):
     """Delete a controller"""
-    # Clear any default_controller_id references first
-    execute("UPDATE systems SET default_controller_id = NULL WHERE default_controller_id = ?", (controller_id,))
-    # Remove from junction table
-    execute("DELETE FROM system_controllers WHERE controller_id = ?", (controller_id,))
-    # A shipped one stays deleted: the startup fill skips its key (PASS-59-350)
-    execute("""INSERT OR IGNORE INTO controllers_removed (catalog_id)
-               SELECT catalog_id FROM controllers WHERE id = ? AND catalog_id IS NOT NULL""",
-            (controller_id,))
-    # Delete the controller
-    execute("DELETE FROM controllers WHERE id = ?", (controller_id,))
+    with get_db_with_context() as conn:
+        # Clear any default_controller_id references first
+        conn.execute("UPDATE systems SET default_controller_id = NULL "
+                     "WHERE default_controller_id = ?", (controller_id,))
+        # Remove from junction table
+        conn.execute("DELETE FROM system_controllers WHERE controller_id = ?", (controller_id,))
+        # A shipped one stays deleted: the startup fill skips its key (PASS-59-350)
+        conn.execute("""INSERT OR IGNORE INTO controllers_removed (catalog_id)
+                        SELECT catalog_id FROM controllers
+                        WHERE id = ? AND catalog_id IS NOT NULL""",
+                     (controller_id,))
+        # Delete the controller
+        conn.execute("DELETE FROM controllers WHERE id = ?", (controller_id,))
     return success()
 
 
@@ -357,26 +360,29 @@ def _set_default_controllers(system_id, controller_ids):
         if not query("SELECT id FROM controllers WHERE id = ?", (controller_id,), one=True):
             return error(_('Controller not found'), 404)
 
-    execute("UPDATE system_controllers SET is_default = 0 WHERE system_id = ?", (system_id,))
-    # Auto-assign writes this column, so clear it too.
-    execute("UPDATE systems SET default_controller_id = NULL WHERE id = ?", (system_id,))
+    # One transaction: a failure never leaves the system with no default.
+    with get_db_with_context() as conn:
+        conn.execute("UPDATE system_controllers SET is_default = 0 WHERE system_id = ?",
+                     (system_id,))
+        # Auto-assign writes this column, so clear it too.
+        conn.execute("UPDATE systems SET default_controller_id = NULL WHERE id = ?", (system_id,))
 
-    for controller_id in controller_ids:
-        existing = query("""
-            SELECT id FROM system_controllers
-            WHERE system_id = ? AND controller_id = ?
-        """, (system_id, controller_id), one=True)
-
-        if existing:
-            execute("""
-                UPDATE system_controllers SET is_default = 1
+        for controller_id in controller_ids:
+            existing = conn.execute("""
+                SELECT id FROM system_controllers
                 WHERE system_id = ? AND controller_id = ?
-            """, (system_id, controller_id))
-        else:
-            execute("""
-                INSERT INTO system_controllers (system_id, controller_id, is_default)
-                VALUES (?, ?, 1)
-            """, (system_id, controller_id))
+            """, (system_id, controller_id)).fetchone()
+
+            if existing:
+                conn.execute("""
+                    UPDATE system_controllers SET is_default = 1
+                    WHERE system_id = ? AND controller_id = ?
+                """, (system_id, controller_id))
+            else:
+                conn.execute("""
+                    INSERT INTO system_controllers (system_id, controller_id, is_default)
+                    VALUES (?, ?, 1)
+                """, (system_id, controller_id))
     return None
 
 

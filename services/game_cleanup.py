@@ -275,13 +275,18 @@ def clear_scraped_data(system_id=None, delete_images=False):
     # delete_game_images() failure only strands files on disk, never a broken DB
     # reference. The orphan sweep keeps them while their game is live.
     # `games` already holds the captured paths, so the delete still has them.
-    if system_id:
-        execute(
-            f"UPDATE games SET {set_clause} WHERE system_id = ? AND scraped = 1",
-            (system_id,),
-        )
-    else:
-        execute(f"UPDATE games SET {set_clause} WHERE scraped = 1")
+    # The titles are reset in the same transaction: a re-run skips a game
+    # this UPDATE has already marked unscraped.
+    with get_db_with_context() as conn:
+        if system_id:
+            conn.execute(
+                f"UPDATE games SET {set_clause} WHERE system_id = ? AND scraped = 1",
+                (system_id,),
+            )
+        else:
+            conn.execute(f"UPDATE games SET {set_clause} WHERE scraped = 1")
+        for game_id in game_ids_to_reset:
+            reset_game_title_from_filename(game_id, conn)
     cleared = len(game_ids_to_reset)
     upscale_queue.forget_cleared()
     from services.game_query import invalidate_filter_cache
@@ -300,19 +305,6 @@ def clear_scraped_data(system_id=None, delete_images=False):
     for game in games:
         delete_scans_of(game)
         remove_if_built(game)
-
-    if game_ids_to_reset:
-        # try/finally so a raise inside reset_game_title_from_filename can't
-        # leak this fresh connection (get_db() opens a new handle each call).
-        conn = get_db()
-        try:
-            for game_id in game_ids_to_reset:
-                reset_game_title_from_filename(game_id, conn)
-            # A caller-supplied connection is never committed by the reset
-            # itself; without this the close() rolled every title back.
-            conn.commit()
-        finally:
-            conn.close()
 
     logger.info(
         f"Cleared scraped data from {cleared} games"

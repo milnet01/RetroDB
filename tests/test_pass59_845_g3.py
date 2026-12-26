@@ -238,8 +238,10 @@ def test_ra_resume_drops_a_game_unlinked_since(db, monkeypatch):
 
 
 def test_a_failed_progress_clear_leaves_the_games_linked(monkeypatch):
+    import contextlib
     import inspect
     import sqlite3
+    from types import SimpleNamespace
 
     import app
     from routes import ra_sync
@@ -251,7 +253,8 @@ def test_a_failed_progress_clear_leaves_the_games_linked(monkeypatch):
         ran.append(sql)
 
     monkeypatch.setattr(ra_sync, 'query', lambda *a, **k: [{'id': 1}])
-    monkeypatch.setattr(ra_sync, 'execute', execute)
+    monkeypatch.setattr(ra_sync, 'get_db_with_context',
+                        lambda: contextlib.nullcontext(SimpleNamespace(execute=execute)))
     with app.app.test_request_context(), pytest.raises(sqlite3.OperationalError):
         inspect.unwrap(ra_sync.api_clear_ra_data_system)(1)
     assert ran == []

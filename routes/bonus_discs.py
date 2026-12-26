@@ -439,9 +439,11 @@ def api_auto_link_bonus_discs():
     with get_db_with_context() as conn:
         # Mark every disc first, so no game picked as a parent below is
         # marked a bonus disc later in the sweep (PASS-59-249).
-        for game in result['games']:
-            conn.execute("UPDATE games SET is_bonus_disc = 1 WHERE id = ?", (game['id'],))
-        for game in result['games']:
+        # One marked "not a bonus disc" since detection ran is left alone.
+        marked = [game for game in result['games'] if conn.execute(
+            "UPDATE games SET is_bonus_disc = 1 "
+            "WHERE id = ? AND COALESCE(not_bonus_disc, 0) = 0", (game['id'],)).rowcount]
+        for game in marked:
             # Try to find and link parent
             if game['base_title']:
                 # The same matching the manual link list uses, run on this

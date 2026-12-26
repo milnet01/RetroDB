@@ -19,6 +19,9 @@
 # TestDestructiveEndpointsRequireAuth).
 
 import os
+from contextlib import nullcontext
+from types import SimpleNamespace
+
 import pytest
 
 from tests._util import REPO_ROOT as _REPO_ROOT, read_module_source, read_source
@@ -93,8 +96,9 @@ class TestPasswordRequiredForAllRoles:
 
         def _execute(sql, params=()):
             inserts.append((sql, tuple(params)))
-            return 1
-        monkeypatch.setattr(auth_mod, 'execute', _execute)
+            return SimpleNamespace(lastrowid=1)
+        monkeypatch.setattr(auth_mod, 'get_db_with_context',
+                            lambda: nullcontext(SimpleNamespace(execute=_execute)))
         client, csrf = admin_test_client()
         resp = client.post('/api/users/create', headers={'X-CSRF-Token': csrf},
                            json={'username': 'hash-check', 'role': role,

@@ -11,7 +11,7 @@ import logging
 from services.analytics import invalidate_analytics_cache
 from services.api_helpers import handle_api_errors, success, error, job_reply
 from services.auth import login_required, admin_required, editor_required
-from services.database import query, execute
+from services.database import query, execute, get_db_with_context
 from services.jobs import ra_sync_job, ra_refresh_job, ra_queue
 from services.jobs.base import may_control, queue_for_viewer, status_for_viewer
 
@@ -171,20 +171,19 @@ def api_clear_ra_data_system(system_id):
 
     game_ids = [g['id'] for g in games]
 
-    # Progress first: should this fail, the games stay linked and a retry
-    # finds them.
+    # Progress and links in one transaction: a retry finds games by their
+    # links, so neither may go alone.
     placeholders = ','.join('?' * len(game_ids))
-    execute(f"""
-        DELETE FROM game_achievement_progress
-        WHERE game_id IN ({placeholders}) AND {_RA_ROWS}
-    """, game_ids)
-
-    # Clear ra_game_id from games table
-    execute("""
-        UPDATE games SET ra_game_id = NULL, ra_title = NULL, ra_achievement_count = NULL,
-            ra_points = NULL, has_retroachievements = 0, ra_copy_fits = NULL
-        WHERE system_id = ?
-    """, (system_id,))
+    with get_db_with_context() as conn:
+        conn.execute(f"""
+            DELETE FROM game_achievement_progress
+            WHERE game_id IN ({placeholders}) AND {_RA_ROWS}
+        """, game_ids)
+        conn.execute("""
+            UPDATE games SET ra_game_id = NULL, ra_title = NULL, ra_achievement_count = NULL,
+                ra_points = NULL, has_retroachievements = 0, ra_copy_fits = NULL
+            WHERE system_id = ?
+        """, (system_id,))
 
     invalidate_analytics_cache()
     return success(
@@ -221,12 +220,13 @@ def api_clear_ra_data_all():
     count = query("SELECT COUNT(*) as c FROM games WHERE ra_game_id IS NOT NULL", one=True)['c']
 
     # Clear all ra_game_id values (only touch rows that have RA data)
-    execute("UPDATE games SET ra_game_id = NULL, ra_title = NULL, ra_achievement_count = NULL, "
-            "ra_points = NULL, has_retroachievements = 0, ra_copy_fits = NULL "
-            "WHERE ra_game_id IS NOT NULL")
-
-    # Clear all RA progress data
-    execute(f"DELETE FROM game_achievement_progress WHERE {_RA_ROWS}")
+    # The links and every user's RA progress, in one transaction.
+    with get_db_with_context() as conn:
+        conn.execute("UPDATE games SET ra_game_id = NULL, ra_title = NULL, "
+                     "ra_achievement_count = NULL, ra_points = NULL, "
+                     "has_retroachievements = 0, ra_copy_fits = NULL "
+                     "WHERE ra_game_id IS NOT NULL")
+        conn.execute(f"DELETE FROM game_achievement_progress WHERE {_RA_ROWS}")
 
     invalidate_analytics_cache()
     return success(

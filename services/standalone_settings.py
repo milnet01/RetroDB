@@ -317,8 +317,10 @@ def disc_ids(game) -> tuple:
     if not serial and not os.path.exists(game['rom_path'] or ''):
         return serial, crc
     with get_db_with_context() as conn:
-        conn.execute("UPDATE games SET disc_serial = ?, disc_crc = ? WHERE id = ?",
-                     (serial, crc, game['id']))
+        # Only for the disc that was read: the path may have changed since.
+        conn.execute("UPDATE games SET disc_serial = ?, disc_crc = ? "
+                     "WHERE id = ? AND rom_path = ?",
+                     (serial, crc, game['id'], game['rom_path']))
         conn.commit()
     return serial, crc
 

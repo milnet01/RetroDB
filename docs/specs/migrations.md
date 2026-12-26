@@ -255,6 +255,9 @@ live DB; there is no "snapshot before migrating" step.
 *current* live DB into `pre_restore_<timestamp>.db` before overwriting it.
 This is the only "undo" the system offers for a bad restore.
 
+**When a restore is refused.** While a background job or any user's full PSN
+sync runs (409).
+
 **How a restore writes.** The backup is copied into the live database with
 SQLite's backup API, never swapped in as a file (PASS-59-249). SQLite takes
 its own locks, so connections other threads hold see the restored data, and

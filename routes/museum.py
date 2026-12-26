@@ -11,12 +11,13 @@ from services.api_helpers import job_reply
 import json
 import os
 import re
+import secrets
 import logging
 import requests
 
 
 import config
-from services.database import get_request_db
+from services.database import get_request_db, query
 from services.i18n_labels import N_
 from services.image_utils import ALLOWED_IMAGE_FORMATS
 from services.auth import login_required, editor_required
@@ -634,6 +635,16 @@ def cleanup_controller_images():
 # API ROUTES — Controller Images
 # =============================================================================
 
+def own_photo_name(controller_id):
+    """`<id>.webp`, or a new name while a controller of another name shows that
+    file: one renamed after sharing it keeps its picture."""
+    name = f"{controller_id}.webp"
+    shared = query(
+        "SELECT 1 FROM controllers WHERE image = ? AND name != "
+        "(SELECT name FROM controllers WHERE id = ?)", (name, controller_id), one=True)
+    return f"{controller_id}-{secrets.token_hex(4)}.webp" if shared else name
+
+
 def _persist_controller_image(controller_id, image_data, filename=None, cut_out=False):
     """Save image_data as ``controllers/<controller_id>.webp`` (RGBA, cropped, standardized).
 
@@ -661,11 +672,10 @@ def _persist_controller_image(controller_id, image_data, filename=None, cut_out=
         controllers_dir = _controller_dirs()[0]
         os.makedirs(controllers_dir, exist_ok=True)
 
-        filename = filename or f"{controller_id}.webp"
+        filename = filename or own_photo_name(controller_id)
         filepath = os.path.join(controllers_dir, filename)
         # Written beside it and moved into place, so a full disk or a crash
         # never leaves a broken picture where the old one was (PASS-59-372).
-        import secrets
         partial = os.path.join(controllers_dir, f".{controller_id}-{secrets.token_hex(4)}.webp")
         try:
             img.save(partial, 'WEBP', quality=85)

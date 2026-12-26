@@ -825,6 +825,7 @@ def backup_database(plan, log):
             src.close()
         if not ok or ok[0] != 'ok':
             raise UpdateFailed('the database copy failed its integrity check')
+        _fsync_file(tmp)
         os.replace(tmp, backup)
         _fsync_dir(folder)
     except BaseException:

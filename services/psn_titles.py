@@ -255,7 +255,9 @@ def save_psn_game_trophies(client, npwr_id, psn_game, target_title, conn, user_i
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(psn_game_id, trophy_id) DO UPDATE SET
                 group_id = excluded.group_id,
-                group_name = excluded.group_name,
+                -- a name typed since by_hand was read stays
+                group_name = CASE WHEN group_name_set_by_hand = 1
+                                  THEN group_name ELSE excluded.group_name END,
                 name = excluded.name,
                 description = excluded.description,
                 trophy_type = excluded.trophy_type,
