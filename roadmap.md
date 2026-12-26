@@ -11660,8 +11660,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: feature.
   Source: ROM Tools feature review 2026-12-21 (user approved).
 
-- 📋 [PASS-59-766] **CHD Converter can turn a CHD back into its original files (feature, LOW).**
+- ✅ [PASS-59-766] **CHD Converter can turn a CHD back into its original files (feature, LOW).**
   chdman extractcd / extractdvd (installed, 0.289) from the CHD Converter page; writes beside the CHD, refuses to overwrite.
+  CHD Converter, What to do: Turn CHD back into disc files
+  (scraper/chd_extract.py).
   **Layman:** You can undo a CHD conversion and get the original disc files back.
   Kind: feature.
   Source: ROM Tools feature review 2026-12-21 (user approved).
