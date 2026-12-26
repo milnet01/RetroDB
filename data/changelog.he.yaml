@@ -1,6 +1,9 @@
 - version: 4.0.0
   date: '2026-12-09'
   tags:
+  - type: fix
+    label: "RetroDB עובד טוב יותר ב-Windows. המרת דיסק שנכשלת בבדיקה שלה כבר לא נחשבת תקינה כשההודעה של הממיר מכילה אות עם סימן הטעמה, כך שהדיסק המקורי נשמר. הליבות, תיקיית ה-BIOS ומקשי הבקר של Commodore 64 של RetroArch נמצאים לצד retroarch.exe, משחקי .zip נפתחים בלי תוכנה נוספת, וכל תוכנה שחסרה מצוינת בשמה. דף המשחק, שינוי שם ROM, סורק הארכיונים והרשומות הכפולות מציגים את שם הקובץ במקום את הנתיב המלא שלו, הכפתור עיין בדפי כלי ROM פועל כשתיקיית ה-ROM היא כונן שלם, ושמות תיקיות עם סימני הטעמה בהגדרות נקראים כהלכה"
+    en: "RetroDB works better on Windows. A disc conversion that fails its check is no longer taken as good when the converter's message holds an accented letter, so the original disc is kept. RetroArch's cores, BIOS folder and Commodore 64 controller keys are found beside retroarch.exe, .zip games unpack without another program, and any program that is missing is named. The game page, Rename ROM, the archive scanner and duplicate entries show a file's name instead of its whole path, Browse on the ROM Tools pages works when the ROM folder is a whole drive, and accented folder names in settings are read correctly"
   - type: performance
     label: "גירודים המוניים נמשכים בערך חצי מהזמן. RetroDB עובד כעת על שלושה משחקים בו-זמנית, ועדיין לא פונה לשום שירות מהר יותר ממה שהוא מתיר. בהשהיה או בביטול, שלושת המשחקים האלה מסיימים קודם"
     en: "Bulk scrapes take about half the time. RetroDB now works on three games at once, while still asking each service no faster than it allows. Pausing or cancelling lets those three finish first"

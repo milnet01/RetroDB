@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 20:47+0200\n"
+"POT-Creation-Date: 2026-12-26 23:31+0200\n"
 "PO-Revision-Date: 2026-07-01 09:16+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hant\n"
@@ -185,7 +185,7 @@ msgstr "遊戲庫中沒有遊戲"
 msgid "Setup has already been completed"
 msgstr "設定已經完成"
 
-#: app.py:1922 routes/settings.py:562 routes/tools.py:522
+#: app.py:1922 routes/settings.py:562 routes/tools.py:524
 msgid "Permission denied"
 msgstr "權限被拒絕"
 
@@ -234,9 +234,9 @@ msgstr "未找到系統，或該系統沒有包含成就的遊戲"
 #: routes/achievements.py:179 routes/achievements.py:469
 #: routes/bonus_discs.py:314 routes/bonus_discs.py:366 routes/cheats.py:31
 #: routes/cheats.py:49 routes/collections.py:323 routes/collections.py:595
-#: routes/emulators.py:332 routes/emulators.py:345 routes/games.py:658
-#: routes/games.py:968 routes/games.py:1097 routes/games.py:1225
-#: routes/games.py:1396 routes/games.py:1508 routes/games.py:1549
+#: routes/emulators.py:332 routes/emulators.py:345 routes/games.py:664
+#: routes/games.py:974 routes/games.py:1103 routes/games.py:1231
+#: routes/games.py:1402 routes/games.py:1514 routes/games.py:1555
 #: routes/games_ai.py:43 routes/games_media.py:42 routes/games_media.py:88
 #: routes/games_media.py:160 routes/games_media.py:223
 #: routes/games_media.py:251 routes/games_media.py:284 routes/launch.py:300
@@ -635,7 +635,7 @@ msgid ""
 "project requirements."
 msgstr "上傳頭像需要 Pillow；請聯絡操作員安裝專案相依套件。"
 
-#: routes/auth.py:752 routes/games.py:95 routes/museum.py:881
+#: routes/auth.py:752 routes/games.py:100 routes/museum.py:881
 msgid "Invalid image file"
 msgstr "無效的圖片檔案"
 
@@ -1512,141 +1512,141 @@ msgstr "該值不在可選項中。"
 msgid "RetroDB manages per-game settings for DuckStation, PCSX2 and RPCS3 only."
 msgstr "RetroDB 僅為 DuckStation、PCSX2 和 RPCS3 管理個別遊戲的設定。"
 
-#: routes/games.py:93 routes/museum.py:871
+#: routes/games.py:98 routes/museum.py:871
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "檔案過大（> %(max)s MB）。"
 
-#: routes/games.py:321 routes/games.py:359
+#: routes/games.py:326 routes/games.py:364
 msgid "No IDs provided"
 msgstr "未提供 ID"
 
-#: routes/games.py:367
+#: routes/games.py:372
 msgid "Provide 1-50 valid IDs"
 msgstr "請提供 1-50 個有效 ID"
 
-#: routes/games.py:400
+#: routes/games.py:405
 msgid ""
 "Not saved: the release date could not be read. Write it as YYYY-MM-DD, "
 "YYYY-MM or YYYY."
 msgstr "未儲存：無法讀取發行日期。請按 YYYY-MM-DD、YYYY-MM 或 YYYY 的格式填寫。"
 
-#: routes/games.py:532
+#: routes/games.py:537
 #, python-format
 msgid "Video not saved: it must be an MP4, WebM or OGG file of up to %(mb)s MB."
 msgstr "影片未儲存：必須是不超過 %(mb)s MB 的 MP4、WebM 或 OGG 檔案。"
 
-#: routes/games.py:548
+#: routes/games.py:553
 #, python-format
 msgid ""
 "Screenshots not added because they match ones the game already has: "
 "%(count)s"
 msgstr "因與該遊戲已有的截圖相同而未新增的截圖：%(count)s"
 
-#: routes/games.py:680
+#: routes/games.py:686
 msgid "No results found. Try modifying the search title."
 msgstr "找不到結果。請嘗試修改搜尋標題。"
 
-#: routes/games.py:686
+#: routes/games.py:692
 #, python-format
 msgid "Found %(num)s result (%(sources)s)"
 msgid_plural "Found %(num)s results (%(sources)s)"
 msgstr[0] "找到 %(num)s 個結果(%(sources)s)"
 
-#: routes/games.py:691
+#: routes/games.py:697
 msgid "An error occurred during search"
 msgstr "搜尋時發生錯誤"
 
-#: routes/games.py:700
+#: routes/games.py:706
 msgid "Metadata updated successfully!"
 msgstr "中繼資料更新成功!"
 
-#: routes/games.py:704
+#: routes/games.py:710
 msgid "An error occurred updating metadata"
 msgstr "更新中繼資料時發生錯誤"
 
-#: routes/games.py:739
+#: routes/games.py:745
 #, python-format
 msgid "All metadata cleared. Title reset to: %(title)s"
 msgstr "已清除所有中繼資料。標題已重設為:%(title)s"
 
-#: routes/games.py:744
+#: routes/games.py:750
 msgid "An error occurred resetting metadata"
 msgstr "重設中繼資料時發生錯誤"
 
-#: routes/games.py:750
+#: routes/games.py:756
 msgid "Game not found after update"
 msgstr "更新後未找到該遊戲"
 
-#: routes/games.py:1101
+#: routes/games.py:1107
 msgid "No game selected."
 msgstr "未選擇遊戲。"
 
-#: routes/games.py:1125
+#: routes/games.py:1131
 msgid "This metadata apply is no longer running."
 msgstr "此中繼資料套用已不再執行。"
 
-#: routes/games.py:1134
+#: routes/games.py:1140
 #, python-format
 msgid ""
 "Metadata applied from %(sources)s! (%(filled)d fields filled, %(missing)d"
 " still missing)"
 msgstr "已從 %(sources)s 套用中繼資料！（已填寫 %(filled)d 個欄位，仍缺少 %(missing)d 個）"
 
-#: routes/games.py:1143
+#: routes/games.py:1149
 msgid "Failed to apply metadata."
 msgstr "套用中繼資料失敗。"
 
-#: routes/games.py:1179
+#: routes/games.py:1185
 msgid "The play time the window opened with is not valid"
 msgstr "視窗開啟時的遊玩時長無效"
 
-#: routes/games.py:1266 routes/games.py:1320
+#: routes/games.py:1272 routes/games.py:1326
 msgid "No fields to update"
 msgstr "沒有可更新的欄位"
 
-#: routes/games.py:1311 routes/platform_import.py:436
+#: routes/games.py:1317 routes/platform_import.py:436
 #: routes/platform_import.py:652 routes/platform_import.py:929
 #: routes/trophies.py:1328 templates/game_imports.html:622
 #: templates/game_imports.html:889
 msgid "No games selected"
 msgstr "未選擇任何遊戲"
 
-#: routes/games.py:1317
+#: routes/games.py:1323
 msgid "Invalid game selection"
 msgstr "遊戲選擇無效"
 
-#: routes/games.py:1329
+#: routes/games.py:1335
 msgid "Invalid completion status"
 msgstr "完成狀態無效"
 
-#: routes/games.py:1372
+#: routes/games.py:1378
 #, python-format
 msgid "%(field)s cannot be appended to"
 msgstr "無法向 %(field)s 附加內容"
 
-#: routes/games.py:1376 services/api_helpers.py:114
+#: routes/games.py:1382 services/api_helpers.py:114
 #, python-format
 msgid "%(field)s must be text"
 msgstr "%(field)s 必須是文字"
 
-#: routes/games.py:1388
+#: routes/games.py:1394
 msgid "No valid fields to update"
 msgstr "沒有可更新的有效欄位"
 
-#: routes/games.py:1506
+#: routes/games.py:1512
 msgid "Invalid status"
 msgstr "狀態無效"
 
-#: routes/games.py:1547
+#: routes/games.py:1553
 msgid "Not authenticated"
 msgstr "未通過身分驗證"
 
-#: routes/games.py:1571
+#: routes/games.py:1577
 msgid "Filter type and value required"
 msgstr "需要篩選類型和值"
 
-#: routes/games.py:1584
+#: routes/games.py:1590
 msgid "Invalid filter type"
 msgstr "篩選類型無效"
 
@@ -1663,7 +1663,7 @@ msgid "No filename provided"
 msgstr "未提供檔名"
 
 #: routes/games_media.py:82 routes/reports.py:501 routes/reports.py:961
-#: routes/scrape_logs.py:40 routes/settings.py:361 routes/tools.py:846
+#: routes/scrape_logs.py:40 routes/settings.py:361 routes/tools.py:848
 msgid "Invalid filename"
 msgstr "無效的檔案名稱"
 
@@ -2211,7 +2211,7 @@ msgid "OpenXBL did not answer. Try again later."
 msgstr "OpenXBL 沒有回應。請稍後再試。"
 
 #: routes/platform_import.py:562 routes/xbox_achievements.py:119
-#: services/jobs/platform_sync.py:965
+#: services/jobs/platform_sync.py:983
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr "請先在「設定 > 我的資料」中新增你的 OpenXBL 金鑰。"
 
@@ -2288,7 +2288,7 @@ msgstr "沒有 .cue 或 .gdi 檔案引用此檔案"
 msgid "This folder has nothing in it"
 msgstr "此資料夾中沒有任何內容"
 
-#: routes/reports.py:444 routes/tools.py:1724
+#: routes/reports.py:444 routes/tools.py:1726
 msgid ""
 "ROM folder not found. Check the drive is connected, or set it in Settings"
 " → Paths."
@@ -2333,8 +2333,8 @@ msgstr "%(sheet)s 也使用 %(track)s，移動它會損壞那張光碟。此遊�
 msgid "Missing required parameters"
 msgstr "缺少必填參數"
 
-#: routes/reports.py:838 routes/reports.py:848 routes/tools.py:702
-#: routes/tools.py:767 routes/tools.py:820
+#: routes/reports.py:838 routes/reports.py:848 routes/tools.py:704
+#: routes/tools.py:769 routes/tools.py:822
 msgid "Invalid path"
 msgstr "路徑無效"
 
@@ -2343,7 +2343,7 @@ msgstr "路徑無效"
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s 已經存在。請先移動或重新命名它。"
 
-#: routes/reports.py:863 routes/tools.py:1687
+#: routes/reports.py:863 routes/tools.py:1689
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "找不到檔案:%(path)s"
@@ -2408,7 +2408,7 @@ msgstr "日誌檔案無效"
 msgid "The log file could not be read"
 msgstr "無法讀取日誌檔案"
 
-#: routes/scrape_logs.py:127 routes/tools.py:705 routes/tools.py:850
+#: routes/scrape_logs.py:127 routes/tools.py:707 routes/tools.py:852
 msgid "File not found"
 msgstr "未找到檔案"
 
@@ -2540,17 +2540,17 @@ msgid "The backup could not be copied in; nothing was changed."
 msgstr "無法複製備份進來,沒有任何變更。"
 
 #: routes/settings.py:543 routes/settings.py:620 routes/settings.py:668
-#: routes/tools.py:452 services/js_i18n_strings.py:1007
+#: routes/tools.py:454 services/js_i18n_strings.py:1007
 #: templates/settings.html:875 templates/settings.html:2674
 msgid "Failed to save settings"
 msgstr "儲存設定失敗"
 
-#: routes/settings.py:599 routes/tools.py:444
+#: routes/settings.py:599 routes/tools.py:446
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "未知的設定鍵：%(key)s"
 
-#: routes/settings.py:605 routes/tools.py:447
+#: routes/settings.py:605 routes/tools.py:449
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "“%(key)s”的值無效：%(reason)s"
@@ -2611,197 +2611,197 @@ msgstr "需要系統 ID"
 msgid "System type updated to %(type)s"
 msgstr "系統類型已更新為 %(type)s"
 
-#: routes/tools.py:147
+#: routes/tools.py:149
 msgid "Invalid scan path"
 msgstr "掃描路徑無效"
 
-#: routes/tools.py:430
+#: routes/tools.py:432
 msgid "Administrator privileges required"
 msgstr "需要管理員權限"
 
-#: routes/tools.py:434
+#: routes/tools.py:436
 msgid "Settings payload must be an object"
 msgstr "設定資料必須為物件"
 
-#: routes/tools.py:437
+#: routes/tools.py:439
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was saved. Fix"
 " or remove data/rom_tools_config.json."
 msgstr "無法讀取已儲存的 ROM Tools 設定，因此未儲存任何內容。請修復或刪除 data/rom_tools_config.json。"
 
-#: routes/tools.py:471
+#: routes/tools.py:473
 msgid "Set the ROM folder in Settings first"
 msgstr "請先在設定中指定 ROM 資料夾"
 
-#: routes/tools.py:487 routes/tools.py:1538
+#: routes/tools.py:489 routes/tools.py:1540
 #, python-format
 msgid "Path does not exist: %(path)s"
 msgstr "路徑不存在：%(path)s"
 
-#: routes/tools.py:553
+#: routes/tools.py:555
 msgid "Task not found"
 msgstr "未找到任務"
 
-#: routes/tools.py:590 routes/tools.py:608 routes/tools.py:630
+#: routes/tools.py:592 routes/tools.py:610 routes/tools.py:632
 msgid "Only an admin or the person who started this task can change it"
 msgstr "只有管理員或啟動此任務的人才能變更"
 
-#: routes/tools.py:600 routes/tools.py:622
+#: routes/tools.py:602 routes/tools.py:624
 msgid "Task not found or not running"
 msgstr "未找到任務或任務未執行"
 
-#: routes/tools.py:644
+#: routes/tools.py:646
 msgid "Task not found or not paused"
 msgstr "未找到任務或任務未暫停"
 
-#: routes/tools.py:699 routes/tools.py:764 routes/tools.py:817
+#: routes/tools.py:701 routes/tools.py:766 routes/tools.py:819
 msgid "No path provided"
 msgstr "未提供路徑"
 
-#: routes/tools.py:734
+#: routes/tools.py:736
 msgid "No archive path provided"
 msgstr "未提供歸檔路徑"
 
-#: routes/tools.py:737
+#: routes/tools.py:739
 msgid "Invalid archive path"
 msgstr "壓縮檔路徑無效"
 
-#: routes/tools.py:740
+#: routes/tools.py:742
 msgid "No files to remove"
 msgstr "沒有可移除的檔案"
 
-#: routes/tools.py:772
+#: routes/tools.py:774
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was removed. "
 "Fix or remove data/rom_tools_config.json."
 msgstr "無法讀取已儲存的 ROM 工具設定，因此未移除任何內容。請修正或移除 data/rom_tools_config.json。"
 
-#: routes/tools.py:814
+#: routes/tools.py:816
 msgid "move_to_staging must be true or false"
 msgstr "move_to_staging 必須為 true 或 false"
 
-#: routes/tools.py:854 scraper/rom_tools.py:1027 scraper/rom_tools.py:1071
-#: scraper/rom_tools.py:1237
+#: routes/tools.py:856 scraper/rom_tools.py:1059 scraper/rom_tools.py:1113
+#: scraper/rom_tools.py:1284
 #, python-format
 msgid "Unsupported archive type: %(type)s"
 msgstr "不支援的壓縮檔類型：%(type)s"
 
-#: routes/tools.py:878
+#: routes/tools.py:880
 msgid "delete_archives must be true or false"
 msgstr "delete_archives 必須為 true 或 false"
 
-#: routes/tools.py:881
+#: routes/tools.py:883
 msgid "No paths provided"
 msgstr "未提供路徑"
 
-#: routes/tools.py:970
+#: routes/tools.py:972
 msgid "This system's emulator cannot read CHD files"
 msgstr "此系統的模擬器無法讀取 CHD 檔案"
 
-#: routes/tools.py:972
+#: routes/tools.py:974
 msgid "A .cue or .gdi file lists this as a track; convert that file instead"
 msgstr "某個 .cue 或 .gdi 檔案將此檔案列為音軌；請改為轉換那個檔案"
 
-#: routes/tools.py:973
+#: routes/tools.py:975
 msgid "chdman cannot read .mds files; convert it to .cue or .iso first"
 msgstr "chdman 無法讀取 .mds 檔案;請先轉換為 .cue 或 .iso"
 
-#: routes/tools.py:994 routes/tools.py:1129
+#: routes/tools.py:996 routes/tools.py:1131
 msgid "chdman not found. Please install MAME tools."
 msgstr "未找到 chdman。請安裝 MAME 工具。"
 
-#: routes/tools.py:1215
+#: routes/tools.py:1217
 msgid "chdman not found"
 msgstr "未找到 chdman"
 
-#: routes/tools.py:1532
+#: routes/tools.py:1534
 #, python-format
 msgid "Unknown duplicate method: %(method)s"
 msgstr "未知的重複偵測方式：%(method)s"
 
-#: routes/tools.py:1602 routes/tools.py:1663 routes/tools.py:2039
+#: routes/tools.py:1604 routes/tools.py:1665 routes/tools.py:2041
 msgid "These scan results have expired. Scan again, then delete."
 msgstr "這些掃描結果已過期。請重新掃描後再刪除。"
 
-#: routes/tools.py:1611
+#: routes/tools.py:1613
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "每個遊戲至少保留一份副本。未刪除任何內容。"
 
-#: routes/tools.py:1622
+#: routes/tools.py:1624
 #, python-format
 msgid "Not in the scan results: %(path)s"
 msgstr "不在掃描結果中:%(path)s"
 
-#: routes/tools.py:1626
+#: routes/tools.py:1628
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "路徑無效：%(path)s"
 
-#: routes/tools.py:1631 routes/tools.py:1668
+#: routes/tools.py:1633 routes/tools.py:1670
 #, python-format
 msgid "A playlist lists this disc: %(path)s"
 msgstr "播放清單包含此光碟:%(path)s"
 
-#: routes/tools.py:1643
+#: routes/tools.py:1645
 #, python-format
 msgid "Not deleted, because the copy you are keeping is gone: %(path)s"
 msgstr "未刪除，因為你要保留的副本已不存在：%(path)s"
 
-#: routes/tools.py:1653
+#: routes/tools.py:1655
 #, python-format
 msgid ""
 "Not deleted, because the copy you are keeping is on another system: "
 "%(path)s"
 msgstr "未刪除，因為您保留的副本位於另一個系統上：%(path)s"
 
-#: routes/tools.py:1673
+#: routes/tools.py:1675
 #, python-format
 msgid "Cannot delete (folder is read-only): %(path)s"
 msgstr "無法刪除(資料夾為唯讀):%(path)s"
 
-#: routes/tools.py:1691
+#: routes/tools.py:1693
 msgid "An error occurred during processing"
 msgstr "處理過程中發生錯誤"
 
-#: routes/tools.py:1703
+#: routes/tools.py:1705
 msgid "A file with that name is there again. Move it away first, then restore."
 msgstr "那裡又有了一個同名檔案。請先把它移開，再還原。"
 
-#: routes/tools.py:1704
+#: routes/tools.py:1706
 msgid ""
 "The archive has changed since, so it was not replaced. Move it away "
 "first, then restore."
 msgstr "該壓縮檔之後已有變動，因此沒有取代它。請先把它移開，再還原。"
 
-#: routes/tools.py:1706
+#: routes/tools.py:1708
 msgid "That is no longer in the recycle bin."
 msgstr "該項目已不在資源回收筒中。"
 
-#: routes/tools.py:1741
+#: routes/tools.py:1743
 msgid "The files could not be moved back. They are still in the recycle bin."
 msgstr "無法將檔案移回原處。它們仍在資源回收筒中。"
 
-#: routes/tools.py:1983
+#: routes/tools.py:1985
 msgid "This system has no screenshot check"
 msgstr "此系統沒有螢幕截圖檢查"
 
-#: routes/tools.py:2050
+#: routes/tools.py:2052
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "每張螢幕截圖請至少保留一份。沒有刪除任何項目。"
 
-#: routes/tools.py:2062
+#: routes/tools.py:2064
 msgid "Not one of the duplicates the scan found"
 msgstr "不是掃描找到的重複項目之一"
 
-#: routes/tools.py:2078
+#: routes/tools.py:2080
 msgid "The game no longer exists"
 msgstr "該遊戲已不存在"
 
-#: routes/tools.py:2091
+#: routes/tools.py:2093
 msgid "Not listed on this game"
 msgstr "未列於此遊戲"
 
-#: routes/tools.py:2101
+#: routes/tools.py:2103
 msgid "The copy you are keeping is gone"
 msgstr "你要保留的副本已不存在"
 
@@ -2868,7 +2868,8 @@ msgstr "缺少 npwr_id 或 group_id"
 msgid "Name cannot be empty"
 msgstr "名稱不能為空"
 
-#: routes/trophies.py:1202 services/psn_client.py:133
+#: routes/trophies.py:1202 services/jobs/psn_refresh.py:361
+#: services/psn_client.py:133
 msgid "PSNAWP library not installed. Run: pip install psnawp"
 msgstr "未安裝 PSNAWP 程式庫。請執行：pip install psnawp"
 
@@ -2880,7 +2881,7 @@ msgstr "未提供 NPSSO 權杖"
 msgid "Could not connect to PSN"
 msgstr "無法連線到 PSN"
 
-#: routes/trophies.py:1334
+#: routes/trophies.py:1334 services/jobs/psn_refresh.py:122
 msgid "PSN NPSSO not configured"
 msgstr "未設定 PSN NPSSO"
 
@@ -2916,127 +2917,131 @@ msgstr "AI 未給出可用的回答。請稍後再試。"
 msgid "Game not found or not an Xbox game"
 msgstr "未找到該遊戲，或它不是 Xbox 遊戲"
 
-#: routes/xbox_achievements.py:137 services/jobs/platform_sync.py:1114
+#: routes/xbox_achievements.py:137 services/jobs/platform_sync.py:1132
 msgid "Could not get achievements from Xbox. Try again later."
 msgstr "無法從 Xbox 取得成就。請稍後再試。"
 
-#: scraper/rom_tools.py:157
+#: scraper/rom_tools.py:49
+#, python-format
+msgid "%(program)s is not installed or not on PATH. Install it, then try again."
+msgstr "%(program)s 未安裝或不在 PATH 中。請安裝後再試一次。"
+
+#: scraper/rom_tools.py:137 scraper/rom_tools.py:189
 #, python-format
 msgid "the archive unpacks to more than the limit of %(size)s"
 msgstr "壓縮檔解壓縮後超過了 %(size)s 的上限"
 
-#: scraper/rom_tools.py:160
+#: scraper/rom_tools.py:192
 #, python-format
 msgid "nothing was unpacked for %(seconds)s seconds"
 msgstr "%(seconds)s 秒內未解壓縮出任何內容"
 
-#: scraper/rom_tools.py:1031 scraper/rom_tools.py:1246
-#: scraper/rom_tools.py:1415 scraper/rom_tools.py:1437
+#: scraper/rom_tools.py:1074 scraper/rom_tools.py:1484
 msgid "The archive could not be read"
 msgstr "無法讀取壓縮檔"
 
-#: scraper/rom_tools.py:1074
+#: scraper/rom_tools.py:1116
 #, python-format
 msgid "Archive type %(type)s doesn't support file deletion"
 msgstr "壓縮檔類型 %(type)s 不支援刪除檔案"
 
-#: scraper/rom_tools.py:1079
+#: scraper/rom_tools.py:1121
 msgid "A name with * or ? cannot be removed from a .7z safely"
 msgstr "無法安全地從 .7z 中移除含有 * 或 ? 的名稱"
 
-#: scraper/rom_tools.py:1084
+#: scraper/rom_tools.py:1127
 msgid "The archive could not be read; nothing removed"
 msgstr "無法讀取壓縮檔；未移除任何內容"
 
-#: scraper/rom_tools.py:1093
+#: scraper/rom_tools.py:1136
 msgid ""
 "The archive could not be copied to the recycle bin, so nothing was "
 "removed. Check the free disk space."
 msgstr "無法將壓縮檔複製到資源回收筒，因此沒有移除任何內容。請檢查可用磁碟空間。"
 
-#: scraper/rom_tools.py:1113
+#: scraper/rom_tools.py:1156
 msgid "File deletion not supported for this archive type"
 msgstr "此壓縮檔類型不支援刪除檔案"
 
-#: scraper/rom_tools.py:1130
+#: scraper/rom_tools.py:1177
 msgid "The archive could not be read again to check what was removed"
 msgstr "無法再次讀取壓縮檔以核對已移除的內容"
 
-#: scraper/rom_tools.py:1143
+#: scraper/rom_tools.py:1190
 #, python-format
 msgid "Also removed: %(files)s"
 msgstr "同時移除了：%(files)s"
 
-#: scraper/rom_tools.py:1156
+#: scraper/rom_tools.py:1203
 msgid "No files were removed. The filenames may not match exactly."
 msgstr "未移除任何檔案。檔名可能不完全相符。"
 
-#: scraper/rom_tools.py:1162
+#: scraper/rom_tools.py:1209
 #, python-format
 msgid ""
 "The %(tool)s tool could not remove the files from the archive (exit code "
 "%(code)s). Nothing was confirmed removed."
 msgstr "%(tool)s 工具無法從壓縮檔中移除檔案（結束代碼 %(code)s）。沒有任何項目被確認已移除。"
 
-#: scraper/rom_tools.py:1168
+#: scraper/rom_tools.py:1215
 msgid "Operation timed out after 120 seconds"
 msgstr "操作在 120 秒後逾時"
 
-#: scraper/rom_tools.py:1195
+#: scraper/rom_tools.py:1242
 msgid "No unwanted files found"
 msgstr "未發現多餘檔案"
 
-#: scraper/rom_tools.py:1201
+#: scraper/rom_tools.py:1248
 msgid "Unwanted patterns match every file in the archive; nothing removed"
 msgstr "多餘檔案的比對規則符合壓縮檔中的所有檔案；未移除任何內容"
 
-#: scraper/rom_tools.py:1233
+#: scraper/rom_tools.py:1280
 #, python-format
 msgid "Archive not found: %(path)s"
 msgstr "找不到壓縮檔：%(path)s"
 
-#: scraper/rom_tools.py:1253
+#: scraper/rom_tools.py:1300
 msgid "No ROM files found in archive"
 msgstr "壓縮檔中未找到 ROM 檔案"
 
-#: scraper/rom_tools.py:1268 scraper/rom_tools.py:1282
-#: scraper/rom_tools.py:1441
+#: scraper/rom_tools.py:1315 scraper/rom_tools.py:1329
+#: scraper/rom_tools.py:1488
 #, python-format
 msgid "%(name)s already exists; move or rename it first"
 msgstr "%(name)s 已存在；請先移動或重新命名它"
 
-#: scraper/rom_tools.py:1292
+#: scraper/rom_tools.py:1339
 #, python-format
 msgid "Extraction not supported for %(type)s"
 msgstr "不支援解壓縮 %(type)s"
 
-#: scraper/rom_tools.py:1298 scraper/rom_tools.py:1432
+#: scraper/rom_tools.py:1345 scraper/rom_tools.py:1479
 msgid "Unknown extraction error"
 msgstr "未知的解壓縮錯誤"
 
-#: scraper/rom_tools.py:1300 scraper/rom_tools.py:1433
-#: scraper/rom_tools.py:1448
+#: scraper/rom_tools.py:1347 scraper/rom_tools.py:1480
+#: scraper/rom_tools.py:1495
 #, python-format
 msgid "Extraction failed: %(reason)s"
 msgstr "解壓縮失敗：%(reason)s"
 
-#: scraper/rom_tools.py:1348
+#: scraper/rom_tools.py:1395
 msgid "Extraction succeeded but no ROM files found in extracted folder"
 msgstr "解壓縮成功，但在解壓縮出的資料夾中未找到 ROM 檔案"
 
-#: scraper/rom_tools.py:1351
+#: scraper/rom_tools.py:1398
 msgid "Not every disc listed in the archive was found after unpacking"
 msgstr "解壓縮後未找到封存檔中列出的所有光碟"
 
-#: scraper/rom_tools.py:1399
+#: scraper/rom_tools.py:1446
 msgid "Extraction timed out after 5 minutes"
 msgstr "解壓縮在 5 分鐘後逾時"
 
-#: scraper/rom_tools.py:1420
+#: scraper/rom_tools.py:1467
 msgid "This archive does not hold exactly one game file that its system reads"
 msgstr "此壓縮檔並非剛好包含一個其系統可讀取的遊戲檔案"
 
-#: scraper/rom_tools.py:1494
+#: scraper/rom_tools.py:1541
 #, python-format
 msgid "Failed to create staging folder: %(reason)s"
 msgstr "建立暫存資料夾失敗：%(reason)s"
@@ -3797,7 +3802,7 @@ msgstr "大頭貼已移除"
 msgid "Avatar updated!"
 msgstr "大頭貼已更新!"
 
-#: services/js_i18n_strings.py:818 services/template_filters.py:134
+#: services/js_i18n_strings.py:818 services/template_filters.py:135
 #: templates/_macros/game_page.html:45 templates/_macros/game_page.html:97
 #: templates/_modals/game_edit_modal.html:69 templates/game_detail.html:646
 #: templates/local_trophy_detail.html:365 templates/psn_trophy_detail.html:184
@@ -4052,7 +4057,7 @@ msgstr "完成狀態"
 msgid "Completion status updated"
 msgstr "完成狀態已更新"
 
-#: services/js_i18n_strings.py:870 services/template_filters.py:134
+#: services/js_i18n_strings.py:870 services/template_filters.py:135
 #: templates/_macros/game_page.html:45 templates/_macros/game_page.html:93
 #: templates/_modals/edit_modal.html:157
 #: templates/_modals/game_edit_modal.html:65
@@ -5136,7 +5141,7 @@ msgstr "與同步失去了聯繫。請檢查同步狀態後再試一次。"
 msgid "Lost touch with the image fetch. Reload the page to see how it went."
 msgstr "與圖片擷取的連線已中斷。請重新載入頁面查看結果。"
 
-#: services/js_i18n_strings.py:1107 services/template_filters.py:133
+#: services/js_i18n_strings.py:1107 services/template_filters.py:134
 #: templates/_macros/game_page.html:45 templates/_macros/game_page.html:89
 #: templates/_modals/edit_modal.html:154
 #: templates/_modals/game_edit_modal.html:61
@@ -5146,7 +5151,7 @@ msgstr "與圖片擷取的連線已中斷。請重新載入頁面查看結果。
 msgid "Main + Extras"
 msgstr "主線 + 額外"
 
-#: services/js_i18n_strings.py:1108 services/template_filters.py:133
+#: services/js_i18n_strings.py:1108 services/template_filters.py:134
 #: templates/_macros/game_page.html:45 templates/_macros/game_page.html:85
 #: templates/_modals/edit_modal.html:151
 #: templates/_modals/game_edit_modal.html:57
@@ -6271,8 +6276,8 @@ msgstr "獨立版"
 msgid "Starting {title}"
 msgstr "正在啟動 {title}"
 
-#: services/js_i18n_strings.py:1356 templates/archive_scanner.html:1639
-#: templates/psn_trophies.html:1558
+#: services/jobs/psn_refresh.py:30 services/js_i18n_strings.py:1356
+#: templates/archive_scanner.html:1639 templates/psn_trophies.html:1558
 msgid "Starting..."
 msgstr "正在啟動……"
 
@@ -6893,12 +6898,12 @@ msgstr "{job} 失敗：{error}"
 msgid "{job}: {current} of {total} ({percent}%)"
 msgstr "{job}：{total}個中的{current}個 ({percent}%)"
 
-#: services/js_i18n_strings.py:1487 services/template_filters.py:126
+#: services/js_i18n_strings.py:1487 services/template_filters.py:127
 #, python-brace-format
 msgid "{n} hrs"
 msgstr "{n} 小時"
 
-#: services/js_i18n_strings.py:1488 services/template_filters.py:126
+#: services/js_i18n_strings.py:1488 services/template_filters.py:127
 #, python-brace-format
 msgid "{n} mins"
 msgstr "{n} 分鐘"
@@ -7622,17 +7627,17 @@ msgid "{title} ({count} version)"
 msgid_plural "{title} ({count} versions)"
 msgstr[0] "{title}（{count} 個版本）"
 
-#: services/launch_resolver.py:245
+#: services/launch_resolver.py:247
 #, python-format
 msgid "Unknown template variable: %(name)s"
 msgstr "未知的範本變數：%(name)s"
 
-#: services/launch_resolver.py:326 services/player.py:343
+#: services/launch_resolver.py:333 services/player.py:323
 #, python-format
 msgid "Cannot parse %(field)s %(value)s: %(error)s"
 msgstr "無法解析 %(field)s %(value)s：%(error)s"
 
-#: services/launch_resolver.py:331
+#: services/launch_resolver.py:338
 msgid ""
 "Set the path at /settings/emulators (Edit row → Binary path override) or "
 "click Auto-detect, or install the emulator with your package manager so "
@@ -7641,93 +7646,93 @@ msgstr ""
 "請在 /settings/emulators "
 "設定路徑（該列的「編輯」→「執行檔路徑覆寫」）或按一下「自動偵測」，或用套件管理員安裝該模擬器，使其位於 PATH 中。"
 
-#: services/launch_resolver.py:349
+#: services/launch_resolver.py:356
 #, python-format
 msgid "The binary path override is not a program that can run: %(path)s."
 msgstr "執行檔路徑覆寫指向的不是可執行的程式：%(path)s。"
 
-#: services/launch_resolver.py:363
+#: services/launch_resolver.py:370
 #, python-format
 msgid "Emulator program not found on PATH: %(name)s."
 msgstr "在 PATH 中找不到模擬器程式：%(name)s。"
 
-#: services/launch_resolver.py:397
+#: services/launch_resolver.py:404
 #, python-format
 msgid "No emulator configured for system %(system)s"
 msgstr "系統 %(system)s 未設定模擬器"
 
-#: services/launch_resolver.py:548
+#: services/launch_resolver.py:555
 #, python-format
 msgid "%(name)s must be a whole argument in args_template, not part of %(token)s"
 msgstr "%(name)s 必須是 args_template 中的一個完整引數，而不是 %(token)s 的一部分"
 
-#: services/launch_resolver.py:553
+#: services/launch_resolver.py:560
 #, python-format
 msgid "Cannot read args_template at %(token)s: %(error)s"
 msgstr "無法讀取 args_template 中的 %(token)s：%(error)s"
 
-#: services/launch_resolver.py:585
+#: services/launch_resolver.py:592
 #, python-format
 msgid "ROM file not found: %(path)s"
 msgstr "找不到 ROM 檔案：%(path)s"
 
-#: services/launch_resolver.py:587
+#: services/launch_resolver.py:594
 #, python-format
 msgid "ROM path is not a file or folder: %(path)s"
 msgstr "ROM 路徑既不是檔案也不是資料夾：%(path)s"
 
-#: services/launch_resolver.py:591
+#: services/launch_resolver.py:598
 #, python-format
 msgid "ROM path is outside the configured scan folders: %(path)s"
 msgstr "ROM 路徑在已設定的掃描資料夾之外：%(path)s"
 
-#: services/launch_resolver.py:595
+#: services/launch_resolver.py:602
 #, python-format
 msgid "Not launching %(name)s: %(problem)s"
 msgstr "不啟動 %(name)s：%(problem)s"
 
-#: services/launch_resolver.py:678
+#: services/launch_resolver.py:685
 #, python-format
 msgid "The player has no core for system %(system)s"
 msgstr "播放器沒有系統 %(system)s 的核心"
 
-#: services/launch_resolver.py:683
+#: services/launch_resolver.py:690
 #, python-format
 msgid "No core for %(system)s is built for this computer."
 msgstr "沒有為這台電腦建置的 %(system)s 核心。"
 
-#: services/launch_resolver.py:703 services/player.py:402
+#: services/launch_resolver.py:710 services/player.py:382
 #, python-format
 msgid "Cannot write the player's settings (%(file)s): %(error)s"
 msgstr "無法寫入播放器設定（%(file)s）：%(error)s"
 
-#: services/launch_resolver.py:746
+#: services/launch_resolver.py:753
 #, python-format
 msgid "Game %(id)s not found"
 msgstr "找不到遊戲 %(id)s"
 
-#: services/launch_resolver.py:752
+#: services/launch_resolver.py:759
 msgid "The emulator chosen for this game no longer exists"
 msgstr "為這個遊戲選擇的模擬器已不存在"
 
-#: services/launch_resolver.py:754
+#: services/launch_resolver.py:761
 #, python-format
 msgid "The emulator %(name)s is turned off"
 msgstr "模擬器 %(name)s 已關閉"
 
-#: services/launch_resolver.py:769
+#: services/launch_resolver.py:776
 #, python-format
 msgid ""
 "RetroArch is chosen for system %(system)s, but no RetroArch core is set "
 "for it"
 msgstr "系統 %(system)s 選擇了 RetroArch，但沒有為它設定 RetroArch 核心"
 
-#: services/launch_resolver.py:774
+#: services/launch_resolver.py:781
 #, python-format
 msgid "RetroArch core not found: %(path)s"
 msgstr "找不到 RetroArch 核心：%(path)s"
 
-#: services/player.py:335
+#: services/player.py:315
 #, python-format
 msgid "The player cannot use a path containing '|': %(path)s"
 msgstr "播放器無法使用包含 '|' 的路徑：%(path)s"
@@ -7753,7 +7758,7 @@ msgstr "重新整理快取的 PSN 權杖失敗。詳情請查看記錄。"
 msgid "PSN authentication failed. Your NPSSO may have expired."
 msgstr "PSN 驗證失敗。你的 NPSSO 可能已過期。"
 
-#: services/psn_client.py:203
+#: services/jobs/psn_refresh.py:31 services/psn_client.py:203
 msgid "PSN connection error. Check the log for details."
 msgstr "PSN 連線錯誤。詳情請查看記錄。"
 
@@ -7954,7 +7959,8 @@ msgid ""
 " were filled."
 msgstr "未儲存 Steam ID（請在 設定 → 抓取 中加入）：僅填入了商店資訊。"
 
-#: services/jobs/platform_sync.py:526 services/jobs/platform_sync.py:866
+#: services/jobs/platform_sync.py:526 services/jobs/platform_sync.py:884
+#: services/jobs/psn_refresh.py:146
 msgid "Sync already running"
 msgstr "同步已在執行中"
 
@@ -7962,7 +7968,7 @@ msgstr "同步已在執行中"
 msgid "Steam sync is already running on another worker process."
 msgstr "Steam 同步已在另一個工作程序中執行。"
 
-#: services/jobs/platform_sync.py:549 services/jobs/platform_sync.py:889
+#: services/jobs/platform_sync.py:549 services/jobs/platform_sync.py:907
 msgid "No running sync to cancel"
 msgstr "沒有可取消的同步"
 
@@ -7978,19 +7984,39 @@ msgstr "找不到可同步的 Steam 遊戲"
 msgid "Steam API key or Steam ID not configured: only store details were filled."
 msgstr "未設定 Steam API 金鑰或 Steam ID：僅填入了商店詳細資料。"
 
-#: services/jobs/platform_sync.py:871
+#: services/jobs/platform_sync.py:889
 msgid "Xbox sync is already running on another worker process."
 msgstr "Xbox 同步已在另一個工作程序中執行。"
 
-#: services/jobs/platform_sync.py:1032
+#: services/jobs/platform_sync.py:1050
 msgid "No Xbox games found to sync"
 msgstr "找不到可同步的 Xbox 遊戲"
 
-#: services/jobs/platform_sync.py:1067
+#: services/jobs/platform_sync.py:1085
 msgid ""
 "OpenXBL's hourly limit was reached. Sync again in an hour: it starts with"
 " the games not synced yet."
 msgstr "已達到 OpenXBL 每小時的請求上限。請一小時後再同步：會先從尚未同步的遊戲開始。"
+
+#: services/jobs/psn_refresh.py:28 templates/psn_trophies.html:1412
+msgid "Starting PSN sync..."
+msgstr "正在啟動 PSN 同步..."
+
+#: services/jobs/psn_refresh.py:29 templates/psn_trophies.html:1464
+msgid "Fetching game list from PSN..."
+msgstr "正在從 PSN 取得遊戲清單……"
+
+#: services/jobs/psn_refresh.py:30 templates/dashboard.html:1059
+msgid "Resuming..."
+msgstr "正在恢復..."
+
+#: services/jobs/psn_refresh.py:119
+msgid "No games to refresh"
+msgstr "沒有要重新整理的遊戲"
+
+#: services/jobs/psn_refresh.py:425 templates/psn_trophies.html:51
+msgid "No PSN Trophies Found"
+msgstr "未找到 PSN 獎盃"
 
 #: services/jobs/ss_region_repair.py:68
 msgid "ScreenScraper is not answering, so the fix was stopped. Try again later."
@@ -10896,10 +10922,6 @@ msgstr "已設定"
 msgid "Not Configured"
 msgstr "未設定"
 
-#: templates/dashboard.html:1059
-msgid "Resuming..."
-msgstr "正在恢復..."
-
 #: templates/dashboard.html:1065
 msgid "Job resumed successfully"
 msgstr "工作已成功繼續"
@@ -13018,10 +13040,6 @@ msgid ""
 "PlayStation Network trophies."
 msgstr "請在個人資料設定中設定您的 PSN NPSSO 令牌，以同步您的 PlayStation Network 獎盃。"
 
-#: templates/psn_trophies.html:51
-msgid "No PSN Trophies Found"
-msgstr "未找到 PSN 獎盃"
-
 #: templates/psn_trophies.html:54
 msgid ""
 "Click \"Sync Trophies\" to fetch your trophy data from PlayStation "
@@ -13177,18 +13195,10 @@ msgstr "已同步個別獎盃"
 msgid "Trophy details not synced"
 msgstr "獎盃詳情未同步"
 
-#: templates/psn_trophies.html:1412
-msgid "Starting PSN sync..."
-msgstr "正在啟動 PSN 同步..."
-
 #: templates/psn_trophies.html:1436
 #, python-brace-format
 msgid "Failed to start sync: {error}"
 msgstr "啟動同步失敗：{error}"
-
-#: templates/psn_trophies.html:1464
-msgid "Fetching game list from PSN..."
-msgstr "正在從 PSN 取得遊戲清單……"
 
 #: templates/psn_trophies.html:1466
 #, python-brace-format

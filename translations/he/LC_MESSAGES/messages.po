@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 20:47+0200\n"
+"POT-Creation-Date: 2026-12-26 23:31+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: he\n"
@@ -187,7 +187,7 @@ msgstr "אין משחקים בספרייה"
 msgid "Setup has already been completed"
 msgstr "ההתקנה כבר הושלמה"
 
-#: app.py:1922 routes/settings.py:562 routes/tools.py:522
+#: app.py:1922 routes/settings.py:562 routes/tools.py:524
 msgid "Permission denied"
 msgstr "ההרשאה נדחתה"
 
@@ -236,9 +236,9 @@ msgstr "המערכת לא נמצאה או שאין בה משחקים עם היש
 #: routes/achievements.py:179 routes/achievements.py:469
 #: routes/bonus_discs.py:314 routes/bonus_discs.py:366 routes/cheats.py:31
 #: routes/cheats.py:49 routes/collections.py:323 routes/collections.py:595
-#: routes/emulators.py:332 routes/emulators.py:345 routes/games.py:658
-#: routes/games.py:968 routes/games.py:1097 routes/games.py:1225
-#: routes/games.py:1396 routes/games.py:1508 routes/games.py:1549
+#: routes/emulators.py:332 routes/emulators.py:345 routes/games.py:664
+#: routes/games.py:974 routes/games.py:1103 routes/games.py:1231
+#: routes/games.py:1402 routes/games.py:1514 routes/games.py:1555
 #: routes/games_ai.py:43 routes/games_media.py:42 routes/games_media.py:88
 #: routes/games_media.py:160 routes/games_media.py:223
 #: routes/games_media.py:251 routes/games_media.py:284 routes/launch.py:300
@@ -637,7 +637,7 @@ msgid ""
 "project requirements."
 msgstr "העלאת תמונות פרופיל דורשת את Pillow; בקש מהמפעיל להתקין את דרישות הפרויקט."
 
-#: routes/auth.py:752 routes/games.py:95 routes/museum.py:881
+#: routes/auth.py:752 routes/games.py:100 routes/museum.py:881
 msgid "Invalid image file"
 msgstr "קובץ תמונה לא חוקי"
 
@@ -1517,20 +1517,20 @@ msgstr "ערך זה אינו אחת מהאפשרויות."
 msgid "RetroDB manages per-game settings for DuckStation, PCSX2 and RPCS3 only."
 msgstr "RetroDB מנהל הגדרות לכל משחק עבור DuckStation, PCSX2 ו-RPCS3 בלבד."
 
-#: routes/games.py:93 routes/museum.py:871
+#: routes/games.py:98 routes/museum.py:871
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "הקובץ גדול מדי (> %(max)s MB)."
 
-#: routes/games.py:321 routes/games.py:359
+#: routes/games.py:326 routes/games.py:364
 msgid "No IDs provided"
 msgstr "לא סופקו מזהים"
 
-#: routes/games.py:367
+#: routes/games.py:372
 msgid "Provide 1-50 valid IDs"
 msgstr "ספק 1-50 מזהים חוקיים"
 
-#: routes/games.py:400
+#: routes/games.py:405
 msgid ""
 "Not saved: the release date could not be read. Write it as YYYY-MM-DD, "
 "YYYY-MM or YYYY."
@@ -1538,63 +1538,63 @@ msgstr ""
 "לא נשמר: לא ניתן היה לקרוא את תאריך ההשקה. כתבו אותו בתבנית YYYY-MM-DD, "
 "‏YYYY-MM או YYYY."
 
-#: routes/games.py:532
+#: routes/games.py:537
 #, python-format
 msgid "Video not saved: it must be an MP4, WebM or OGG file of up to %(mb)s MB."
 msgstr "הסרטון לא נשמר: עליו להיות קובץ MP4, WebM או OGG בגודל של עד %(mb)s MB."
 
-#: routes/games.py:548
+#: routes/games.py:553
 #, python-format
 msgid ""
 "Screenshots not added because they match ones the game already has: "
 "%(count)s"
 msgstr "צילומי מסך שלא נוספו כי הם זהים לאלה שכבר יש למשחק: %(count)s"
 
-#: routes/games.py:680
+#: routes/games.py:686
 msgid "No results found. Try modifying the search title."
 msgstr "לא נמצאו תוצאות. נסו לשנות את כותרת החיפוש."
 
-#: routes/games.py:686
+#: routes/games.py:692
 #, python-format
 msgid "Found %(num)s result (%(sources)s)"
 msgid_plural "Found %(num)s results (%(sources)s)"
 msgstr[0] "נמצאה %(num)s תוצאה (%(sources)s)"
 msgstr[1] "נמצאו %(num)s תוצאות (%(sources)s)"
 
-#: routes/games.py:691
+#: routes/games.py:697
 msgid "An error occurred during search"
 msgstr "אירעה שגיאה במהלך החיפוש"
 
-#: routes/games.py:700
+#: routes/games.py:706
 msgid "Metadata updated successfully!"
 msgstr "המטא-נתונים עודכנו בהצלחה!"
 
-#: routes/games.py:704
+#: routes/games.py:710
 msgid "An error occurred updating metadata"
 msgstr "אירעה שגיאה בעדכון המטא-נתונים"
 
-#: routes/games.py:739
+#: routes/games.py:745
 #, python-format
 msgid "All metadata cleared. Title reset to: %(title)s"
 msgstr "כל המטא-נתונים נמחקו. הכותרת אופסה ל: %(title)s"
 
-#: routes/games.py:744
+#: routes/games.py:750
 msgid "An error occurred resetting metadata"
 msgstr "אירעה שגיאה באיפוס המטא-נתונים"
 
-#: routes/games.py:750
+#: routes/games.py:756
 msgid "Game not found after update"
 msgstr "המשחק לא נמצא לאחר העדכון"
 
-#: routes/games.py:1101
+#: routes/games.py:1107
 msgid "No game selected."
 msgstr "לא נבחר משחק."
 
-#: routes/games.py:1125
+#: routes/games.py:1131
 msgid "This metadata apply is no longer running."
 msgstr "החלת המטא-נתונים הזו כבר אינה פועלת."
 
-#: routes/games.py:1134
+#: routes/games.py:1140
 #, python-format
 msgid ""
 "Metadata applied from %(sources)s! (%(filled)d fields filled, %(missing)d"
@@ -1603,60 +1603,60 @@ msgstr ""
 "המטא-נתונים הוחלו מ-%(sources)s! (%(filled)d שדות מולאו, %(missing)d "
 "עדיין חסרים)"
 
-#: routes/games.py:1143
+#: routes/games.py:1149
 msgid "Failed to apply metadata."
 msgstr "החלת המטא-נתונים נכשלה."
 
-#: routes/games.py:1179
+#: routes/games.py:1185
 msgid "The play time the window opened with is not valid"
 msgstr "זמן המשחק שהחלון נפתח איתו אינו תקין"
 
-#: routes/games.py:1266 routes/games.py:1320
+#: routes/games.py:1272 routes/games.py:1326
 msgid "No fields to update"
 msgstr "אין שדות לעדכון"
 
-#: routes/games.py:1311 routes/platform_import.py:436
+#: routes/games.py:1317 routes/platform_import.py:436
 #: routes/platform_import.py:652 routes/platform_import.py:929
 #: routes/trophies.py:1328 templates/game_imports.html:622
 #: templates/game_imports.html:889
 msgid "No games selected"
 msgstr "לא נבחרו משחקים"
 
-#: routes/games.py:1317
+#: routes/games.py:1323
 msgid "Invalid game selection"
 msgstr "בחירת משחק לא תקינה"
 
-#: routes/games.py:1329
+#: routes/games.py:1335
 msgid "Invalid completion status"
 msgstr "סטטוס השלמה לא חוקי"
 
-#: routes/games.py:1372
+#: routes/games.py:1378
 #, python-format
 msgid "%(field)s cannot be appended to"
 msgstr "לא ניתן להוסיף ל-%(field)s"
 
-#: routes/games.py:1376 services/api_helpers.py:114
+#: routes/games.py:1382 services/api_helpers.py:114
 #, python-format
 msgid "%(field)s must be text"
 msgstr "%(field)s חייב להיות טקסט"
 
-#: routes/games.py:1388
+#: routes/games.py:1394
 msgid "No valid fields to update"
 msgstr "אין שדות חוקיים לעדכון"
 
-#: routes/games.py:1506
+#: routes/games.py:1512
 msgid "Invalid status"
 msgstr "סטטוס לא חוקי"
 
-#: routes/games.py:1547
+#: routes/games.py:1553
 msgid "Not authenticated"
 msgstr "לא מאומת"
 
-#: routes/games.py:1571
+#: routes/games.py:1577
 msgid "Filter type and value required"
 msgstr "נדרשים סוג וערך סינון"
 
-#: routes/games.py:1584
+#: routes/games.py:1590
 msgid "Invalid filter type"
 msgstr "סוג סינון לא חוקי"
 
@@ -1673,7 +1673,7 @@ msgid "No filename provided"
 msgstr "לא סופק שם קובץ"
 
 #: routes/games_media.py:82 routes/reports.py:501 routes/reports.py:961
-#: routes/scrape_logs.py:40 routes/settings.py:361 routes/tools.py:846
+#: routes/scrape_logs.py:40 routes/settings.py:361 routes/tools.py:848
 msgid "Invalid filename"
 msgstr "שם קובץ לא חוקי"
 
@@ -2225,7 +2225,7 @@ msgid "OpenXBL did not answer. Try again later."
 msgstr "OpenXBL לא ענה. נסו שוב מאוחר יותר."
 
 #: routes/platform_import.py:562 routes/xbox_achievements.py:119
-#: services/jobs/platform_sync.py:965
+#: services/jobs/platform_sync.py:983
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr "הוסיפו תחילה את מפתח ה-OpenXBL שלכם בהגדרות > הפרופיל שלי."
 
@@ -2304,7 +2304,7 @@ msgstr "אף קובץ .cue או .gdi לא מזכיר את הקובץ הזה"
 msgid "This folder has nothing in it"
 msgstr "אין שום דבר בתיקייה הזו"
 
-#: routes/reports.py:444 routes/tools.py:1724
+#: routes/reports.py:444 routes/tools.py:1726
 msgid ""
 "ROM folder not found. Check the drive is connected, or set it in Settings"
 " → Paths."
@@ -2353,8 +2353,8 @@ msgstr ""
 msgid "Missing required parameters"
 msgstr "חסרים פרמטרים נדרשים"
 
-#: routes/reports.py:838 routes/reports.py:848 routes/tools.py:702
-#: routes/tools.py:767 routes/tools.py:820
+#: routes/reports.py:838 routes/reports.py:848 routes/tools.py:704
+#: routes/tools.py:769 routes/tools.py:822
 msgid "Invalid path"
 msgstr "נתיב לא חוקי"
 
@@ -2363,7 +2363,7 @@ msgstr "נתיב לא חוקי"
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s כבר קיים. העבירו אותו או שנו את שמו קודם."
 
-#: routes/reports.py:863 routes/tools.py:1687
+#: routes/reports.py:863 routes/tools.py:1689
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "הקובץ לא נמצא: %(path)s"
@@ -2432,7 +2432,7 @@ msgstr "קובץ יומן לא חוקי"
 msgid "The log file could not be read"
 msgstr "לא ניתן היה לקרוא את קובץ היומן"
 
-#: routes/scrape_logs.py:127 routes/tools.py:705 routes/tools.py:850
+#: routes/scrape_logs.py:127 routes/tools.py:707 routes/tools.py:852
 msgid "File not found"
 msgstr "הקובץ לא נמצא"
 
@@ -2568,17 +2568,17 @@ msgid "The backup could not be copied in; nothing was changed."
 msgstr "לא ניתן היה להעתיק את הגיבוי פנימה; דבר לא שונה."
 
 #: routes/settings.py:543 routes/settings.py:620 routes/settings.py:668
-#: routes/tools.py:452 services/js_i18n_strings.py:1007
+#: routes/tools.py:454 services/js_i18n_strings.py:1007
 #: templates/settings.html:875 templates/settings.html:2674
 msgid "Failed to save settings"
 msgstr "שמירת ההגדרות נכשלה"
 
-#: routes/settings.py:599 routes/tools.py:444
+#: routes/settings.py:599 routes/tools.py:446
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "מפתח הגדרה לא ידוע: %(key)s"
 
-#: routes/settings.py:605 routes/tools.py:447
+#: routes/settings.py:605 routes/tools.py:449
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "ערך לא חוקי עבור '%(key)s': %(reason)s"
@@ -2641,19 +2641,19 @@ msgstr "נדרש מזהה מערכת"
 msgid "System type updated to %(type)s"
 msgstr "סוג המערכת עודכן ל-%(type)s"
 
-#: routes/tools.py:147
+#: routes/tools.py:149
 msgid "Invalid scan path"
 msgstr "נתיב סריקה לא חוקי"
 
-#: routes/tools.py:430
+#: routes/tools.py:432
 msgid "Administrator privileges required"
 msgstr "נדרשות הרשאות מנהל"
 
-#: routes/tools.py:434
+#: routes/tools.py:436
 msgid "Settings payload must be an object"
 msgstr "מטען ההגדרות חייב להיות אובייקט"
 
-#: routes/tools.py:437
+#: routes/tools.py:439
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was saved. Fix"
 " or remove data/rom_tools_config.json."
@@ -2661,48 +2661,48 @@ msgstr ""
 "לא ניתן היה לקרוא את הגדרות ROM Tools השמורות, ולכן דבר לא נשמר. תקן או "
 "הסר את data/rom_tools_config.json."
 
-#: routes/tools.py:471
+#: routes/tools.py:473
 msgid "Set the ROM folder in Settings first"
 msgstr "הגדר תחילה את תיקיית ה-ROM בהגדרות"
 
-#: routes/tools.py:487 routes/tools.py:1538
+#: routes/tools.py:489 routes/tools.py:1540
 #, python-format
 msgid "Path does not exist: %(path)s"
 msgstr "הנתיב אינו קיים: %(path)s"
 
-#: routes/tools.py:553
+#: routes/tools.py:555
 msgid "Task not found"
 msgstr "המשימה לא נמצאה"
 
-#: routes/tools.py:590 routes/tools.py:608 routes/tools.py:630
+#: routes/tools.py:592 routes/tools.py:610 routes/tools.py:632
 msgid "Only an admin or the person who started this task can change it"
 msgstr "רק מנהל או מי שהפעיל את המשימה הזו יכולים לשנות אותה"
 
-#: routes/tools.py:600 routes/tools.py:622
+#: routes/tools.py:602 routes/tools.py:624
 msgid "Task not found or not running"
 msgstr "המשימה לא נמצאה או אינה פועלת"
 
-#: routes/tools.py:644
+#: routes/tools.py:646
 msgid "Task not found or not paused"
 msgstr "המשימה לא נמצאה או אינה מושהית"
 
-#: routes/tools.py:699 routes/tools.py:764 routes/tools.py:817
+#: routes/tools.py:701 routes/tools.py:766 routes/tools.py:819
 msgid "No path provided"
 msgstr "לא סופק נתיב"
 
-#: routes/tools.py:734
+#: routes/tools.py:736
 msgid "No archive path provided"
 msgstr "לא סופק נתיב ארכיון"
 
-#: routes/tools.py:737
+#: routes/tools.py:739
 msgid "Invalid archive path"
 msgstr "נתיב ארכיון לא חוקי"
 
-#: routes/tools.py:740
+#: routes/tools.py:742
 msgid "No files to remove"
 msgstr "אין קבצים להסרה"
 
-#: routes/tools.py:772
+#: routes/tools.py:774
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was removed. "
 "Fix or remove data/rom_tools_config.json."
@@ -2710,132 +2710,132 @@ msgstr ""
 "לא ניתן היה לקרוא את הגדרות כלי ה-ROM השמורות, ולכן לא הוסר דבר. תקן או "
 "הסר את data/rom_tools_config.json."
 
-#: routes/tools.py:814
+#: routes/tools.py:816
 msgid "move_to_staging must be true or false"
 msgstr "move_to_staging חייב להיות אמת או שקר"
 
-#: routes/tools.py:854 scraper/rom_tools.py:1027 scraper/rom_tools.py:1071
-#: scraper/rom_tools.py:1237
+#: routes/tools.py:856 scraper/rom_tools.py:1059 scraper/rom_tools.py:1113
+#: scraper/rom_tools.py:1284
 #, python-format
 msgid "Unsupported archive type: %(type)s"
 msgstr "סוג ארכיון לא נתמך: %(type)s"
 
-#: routes/tools.py:878
+#: routes/tools.py:880
 msgid "delete_archives must be true or false"
 msgstr "delete_archives חייב להיות אמת או שקר"
 
-#: routes/tools.py:881
+#: routes/tools.py:883
 msgid "No paths provided"
 msgstr "לא סופקו נתיבים"
 
-#: routes/tools.py:970
+#: routes/tools.py:972
 msgid "This system's emulator cannot read CHD files"
 msgstr "האמולטור של מערכת זו אינו יכול לקרוא קובצי CHD"
 
-#: routes/tools.py:972
+#: routes/tools.py:974
 msgid "A .cue or .gdi file lists this as a track; convert that file instead"
 msgstr "קובץ .cue או .gdi מציין את זה כרצועה; המירו את אותו קובץ במקום"
 
-#: routes/tools.py:973
+#: routes/tools.py:975
 msgid "chdman cannot read .mds files; convert it to .cue or .iso first"
 msgstr "chdman אינו יכול לקרוא קובצי .mds; המר אותו תחילה ל-.cue או ל-.iso"
 
-#: routes/tools.py:994 routes/tools.py:1129
+#: routes/tools.py:996 routes/tools.py:1131
 msgid "chdman not found. Please install MAME tools."
 msgstr "chdman לא נמצא. התקן את כלי MAME."
 
-#: routes/tools.py:1215
+#: routes/tools.py:1217
 msgid "chdman not found"
 msgstr "chdman לא נמצא"
 
-#: routes/tools.py:1532
+#: routes/tools.py:1534
 #, python-format
 msgid "Unknown duplicate method: %(method)s"
 msgstr "שיטת כפילויות לא ידועה: %(method)s"
 
-#: routes/tools.py:1602 routes/tools.py:1663 routes/tools.py:2039
+#: routes/tools.py:1604 routes/tools.py:1665 routes/tools.py:2041
 msgid "These scan results have expired. Scan again, then delete."
 msgstr "תוצאות סריקה אלה פגו. סרוק שוב ואז מחק."
 
-#: routes/tools.py:1611
+#: routes/tools.py:1613
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "השאר לפחות עותק אחד של כל משחק. דבר לא נמחק."
 
-#: routes/tools.py:1622
+#: routes/tools.py:1624
 #, python-format
 msgid "Not in the scan results: %(path)s"
 msgstr "לא נמצא בתוצאות הסריקה: %(path)s"
 
-#: routes/tools.py:1626
+#: routes/tools.py:1628
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "נתיב לא חוקי: %(path)s"
 
-#: routes/tools.py:1631 routes/tools.py:1668
+#: routes/tools.py:1633 routes/tools.py:1670
 #, python-format
 msgid "A playlist lists this disc: %(path)s"
 msgstr "רשימת השמעה כוללת את הדיסק הזה: %(path)s"
 
-#: routes/tools.py:1643
+#: routes/tools.py:1645
 #, python-format
 msgid "Not deleted, because the copy you are keeping is gone: %(path)s"
 msgstr "לא נמחק, כי העותק שאתם שומרים כבר לא קיים: %(path)s"
 
-#: routes/tools.py:1653
+#: routes/tools.py:1655
 #, python-format
 msgid ""
 "Not deleted, because the copy you are keeping is on another system: "
 "%(path)s"
 msgstr "לא נמחק, משום שהעותק שאתם שומרים נמצא במערכת אחרת: %(path)s"
 
-#: routes/tools.py:1673
+#: routes/tools.py:1675
 #, python-format
 msgid "Cannot delete (folder is read-only): %(path)s"
 msgstr "לא ניתן למחוק (התיקייה היא לקריאה בלבד): %(path)s"
 
-#: routes/tools.py:1691
+#: routes/tools.py:1693
 msgid "An error occurred during processing"
 msgstr "אירעה שגיאה במהלך העיבוד"
 
-#: routes/tools.py:1703
+#: routes/tools.py:1705
 msgid "A file with that name is there again. Move it away first, then restore."
 msgstr "יש שם שוב קובץ בשם הזה. העבר אותו משם קודם, ואז שחזר."
 
-#: routes/tools.py:1704
+#: routes/tools.py:1706
 msgid ""
 "The archive has changed since, so it was not replaced. Move it away "
 "first, then restore."
 msgstr "הארכיון השתנה מאז, ולכן הוא לא הוחלף. העבר אותו משם קודם, ואז שחזר."
 
-#: routes/tools.py:1706
+#: routes/tools.py:1708
 msgid "That is no longer in the recycle bin."
 msgstr "זה כבר לא בסל המיחזור."
 
-#: routes/tools.py:1741
+#: routes/tools.py:1743
 msgid "The files could not be moved back. They are still in the recycle bin."
 msgstr "לא ניתן היה להחזיר את הקבצים. הם עדיין בסל המיחזור."
 
-#: routes/tools.py:1983
+#: routes/tools.py:1985
 msgid "This system has no screenshot check"
 msgstr "למערכת הזו אין בדיקת צילומי מסך"
 
-#: routes/tools.py:2050
+#: routes/tools.py:2052
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "יש להשאיר לפחות עותק אחד מכל צילום מסך. לא נמחק דבר."
 
-#: routes/tools.py:2062
+#: routes/tools.py:2064
 msgid "Not one of the duplicates the scan found"
 msgstr "לא אחד מהכפילויות שהסריקה מצאה"
 
-#: routes/tools.py:2078
+#: routes/tools.py:2080
 msgid "The game no longer exists"
 msgstr "המשחק כבר לא קיים"
 
-#: routes/tools.py:2091
+#: routes/tools.py:2093
 msgid "Not listed on this game"
 msgstr "לא רשום במשחק זה"
 
-#: routes/tools.py:2101
+#: routes/tools.py:2103
 msgid "The copy you are keeping is gone"
 msgstr "העותק שאתם שומרים כבר לא קיים"
 
@@ -2906,7 +2906,8 @@ msgstr "חסר npwr_id או group_id"
 msgid "Name cannot be empty"
 msgstr "השם אינו יכול להיות ריק"
 
-#: routes/trophies.py:1202 services/psn_client.py:133
+#: routes/trophies.py:1202 services/jobs/psn_refresh.py:361
+#: services/psn_client.py:133
 msgid "PSNAWP library not installed. Run: pip install psnawp"
 msgstr "ספריית PSNAWP אינה מותקנת. הרץ: pip install psnawp"
 
@@ -2918,7 +2919,7 @@ msgstr "לא סופק אסימון NPSSO"
 msgid "Could not connect to PSN"
 msgstr "לא ניתן להתחבר ל-PSN"
 
-#: routes/trophies.py:1334
+#: routes/trophies.py:1334 services/jobs/psn_refresh.py:122
 msgid "PSN NPSSO not configured"
 msgstr "ה-NPSSO של PSN לא הוגדר"
 
@@ -2954,39 +2955,43 @@ msgstr "ה-AI לא נתן תשובה שמישה. נסה שוב מאוחר יות
 msgid "Game not found or not an Xbox game"
 msgstr "המשחק לא נמצא או שאינו משחק Xbox"
 
-#: routes/xbox_achievements.py:137 services/jobs/platform_sync.py:1114
+#: routes/xbox_achievements.py:137 services/jobs/platform_sync.py:1132
 msgid "Could not get achievements from Xbox. Try again later."
 msgstr "לא ניתן היה לקבל הישגים מ-Xbox. נסה שוב מאוחר יותר."
 
-#: scraper/rom_tools.py:157
+#: scraper/rom_tools.py:49
+#, python-format
+msgid "%(program)s is not installed or not on PATH. Install it, then try again."
+msgstr "%(program)s אינו מותקן או אינו נמצא ב-PATH. התקן אותו ונסה שוב."
+
+#: scraper/rom_tools.py:137 scraper/rom_tools.py:189
 #, python-format
 msgid "the archive unpacks to more than the limit of %(size)s"
 msgstr "הארכיון נפתח לגודל שמעל המגבלה של %(size)s"
 
-#: scraper/rom_tools.py:160
+#: scraper/rom_tools.py:192
 #, python-format
 msgid "nothing was unpacked for %(seconds)s seconds"
 msgstr "שום דבר לא חולץ במשך %(seconds)s שניות"
 
-#: scraper/rom_tools.py:1031 scraper/rom_tools.py:1246
-#: scraper/rom_tools.py:1415 scraper/rom_tools.py:1437
+#: scraper/rom_tools.py:1074 scraper/rom_tools.py:1484
 msgid "The archive could not be read"
 msgstr "לא ניתן היה לקרוא את הארכיון"
 
-#: scraper/rom_tools.py:1074
+#: scraper/rom_tools.py:1116
 #, python-format
 msgid "Archive type %(type)s doesn't support file deletion"
 msgstr "סוג הארכיון %(type)s לא תומך במחיקת קבצים"
 
-#: scraper/rom_tools.py:1079
+#: scraper/rom_tools.py:1121
 msgid "A name with * or ? cannot be removed from a .7z safely"
 msgstr "לא ניתן להסיר בבטחה מקובץ .7z שם שמכיל * או ?"
 
-#: scraper/rom_tools.py:1084
+#: scraper/rom_tools.py:1127
 msgid "The archive could not be read; nothing removed"
 msgstr "לא ניתן היה לקרוא את הארכיון; שום דבר לא הוסר"
 
-#: scraper/rom_tools.py:1093
+#: scraper/rom_tools.py:1136
 msgid ""
 "The archive could not be copied to the recycle bin, so nothing was "
 "removed. Check the free disk space."
@@ -2994,24 +2999,24 @@ msgstr ""
 "לא ניתן היה להעתיק את הארכיון לסל המיחזור, ולכן לא הוסר דבר. בדוק את שטח "
 "הדיסק הפנוי."
 
-#: scraper/rom_tools.py:1113
+#: scraper/rom_tools.py:1156
 msgid "File deletion not supported for this archive type"
 msgstr "מחיקת קבצים לא נתמכת בסוג ארכיון זה"
 
-#: scraper/rom_tools.py:1130
+#: scraper/rom_tools.py:1177
 msgid "The archive could not be read again to check what was removed"
 msgstr "לא ניתן היה לקרוא שוב את הארכיון כדי לבדוק מה הוסר"
 
-#: scraper/rom_tools.py:1143
+#: scraper/rom_tools.py:1190
 #, python-format
 msgid "Also removed: %(files)s"
 msgstr "הוסרו גם: %(files)s"
 
-#: scraper/rom_tools.py:1156
+#: scraper/rom_tools.py:1203
 msgid "No files were removed. The filenames may not match exactly."
 msgstr "לא הוסרו קבצים. ייתכן ששמות הקבצים אינם תואמים במדויק."
 
-#: scraper/rom_tools.py:1162
+#: scraper/rom_tools.py:1209
 #, python-format
 msgid ""
 "The %(tool)s tool could not remove the files from the archive (exit code "
@@ -3020,65 +3025,65 @@ msgstr ""
 "הכלי %(tool)s לא הצליח להסיר את הקבצים מהארכיון (קוד יציאה %(code)s). לא "
 "אושר שדבר הוסר."
 
-#: scraper/rom_tools.py:1168
+#: scraper/rom_tools.py:1215
 msgid "Operation timed out after 120 seconds"
 msgstr "הפעולה חרגה מזמן ההמתנה לאחר 120 שניות"
 
-#: scraper/rom_tools.py:1195
+#: scraper/rom_tools.py:1242
 msgid "No unwanted files found"
 msgstr "לא נמצאו קבצים לא רצויים"
 
-#: scraper/rom_tools.py:1201
+#: scraper/rom_tools.py:1248
 msgid "Unwanted patterns match every file in the archive; nothing removed"
 msgstr "תבניות הקבצים הלא רצויים תואמות לכל הקבצים בארכיון; שום דבר לא הוסר"
 
-#: scraper/rom_tools.py:1233
+#: scraper/rom_tools.py:1280
 #, python-format
 msgid "Archive not found: %(path)s"
 msgstr "הארכיון לא נמצא: %(path)s"
 
-#: scraper/rom_tools.py:1253
+#: scraper/rom_tools.py:1300
 msgid "No ROM files found in archive"
 msgstr "לא נמצאו קובצי ROM בארכיון"
 
-#: scraper/rom_tools.py:1268 scraper/rom_tools.py:1282
-#: scraper/rom_tools.py:1441
+#: scraper/rom_tools.py:1315 scraper/rom_tools.py:1329
+#: scraper/rom_tools.py:1488
 #, python-format
 msgid "%(name)s already exists; move or rename it first"
 msgstr "%(name)s כבר קיים; יש להעביר אותו או לשנות את שמו תחילה"
 
-#: scraper/rom_tools.py:1292
+#: scraper/rom_tools.py:1339
 #, python-format
 msgid "Extraction not supported for %(type)s"
 msgstr "חילוץ לא נתמך עבור %(type)s"
 
-#: scraper/rom_tools.py:1298 scraper/rom_tools.py:1432
+#: scraper/rom_tools.py:1345 scraper/rom_tools.py:1479
 msgid "Unknown extraction error"
 msgstr "שגיאת חילוץ לא ידועה"
 
-#: scraper/rom_tools.py:1300 scraper/rom_tools.py:1433
-#: scraper/rom_tools.py:1448
+#: scraper/rom_tools.py:1347 scraper/rom_tools.py:1480
+#: scraper/rom_tools.py:1495
 #, python-format
 msgid "Extraction failed: %(reason)s"
 msgstr "החילוץ נכשל: %(reason)s"
 
-#: scraper/rom_tools.py:1348
+#: scraper/rom_tools.py:1395
 msgid "Extraction succeeded but no ROM files found in extracted folder"
 msgstr "החילוץ הצליח, אך לא נמצאו קובצי ROM בתיקייה שחולצה"
 
-#: scraper/rom_tools.py:1351
+#: scraper/rom_tools.py:1398
 msgid "Not every disc listed in the archive was found after unpacking"
 msgstr "לא כל הדיסקים הרשומים בארכיון נמצאו לאחר החילוץ"
 
-#: scraper/rom_tools.py:1399
+#: scraper/rom_tools.py:1446
 msgid "Extraction timed out after 5 minutes"
 msgstr "החילוץ חרג מזמן ההמתנה לאחר 5 דקות"
 
-#: scraper/rom_tools.py:1420
+#: scraper/rom_tools.py:1467
 msgid "This archive does not hold exactly one game file that its system reads"
 msgstr "הארכיון הזה לא מכיל בדיוק קובץ משחק אחד שהמערכת שלו קוראת"
 
-#: scraper/rom_tools.py:1494
+#: scraper/rom_tools.py:1541
 #, python-format
 msgid "Failed to create staging folder: %(reason)s"
 msgstr "יצירת תיקיית ההכנה נכשלה: %(reason)s"
@@ -3840,7 +3845,7 @@ msgstr "תמונת הפרופיל הוסרה"
 msgid "Avatar updated!"
 msgstr "תמונת הפרופיל עודכנה!"
 
-#: services/js_i18n_strings.py:818 services/template_filters.py:134
+#: services/js_i18n_strings.py:818 services/template_filters.py:135
 #: templates/_macros/game_page.html:45 templates/_macros/game_page.html:97
 #: templates/_modals/game_edit_modal.html:69 templates/game_detail.html:646
 #: templates/local_trophy_detail.html:365 templates/psn_trophy_detail.html:184
@@ -4097,7 +4102,7 @@ msgstr "סטטוס השלמה"
 msgid "Completion status updated"
 msgstr "סטטוס ההשלמה עודכן"
 
-#: services/js_i18n_strings.py:870 services/template_filters.py:134
+#: services/js_i18n_strings.py:870 services/template_filters.py:135
 #: templates/_macros/game_page.html:45 templates/_macros/game_page.html:93
 #: templates/_modals/edit_modal.html:157
 #: templates/_modals/game_edit_modal.html:65
@@ -5191,7 +5196,7 @@ msgstr "הקשר עם הסנכרון אבד. בדוק את מצב הסנכרון
 msgid "Lost touch with the image fetch. Reload the page to see how it went."
 msgstr "הקשר עם הורדת התמונות אבד. טען מחדש את הדף כדי לראות איך זה הסתיים."
 
-#: services/js_i18n_strings.py:1107 services/template_filters.py:133
+#: services/js_i18n_strings.py:1107 services/template_filters.py:134
 #: templates/_macros/game_page.html:45 templates/_macros/game_page.html:89
 #: templates/_modals/edit_modal.html:154
 #: templates/_modals/game_edit_modal.html:61
@@ -5201,7 +5206,7 @@ msgstr "הקשר עם הורדת התמונות אבד. טען מחדש את ה�
 msgid "Main + Extras"
 msgstr "עלילה ראשית + תוספות"
 
-#: services/js_i18n_strings.py:1108 services/template_filters.py:133
+#: services/js_i18n_strings.py:1108 services/template_filters.py:134
 #: templates/_macros/game_page.html:45 templates/_macros/game_page.html:85
 #: templates/_modals/edit_modal.html:151
 #: templates/_modals/game_edit_modal.html:57
@@ -6350,8 +6355,8 @@ msgstr "עצמאי"
 msgid "Starting {title}"
 msgstr "מפעיל את {title}"
 
-#: services/js_i18n_strings.py:1356 templates/archive_scanner.html:1639
-#: templates/psn_trophies.html:1558
+#: services/jobs/psn_refresh.py:30 services/js_i18n_strings.py:1356
+#: templates/archive_scanner.html:1639 templates/psn_trophies.html:1558
 msgid "Starting..."
 msgstr "מתחיל..."
 
@@ -6994,12 +6999,12 @@ msgstr "{job} נכשל: {error}"
 msgid "{job}: {current} of {total} ({percent}%)"
 msgstr "{job}: {current} מתוך {total} ({percent}%)"
 
-#: services/js_i18n_strings.py:1487 services/template_filters.py:126
+#: services/js_i18n_strings.py:1487 services/template_filters.py:127
 #, python-brace-format
 msgid "{n} hrs"
 msgstr "{n} שעות"
 
-#: services/js_i18n_strings.py:1488 services/template_filters.py:126
+#: services/js_i18n_strings.py:1488 services/template_filters.py:127
 #, python-brace-format
 msgid "{n} mins"
 msgstr "{n} דקות"
@@ -7871,17 +7876,17 @@ msgid_plural "{title} ({count} versions)"
 msgstr[0] "{title} ({count} גרסה)"
 msgstr[1] "{title} ({count} גרסאות)"
 
-#: services/launch_resolver.py:245
+#: services/launch_resolver.py:247
 #, python-format
 msgid "Unknown template variable: %(name)s"
 msgstr "משתנה תבנית לא ידוע: %(name)s"
 
-#: services/launch_resolver.py:326 services/player.py:343
+#: services/launch_resolver.py:333 services/player.py:323
 #, python-format
 msgid "Cannot parse %(field)s %(value)s: %(error)s"
 msgstr "לא ניתן לפענח את %(field)s %(value)s: %(error)s"
 
-#: services/launch_resolver.py:331
+#: services/launch_resolver.py:338
 msgid ""
 "Set the path at /settings/emulators (Edit row → Binary path override) or "
 "click Auto-detect, or install the emulator with your package manager so "
@@ -7891,93 +7896,93 @@ msgstr ""
 "ההפעלה) או לחצו על זיהוי אוטומטי, או התקינו את האמולטור בעזרת מנהל "
 "החבילות כך שיהיה ב-PATH."
 
-#: services/launch_resolver.py:349
+#: services/launch_resolver.py:356
 #, python-format
 msgid "The binary path override is not a program that can run: %(path)s."
 msgstr "עקיפת נתיב קובץ ההפעלה אינה תוכנה שניתן להריץ: %(path)s."
 
-#: services/launch_resolver.py:363
+#: services/launch_resolver.py:370
 #, python-format
 msgid "Emulator program not found on PATH: %(name)s."
 msgstr "תוכנת האמולטור לא נמצאה ב-PATH: %(name)s."
 
-#: services/launch_resolver.py:397
+#: services/launch_resolver.py:404
 #, python-format
 msgid "No emulator configured for system %(system)s"
 msgstr "לא הוגדר אמולטור למערכת %(system)s"
 
-#: services/launch_resolver.py:548
+#: services/launch_resolver.py:555
 #, python-format
 msgid "%(name)s must be a whole argument in args_template, not part of %(token)s"
 msgstr "%(name)s חייב להיות ארגומנט שלם ב-args_template, לא חלק מ-%(token)s"
 
-#: services/launch_resolver.py:553
+#: services/launch_resolver.py:560
 #, python-format
 msgid "Cannot read args_template at %(token)s: %(error)s"
 msgstr "לא ניתן לקרוא את args_template ב-%(token)s: %(error)s"
 
-#: services/launch_resolver.py:585
+#: services/launch_resolver.py:592
 #, python-format
 msgid "ROM file not found: %(path)s"
 msgstr "קובץ ה-ROM לא נמצא: %(path)s"
 
-#: services/launch_resolver.py:587
+#: services/launch_resolver.py:594
 #, python-format
 msgid "ROM path is not a file or folder: %(path)s"
 msgstr "נתיב ה-ROM אינו קובץ או תיקייה: %(path)s"
 
-#: services/launch_resolver.py:591
+#: services/launch_resolver.py:598
 #, python-format
 msgid "ROM path is outside the configured scan folders: %(path)s"
 msgstr "נתיב ה-ROM נמצא מחוץ לתיקיות הסריקה המוגדרות: %(path)s"
 
-#: services/launch_resolver.py:595
+#: services/launch_resolver.py:602
 #, python-format
 msgid "Not launching %(name)s: %(problem)s"
 msgstr "%(name)s לא מופעל: %(problem)s"
 
-#: services/launch_resolver.py:678
+#: services/launch_resolver.py:685
 #, python-format
 msgid "The player has no core for system %(system)s"
 msgstr "לנגן אין ליבה למערכת %(system)s"
 
-#: services/launch_resolver.py:683
+#: services/launch_resolver.py:690
 #, python-format
 msgid "No core for %(system)s is built for this computer."
 msgstr "אין ליבה ל-%(system)s שנבנתה עבור המחשב הזה."
 
-#: services/launch_resolver.py:703 services/player.py:402
+#: services/launch_resolver.py:710 services/player.py:382
 #, python-format
 msgid "Cannot write the player's settings (%(file)s): %(error)s"
 msgstr "לא ניתן לכתוב את הגדרות הנגן (%(file)s): %(error)s"
 
-#: services/launch_resolver.py:746
+#: services/launch_resolver.py:753
 #, python-format
 msgid "Game %(id)s not found"
 msgstr "המשחק %(id)s לא נמצא"
 
-#: services/launch_resolver.py:752
+#: services/launch_resolver.py:759
 msgid "The emulator chosen for this game no longer exists"
 msgstr "האמולטור שנבחר למשחק הזה כבר לא קיים"
 
-#: services/launch_resolver.py:754
+#: services/launch_resolver.py:761
 #, python-format
 msgid "The emulator %(name)s is turned off"
 msgstr "האמולטור %(name)s כבוי"
 
-#: services/launch_resolver.py:769
+#: services/launch_resolver.py:776
 #, python-format
 msgid ""
 "RetroArch is chosen for system %(system)s, but no RetroArch core is set "
 "for it"
 msgstr "RetroArch נבחר למערכת %(system)s, אבל לא הוגדרה לה ליבת RetroArch"
 
-#: services/launch_resolver.py:774
+#: services/launch_resolver.py:781
 #, python-format
 msgid "RetroArch core not found: %(path)s"
 msgstr "ליבת RetroArch לא נמצאה: %(path)s"
 
-#: services/player.py:335
+#: services/player.py:315
 #, python-format
 msgid "The player cannot use a path containing '|': %(path)s"
 msgstr "הנגן לא יכול להשתמש בנתיב שמכיל '|': %(path)s"
@@ -8003,7 +8008,7 @@ msgstr "רענון אסימון PSN השמור במטמון נכשל. בדוק �
 msgid "PSN authentication failed. Your NPSSO may have expired."
 msgstr "האימות ב-PSN נכשל. ייתכן שתוקף ה-NPSSO שלך פג."
 
-#: services/psn_client.py:203
+#: services/jobs/psn_refresh.py:31 services/psn_client.py:203
 msgid "PSN connection error. Check the log for details."
 msgstr "שגיאת חיבור ל-PSN. בדוק ביומן לפרטים."
 
@@ -8216,7 +8221,8 @@ msgid ""
 " were filled."
 msgstr "מזהה Steam לא נשמר (הוסיפו אותו בהגדרות → גירוד): מולאו רק פרטי החנות."
 
-#: services/jobs/platform_sync.py:526 services/jobs/platform_sync.py:866
+#: services/jobs/platform_sync.py:526 services/jobs/platform_sync.py:884
+#: services/jobs/psn_refresh.py:146
 msgid "Sync already running"
 msgstr "סנכרון כבר פועל"
 
@@ -8224,7 +8230,7 @@ msgstr "סנכרון כבר פועל"
 msgid "Steam sync is already running on another worker process."
 msgstr "סנכרון Steam כבר פועל בתהליך עבודה אחר."
 
-#: services/jobs/platform_sync.py:549 services/jobs/platform_sync.py:889
+#: services/jobs/platform_sync.py:549 services/jobs/platform_sync.py:907
 msgid "No running sync to cancel"
 msgstr "אין סנכרון פעיל לביטול"
 
@@ -8240,21 +8246,41 @@ msgstr "לא נמצאו משחקי Steam לסנכרון"
 msgid "Steam API key or Steam ID not configured: only store details were filled."
 msgstr "מפתח API של Steam או מזהה Steam לא הוגדרו: מולאו רק פרטי החנות."
 
-#: services/jobs/platform_sync.py:871
+#: services/jobs/platform_sync.py:889
 msgid "Xbox sync is already running on another worker process."
 msgstr "סנכרון Xbox כבר פועל בתהליך עבודה אחר."
 
-#: services/jobs/platform_sync.py:1032
+#: services/jobs/platform_sync.py:1050
 msgid "No Xbox games found to sync"
 msgstr "לא נמצאו משחקי Xbox לסנכרון"
 
-#: services/jobs/platform_sync.py:1067
+#: services/jobs/platform_sync.py:1085
 msgid ""
 "OpenXBL's hourly limit was reached. Sync again in an hour: it starts with"
 " the games not synced yet."
 msgstr ""
 "הגעתם למגבלה השעתית של OpenXBL. סנכרנו שוב בעוד שעה: הסנכרון יתחיל "
 "מהמשחקים שעדיין לא סונכרנו."
+
+#: services/jobs/psn_refresh.py:28 templates/psn_trophies.html:1412
+msgid "Starting PSN sync..."
+msgstr "מתחיל סנכרון PSN..."
+
+#: services/jobs/psn_refresh.py:29 templates/psn_trophies.html:1464
+msgid "Fetching game list from PSN..."
+msgstr "מאחזר את רשימת המשחקים מ-PSN..."
+
+#: services/jobs/psn_refresh.py:30 templates/dashboard.html:1059
+msgid "Resuming..."
+msgstr "ממשיך..."
+
+#: services/jobs/psn_refresh.py:119
+msgid "No games to refresh"
+msgstr "אין משחקים לרענון"
+
+#: services/jobs/psn_refresh.py:425 templates/psn_trophies.html:51
+msgid "No PSN Trophies Found"
+msgstr "לא נמצאו גביעי PSN"
 
 #: services/jobs/ss_region_repair.py:68
 msgid "ScreenScraper is not answering, so the fix was stopped. Try again later."
@@ -11200,10 +11226,6 @@ msgstr "הוגדר"
 msgid "Not Configured"
 msgstr "לא הוגדר"
 
-#: templates/dashboard.html:1059
-msgid "Resuming..."
-msgstr "ממשיך..."
-
 #: templates/dashboard.html:1065
 msgid "Job resumed successfully"
 msgstr "המשימה חודשה בהצלחה"
@@ -13359,10 +13381,6 @@ msgstr ""
 "הגדר את אסימון ה-NPSSO של PSN בהגדרות הפרופיל שלך כדי לסנכרן את גביעי "
 "ה-PlayStation Network שלך."
 
-#: templates/psn_trophies.html:51
-msgid "No PSN Trophies Found"
-msgstr "לא נמצאו גביעי PSN"
-
 #: templates/psn_trophies.html:54
 msgid ""
 "Click \"Sync Trophies\" to fetch your trophy data from PlayStation "
@@ -13521,18 +13539,10 @@ msgstr "הגביעים הבודדים סונכרנו"
 msgid "Trophy details not synced"
 msgstr "פרטי הגביעים לא סונכרנו"
 
-#: templates/psn_trophies.html:1412
-msgid "Starting PSN sync..."
-msgstr "מתחיל סנכרון PSN..."
-
 #: templates/psn_trophies.html:1436
 #, python-brace-format
 msgid "Failed to start sync: {error}"
 msgstr "התחלת הסנכרון נכשלה: {error}"
-
-#: templates/psn_trophies.html:1464
-msgid "Fetching game list from PSN..."
-msgstr "מאחזר את רשימת המשחקים מ-PSN..."
 
 #: templates/psn_trophies.html:1466
 #, python-brace-format

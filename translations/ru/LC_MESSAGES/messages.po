@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 20:47+0200\n"
+"POT-Creation-Date: 2026-12-26 23:31+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ru\n"
@@ -191,7 +191,7 @@ msgstr "В Библиотеке нет игр"
 msgid "Setup has already been completed"
 msgstr "Настройка уже завершена"
 
-#: app.py:1922 routes/settings.py:562 routes/tools.py:522
+#: app.py:1922 routes/settings.py:562 routes/tools.py:524
 msgid "Permission denied"
 msgstr "Доступ запрещён"
 
@@ -242,9 +242,9 @@ msgstr "Система не найдена или не содержит игр �
 #: routes/achievements.py:179 routes/achievements.py:469
 #: routes/bonus_discs.py:314 routes/bonus_discs.py:366 routes/cheats.py:31
 #: routes/cheats.py:49 routes/collections.py:323 routes/collections.py:595
-#: routes/emulators.py:332 routes/emulators.py:345 routes/games.py:658
-#: routes/games.py:968 routes/games.py:1097 routes/games.py:1225
-#: routes/games.py:1396 routes/games.py:1508 routes/games.py:1549
+#: routes/emulators.py:332 routes/emulators.py:345 routes/games.py:664
+#: routes/games.py:974 routes/games.py:1103 routes/games.py:1231
+#: routes/games.py:1402 routes/games.py:1514 routes/games.py:1555
 #: routes/games_ai.py:43 routes/games_media.py:42 routes/games_media.py:88
 #: routes/games_media.py:160 routes/games_media.py:223
 #: routes/games_media.py:251 routes/games_media.py:284 routes/launch.py:300
@@ -647,7 +647,7 @@ msgstr ""
 "Для загрузки аватаров требуется Pillow; попросите оператора установить "
 "зависимости проекта."
 
-#: routes/auth.py:752 routes/games.py:95 routes/museum.py:881
+#: routes/auth.py:752 routes/games.py:100 routes/museum.py:881
 msgid "Invalid image file"
 msgstr "Недопустимый файл изображения"
 
@@ -1532,20 +1532,20 @@ msgstr ""
 "RetroDB управляет настройками для отдельных игр только для DuckStation, "
 "PCSX2 и RPCS3."
 
-#: routes/games.py:93 routes/museum.py:871
+#: routes/games.py:98 routes/museum.py:871
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "Файл слишком большой (> %(max)s МБ)."
 
-#: routes/games.py:321 routes/games.py:359
+#: routes/games.py:326 routes/games.py:364
 msgid "No IDs provided"
 msgstr "ID не предоставлены"
 
-#: routes/games.py:367
+#: routes/games.py:372
 msgid "Provide 1-50 valid IDs"
 msgstr "Укажите от 1 до 50 корректных ID"
 
-#: routes/games.py:400
+#: routes/games.py:405
 msgid ""
 "Not saved: the release date could not be read. Write it as YYYY-MM-DD, "
 "YYYY-MM or YYYY."
@@ -1553,25 +1553,25 @@ msgstr ""
 "Не сохранено: не удалось прочитать дату выхода. Запишите её в виде "
 "ГГГГ-ММ-ДД, ГГГГ-ММ или ГГГГ."
 
-#: routes/games.py:532
+#: routes/games.py:537
 #, python-format
 msgid "Video not saved: it must be an MP4, WebM or OGG file of up to %(mb)s MB."
 msgstr ""
 "Видео не сохранено: это должен быть файл MP4, WebM или OGG размером до "
 "%(mb)s МБ."
 
-#: routes/games.py:548
+#: routes/games.py:553
 #, python-format
 msgid ""
 "Screenshots not added because they match ones the game already has: "
 "%(count)s"
 msgstr "Не добавлено скриншотов, совпадающих с уже имеющимися у игры: %(count)s"
 
-#: routes/games.py:680
+#: routes/games.py:686
 msgid "No results found. Try modifying the search title."
 msgstr "Ничего не найдено. Попробуйте изменить название для поиска."
 
-#: routes/games.py:686
+#: routes/games.py:692
 #, python-format
 msgid "Found %(num)s result (%(sources)s)"
 msgid_plural "Found %(num)s results (%(sources)s)"
@@ -1579,40 +1579,40 @@ msgstr[0] "Найдено результатов: %(num)s (%(sources)s)"
 msgstr[1] "Найдено результатов: %(num)s (%(sources)s)"
 msgstr[2] "Найдено результатов: %(num)s (%(sources)s)"
 
-#: routes/games.py:691
+#: routes/games.py:697
 msgid "An error occurred during search"
 msgstr "При поиске произошла ошибка"
 
-#: routes/games.py:700
+#: routes/games.py:706
 msgid "Metadata updated successfully!"
 msgstr "Метаданные успешно обновлены!"
 
-#: routes/games.py:704
+#: routes/games.py:710
 msgid "An error occurred updating metadata"
 msgstr "При обновлении метаданных произошла ошибка"
 
-#: routes/games.py:739
+#: routes/games.py:745
 #, python-format
 msgid "All metadata cleared. Title reset to: %(title)s"
 msgstr "Все метаданные очищены. Название сброшено на: %(title)s"
 
-#: routes/games.py:744
+#: routes/games.py:750
 msgid "An error occurred resetting metadata"
 msgstr "При сбросе метаданных произошла ошибка"
 
-#: routes/games.py:750
+#: routes/games.py:756
 msgid "Game not found after update"
 msgstr "Игра не найдена после обновления"
 
-#: routes/games.py:1101
+#: routes/games.py:1107
 msgid "No game selected."
 msgstr "Игра не выбрана."
 
-#: routes/games.py:1125
+#: routes/games.py:1131
 msgid "This metadata apply is no longer running."
 msgstr "Это применение метаданных больше не выполняется."
 
-#: routes/games.py:1134
+#: routes/games.py:1140
 #, python-format
 msgid ""
 "Metadata applied from %(sources)s! (%(filled)d fields filled, %(missing)d"
@@ -1621,60 +1621,60 @@ msgstr ""
 "Метаданные применены из %(sources)s! (заполнено полей: %(filled)d, ещё не"
 " хватает: %(missing)d)"
 
-#: routes/games.py:1143
+#: routes/games.py:1149
 msgid "Failed to apply metadata."
 msgstr "Не удалось применить метаданные."
 
-#: routes/games.py:1179
+#: routes/games.py:1185
 msgid "The play time the window opened with is not valid"
 msgstr "Время игры, с которым было открыто окно, недопустимо"
 
-#: routes/games.py:1266 routes/games.py:1320
+#: routes/games.py:1272 routes/games.py:1326
 msgid "No fields to update"
 msgstr "Нет полей для обновления"
 
-#: routes/games.py:1311 routes/platform_import.py:436
+#: routes/games.py:1317 routes/platform_import.py:436
 #: routes/platform_import.py:652 routes/platform_import.py:929
 #: routes/trophies.py:1328 templates/game_imports.html:622
 #: templates/game_imports.html:889
 msgid "No games selected"
 msgstr "Игры не выбраны"
 
-#: routes/games.py:1317
+#: routes/games.py:1323
 msgid "Invalid game selection"
 msgstr "Недопустимый выбор игры"
 
-#: routes/games.py:1329
+#: routes/games.py:1335
 msgid "Invalid completion status"
 msgstr "Недопустимый статус прохождения"
 
-#: routes/games.py:1372
+#: routes/games.py:1378
 #, python-format
 msgid "%(field)s cannot be appended to"
 msgstr "В поле %(field)s нельзя дописывать"
 
-#: routes/games.py:1376 services/api_helpers.py:114
+#: routes/games.py:1382 services/api_helpers.py:114
 #, python-format
 msgid "%(field)s must be text"
 msgstr "%(field)s должно быть текстом"
 
-#: routes/games.py:1388
+#: routes/games.py:1394
 msgid "No valid fields to update"
 msgstr "Нет допустимых полей для обновления"
 
-#: routes/games.py:1506
+#: routes/games.py:1512
 msgid "Invalid status"
 msgstr "Недопустимый статус"
 
-#: routes/games.py:1547
+#: routes/games.py:1553
 msgid "Not authenticated"
 msgstr "Не выполнена аутентификация"
 
-#: routes/games.py:1571
+#: routes/games.py:1577
 msgid "Filter type and value required"
 msgstr "Требуются тип и значение фильтра"
 
-#: routes/games.py:1584
+#: routes/games.py:1590
 msgid "Invalid filter type"
 msgstr "Недопустимый тип фильтра"
 
@@ -1691,7 +1691,7 @@ msgid "No filename provided"
 msgstr "Имя файла не указано"
 
 #: routes/games_media.py:82 routes/reports.py:501 routes/reports.py:961
-#: routes/scrape_logs.py:40 routes/settings.py:361 routes/tools.py:846
+#: routes/scrape_logs.py:40 routes/settings.py:361 routes/tools.py:848
 msgid "Invalid filename"
 msgstr "Недопустимое имя файла"
 
@@ -2251,7 +2251,7 @@ msgid "OpenXBL did not answer. Try again later."
 msgstr "OpenXBL не ответил. Попробуйте позже."
 
 #: routes/platform_import.py:562 routes/xbox_achievements.py:119
-#: services/jobs/platform_sync.py:965
+#: services/jobs/platform_sync.py:983
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr "Сначала добавьте ключ OpenXBL в разделе «Настройки > Мой профиль»."
 
@@ -2332,7 +2332,7 @@ msgstr "Ни один файл .cue или .gdi не называет этот �
 msgid "This folder has nothing in it"
 msgstr "В этой папке ничего нет"
 
-#: routes/reports.py:444 routes/tools.py:1724
+#: routes/reports.py:444 routes/tools.py:1726
 msgid ""
 "ROM folder not found. Check the drive is connected, or set it in Settings"
 " → Paths."
@@ -2387,8 +2387,8 @@ msgstr ""
 msgid "Missing required parameters"
 msgstr "Отсутствуют обязательные параметры"
 
-#: routes/reports.py:838 routes/reports.py:848 routes/tools.py:702
-#: routes/tools.py:767 routes/tools.py:820
+#: routes/reports.py:838 routes/reports.py:848 routes/tools.py:704
+#: routes/tools.py:769 routes/tools.py:822
 msgid "Invalid path"
 msgstr "Недопустимый путь"
 
@@ -2397,7 +2397,7 @@ msgstr "Недопустимый путь"
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s уже существует. Сначала переместите или переименуйте его."
 
-#: routes/reports.py:863 routes/tools.py:1687
+#: routes/reports.py:863 routes/tools.py:1689
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "Файл не найден: %(path)s"
@@ -2470,7 +2470,7 @@ msgstr "Недопустимый файл журнала"
 msgid "The log file could not be read"
 msgstr "Не удалось прочитать файл журнала"
 
-#: routes/scrape_logs.py:127 routes/tools.py:705 routes/tools.py:850
+#: routes/scrape_logs.py:127 routes/tools.py:707 routes/tools.py:852
 msgid "File not found"
 msgstr "Файл не найден"
 
@@ -2608,17 +2608,17 @@ msgid "The backup could not be copied in; nothing was changed."
 msgstr "Не удалось скопировать резервную копию; ничего не изменилось."
 
 #: routes/settings.py:543 routes/settings.py:620 routes/settings.py:668
-#: routes/tools.py:452 services/js_i18n_strings.py:1007
+#: routes/tools.py:454 services/js_i18n_strings.py:1007
 #: templates/settings.html:875 templates/settings.html:2674
 msgid "Failed to save settings"
 msgstr "Не удалось сохранить настройки"
 
-#: routes/settings.py:599 routes/tools.py:444
+#: routes/settings.py:599 routes/tools.py:446
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "Неизвестный ключ настройки: %(key)s"
 
-#: routes/settings.py:605 routes/tools.py:447
+#: routes/settings.py:605 routes/tools.py:449
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "Недопустимое значение для «%(key)s»: %(reason)s"
@@ -2681,19 +2681,19 @@ msgstr "Требуется ID системы"
 msgid "System type updated to %(type)s"
 msgstr "Тип системы изменён на %(type)s"
 
-#: routes/tools.py:147
+#: routes/tools.py:149
 msgid "Invalid scan path"
 msgstr "Недопустимый путь сканирования"
 
-#: routes/tools.py:430
+#: routes/tools.py:432
 msgid "Administrator privileges required"
 msgstr "Требуются права администратора"
 
-#: routes/tools.py:434
+#: routes/tools.py:436
 msgid "Settings payload must be an object"
 msgstr "Данные настроек должны быть объектом"
 
-#: routes/tools.py:437
+#: routes/tools.py:439
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was saved. Fix"
 " or remove data/rom_tools_config.json."
@@ -2701,48 +2701,48 @@ msgstr ""
 "Не удалось прочитать сохранённые настройки ROM Tools, поэтому ничего не "
 "сохранено. Исправьте или удалите data/rom_tools_config.json."
 
-#: routes/tools.py:471
+#: routes/tools.py:473
 msgid "Set the ROM folder in Settings first"
 msgstr "Сначала укажите папку ROM в настройках"
 
-#: routes/tools.py:487 routes/tools.py:1538
+#: routes/tools.py:489 routes/tools.py:1540
 #, python-format
 msgid "Path does not exist: %(path)s"
 msgstr "Путь не существует: %(path)s"
 
-#: routes/tools.py:553
+#: routes/tools.py:555
 msgid "Task not found"
 msgstr "Задача не найдена"
 
-#: routes/tools.py:590 routes/tools.py:608 routes/tools.py:630
+#: routes/tools.py:592 routes/tools.py:610 routes/tools.py:632
 msgid "Only an admin or the person who started this task can change it"
 msgstr "Изменить это может только администратор или тот, кто запустил эту задачу"
 
-#: routes/tools.py:600 routes/tools.py:622
+#: routes/tools.py:602 routes/tools.py:624
 msgid "Task not found or not running"
 msgstr "Задача не найдена или не выполняется"
 
-#: routes/tools.py:644
+#: routes/tools.py:646
 msgid "Task not found or not paused"
 msgstr "Задача не найдена или не приостановлена"
 
-#: routes/tools.py:699 routes/tools.py:764 routes/tools.py:817
+#: routes/tools.py:701 routes/tools.py:766 routes/tools.py:819
 msgid "No path provided"
 msgstr "Путь не указан"
 
-#: routes/tools.py:734
+#: routes/tools.py:736
 msgid "No archive path provided"
 msgstr "Путь к архиву не указан"
 
-#: routes/tools.py:737
+#: routes/tools.py:739
 msgid "Invalid archive path"
 msgstr "Недопустимый путь к архиву"
 
-#: routes/tools.py:740
+#: routes/tools.py:742
 msgid "No files to remove"
 msgstr "Нет файлов для удаления"
 
-#: routes/tools.py:772
+#: routes/tools.py:774
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was removed. "
 "Fix or remove data/rom_tools_config.json."
@@ -2750,82 +2750,82 @@ msgstr ""
 "Не удалось прочитать сохранённые настройки инструментов ROM, поэтому "
 "ничего не было удалено. Исправьте или удалите data/rom_tools_config.json."
 
-#: routes/tools.py:814
+#: routes/tools.py:816
 msgid "move_to_staging must be true or false"
 msgstr "move_to_staging должно быть true или false"
 
-#: routes/tools.py:854 scraper/rom_tools.py:1027 scraper/rom_tools.py:1071
-#: scraper/rom_tools.py:1237
+#: routes/tools.py:856 scraper/rom_tools.py:1059 scraper/rom_tools.py:1113
+#: scraper/rom_tools.py:1284
 #, python-format
 msgid "Unsupported archive type: %(type)s"
 msgstr "Неподдерживаемый тип архива: %(type)s"
 
-#: routes/tools.py:878
+#: routes/tools.py:880
 msgid "delete_archives must be true or false"
 msgstr "delete_archives должно быть true или false"
 
-#: routes/tools.py:881
+#: routes/tools.py:883
 msgid "No paths provided"
 msgstr "Пути не предоставлены"
 
-#: routes/tools.py:970
+#: routes/tools.py:972
 msgid "This system's emulator cannot read CHD files"
 msgstr "Эмулятор этой системы не может читать файлы CHD"
 
-#: routes/tools.py:972
+#: routes/tools.py:974
 msgid "A .cue or .gdi file lists this as a track; convert that file instead"
 msgstr ""
 "Файл .cue или .gdi указывает этот файл как дорожку; конвертируйте вместо "
 "него тот файл"
 
-#: routes/tools.py:973
+#: routes/tools.py:975
 msgid "chdman cannot read .mds files; convert it to .cue or .iso first"
 msgstr ""
 "chdman не может читать файлы .mds; сначала преобразуйте его в .cue или "
 ".iso"
 
-#: routes/tools.py:994 routes/tools.py:1129
+#: routes/tools.py:996 routes/tools.py:1131
 msgid "chdman not found. Please install MAME tools."
 msgstr "chdman не найден. Установите инструменты MAME."
 
-#: routes/tools.py:1215
+#: routes/tools.py:1217
 msgid "chdman not found"
 msgstr "chdman не найден"
 
-#: routes/tools.py:1532
+#: routes/tools.py:1534
 #, python-format
 msgid "Unknown duplicate method: %(method)s"
 msgstr "Неизвестный метод поиска дубликатов: %(method)s"
 
-#: routes/tools.py:1602 routes/tools.py:1663 routes/tools.py:2039
+#: routes/tools.py:1604 routes/tools.py:1665 routes/tools.py:2041
 msgid "These scan results have expired. Scan again, then delete."
 msgstr "Эти результаты сканирования устарели. Просканируйте снова, затем удаляйте."
 
-#: routes/tools.py:1611
+#: routes/tools.py:1613
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "Оставьте хотя бы одну копию каждой игры. Ничего не удалено."
 
-#: routes/tools.py:1622
+#: routes/tools.py:1624
 #, python-format
 msgid "Not in the scan results: %(path)s"
 msgstr "Нет в результатах сканирования: %(path)s"
 
-#: routes/tools.py:1626
+#: routes/tools.py:1628
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "Недопустимый путь: %(path)s"
 
-#: routes/tools.py:1631 routes/tools.py:1668
+#: routes/tools.py:1633 routes/tools.py:1670
 #, python-format
 msgid "A playlist lists this disc: %(path)s"
 msgstr "Плейлист содержит этот диск: %(path)s"
 
-#: routes/tools.py:1643
+#: routes/tools.py:1645
 #, python-format
 msgid "Not deleted, because the copy you are keeping is gone: %(path)s"
 msgstr "Не удалено, потому что копии, которую вы оставляете, больше нет: %(path)s"
 
-#: routes/tools.py:1653
+#: routes/tools.py:1655
 #, python-format
 msgid ""
 "Not deleted, because the copy you are keeping is on another system: "
@@ -2834,22 +2834,22 @@ msgstr ""
 "Не удалено, потому что сохраняемая копия находится в другой системе: "
 "%(path)s"
 
-#: routes/tools.py:1673
+#: routes/tools.py:1675
 #, python-format
 msgid "Cannot delete (folder is read-only): %(path)s"
 msgstr "Невозможно удалить (папка доступна только для чтения): %(path)s"
 
-#: routes/tools.py:1691
+#: routes/tools.py:1693
 msgid "An error occurred during processing"
 msgstr "При обработке произошла ошибка"
 
-#: routes/tools.py:1703
+#: routes/tools.py:1705
 msgid "A file with that name is there again. Move it away first, then restore."
 msgstr ""
 "Там снова есть файл с таким именем. Сначала уберите его, потом "
 "восстановите."
 
-#: routes/tools.py:1704
+#: routes/tools.py:1706
 msgid ""
 "The archive has changed since, so it was not replaced. Move it away "
 "first, then restore."
@@ -2857,35 +2857,35 @@ msgstr ""
 "Архив с тех пор изменился, поэтому он не был заменён. Сначала уберите "
 "его, потом восстановите."
 
-#: routes/tools.py:1706
+#: routes/tools.py:1708
 msgid "That is no longer in the recycle bin."
 msgstr "Этого больше нет в корзине."
 
-#: routes/tools.py:1741
+#: routes/tools.py:1743
 msgid "The files could not be moved back. They are still in the recycle bin."
 msgstr "Не удалось вернуть файлы на место. Они по-прежнему в корзине."
 
-#: routes/tools.py:1983
+#: routes/tools.py:1985
 msgid "This system has no screenshot check"
 msgstr "Для этой системы нет проверки скриншотов"
 
-#: routes/tools.py:2050
+#: routes/tools.py:2052
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "Оставьте хотя бы одну копию каждого скриншота. Ничего не было удалено."
 
-#: routes/tools.py:2062
+#: routes/tools.py:2064
 msgid "Not one of the duplicates the scan found"
 msgstr "Не относится к дубликатам, найденным при сканировании"
 
-#: routes/tools.py:2078
+#: routes/tools.py:2080
 msgid "The game no longer exists"
 msgstr "Игры больше не существует"
 
-#: routes/tools.py:2091
+#: routes/tools.py:2093
 msgid "Not listed on this game"
 msgstr "Не указано для этой игры"
 
-#: routes/tools.py:2101
+#: routes/tools.py:2103
 msgid "The copy you are keeping is gone"
 msgstr "Копии, которую вы оставляете, больше нет"
 
@@ -2958,7 +2958,8 @@ msgstr "Отсутствует npwr_id или group_id"
 msgid "Name cannot be empty"
 msgstr "Имя не может быть пустым"
 
-#: routes/trophies.py:1202 services/psn_client.py:133
+#: routes/trophies.py:1202 services/jobs/psn_refresh.py:361
+#: services/psn_client.py:133
 msgid "PSNAWP library not installed. Run: pip install psnawp"
 msgstr "Библиотека PSNAWP не установлена. Выполните: pip install psnawp"
 
@@ -2970,7 +2971,7 @@ msgstr "Токен NPSSO не предоставлен"
 msgid "Could not connect to PSN"
 msgstr "Не удалось подключиться к PSN"
 
-#: routes/trophies.py:1334
+#: routes/trophies.py:1334 services/jobs/psn_refresh.py:122
 msgid "PSN NPSSO not configured"
 msgstr "NPSSO PSN не настроен"
 
@@ -3006,39 +3007,45 @@ msgstr "ИИ не дал пригодного ответа. Повторите �
 msgid "Game not found or not an Xbox game"
 msgstr "Игра не найдена или не является игрой Xbox"
 
-#: routes/xbox_achievements.py:137 services/jobs/platform_sync.py:1114
+#: routes/xbox_achievements.py:137 services/jobs/platform_sync.py:1132
 msgid "Could not get achievements from Xbox. Try again later."
 msgstr "Не удалось получить достижения из Xbox. Попробуйте позже."
 
-#: scraper/rom_tools.py:157
+#: scraper/rom_tools.py:49
+#, python-format
+msgid "%(program)s is not installed or not on PATH. Install it, then try again."
+msgstr ""
+"Программа %(program)s не установлена или отсутствует в PATH. Установите "
+"её и повторите попытку."
+
+#: scraper/rom_tools.py:137 scraper/rom_tools.py:189
 #, python-format
 msgid "the archive unpacks to more than the limit of %(size)s"
 msgstr "после распаковки архив превышает ограничение %(size)s"
 
-#: scraper/rom_tools.py:160
+#: scraper/rom_tools.py:192
 #, python-format
 msgid "nothing was unpacked for %(seconds)s seconds"
 msgstr "за %(seconds)s секунд ничего не было распаковано"
 
-#: scraper/rom_tools.py:1031 scraper/rom_tools.py:1246
-#: scraper/rom_tools.py:1415 scraper/rom_tools.py:1437
+#: scraper/rom_tools.py:1074 scraper/rom_tools.py:1484
 msgid "The archive could not be read"
 msgstr "Не удалось прочитать архив"
 
-#: scraper/rom_tools.py:1074
+#: scraper/rom_tools.py:1116
 #, python-format
 msgid "Archive type %(type)s doesn't support file deletion"
 msgstr "Тип архива %(type)s не поддерживает удаление файлов"
 
-#: scraper/rom_tools.py:1079
+#: scraper/rom_tools.py:1121
 msgid "A name with * or ? cannot be removed from a .7z safely"
 msgstr "Имя с * или ? нельзя безопасно удалить из .7z"
 
-#: scraper/rom_tools.py:1084
+#: scraper/rom_tools.py:1127
 msgid "The archive could not be read; nothing removed"
 msgstr "Не удалось прочитать архив; ничего не удалено"
 
-#: scraper/rom_tools.py:1093
+#: scraper/rom_tools.py:1136
 msgid ""
 "The archive could not be copied to the recycle bin, so nothing was "
 "removed. Check the free disk space."
@@ -3046,24 +3053,24 @@ msgstr ""
 "Не удалось скопировать архив в корзину, поэтому ничего не было удалено. "
 "Проверьте свободное место на диске."
 
-#: scraper/rom_tools.py:1113
+#: scraper/rom_tools.py:1156
 msgid "File deletion not supported for this archive type"
 msgstr "Удаление файлов не поддерживается для этого типа архива"
 
-#: scraper/rom_tools.py:1130
+#: scraper/rom_tools.py:1177
 msgid "The archive could not be read again to check what was removed"
 msgstr "Не удалось повторно прочитать архив, чтобы проверить, что было удалено"
 
-#: scraper/rom_tools.py:1143
+#: scraper/rom_tools.py:1190
 #, python-format
 msgid "Also removed: %(files)s"
 msgstr "Также удалены: %(files)s"
 
-#: scraper/rom_tools.py:1156
+#: scraper/rom_tools.py:1203
 msgid "No files were removed. The filenames may not match exactly."
 msgstr "Файлы не были удалены. Возможно, имена файлов совпадают не точно."
 
-#: scraper/rom_tools.py:1162
+#: scraper/rom_tools.py:1209
 #, python-format
 msgid ""
 "The %(tool)s tool could not remove the files from the archive (exit code "
@@ -3072,67 +3079,67 @@ msgstr ""
 "Инструмент %(tool)s не смог удалить файлы из архива (код выхода "
 "%(code)s). Удаление не подтверждено."
 
-#: scraper/rom_tools.py:1168
+#: scraper/rom_tools.py:1215
 msgid "Operation timed out after 120 seconds"
 msgstr "Время операции истекло через 120 секунд"
 
-#: scraper/rom_tools.py:1195
+#: scraper/rom_tools.py:1242
 msgid "No unwanted files found"
 msgstr "Ненужные файлы не найдены"
 
-#: scraper/rom_tools.py:1201
+#: scraper/rom_tools.py:1248
 msgid "Unwanted patterns match every file in the archive; nothing removed"
 msgstr ""
 "Шаблонам ненужных файлов соответствуют все файлы в архиве; ничего не "
 "удалено"
 
-#: scraper/rom_tools.py:1233
+#: scraper/rom_tools.py:1280
 #, python-format
 msgid "Archive not found: %(path)s"
 msgstr "Архив не найден: %(path)s"
 
-#: scraper/rom_tools.py:1253
+#: scraper/rom_tools.py:1300
 msgid "No ROM files found in archive"
 msgstr "В архиве не найдено файлов ROM"
 
-#: scraper/rom_tools.py:1268 scraper/rom_tools.py:1282
-#: scraper/rom_tools.py:1441
+#: scraper/rom_tools.py:1315 scraper/rom_tools.py:1329
+#: scraper/rom_tools.py:1488
 #, python-format
 msgid "%(name)s already exists; move or rename it first"
 msgstr "%(name)s уже существует; сначала переместите или переименуйте его"
 
-#: scraper/rom_tools.py:1292
+#: scraper/rom_tools.py:1339
 #, python-format
 msgid "Extraction not supported for %(type)s"
 msgstr "Распаковка не поддерживается для %(type)s"
 
-#: scraper/rom_tools.py:1298 scraper/rom_tools.py:1432
+#: scraper/rom_tools.py:1345 scraper/rom_tools.py:1479
 msgid "Unknown extraction error"
 msgstr "Неизвестная ошибка распаковки"
 
-#: scraper/rom_tools.py:1300 scraper/rom_tools.py:1433
-#: scraper/rom_tools.py:1448
+#: scraper/rom_tools.py:1347 scraper/rom_tools.py:1480
+#: scraper/rom_tools.py:1495
 #, python-format
 msgid "Extraction failed: %(reason)s"
 msgstr "Не удалось распаковать: %(reason)s"
 
-#: scraper/rom_tools.py:1348
+#: scraper/rom_tools.py:1395
 msgid "Extraction succeeded but no ROM files found in extracted folder"
 msgstr "Распаковка выполнена, но в распакованной папке не найдено файлов ROM"
 
-#: scraper/rom_tools.py:1351
+#: scraper/rom_tools.py:1398
 msgid "Not every disc listed in the archive was found after unpacking"
 msgstr "После распаковки найдены не все диски, перечисленные в архиве"
 
-#: scraper/rom_tools.py:1399
+#: scraper/rom_tools.py:1446
 msgid "Extraction timed out after 5 minutes"
 msgstr "Время распаковки истекло через 5 минут"
 
-#: scraper/rom_tools.py:1420
+#: scraper/rom_tools.py:1467
 msgid "This archive does not hold exactly one game file that its system reads"
 msgstr "В этом архиве нет ровно одного файла игры, который читает его система"
 
-#: scraper/rom_tools.py:1494
+#: scraper/rom_tools.py:1541
 #, python-format
 msgid "Failed to create staging folder: %(reason)s"
 msgstr "Не удалось создать промежуточную папку: %(reason)s"
@@ -3899,7 +3906,7 @@ msgstr "Аватар удалён"
 msgid "Avatar updated!"
 msgstr "Аватар обновлён!"
 
-#: services/js_i18n_strings.py:818 services/template_filters.py:134
+#: services/js_i18n_strings.py:818 services/template_filters.py:135
 #: templates/_macros/game_page.html:45 templates/_macros/game_page.html:97
 #: templates/_modals/game_edit_modal.html:69 templates/game_detail.html:646
 #: templates/local_trophy_detail.html:365 templates/psn_trophy_detail.html:184
@@ -4156,7 +4163,7 @@ msgstr "Статус прохождения"
 msgid "Completion status updated"
 msgstr "Статус прохождения обновлён"
 
-#: services/js_i18n_strings.py:870 services/template_filters.py:134
+#: services/js_i18n_strings.py:870 services/template_filters.py:135
 #: templates/_macros/game_page.html:45 templates/_macros/game_page.html:93
 #: templates/_modals/edit_modal.html:157
 #: templates/_modals/game_edit_modal.html:65
@@ -5263,7 +5270,7 @@ msgstr ""
 "Связь с загрузкой изображений потеряна. Обновите страницу, чтобы увидеть "
 "результат."
 
-#: services/js_i18n_strings.py:1107 services/template_filters.py:133
+#: services/js_i18n_strings.py:1107 services/template_filters.py:134
 #: templates/_macros/game_page.html:45 templates/_macros/game_page.html:89
 #: templates/_modals/edit_modal.html:154
 #: templates/_modals/game_edit_modal.html:61
@@ -5273,7 +5280,7 @@ msgstr ""
 msgid "Main + Extras"
 msgstr "Основное + дополнения"
 
-#: services/js_i18n_strings.py:1108 services/template_filters.py:133
+#: services/js_i18n_strings.py:1108 services/template_filters.py:134
 #: templates/_macros/game_page.html:45 templates/_macros/game_page.html:85
 #: templates/_modals/edit_modal.html:151
 #: templates/_modals/game_edit_modal.html:57
@@ -6443,8 +6450,8 @@ msgstr "Отдельная игра"
 msgid "Starting {title}"
 msgstr "Запуск: {title}"
 
-#: services/js_i18n_strings.py:1356 templates/archive_scanner.html:1639
-#: templates/psn_trophies.html:1558
+#: services/jobs/psn_refresh.py:30 services/js_i18n_strings.py:1356
+#: templates/archive_scanner.html:1639 templates/psn_trophies.html:1558
 msgid "Starting..."
 msgstr "Запуск…"
 
@@ -7100,12 +7107,12 @@ msgstr "{job} не удалось: {error}"
 msgid "{job}: {current} of {total} ({percent}%)"
 msgstr "{job}: {current} из {total} ({percent}%)"
 
-#: services/js_i18n_strings.py:1487 services/template_filters.py:126
+#: services/js_i18n_strings.py:1487 services/template_filters.py:127
 #, python-brace-format
 msgid "{n} hrs"
 msgstr "{n} ч"
 
-#: services/js_i18n_strings.py:1488 services/template_filters.py:126
+#: services/js_i18n_strings.py:1488 services/template_filters.py:127
 #, python-brace-format
 msgid "{n} mins"
 msgstr "{n} мин"
@@ -8136,17 +8143,17 @@ msgstr[0] "{title} (версий: {count})"
 msgstr[1] "{title} (версий: {count})"
 msgstr[2] "{title} (версий: {count})"
 
-#: services/launch_resolver.py:245
+#: services/launch_resolver.py:247
 #, python-format
 msgid "Unknown template variable: %(name)s"
 msgstr "Неизвестная переменная шаблона: %(name)s"
 
-#: services/launch_resolver.py:326 services/player.py:343
+#: services/launch_resolver.py:333 services/player.py:323
 #, python-format
 msgid "Cannot parse %(field)s %(value)s: %(error)s"
 msgstr "Не удалось разобрать %(field)s %(value)s: %(error)s"
 
-#: services/launch_resolver.py:331
+#: services/launch_resolver.py:338
 msgid ""
 "Set the path at /settings/emulators (Edit row → Binary path override) or "
 "click Auto-detect, or install the emulator with your package manager so "
@@ -8156,85 +8163,85 @@ msgstr ""
 "исполняемому файлу), нажмите «Автоопределение» или установите эмулятор "
 "менеджером пакетов, чтобы он был в PATH."
 
-#: services/launch_resolver.py:349
+#: services/launch_resolver.py:356
 #, python-format
 msgid "The binary path override is not a program that can run: %(path)s."
 msgstr ""
 "Свой путь к исполняемому файлу указывает не на запускаемую программу: "
 "%(path)s."
 
-#: services/launch_resolver.py:363
+#: services/launch_resolver.py:370
 #, python-format
 msgid "Emulator program not found on PATH: %(name)s."
 msgstr "Программа эмулятора не найдена в PATH: %(name)s."
 
-#: services/launch_resolver.py:397
+#: services/launch_resolver.py:404
 #, python-format
 msgid "No emulator configured for system %(system)s"
 msgstr "Для системы %(system)s не настроен эмулятор"
 
-#: services/launch_resolver.py:548
+#: services/launch_resolver.py:555
 #, python-format
 msgid "%(name)s must be a whole argument in args_template, not part of %(token)s"
 msgstr ""
 "%(name)s должен быть отдельным аргументом в args_template, а не частью "
 "%(token)s"
 
-#: services/launch_resolver.py:553
+#: services/launch_resolver.py:560
 #, python-format
 msgid "Cannot read args_template at %(token)s: %(error)s"
 msgstr "Не удаётся прочитать args_template в %(token)s: %(error)s"
 
-#: services/launch_resolver.py:585
+#: services/launch_resolver.py:592
 #, python-format
 msgid "ROM file not found: %(path)s"
 msgstr "Файл ROM не найден: %(path)s"
 
-#: services/launch_resolver.py:587
+#: services/launch_resolver.py:594
 #, python-format
 msgid "ROM path is not a file or folder: %(path)s"
 msgstr "Путь к ROM не является файлом или папкой: %(path)s"
 
-#: services/launch_resolver.py:591
+#: services/launch_resolver.py:598
 #, python-format
 msgid "ROM path is outside the configured scan folders: %(path)s"
 msgstr "Путь к ROM находится вне настроенных папок сканирования: %(path)s"
 
-#: services/launch_resolver.py:595
+#: services/launch_resolver.py:602
 #, python-format
 msgid "Not launching %(name)s: %(problem)s"
 msgstr "%(name)s не запускается: %(problem)s"
 
-#: services/launch_resolver.py:678
+#: services/launch_resolver.py:685
 #, python-format
 msgid "The player has no core for system %(system)s"
 msgstr "У плеера нет ядра для системы %(system)s"
 
-#: services/launch_resolver.py:683
+#: services/launch_resolver.py:690
 #, python-format
 msgid "No core for %(system)s is built for this computer."
 msgstr "Для этого компьютера нет собранного ядра для %(system)s."
 
-#: services/launch_resolver.py:703 services/player.py:402
+#: services/launch_resolver.py:710 services/player.py:382
 #, python-format
 msgid "Cannot write the player's settings (%(file)s): %(error)s"
 msgstr "Не удалось записать настройки плеера (%(file)s): %(error)s"
 
-#: services/launch_resolver.py:746
+#: services/launch_resolver.py:753
 #, python-format
 msgid "Game %(id)s not found"
 msgstr "Игра %(id)s не найдена"
 
-#: services/launch_resolver.py:752
+#: services/launch_resolver.py:759
 msgid "The emulator chosen for this game no longer exists"
 msgstr "Эмулятор, выбранный для этой игры, больше не существует"
 
-#: services/launch_resolver.py:754
+#: services/launch_resolver.py:761
 #, python-format
 msgid "The emulator %(name)s is turned off"
 msgstr "Эмулятор %(name)s выключен"
 
-#: services/launch_resolver.py:769
+#: services/launch_resolver.py:776
 #, python-format
 msgid ""
 "RetroArch is chosen for system %(system)s, but no RetroArch core is set "
@@ -8243,12 +8250,12 @@ msgstr ""
 "Для системы %(system)s выбран RetroArch, но ядро RetroArch для неё не "
 "задано"
 
-#: services/launch_resolver.py:774
+#: services/launch_resolver.py:781
 #, python-format
 msgid "RetroArch core not found: %(path)s"
 msgstr "Ядро RetroArch не найдено: %(path)s"
 
-#: services/player.py:335
+#: services/player.py:315
 #, python-format
 msgid "The player cannot use a path containing '|': %(path)s"
 msgstr "Плеер не может использовать путь, содержащий '|': %(path)s"
@@ -8278,7 +8285,7 @@ msgstr ""
 "Не удалось пройти аутентификацию PSN. Возможно, срок действия вашего "
 "NPSSO истёк."
 
-#: services/psn_client.py:203
+#: services/jobs/psn_refresh.py:31 services/psn_client.py:203
 msgid "PSN connection error. Check the log for details."
 msgstr "Ошибка подключения к PSN. Подробности смотрите в журнале."
 
@@ -8506,7 +8513,8 @@ msgstr ""
 "Steam ID не сохранён (добавьте его в разделе Настройки → Скрапинг): "
 "заполнены только сведения из магазина."
 
-#: services/jobs/platform_sync.py:526 services/jobs/platform_sync.py:866
+#: services/jobs/platform_sync.py:526 services/jobs/platform_sync.py:884
+#: services/jobs/psn_refresh.py:146
 msgid "Sync already running"
 msgstr "Синхронизация уже запущена"
 
@@ -8514,7 +8522,7 @@ msgstr "Синхронизация уже запущена"
 msgid "Steam sync is already running on another worker process."
 msgstr "Синхронизация Steam уже запущена в другом рабочем процессе."
 
-#: services/jobs/platform_sync.py:549 services/jobs/platform_sync.py:889
+#: services/jobs/platform_sync.py:549 services/jobs/platform_sync.py:907
 msgid "No running sync to cancel"
 msgstr "Нет запущенной синхронизации для отмены"
 
@@ -8530,21 +8538,41 @@ msgstr "Не найдено игр Steam для синхронизации"
 msgid "Steam API key or Steam ID not configured: only store details were filled."
 msgstr "Ключ API Steam или Steam ID не настроен: заполнены только данные магазина."
 
-#: services/jobs/platform_sync.py:871
+#: services/jobs/platform_sync.py:889
 msgid "Xbox sync is already running on another worker process."
 msgstr "Синхронизация Xbox уже запущена в другом рабочем процессе."
 
-#: services/jobs/platform_sync.py:1032
+#: services/jobs/platform_sync.py:1050
 msgid "No Xbox games found to sync"
 msgstr "Не найдено игр Xbox для синхронизации"
 
-#: services/jobs/platform_sync.py:1067
+#: services/jobs/platform_sync.py:1085
 msgid ""
 "OpenXBL's hourly limit was reached. Sync again in an hour: it starts with"
 " the games not synced yet."
 msgstr ""
 "Достигнут часовой лимит OpenXBL. Запустите синхронизацию снова через час:"
 " она начнётся с игр, которые ещё не синхронизированы."
+
+#: services/jobs/psn_refresh.py:28 templates/psn_trophies.html:1412
+msgid "Starting PSN sync..."
+msgstr "Запуск синхронизации PSN..."
+
+#: services/jobs/psn_refresh.py:29 templates/psn_trophies.html:1464
+msgid "Fetching game list from PSN..."
+msgstr "Получение списка игр из PSN..."
+
+#: services/jobs/psn_refresh.py:30 templates/dashboard.html:1059
+msgid "Resuming..."
+msgstr "Возобновление..."
+
+#: services/jobs/psn_refresh.py:119
+msgid "No games to refresh"
+msgstr "Нет игр для обновления"
+
+#: services/jobs/psn_refresh.py:425 templates/psn_trophies.html:51
+msgid "No PSN Trophies Found"
+msgstr "Трофеи PSN не найдены"
 
 #: services/jobs/ss_region_repair.py:68
 msgid "ScreenScraper is not answering, so the fix was stopped. Try again later."
@@ -11530,10 +11558,6 @@ msgstr "Настроено"
 msgid "Not Configured"
 msgstr "Не настроено"
 
-#: templates/dashboard.html:1059
-msgid "Resuming..."
-msgstr "Возобновление..."
-
 #: templates/dashboard.html:1065
 msgid "Job resumed successfully"
 msgstr "Задание успешно возобновлено"
@@ -13720,10 +13744,6 @@ msgstr ""
 "Настройте токен NPSSO PSN в настройках профиля, чтобы синхронизировать "
 "трофеи PlayStation Network."
 
-#: templates/psn_trophies.html:51
-msgid "No PSN Trophies Found"
-msgstr "Трофеи PSN не найдены"
-
 #: templates/psn_trophies.html:54
 msgid ""
 "Click \"Sync Trophies\" to fetch your trophy data from PlayStation "
@@ -13885,18 +13905,10 @@ msgstr "Отдельные трофеи синхронизированы"
 msgid "Trophy details not synced"
 msgstr "Сведения о трофеях не синхронизированы"
 
-#: templates/psn_trophies.html:1412
-msgid "Starting PSN sync..."
-msgstr "Запуск синхронизации PSN..."
-
 #: templates/psn_trophies.html:1436
 #, python-brace-format
 msgid "Failed to start sync: {error}"
 msgstr "Не удалось начать синхронизацию: {error}"
-
-#: templates/psn_trophies.html:1464
-msgid "Fetching game list from PSN..."
-msgstr "Получение списка игр из PSN..."
 
 #: templates/psn_trophies.html:1466
 #, python-brace-format

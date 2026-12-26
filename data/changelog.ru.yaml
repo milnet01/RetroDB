@@ -1,6 +1,9 @@
 - version: 4.0.0
   date: '2026-12-09'
   tags:
+  - type: fix
+    label: "RetroDB стал лучше работать в Windows. Преобразование диска, не прошедшее проверку, больше не считается успешным, когда в сообщении конвертера есть буква с диакритическим знаком, поэтому исходный диск сохраняется. Ядра, папка BIOS и клавиши контроллера Commodore 64 для RetroArch находятся рядом с retroarch.exe, игры в .zip распаковываются без сторонней программы, а любая отсутствующая программа называется по имени. Страница игры, переименование ROM, сканер архивов и дубликаты записей показывают имя файла вместо полного пути, кнопка «Обзор» на страницах Инструментов ROM работает, когда папка ROM — это целый диск, а имена папок с диакритическими знаками в настройках читаются правильно"
+    en: "RetroDB works better on Windows. A disc conversion that fails its check is no longer taken as good when the converter's message holds an accented letter, so the original disc is kept. RetroArch's cores, BIOS folder and Commodore 64 controller keys are found beside retroarch.exe, .zip games unpack without another program, and any program that is missing is named. The game page, Rename ROM, the archive scanner and duplicate entries show a file's name instead of its whole path, Browse on the ROM Tools pages works when the ROM folder is a whole drive, and accented folder names in settings are read correctly"
   - type: performance
     label: "Массовый скрапинг занимает примерно вдвое меньше времени. RetroDB теперь обрабатывает три игры одновременно и по-прежнему не обращается ни к одному сервису быстрее, чем тот разрешает. При паузе или отмене эти три игры сначала дорабатываются"
     en: "Bulk scrapes take about half the time. RetroDB now works on three games at once, while still asking each service no faster than it allows. Pausing or cancelling lets those three finish first"

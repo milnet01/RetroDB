@@ -11,6 +11,7 @@ from datetime import datetime
 from services.log_redactor import redact
 
 from services.jobs.checkpoint import sync_checkpoint
+from services.jobs.platform_sync import N_, _say
 from services.jobs.base import (
     _get_conn, _commit_with_retry,
     persist_job_start, persist_job_progress, persist_job_complete,
@@ -21,6 +22,17 @@ from services.jobs.base import (
 )
 
 logger = logging.getLogger(__name__)
+
+# What stands where the current game's title does before the first game. Only
+# these are translated: a game may be called what some button is.
+_SIGNING_IN = N_('Starting PSN sync...')
+_FETCHING = N_('Fetching game list from PSN...')
+_PHASES = (_SIGNING_IN, _FETCHING, N_('Starting...'), N_('Resuming...'))
+_NO_ANSWER = N_('PSN connection error. Check the log for details.')
+
+
+class _SignInRefused(Exception):
+    """create_psn_client's own message, which has a translation."""
 
 
 class TrophyListTimeout(Exception):
@@ -53,6 +65,7 @@ class PSNRefreshJob:
         self.cancelled = False
         self.current_index = 0
         self.current_game_title = ""
+        self.titles_fetched = 0  # while the trophy list downloads
         self.success_count = 0
         self.failed_count = 0
         self.skipped_count = 0
@@ -74,6 +87,11 @@ class PSNRefreshJob:
             total = len(self.npwr_ids)
             processed = self.success_count + self.failed_count + self.skipped_count
             percent = int((processed / total * 100)) if total > 0 else 0
+            current_game = self.current_game_title
+            if current_game in _PHASES:
+                current_game = _say(current_game)
+                if self.current_game_title == _FETCHING and self.titles_fetched:
+                    current_game += f' ({self.titles_fetched})'
 
             return {
                 'job_id': self.job_id,
@@ -85,12 +103,12 @@ class PSNRefreshJob:
                 'processed': processed,
                 'total': total,
                 'percent': percent,
-                'current_game': self.current_game_title,
+                'current_game': current_game,
                 'current_npwr': self.current_npwr,
                 'success': self.success_count,
                 'failed': self.failed_count,
                 'skipped': self.skipped_count,
-                'error': self.error_message,
+                'error': _say(self.error_message),
                 'return_url': self.return_url
             }
 
@@ -98,10 +116,10 @@ class PSNRefreshJob:
         """Start a new PSN trophy refresh job (Pass 31.1 — user_id required
         to scope every psn_games / psn_trophies write to the caller)."""
         if not npwr_ids:
-            return {'success': False, 'error': 'No games to refresh'}
+            return {'success': False, 'error': _say(N_('No games to refresh'))}
 
         if not npsso:
-            return {'success': False, 'error': 'PSN NPSSO not configured'}
+            return {'success': False, 'error': _say(N_('PSN NPSSO not configured'))}
 
         if not user_id:
             return {'success': False, 'error': 'PSN refresh requires a caller user_id'}
@@ -125,7 +143,7 @@ class PSNRefreshJob:
 
         with self._lock:
             if self.running and not self.completed:
-                return {'success': False, 'error': 'PSN refresh already running'}
+                return {'success': False, 'error': _say(N_('Sync already running'))}
 
             singleton_fd = acquire_job_singleton_lock('psn_refresh')
             if singleton_fd is None:
@@ -340,7 +358,7 @@ class PSNRefreshJob:
                 with self._lock:
                     self.completed = True
                     self.running = False
-                    self.error_message = "PSNAWP library not installed"
+                    self.error_message = N_('PSNAWP library not installed. Run: pip install psnawp')
                 release_singleton_fd(self)
                 persist_job_complete(persist_id, status='failed', error="PSNAWP library not installed")
                 return
@@ -348,12 +366,12 @@ class PSNRefreshJob:
             try:
                 logger.info("PSN refresh: authenticating with PSN API...")
                 with self._lock:
-                    self.current_game_title = 'Authenticating with PSN...'
+                    self.current_game_title = _SIGNING_IN
                 # PASS-59-118 — this thread has no request user, so name the
                 # owner or the cached tokens are never found.
                 psnawp, error = create_psn_client(self._npsso, user_id=self._user_id)
                 if error:
-                    raise Exception(error)
+                    raise _SignInRefused(error)
                 self._psnawp = psnawp
                 signed_in = getattr(getattr(psnawp, 'authenticator', None),
                                     'token_response', None)
@@ -361,10 +379,11 @@ class PSNRefreshJob:
                 client = psnawp.me()
                 logger.info("PSN refresh: authentication successful")
             except Exception as e:
+                logger.error("PSN refresh: sign-in failed: %s", redact(str(e)))
                 with self._lock:
                     self.completed = True
                     self.running = False
-                    self.error_message = f"PSN authentication failed: {redact(str(e))}"
+                    self.error_message = str(e) if isinstance(e, _SignInRefused) else _NO_ANSWER
                 release_singleton_fd(self)
                 persist_job_complete(persist_id, status='failed', error=f"PSN authentication failed: {redact(str(e))}")
                 return
@@ -373,7 +392,7 @@ class PSNRefreshJob:
             FETCH_TIMEOUT = 300  # 5 minutes max for trophy list fetch
             try:
                 with self._lock:
-                    self.current_game_title = 'Fetching PSN trophy list...'
+                    self.current_game_title = _FETCHING
                 logger.info("PSN refresh: fetching all trophy titles from PSN API...")
 
                 try:
@@ -382,7 +401,7 @@ class PSNRefreshJob:
                     with self._lock:
                         self.completed = True
                         self.running = False
-                        self.error_message = f"PSN trophy list fetch timed out after {FETCH_TIMEOUT}s — Sony API may be slow or unresponsive"
+                        self.error_message = _NO_ANSWER
                     release_singleton_fd(self)
                     persist_job_complete(persist_id, status='failed', error=f"Trophy list fetch timed out ({e.fetched} fetched)")
                     return
@@ -403,7 +422,7 @@ class PSNRefreshJob:
                     with self._lock:
                         self.completed = True
                         self.running = False
-                        self.error_message = "No PSN trophy titles found"
+                        self.error_message = N_('No PSN Trophies Found')
                     release_singleton_fd(self)
                     persist_job_complete(persist_id, status='failed', error="No trophy titles found")
                     return
@@ -416,7 +435,7 @@ class PSNRefreshJob:
                 with self._lock:
                     self.completed = True
                     self.running = False
-                    self.error_message = f"Failed to fetch trophy titles: {redact(str(e))}"
+                    self.error_message = _NO_ANSWER
                 release_singleton_fd(self)
                 persist_job_complete(persist_id, status='failed', error=f"Failed to fetch trophy titles: {redact(str(e))}")
                 return
@@ -576,7 +595,7 @@ class PSNRefreshJob:
                     if fetch_cancelled.is_set():
                         break
                     with self._lock:
-                        self.current_game_title = f'Fetching PSN trophy list... ({fetch_count[0]} found)'
+                        self.titles_fetched = fetch_count[0]
             except Exception as e:
                 logger.error(f"PSN refresh: error during trophy title fetch after {fetch_count[0]} titles: {e}")
                 fetch_error[0] = e

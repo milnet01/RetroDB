@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 20:47+0200\n"
+"POT-Creation-Date: 2026-12-26 23:31+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nb\n"
@@ -190,7 +190,7 @@ msgstr "Ingen spill i Bibliotek"
 msgid "Setup has already been completed"
 msgstr "Oppsettet er allerede fullført"
 
-#: app.py:1922 routes/settings.py:562 routes/tools.py:522
+#: app.py:1922 routes/settings.py:562 routes/tools.py:524
 msgid "Permission denied"
 msgstr "Tilgang nektet"
 
@@ -241,9 +241,9 @@ msgstr "System ikke funnet eller har ingen spill med prestasjoner"
 #: routes/achievements.py:179 routes/achievements.py:469
 #: routes/bonus_discs.py:314 routes/bonus_discs.py:366 routes/cheats.py:31
 #: routes/cheats.py:49 routes/collections.py:323 routes/collections.py:595
-#: routes/emulators.py:332 routes/emulators.py:345 routes/games.py:658
-#: routes/games.py:968 routes/games.py:1097 routes/games.py:1225
-#: routes/games.py:1396 routes/games.py:1508 routes/games.py:1549
+#: routes/emulators.py:332 routes/emulators.py:345 routes/games.py:664
+#: routes/games.py:974 routes/games.py:1103 routes/games.py:1231
+#: routes/games.py:1402 routes/games.py:1514 routes/games.py:1555
 #: routes/games_ai.py:43 routes/games_media.py:42 routes/games_media.py:88
 #: routes/games_media.py:160 routes/games_media.py:223
 #: routes/games_media.py:251 routes/games_media.py:284 routes/launch.py:300
@@ -646,7 +646,7 @@ msgstr ""
 "Opplasting av avatar krever Pillow; be operatøren om å installere "
 "prosjektets avhengigheter."
 
-#: routes/auth.py:752 routes/games.py:95 routes/museum.py:881
+#: routes/auth.py:752 routes/games.py:100 routes/museum.py:881
 msgid "Invalid image file"
 msgstr "Ugyldig bildefil"
 
@@ -1530,20 +1530,20 @@ msgstr ""
 "RetroDB håndterer innstillinger per spill bare for DuckStation, PCSX2 og "
 "RPCS3."
 
-#: routes/games.py:93 routes/museum.py:871
+#: routes/games.py:98 routes/museum.py:871
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "Filen er for stor (> %(max)s MB)."
 
-#: routes/games.py:321 routes/games.py:359
+#: routes/games.py:326 routes/games.py:364
 msgid "No IDs provided"
 msgstr "Ingen IDer angitt"
 
-#: routes/games.py:367
+#: routes/games.py:372
 msgid "Provide 1-50 valid IDs"
 msgstr "Angi 1–50 gyldige IDer"
 
-#: routes/games.py:400
+#: routes/games.py:405
 msgid ""
 "Not saved: the release date could not be read. Write it as YYYY-MM-DD, "
 "YYYY-MM or YYYY."
@@ -1551,14 +1551,14 @@ msgstr ""
 "Ikke lagret: utgivelsesdatoen kunne ikke leses. Skriv den som ÅÅÅÅ-MM-DD,"
 " ÅÅÅÅ-MM eller ÅÅÅÅ."
 
-#: routes/games.py:532
+#: routes/games.py:537
 #, python-format
 msgid "Video not saved: it must be an MP4, WebM or OGG file of up to %(mb)s MB."
 msgstr ""
 "Videoen ble ikke lagret: den må være en MP4-, WebM- eller OGG-fil på "
 "opptil %(mb)s MB."
 
-#: routes/games.py:548
+#: routes/games.py:553
 #, python-format
 msgid ""
 "Screenshots not added because they match ones the game already has: "
@@ -1567,51 +1567,51 @@ msgstr ""
 "Skjermbilder som ikke ble lagt til fordi de er like dem spillet allerede "
 "har: %(count)s"
 
-#: routes/games.py:680
+#: routes/games.py:686
 msgid "No results found. Try modifying the search title."
 msgstr "Fant ingen resultater. Prøv å endre søketittelen."
 
-#: routes/games.py:686
+#: routes/games.py:692
 #, python-format
 msgid "Found %(num)s result (%(sources)s)"
 msgid_plural "Found %(num)s results (%(sources)s)"
 msgstr[0] "Fant %(num)s resultat (%(sources)s)"
 msgstr[1] "Fant %(num)s resultater (%(sources)s)"
 
-#: routes/games.py:691
+#: routes/games.py:697
 msgid "An error occurred during search"
 msgstr "Det oppstod en feil under søket"
 
-#: routes/games.py:700
+#: routes/games.py:706
 msgid "Metadata updated successfully!"
 msgstr "Metadata ble oppdatert!"
 
-#: routes/games.py:704
+#: routes/games.py:710
 msgid "An error occurred updating metadata"
 msgstr "Det oppstod en feil under oppdatering av metadata"
 
-#: routes/games.py:739
+#: routes/games.py:745
 #, python-format
 msgid "All metadata cleared. Title reset to: %(title)s"
 msgstr "All metadata er fjernet. Tittelen er tilbakestilt til: %(title)s"
 
-#: routes/games.py:744
+#: routes/games.py:750
 msgid "An error occurred resetting metadata"
 msgstr "Det oppstod en feil under tilbakestilling av metadata"
 
-#: routes/games.py:750
+#: routes/games.py:756
 msgid "Game not found after update"
 msgstr "Spillet ble ikke funnet etter oppdatering"
 
-#: routes/games.py:1101
+#: routes/games.py:1107
 msgid "No game selected."
 msgstr "Ingen spill valgt."
 
-#: routes/games.py:1125
+#: routes/games.py:1131
 msgid "This metadata apply is no longer running."
 msgstr "Denne metadatabehandlingen kjører ikke lenger."
 
-#: routes/games.py:1134
+#: routes/games.py:1140
 #, python-format
 msgid ""
 "Metadata applied from %(sources)s! (%(filled)d fields filled, %(missing)d"
@@ -1620,60 +1620,60 @@ msgstr ""
 "Metadata brukt fra %(sources)s! (%(filled)d felt fylt ut, %(missing)d "
 "mangler fortsatt)"
 
-#: routes/games.py:1143
+#: routes/games.py:1149
 msgid "Failed to apply metadata."
 msgstr "Kunne ikke bruke metadata."
 
-#: routes/games.py:1179
+#: routes/games.py:1185
 msgid "The play time the window opened with is not valid"
 msgstr "Spilletiden vinduet ble åpnet med, er ugyldig"
 
-#: routes/games.py:1266 routes/games.py:1320
+#: routes/games.py:1272 routes/games.py:1326
 msgid "No fields to update"
 msgstr "Ingen felt å oppdatere"
 
-#: routes/games.py:1311 routes/platform_import.py:436
+#: routes/games.py:1317 routes/platform_import.py:436
 #: routes/platform_import.py:652 routes/platform_import.py:929
 #: routes/trophies.py:1328 templates/game_imports.html:622
 #: templates/game_imports.html:889
 msgid "No games selected"
 msgstr "Ingen spill valgt"
 
-#: routes/games.py:1317
+#: routes/games.py:1323
 msgid "Invalid game selection"
 msgstr "Ugyldig spillvalg"
 
-#: routes/games.py:1329
+#: routes/games.py:1335
 msgid "Invalid completion status"
 msgstr "Ugyldig fullføringsstatus"
 
-#: routes/games.py:1372
+#: routes/games.py:1378
 #, python-format
 msgid "%(field)s cannot be appended to"
 msgstr "%(field)s kan ikke utvides med tillegg"
 
-#: routes/games.py:1376 services/api_helpers.py:114
+#: routes/games.py:1382 services/api_helpers.py:114
 #, python-format
 msgid "%(field)s must be text"
 msgstr "%(field)s må være tekst"
 
-#: routes/games.py:1388
+#: routes/games.py:1394
 msgid "No valid fields to update"
 msgstr "Ingen gyldige felt å oppdatere"
 
-#: routes/games.py:1506
+#: routes/games.py:1512
 msgid "Invalid status"
 msgstr "Ugyldig status"
 
-#: routes/games.py:1547
+#: routes/games.py:1553
 msgid "Not authenticated"
 msgstr "Ikke autentisert"
 
-#: routes/games.py:1571
+#: routes/games.py:1577
 msgid "Filter type and value required"
 msgstr "Filtertype og verdi kreves"
 
-#: routes/games.py:1584
+#: routes/games.py:1590
 msgid "Invalid filter type"
 msgstr "Ugyldig filtertype"
 
@@ -1692,7 +1692,7 @@ msgid "No filename provided"
 msgstr "Ingen filnavn angitt"
 
 #: routes/games_media.py:82 routes/reports.py:501 routes/reports.py:961
-#: routes/scrape_logs.py:40 routes/settings.py:361 routes/tools.py:846
+#: routes/scrape_logs.py:40 routes/settings.py:361 routes/tools.py:848
 msgid "Invalid filename"
 msgstr "Ugyldig filnavn"
 
@@ -2253,7 +2253,7 @@ msgid "OpenXBL did not answer. Try again later."
 msgstr "OpenXBL svarte ikke. Prøv igjen senere."
 
 #: routes/platform_import.py:562 routes/xbox_achievements.py:119
-#: services/jobs/platform_sync.py:965
+#: services/jobs/platform_sync.py:983
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr "Legg først til OpenXBL-nøkkelen din under Innstillinger > Min profil."
 
@@ -2334,7 +2334,7 @@ msgstr "Ingen .cue- eller .gdi-fil navngir denne filen"
 msgid "This folder has nothing in it"
 msgstr "Denne mappen er tom"
 
-#: routes/reports.py:444 routes/tools.py:1724
+#: routes/reports.py:444 routes/tools.py:1726
 msgid ""
 "ROM folder not found. Check the drive is connected, or set it in Settings"
 " → Paths."
@@ -2385,8 +2385,8 @@ msgstr ""
 msgid "Missing required parameters"
 msgstr "Mangler nødvendige parametere"
 
-#: routes/reports.py:838 routes/reports.py:848 routes/tools.py:702
-#: routes/tools.py:767 routes/tools.py:820
+#: routes/reports.py:838 routes/reports.py:848 routes/tools.py:704
+#: routes/tools.py:769 routes/tools.py:822
 msgid "Invalid path"
 msgstr "Ugyldig sti"
 
@@ -2395,7 +2395,7 @@ msgstr "Ugyldig sti"
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s finnes allerede. Flytt den eller endre navnet først."
 
-#: routes/reports.py:863 routes/tools.py:1687
+#: routes/reports.py:863 routes/tools.py:1689
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "Fant ikke filen: %(path)s"
@@ -2468,7 +2468,7 @@ msgstr "Ugyldig loggfil"
 msgid "The log file could not be read"
 msgstr "Loggfilen kunne ikke leses"
 
-#: routes/scrape_logs.py:127 routes/tools.py:705 routes/tools.py:850
+#: routes/scrape_logs.py:127 routes/tools.py:707 routes/tools.py:852
 msgid "File not found"
 msgstr "Filen ble ikke funnet"
 
@@ -2608,17 +2608,17 @@ msgid "The backup could not be copied in; nothing was changed."
 msgstr "Sikkerhetskopien kunne ikke kopieres inn. Ingenting ble endret."
 
 #: routes/settings.py:543 routes/settings.py:620 routes/settings.py:668
-#: routes/tools.py:452 services/js_i18n_strings.py:1007
+#: routes/tools.py:454 services/js_i18n_strings.py:1007
 #: templates/settings.html:875 templates/settings.html:2674
 msgid "Failed to save settings"
 msgstr "Kunne ikke lagre innstillinger"
 
-#: routes/settings.py:599 routes/tools.py:444
+#: routes/settings.py:599 routes/tools.py:446
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "Ukjent innstillingsnøkkel: %(key)s"
 
-#: routes/settings.py:605 routes/tools.py:447
+#: routes/settings.py:605 routes/tools.py:449
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "Ugyldig verdi for «%(key)s»: %(reason)s"
@@ -2681,19 +2681,19 @@ msgstr "System-ID kreves"
 msgid "System type updated to %(type)s"
 msgstr "Systemtype oppdatert til %(type)s"
 
-#: routes/tools.py:147
+#: routes/tools.py:149
 msgid "Invalid scan path"
 msgstr "Ugyldig skannesti"
 
-#: routes/tools.py:430
+#: routes/tools.py:432
 msgid "Administrator privileges required"
 msgstr "Administratorrettigheter kreves"
 
-#: routes/tools.py:434
+#: routes/tools.py:436
 msgid "Settings payload must be an object"
 msgstr "Innstillingsdataene må være et objekt"
 
-#: routes/tools.py:437
+#: routes/tools.py:439
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was saved. Fix"
 " or remove data/rom_tools_config.json."
@@ -2701,50 +2701,50 @@ msgstr ""
 "De lagrede ROM Tools-innstillingene kunne ikke leses, så ingenting ble "
 "lagret. Reparer eller fjern data/rom_tools_config.json."
 
-#: routes/tools.py:471
+#: routes/tools.py:473
 msgid "Set the ROM folder in Settings first"
 msgstr "Angi ROM-mappen i Innstillinger først"
 
-#: routes/tools.py:487 routes/tools.py:1538
+#: routes/tools.py:489 routes/tools.py:1540
 #, python-format
 msgid "Path does not exist: %(path)s"
 msgstr "Stien finnes ikke: %(path)s"
 
-#: routes/tools.py:553
+#: routes/tools.py:555
 msgid "Task not found"
 msgstr "Oppgaven ble ikke funnet"
 
-#: routes/tools.py:590 routes/tools.py:608 routes/tools.py:630
+#: routes/tools.py:592 routes/tools.py:610 routes/tools.py:632
 msgid "Only an admin or the person who started this task can change it"
 msgstr ""
 "Bare en administrator eller personen som startet denne oppgaven, kan "
 "endre den"
 
-#: routes/tools.py:600 routes/tools.py:622
+#: routes/tools.py:602 routes/tools.py:624
 msgid "Task not found or not running"
 msgstr "Oppgaven ble ikke funnet eller kjører ikke"
 
-#: routes/tools.py:644
+#: routes/tools.py:646
 msgid "Task not found or not paused"
 msgstr "Oppgaven ble ikke funnet eller er ikke satt på pause"
 
-#: routes/tools.py:699 routes/tools.py:764 routes/tools.py:817
+#: routes/tools.py:701 routes/tools.py:766 routes/tools.py:819
 msgid "No path provided"
 msgstr "Ingen sti angitt"
 
-#: routes/tools.py:734
+#: routes/tools.py:736
 msgid "No archive path provided"
 msgstr "Ingen arkivsti angitt"
 
-#: routes/tools.py:737
+#: routes/tools.py:739
 msgid "Invalid archive path"
 msgstr "Ugyldig arkivsti"
 
-#: routes/tools.py:740
+#: routes/tools.py:742
 msgid "No files to remove"
 msgstr "Ingen filer å fjerne"
 
-#: routes/tools.py:772
+#: routes/tools.py:774
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was removed. "
 "Fix or remove data/rom_tools_config.json."
@@ -2752,80 +2752,80 @@ msgstr ""
 "De lagrede innstillingene for ROM Tools kunne ikke leses, så ingenting "
 "ble fjernet. Reparer eller fjern data/rom_tools_config.json."
 
-#: routes/tools.py:814
+#: routes/tools.py:816
 msgid "move_to_staging must be true or false"
 msgstr "move_to_staging må være sann eller usann"
 
-#: routes/tools.py:854 scraper/rom_tools.py:1027 scraper/rom_tools.py:1071
-#: scraper/rom_tools.py:1237
+#: routes/tools.py:856 scraper/rom_tools.py:1059 scraper/rom_tools.py:1113
+#: scraper/rom_tools.py:1284
 #, python-format
 msgid "Unsupported archive type: %(type)s"
 msgstr "Arkivtypen støttes ikke: %(type)s"
 
-#: routes/tools.py:878
+#: routes/tools.py:880
 msgid "delete_archives must be true or false"
 msgstr "delete_archives må være sann eller usann"
 
-#: routes/tools.py:881
+#: routes/tools.py:883
 msgid "No paths provided"
 msgstr "Ingen stier angitt"
 
-#: routes/tools.py:970
+#: routes/tools.py:972
 msgid "This system's emulator cannot read CHD files"
 msgstr "Emulatoren for dette systemet kan ikke lese CHD-filer"
 
-#: routes/tools.py:972
+#: routes/tools.py:974
 msgid "A .cue or .gdi file lists this as a track; convert that file instead"
 msgstr ""
 "En .cue- eller .gdi-fil fører denne opp som et spor; konverter den filen "
 "i stedet"
 
-#: routes/tools.py:973
+#: routes/tools.py:975
 msgid "chdman cannot read .mds files; convert it to .cue or .iso first"
 msgstr "chdman kan ikke lese .mds-filer; konverter den til .cue eller .iso først"
 
-#: routes/tools.py:994 routes/tools.py:1129
+#: routes/tools.py:996 routes/tools.py:1131
 msgid "chdman not found. Please install MAME tools."
 msgstr "chdman ble ikke funnet. Installer MAME-verktøyene."
 
-#: routes/tools.py:1215
+#: routes/tools.py:1217
 msgid "chdman not found"
 msgstr "chdman ble ikke funnet"
 
-#: routes/tools.py:1532
+#: routes/tools.py:1534
 #, python-format
 msgid "Unknown duplicate method: %(method)s"
 msgstr "Ukjent duplikatmetode: %(method)s"
 
-#: routes/tools.py:1602 routes/tools.py:1663 routes/tools.py:2039
+#: routes/tools.py:1604 routes/tools.py:1665 routes/tools.py:2041
 msgid "These scan results have expired. Scan again, then delete."
 msgstr "Disse skanneresultatene er utløpt. Skann på nytt, og slett deretter."
 
-#: routes/tools.py:1611
+#: routes/tools.py:1613
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "Behold minst én kopi av hvert spill. Ingenting ble slettet."
 
-#: routes/tools.py:1622
+#: routes/tools.py:1624
 #, python-format
 msgid "Not in the scan results: %(path)s"
 msgstr "Ikke i skanneresultatene: %(path)s"
 
-#: routes/tools.py:1626
+#: routes/tools.py:1628
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "Ugyldig sti: %(path)s"
 
-#: routes/tools.py:1631 routes/tools.py:1668
+#: routes/tools.py:1633 routes/tools.py:1670
 #, python-format
 msgid "A playlist lists this disc: %(path)s"
 msgstr "En spilleliste inneholder denne platen: %(path)s"
 
-#: routes/tools.py:1643
+#: routes/tools.py:1645
 #, python-format
 msgid "Not deleted, because the copy you are keeping is gone: %(path)s"
 msgstr "Ikke slettet, fordi kopien du beholder er borte: %(path)s"
 
-#: routes/tools.py:1653
+#: routes/tools.py:1655
 #, python-format
 msgid ""
 "Not deleted, because the copy you are keeping is on another system: "
@@ -2834,22 +2834,22 @@ msgstr ""
 "Ikke slettet, fordi kopien du beholder, ligger på et annet system: "
 "%(path)s"
 
-#: routes/tools.py:1673
+#: routes/tools.py:1675
 #, python-format
 msgid "Cannot delete (folder is read-only): %(path)s"
 msgstr "Kan ikke slette (mappen er skrivebeskyttet): %(path)s"
 
-#: routes/tools.py:1691
+#: routes/tools.py:1693
 msgid "An error occurred during processing"
 msgstr "Det oppstod en feil under behandlingen"
 
-#: routes/tools.py:1703
+#: routes/tools.py:1705
 msgid "A file with that name is there again. Move it away first, then restore."
 msgstr ""
 "Det ligger en fil med det navnet der igjen. Flytt den bort først, og "
 "gjenopprett deretter."
 
-#: routes/tools.py:1704
+#: routes/tools.py:1706
 msgid ""
 "The archive has changed since, so it was not replaced. Move it away "
 "first, then restore."
@@ -2857,35 +2857,35 @@ msgstr ""
 "Arkivet er endret siden da, så det ble ikke erstattet. Flytt det bort "
 "først, og gjenopprett deretter."
 
-#: routes/tools.py:1706
+#: routes/tools.py:1708
 msgid "That is no longer in the recycle bin."
 msgstr "Det ligger ikke lenger i papirkurven."
 
-#: routes/tools.py:1741
+#: routes/tools.py:1743
 msgid "The files could not be moved back. They are still in the recycle bin."
 msgstr "Filene kunne ikke flyttes tilbake. De ligger fortsatt i papirkurven."
 
-#: routes/tools.py:1983
+#: routes/tools.py:1985
 msgid "This system has no screenshot check"
 msgstr "Dette systemet har ingen kontroll av skjermbilder"
 
-#: routes/tools.py:2050
+#: routes/tools.py:2052
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "Behold minst én kopi av hvert skjermbilde. Ingenting ble slettet."
 
-#: routes/tools.py:2062
+#: routes/tools.py:2064
 msgid "Not one of the duplicates the scan found"
 msgstr "Ikke en av duplikatene skanningen fant"
 
-#: routes/tools.py:2078
+#: routes/tools.py:2080
 msgid "The game no longer exists"
 msgstr "Spillet finnes ikke lenger"
 
-#: routes/tools.py:2091
+#: routes/tools.py:2093
 msgid "Not listed on this game"
 msgstr "Ikke oppført for dette spillet"
 
-#: routes/tools.py:2101
+#: routes/tools.py:2103
 msgid "The copy you are keeping is gone"
 msgstr "Kopien du beholder er borte"
 
@@ -2956,7 +2956,8 @@ msgstr "Mangler npwr_id eller group_id"
 msgid "Name cannot be empty"
 msgstr "Navnet kan ikke være tomt"
 
-#: routes/trophies.py:1202 services/psn_client.py:133
+#: routes/trophies.py:1202 services/jobs/psn_refresh.py:361
+#: services/psn_client.py:133
 msgid "PSNAWP library not installed. Run: pip install psnawp"
 msgstr "PSNAWP-biblioteket er ikke installert. Kjør: pip install psnawp"
 
@@ -2968,7 +2969,7 @@ msgstr "Ingen NPSSO-token angitt"
 msgid "Could not connect to PSN"
 msgstr "Kunne ikke koble til PSN"
 
-#: routes/trophies.py:1334
+#: routes/trophies.py:1334 services/jobs/psn_refresh.py:122
 msgid "PSN NPSSO not configured"
 msgstr "PSN NPSSO er ikke konfigurert"
 
@@ -3004,39 +3005,45 @@ msgstr "AI-en ga ikke et brukbart svar. Prøv igjen senere."
 msgid "Game not found or not an Xbox game"
 msgstr "Spillet ble ikke funnet eller er ikke et Xbox-spill"
 
-#: routes/xbox_achievements.py:137 services/jobs/platform_sync.py:1114
+#: routes/xbox_achievements.py:137 services/jobs/platform_sync.py:1132
 msgid "Could not get achievements from Xbox. Try again later."
 msgstr "Kunne ikke hente prestasjoner fra Xbox. Prøv igjen senere."
 
-#: scraper/rom_tools.py:157
+#: scraper/rom_tools.py:49
+#, python-format
+msgid "%(program)s is not installed or not on PATH. Install it, then try again."
+msgstr ""
+"%(program)s er ikke installert eller ligger ikke i PATH. Installer det, "
+"og prøv igjen."
+
+#: scraper/rom_tools.py:137 scraper/rom_tools.py:189
 #, python-format
 msgid "the archive unpacks to more than the limit of %(size)s"
 msgstr "arkivet pakkes ut til mer enn grensen på %(size)s"
 
-#: scraper/rom_tools.py:160
+#: scraper/rom_tools.py:192
 #, python-format
 msgid "nothing was unpacked for %(seconds)s seconds"
 msgstr "ingenting ble pakket ut på %(seconds)s sekunder"
 
-#: scraper/rom_tools.py:1031 scraper/rom_tools.py:1246
-#: scraper/rom_tools.py:1415 scraper/rom_tools.py:1437
+#: scraper/rom_tools.py:1074 scraper/rom_tools.py:1484
 msgid "The archive could not be read"
 msgstr "Kunne ikke lese arkivet"
 
-#: scraper/rom_tools.py:1074
+#: scraper/rom_tools.py:1116
 #, python-format
 msgid "Archive type %(type)s doesn't support file deletion"
 msgstr "Arkivtypen %(type)s støtter ikke sletting av filer"
 
-#: scraper/rom_tools.py:1079
+#: scraper/rom_tools.py:1121
 msgid "A name with * or ? cannot be removed from a .7z safely"
 msgstr "Et navn med * eller ? kan ikke fjernes trygt fra en .7z"
 
-#: scraper/rom_tools.py:1084
+#: scraper/rom_tools.py:1127
 msgid "The archive could not be read; nothing removed"
 msgstr "Kunne ikke lese arkivet; ingenting ble fjernet"
 
-#: scraper/rom_tools.py:1093
+#: scraper/rom_tools.py:1136
 msgid ""
 "The archive could not be copied to the recycle bin, so nothing was "
 "removed. Check the free disk space."
@@ -3044,24 +3051,24 @@ msgstr ""
 "Arkivet kunne ikke kopieres til papirkurven, så ingenting ble fjernet. "
 "Sjekk ledig diskplass."
 
-#: scraper/rom_tools.py:1113
+#: scraper/rom_tools.py:1156
 msgid "File deletion not supported for this archive type"
 msgstr "Sletting av filer støttes ikke for denne arkivtypen"
 
-#: scraper/rom_tools.py:1130
+#: scraper/rom_tools.py:1177
 msgid "The archive could not be read again to check what was removed"
 msgstr "Kunne ikke lese arkivet på nytt for å kontrollere hva som ble fjernet"
 
-#: scraper/rom_tools.py:1143
+#: scraper/rom_tools.py:1190
 #, python-format
 msgid "Also removed: %(files)s"
 msgstr "Også fjernet: %(files)s"
 
-#: scraper/rom_tools.py:1156
+#: scraper/rom_tools.py:1203
 msgid "No files were removed. The filenames may not match exactly."
 msgstr "Ingen filer ble fjernet. Filnavnene stemmer kanskje ikke nøyaktig."
 
-#: scraper/rom_tools.py:1162
+#: scraper/rom_tools.py:1209
 #, python-format
 msgid ""
 "The %(tool)s tool could not remove the files from the archive (exit code "
@@ -3070,67 +3077,67 @@ msgstr ""
 "Verktøyet %(tool)s kunne ikke fjerne filene fra arkivet (avslutningskode "
 "%(code)s). Ingenting ble bekreftet fjernet."
 
-#: scraper/rom_tools.py:1168
+#: scraper/rom_tools.py:1215
 msgid "Operation timed out after 120 seconds"
 msgstr "Operasjonen ble tidsavbrutt etter 120 sekunder"
 
-#: scraper/rom_tools.py:1195
+#: scraper/rom_tools.py:1242
 msgid "No unwanted files found"
 msgstr "Fant ingen uønskede filer"
 
-#: scraper/rom_tools.py:1201
+#: scraper/rom_tools.py:1248
 msgid "Unwanted patterns match every file in the archive; nothing removed"
 msgstr ""
 "Mønstrene for uønskede filer passer til alle filene i arkivet; ingenting "
 "ble fjernet"
 
-#: scraper/rom_tools.py:1233
+#: scraper/rom_tools.py:1280
 #, python-format
 msgid "Archive not found: %(path)s"
 msgstr "Fant ikke arkivet: %(path)s"
 
-#: scraper/rom_tools.py:1253
+#: scraper/rom_tools.py:1300
 msgid "No ROM files found in archive"
 msgstr "Fant ingen ROM-filer i arkivet"
 
-#: scraper/rom_tools.py:1268 scraper/rom_tools.py:1282
-#: scraper/rom_tools.py:1441
+#: scraper/rom_tools.py:1315 scraper/rom_tools.py:1329
+#: scraper/rom_tools.py:1488
 #, python-format
 msgid "%(name)s already exists; move or rename it first"
 msgstr "%(name)s finnes allerede; flytt eller gi den nytt navn først"
 
-#: scraper/rom_tools.py:1292
+#: scraper/rom_tools.py:1339
 #, python-format
 msgid "Extraction not supported for %(type)s"
 msgstr "Utpakking støttes ikke for %(type)s"
 
-#: scraper/rom_tools.py:1298 scraper/rom_tools.py:1432
+#: scraper/rom_tools.py:1345 scraper/rom_tools.py:1479
 msgid "Unknown extraction error"
 msgstr "Ukjent utpakkingsfeil"
 
-#: scraper/rom_tools.py:1300 scraper/rom_tools.py:1433
-#: scraper/rom_tools.py:1448
+#: scraper/rom_tools.py:1347 scraper/rom_tools.py:1480
+#: scraper/rom_tools.py:1495
 #, python-format
 msgid "Extraction failed: %(reason)s"
 msgstr "Utpakking mislyktes: %(reason)s"
 
-#: scraper/rom_tools.py:1348
+#: scraper/rom_tools.py:1395
 msgid "Extraction succeeded but no ROM files found in extracted folder"
 msgstr "Utpakkingen lyktes, men fant ingen ROM-filer i den utpakkede mappen"
 
-#: scraper/rom_tools.py:1351
+#: scraper/rom_tools.py:1398
 msgid "Not every disc listed in the archive was found after unpacking"
 msgstr "Ikke alle platene som er oppført i arkivet, ble funnet etter utpakking"
 
-#: scraper/rom_tools.py:1399
+#: scraper/rom_tools.py:1446
 msgid "Extraction timed out after 5 minutes"
 msgstr "Utpakkingen ble tidsavbrutt etter 5 minutter"
 
-#: scraper/rom_tools.py:1420
+#: scraper/rom_tools.py:1467
 msgid "This archive does not hold exactly one game file that its system reads"
 msgstr "Dette arkivet inneholder ikke nøyaktig én spillfil som systemet leser"
 
-#: scraper/rom_tools.py:1494
+#: scraper/rom_tools.py:1541
 #, python-format
 msgid "Failed to create staging folder: %(reason)s"
 msgstr "Kunne ikke opprette mellomlagringsmappen: %(reason)s"
@@ -3898,7 +3905,7 @@ msgstr "Avatar fjernet"
 msgid "Avatar updated!"
 msgstr "Avatar oppdatert!"
 
-#: services/js_i18n_strings.py:818 services/template_filters.py:134
+#: services/js_i18n_strings.py:818 services/template_filters.py:135
 #: templates/_macros/game_page.html:45 templates/_macros/game_page.html:97
 #: templates/_modals/game_edit_modal.html:69 templates/game_detail.html:646
 #: templates/local_trophy_detail.html:365 templates/psn_trophy_detail.html:184
@@ -4155,7 +4162,7 @@ msgstr "Fullføringsstatus"
 msgid "Completion status updated"
 msgstr "Fullføringsstatus oppdatert"
 
-#: services/js_i18n_strings.py:870 services/template_filters.py:134
+#: services/js_i18n_strings.py:870 services/template_filters.py:135
 #: templates/_macros/game_page.html:45 templates/_macros/game_page.html:93
 #: templates/_modals/edit_modal.html:157
 #: templates/_modals/game_edit_modal.html:65
@@ -5260,7 +5267,7 @@ msgstr ""
 "Mistet kontakten med bildehentingen. Last inn siden på nytt for å se "
 "hvordan det gikk."
 
-#: services/js_i18n_strings.py:1107 services/template_filters.py:133
+#: services/js_i18n_strings.py:1107 services/template_filters.py:134
 #: templates/_macros/game_page.html:45 templates/_macros/game_page.html:89
 #: templates/_modals/edit_modal.html:154
 #: templates/_modals/game_edit_modal.html:61
@@ -5270,7 +5277,7 @@ msgstr ""
 msgid "Main + Extras"
 msgstr "Hovedspill + ekstrainnhold"
 
-#: services/js_i18n_strings.py:1108 services/template_filters.py:133
+#: services/js_i18n_strings.py:1108 services/template_filters.py:134
 #: templates/_macros/game_page.html:45 templates/_macros/game_page.html:85
 #: templates/_modals/edit_modal.html:151
 #: templates/_modals/game_edit_modal.html:57
@@ -6439,8 +6446,8 @@ msgstr "Frittstående"
 msgid "Starting {title}"
 msgstr "Starter {title}"
 
-#: services/js_i18n_strings.py:1356 templates/archive_scanner.html:1639
-#: templates/psn_trophies.html:1558
+#: services/jobs/psn_refresh.py:30 services/js_i18n_strings.py:1356
+#: templates/archive_scanner.html:1639 templates/psn_trophies.html:1558
 msgid "Starting..."
 msgstr "Starter..."
 
@@ -7095,12 +7102,12 @@ msgstr "{job} mislyktes: {error}"
 msgid "{job}: {current} of {total} ({percent}%)"
 msgstr "{job}: {current} av {total} ({percent} %)"
 
-#: services/js_i18n_strings.py:1487 services/template_filters.py:126
+#: services/js_i18n_strings.py:1487 services/template_filters.py:127
 #, python-brace-format
 msgid "{n} hrs"
 msgstr "{n} t"
 
-#: services/js_i18n_strings.py:1488 services/template_filters.py:126
+#: services/js_i18n_strings.py:1488 services/template_filters.py:127
 #, python-brace-format
 msgid "{n} mins"
 msgstr "{n} min"
@@ -7988,17 +7995,17 @@ msgid_plural "{title} ({count} versions)"
 msgstr[0] "{title} ({count} versjon)"
 msgstr[1] "{title} ({count} versjoner)"
 
-#: services/launch_resolver.py:245
+#: services/launch_resolver.py:247
 #, python-format
 msgid "Unknown template variable: %(name)s"
 msgstr "Ukjent malvariabel: %(name)s"
 
-#: services/launch_resolver.py:326 services/player.py:343
+#: services/launch_resolver.py:333 services/player.py:323
 #, python-format
 msgid "Cannot parse %(field)s %(value)s: %(error)s"
 msgstr "Kan ikke tolke %(field)s %(value)s: %(error)s"
 
-#: services/launch_resolver.py:331
+#: services/launch_resolver.py:338
 msgid ""
 "Set the path at /settings/emulators (Edit row → Binary path override) or "
 "click Auto-detect, or install the emulator with your package manager so "
@@ -8008,83 +8015,83 @@ msgstr ""
 "programsti), eller klikk Oppdag automatisk, eller installer emulatoren "
 "med pakkebehandleren slik at den ligger i PATH."
 
-#: services/launch_resolver.py:349
+#: services/launch_resolver.py:356
 #, python-format
 msgid "The binary path override is not a program that can run: %(path)s."
 msgstr "Den overstyrte programstien er ikke et program som kan kjøres: %(path)s."
 
-#: services/launch_resolver.py:363
+#: services/launch_resolver.py:370
 #, python-format
 msgid "Emulator program not found on PATH: %(name)s."
 msgstr "Fant ikke emulatorprogrammet i PATH: %(name)s."
 
-#: services/launch_resolver.py:397
+#: services/launch_resolver.py:404
 #, python-format
 msgid "No emulator configured for system %(system)s"
 msgstr "Ingen emulator er satt opp for systemet %(system)s"
 
-#: services/launch_resolver.py:548
+#: services/launch_resolver.py:555
 #, python-format
 msgid "%(name)s must be a whole argument in args_template, not part of %(token)s"
 msgstr ""
 "%(name)s må være et helt argument i args_template, ikke en del av "
 "%(token)s"
 
-#: services/launch_resolver.py:553
+#: services/launch_resolver.py:560
 #, python-format
 msgid "Cannot read args_template at %(token)s: %(error)s"
 msgstr "Kan ikke lese args_template ved %(token)s: %(error)s"
 
-#: services/launch_resolver.py:585
+#: services/launch_resolver.py:592
 #, python-format
 msgid "ROM file not found: %(path)s"
 msgstr "Fant ikke ROM-filen: %(path)s"
 
-#: services/launch_resolver.py:587
+#: services/launch_resolver.py:594
 #, python-format
 msgid "ROM path is not a file or folder: %(path)s"
 msgstr "ROM-stien er verken en fil eller en mappe: %(path)s"
 
-#: services/launch_resolver.py:591
+#: services/launch_resolver.py:598
 #, python-format
 msgid "ROM path is outside the configured scan folders: %(path)s"
 msgstr "ROM-stien er utenfor de konfigurerte skannemappene: %(path)s"
 
-#: services/launch_resolver.py:595
+#: services/launch_resolver.py:602
 #, python-format
 msgid "Not launching %(name)s: %(problem)s"
 msgstr "Starter ikke %(name)s: %(problem)s"
 
-#: services/launch_resolver.py:678
+#: services/launch_resolver.py:685
 #, python-format
 msgid "The player has no core for system %(system)s"
 msgstr "Spilleren har ingen kjerne for systemet %(system)s"
 
-#: services/launch_resolver.py:683
+#: services/launch_resolver.py:690
 #, python-format
 msgid "No core for %(system)s is built for this computer."
 msgstr "Ingen kjerne for %(system)s er bygget for denne datamaskinen."
 
-#: services/launch_resolver.py:703 services/player.py:402
+#: services/launch_resolver.py:710 services/player.py:382
 #, python-format
 msgid "Cannot write the player's settings (%(file)s): %(error)s"
 msgstr "Kan ikke skrive innstillingene til spilleren (%(file)s): %(error)s"
 
-#: services/launch_resolver.py:746
+#: services/launch_resolver.py:753
 #, python-format
 msgid "Game %(id)s not found"
 msgstr "Fant ikke spill %(id)s"
 
-#: services/launch_resolver.py:752
+#: services/launch_resolver.py:759
 msgid "The emulator chosen for this game no longer exists"
 msgstr "Emulatoren som er valgt for dette spillet, finnes ikke lenger"
 
-#: services/launch_resolver.py:754
+#: services/launch_resolver.py:761
 #, python-format
 msgid "The emulator %(name)s is turned off"
 msgstr "Emulatoren %(name)s er slått av"
 
-#: services/launch_resolver.py:769
+#: services/launch_resolver.py:776
 #, python-format
 msgid ""
 "RetroArch is chosen for system %(system)s, but no RetroArch core is set "
@@ -8093,12 +8100,12 @@ msgstr ""
 "RetroArch er valgt for systemet %(system)s, men ingen RetroArch-kjerne er"
 " angitt for det"
 
-#: services/launch_resolver.py:774
+#: services/launch_resolver.py:781
 #, python-format
 msgid "RetroArch core not found: %(path)s"
 msgstr "Fant ikke RetroArch-kjernen: %(path)s"
 
-#: services/player.py:335
+#: services/player.py:315
 #, python-format
 msgid "The player cannot use a path containing '|': %(path)s"
 msgstr "Spilleren kan ikke bruke en sti som inneholder '|': %(path)s"
@@ -8124,7 +8131,7 @@ msgstr "Oppdatering av det bufrede PSN-tokenet mislyktes. Se loggen for detaljer
 msgid "PSN authentication failed. Your NPSSO may have expired."
 msgstr "PSN-autentisering mislyktes. NPSSO-en din kan ha utløpt."
 
-#: services/psn_client.py:203
+#: services/jobs/psn_refresh.py:31 services/psn_client.py:203
 msgid "PSN connection error. Check the log for details."
 msgstr "PSN-tilkoblingsfeil. Se loggen for detaljer."
 
@@ -8350,7 +8357,8 @@ msgstr ""
 "Steam-ID ikke lagret (legg den til under Innstillinger → Skraping): bare "
 "butikkopplysninger ble fylt ut."
 
-#: services/jobs/platform_sync.py:526 services/jobs/platform_sync.py:866
+#: services/jobs/platform_sync.py:526 services/jobs/platform_sync.py:884
+#: services/jobs/psn_refresh.py:146
 msgid "Sync already running"
 msgstr "Synkronisering pågår allerede"
 
@@ -8358,7 +8366,7 @@ msgstr "Synkronisering pågår allerede"
 msgid "Steam sync is already running on another worker process."
 msgstr "Steam-synkronisering kjører allerede i en annen arbeidsprosess."
 
-#: services/jobs/platform_sync.py:549 services/jobs/platform_sync.py:889
+#: services/jobs/platform_sync.py:549 services/jobs/platform_sync.py:907
 msgid "No running sync to cancel"
 msgstr "Ingen pågående synkronisering å avbryte"
 
@@ -8376,21 +8384,41 @@ msgstr ""
 "Steam API-nøkkel eller Steam-ID er ikke satt opp: bare butikkdetaljer ble"
 " fylt ut."
 
-#: services/jobs/platform_sync.py:871
+#: services/jobs/platform_sync.py:889
 msgid "Xbox sync is already running on another worker process."
 msgstr "Xbox-synkronisering kjører allerede i en annen arbeidsprosess."
 
-#: services/jobs/platform_sync.py:1032
+#: services/jobs/platform_sync.py:1050
 msgid "No Xbox games found to sync"
 msgstr "Fant ingen Xbox-spill å synkronisere"
 
-#: services/jobs/platform_sync.py:1067
+#: services/jobs/platform_sync.py:1085
 msgid ""
 "OpenXBL's hourly limit was reached. Sync again in an hour: it starts with"
 " the games not synced yet."
 msgstr ""
 "OpenXBLs grense per time er nådd. Synkroniser igjen om en time: den "
 "starter med spillene som ikke er synkronisert ennå."
+
+#: services/jobs/psn_refresh.py:28 templates/psn_trophies.html:1412
+msgid "Starting PSN sync..."
+msgstr "Starter PSN-synkronisering..."
+
+#: services/jobs/psn_refresh.py:29 templates/psn_trophies.html:1464
+msgid "Fetching game list from PSN..."
+msgstr "Henter spilliste fra PSN..."
+
+#: services/jobs/psn_refresh.py:30 templates/dashboard.html:1059
+msgid "Resuming..."
+msgstr "Gjenopptar..."
+
+#: services/jobs/psn_refresh.py:119
+msgid "No games to refresh"
+msgstr "Ingen spill å oppdatere"
+
+#: services/jobs/psn_refresh.py:425 templates/psn_trophies.html:51
+msgid "No PSN Trophies Found"
+msgstr "Ingen PSN-trofeer funnet"
 
 #: services/jobs/ss_region_repair.py:68
 msgid "ScreenScraper is not answering, so the fix was stopped. Try again later."
@@ -11363,10 +11391,6 @@ msgstr "Konfigurert"
 msgid "Not Configured"
 msgstr "Ikke konfigurert"
 
-#: templates/dashboard.html:1059
-msgid "Resuming..."
-msgstr "Gjenopptar..."
-
 #: templates/dashboard.html:1065
 msgid "Job resumed successfully"
 msgstr "Jobben ble gjenopptatt"
@@ -13550,10 +13574,6 @@ msgstr ""
 "Konfigurer PSN NPSSO-tokenet ditt i profilinnstillingene for å "
 "synkronisere PlayStation Network-trofeene dine."
 
-#: templates/psn_trophies.html:51
-msgid "No PSN Trophies Found"
-msgstr "Ingen PSN-trofeer funnet"
-
 #: templates/psn_trophies.html:54
 msgid ""
 "Click \"Sync Trophies\" to fetch your trophy data from PlayStation "
@@ -13712,18 +13732,10 @@ msgstr "Enkelttrofeer synkronisert"
 msgid "Trophy details not synced"
 msgstr "Trofédetaljer ikke synkronisert"
 
-#: templates/psn_trophies.html:1412
-msgid "Starting PSN sync..."
-msgstr "Starter PSN-synkronisering..."
-
 #: templates/psn_trophies.html:1436
 #, python-brace-format
 msgid "Failed to start sync: {error}"
 msgstr "Kunne ikke starte synkronisering: {error}"
-
-#: templates/psn_trophies.html:1464
-msgid "Fetching game list from PSN..."
-msgstr "Henter spilliste fra PSN..."
 
 #: templates/psn_trophies.html:1466
 #, python-brace-format

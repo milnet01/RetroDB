@@ -1,6 +1,9 @@
 - version: 4.0.0
   date: '2026-12-09'
   tags:
+  - type: fix
+    label: "RetroDB läuft unter Windows besser. Eine Disc-Konvertierung, deren Prüfung fehlschlägt, gilt nicht mehr als gelungen, wenn die Meldung des Konverters einen Buchstaben mit Akzent enthält, sodass die ursprüngliche Disc erhalten bleibt. Die Cores, der BIOS-Ordner und die Commodore-64-Controllertasten von RetroArch werden neben retroarch.exe gefunden, .zip-Spiele werden ohne ein weiteres Programm entpackt, und jedes fehlende Programm wird beim Namen genannt. Die Spieleseite, ROM umbenennen, der Archiv-Scanner und die doppelten Einträge zeigen den Namen einer Datei statt ihres ganzen Pfads, Durchsuchen auf den Seiten der ROM-Werkzeuge funktioniert, wenn der ROM-Ordner ein ganzes Laufwerk ist, und Ordnernamen mit Akzenten in den Einstellungen werden richtig gelesen"
+    en: "RetroDB works better on Windows. A disc conversion that fails its check is no longer taken as good when the converter's message holds an accented letter, so the original disc is kept. RetroArch's cores, BIOS folder and Commodore 64 controller keys are found beside retroarch.exe, .zip games unpack without another program, and any program that is missing is named. The game page, Rename ROM, the archive scanner and duplicate entries show a file's name instead of its whole path, Browse on the ROM Tools pages works when the ROM folder is a whole drive, and accented folder names in settings are read correctly"
   - type: performance
     label: "Massen-Scrapes dauern etwa halb so lang. RetroDB bearbeitet jetzt drei Spiele gleichzeitig und fragt dabei keinen Dienst schneller ab, als er es erlaubt. Beim Pausieren oder Abbrechen werden diese drei noch fertig"
     en: "Bulk scrapes take about half the time. RetroDB now works on three games at once, while still asking each service no faster than it allows. Pausing or cancelling lets those three finish first"

@@ -1,6 +1,9 @@
 - version: 4.0.0
   date: '2026-12-09'
   tags:
+  - type: fix
+    label: "I-RetroDB isebenza ngcono kwi-Windows. Uguqulo lwediski olusileleyo kuvavanyo lwalo aluseluthathwa njengoluphumeleleyo xa umyalezo womguquli unonobumba onophawu lokugxininisa, ngoko idiski yokuqala iyagcinwa. Ii-core ze-RetroArch, ifolda ye-BIOS namaqhosha ekhontrola ye-Commodore 64 afunyanwa ecaleni kwe-retroarch.exe, imidlalo ye-.zip ivulwa ngaphandle kwenye inkqubo, kwaye nayiphi na inkqubo engekhoyo ixelwa ngegama. Iphepha lomdlalo, Nika i-ROM igama elitsha, isikeni se-Archive neengeniso eziduplicate zibonisa igama lefayile endaweni yendlela yalo epheleleyo, u-Khangela kumaphepha eZixhobo zeROM uyasebenza xa ifolda yeROM iyidrayivu yonke, kwaye amagama eefolda anophawu lokugxininisa kwiisethingi afundwa ngokuchanekileyo"
+    en: "RetroDB works better on Windows. A disc conversion that fails its check is no longer taken as good when the converter's message holds an accented letter, so the original disc is kept. RetroArch's cores, BIOS folder and Commodore 64 controller keys are found beside retroarch.exe, .zip games unpack without another program, and any program that is missing is named. The game page, Rename ROM, the archive scanner and duplicate entries show a file's name instead of its whole path, Browse on the ROM Tools pages works when the ROM folder is a whole drive, and accented folder names in settings are read correctly"
   - type: performance
     label: "Ukukhupha okuninzi kuthatha malunga nesiqingatha sexesha. I-RetroDB ngoku isebenza kwimidlalo emithathu ngaxeshanye, kwaye ayibuzi nayiphi na inkonzo ngokukhawuleza ngaphezu koko ikuvumelayo. Xa unqumamisa okanye urhoxisa, loo mithathu iqala igqibe"
     en: "Bulk scrapes take about half the time. RetroDB now works on three games at once, while still asking each service no faster than it allows. Pausing or cancelling lets those three finish first"

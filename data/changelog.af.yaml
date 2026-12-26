@@ -1,6 +1,9 @@
 - version: 4.0.0
   date: '2026-12-09'
   tags:
+  - type: fix
+    label: "RetroDB werk beter op Windows. 'n Skyfomskakeling wat sy kontrole druip, word nie meer as goed aanvaar wanneer die omskakelaar se boodskap 'n letter met 'n aksent bevat nie, so die oorspronklike skyf word behou. RetroArch se cores, BIOS-vouer en Commodore 64-beheersleutels word langs retroarch.exe gevind, .zip-speletjies word sonder 'n ander program uitgepak, en enige program wat ontbreek, word by die naam genoem. Die speletjiebladsy, Hernoem ROM, die argiefskandeerder en duplikaat-inskrywings wys 'n lêer se naam in plaas van sy hele pad, Blaai op die ROM-gereedskapbladsye werk wanneer die ROM-vouer 'n hele skyfaandrywer is, en vouername met aksente in die instellings word reg gelees"
+    en: "RetroDB works better on Windows. A disc conversion that fails its check is no longer taken as good when the converter's message holds an accented letter, so the original disc is kept. RetroArch's cores, BIOS folder and Commodore 64 controller keys are found beside retroarch.exe, .zip games unpack without another program, and any program that is missing is named. The game page, Rename ROM, the archive scanner and duplicate entries show a file's name instead of its whole path, Browse on the ROM Tools pages works when the ROM folder is a whole drive, and accented folder names in settings are read correctly"
   - type: performance
     label: "Grootmaat-skraaptake neem omtrent die helfte van die tyd. RetroDB werk nou aan drie speletjies tegelyk, en vra steeds nie een diens vinniger as wat dit toelaat nie. As jy pouseer of kanselleer, word daardie drie eers klaar"
     en: "Bulk scrapes take about half the time. RetroDB now works on three games at once, while still asking each service no faster than it allows. Pausing or cancelling lets those three finish first"

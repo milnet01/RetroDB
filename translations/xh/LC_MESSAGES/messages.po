@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 20:47+0200\n"
+"POT-Creation-Date: 2026-12-26 23:31+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: xh\n"
@@ -192,7 +192,7 @@ msgstr "Akukho midlalo kwithala"
 msgid "Setup has already been completed"
 msgstr "Ukuseta sele kugqityiwe"
 
-#: app.py:1922 routes/settings.py:562 routes/tools.py:522
+#: app.py:1922 routes/settings.py:562 routes/tools.py:524
 msgid "Permission denied"
 msgstr "Imvume yaliwe"
 
@@ -243,9 +243,9 @@ msgstr "Isistim ayifunyanwanga okanye ayinamidlalo eneempumelelo"
 #: routes/achievements.py:179 routes/achievements.py:469
 #: routes/bonus_discs.py:314 routes/bonus_discs.py:366 routes/cheats.py:31
 #: routes/cheats.py:49 routes/collections.py:323 routes/collections.py:595
-#: routes/emulators.py:332 routes/emulators.py:345 routes/games.py:658
-#: routes/games.py:968 routes/games.py:1097 routes/games.py:1225
-#: routes/games.py:1396 routes/games.py:1508 routes/games.py:1549
+#: routes/emulators.py:332 routes/emulators.py:345 routes/games.py:664
+#: routes/games.py:974 routes/games.py:1103 routes/games.py:1231
+#: routes/games.py:1402 routes/games.py:1514 routes/games.py:1555
 #: routes/games_ai.py:43 routes/games_media.py:42 routes/games_media.py:88
 #: routes/games_media.py:160 routes/games_media.py:223
 #: routes/games_media.py:251 routes/games_media.py:284 routes/launch.py:300
@@ -648,7 +648,7 @@ msgstr ""
 "Ukulayishwa kwe-avatar kufuna iPillow; nceda ucele umqhubi ukuba afakele "
 "iimfuno zeprojekthi."
 
-#: routes/auth.py:752 routes/games.py:95 routes/museum.py:881
+#: routes/auth.py:752 routes/games.py:100 routes/museum.py:881
 msgid "Invalid image file"
 msgstr "Ifayile yomfanekiso engasebenziyo"
 
@@ -1540,20 +1540,20 @@ msgstr ""
 "I-RetroDB ilawula iisethingi zomdlalo ngamnye kuphela kwi-DuckStation, "
 "PCSX2 ne-RPCS3."
 
-#: routes/games.py:93 routes/museum.py:871
+#: routes/games.py:98 routes/museum.py:871
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "Ifayile inkulu kakhulu (> %(max)s MB)."
 
-#: routes/games.py:321 routes/games.py:359
+#: routes/games.py:326 routes/games.py:364
 msgid "No IDs provided"
 msgstr "Akukho ii-ID zinikeziweyo"
 
-#: routes/games.py:367
+#: routes/games.py:372
 msgid "Provide 1-50 valid IDs"
 msgstr "Nikela ii-ID ezisebenzayo ezingu-1-50"
 
-#: routes/games.py:400
+#: routes/games.py:405
 msgid ""
 "Not saved: the release date could not be read. Write it as YYYY-MM-DD, "
 "YYYY-MM or YYYY."
@@ -1561,14 +1561,14 @@ msgstr ""
 "Ayigcinwanga: umhla wokukhutshwa awukwazanga ukufundwa. Wubhale njenge-"
 "YYYY-MM-DD, YYYY-MM okanye YYYY."
 
-#: routes/games.py:532
+#: routes/games.py:537
 #, python-format
 msgid "Video not saved: it must be an MP4, WebM or OGG file of up to %(mb)s MB."
 msgstr ""
 "Ividiyo ayigcinwanga: kufuneka ibe yifayile ye-MP4, WebM okanye OGG ukuya"
 " kuthi ga kwi-%(mb)s MB."
 
-#: routes/games.py:548
+#: routes/games.py:553
 #, python-format
 msgid ""
 "Screenshots not added because they match ones the game already has: "
@@ -1577,51 +1577,51 @@ msgstr ""
 "Ii-screenshot ezingongezwanga ngenxa yokuba zifana nezo umdlalo osele "
 "unazo: %(count)s"
 
-#: routes/games.py:680
+#: routes/games.py:686
 msgid "No results found. Try modifying the search title."
 msgstr "Akukho ziphumo zifunyenweyo. Zama ukutshintsha isihloko sokukhangela."
 
-#: routes/games.py:686
+#: routes/games.py:692
 #, python-format
 msgid "Found %(num)s result (%(sources)s)"
 msgid_plural "Found %(num)s results (%(sources)s)"
 msgstr[0] "Kufunyenwe isiphumo esi-%(num)s (%(sources)s)"
 msgstr[1] "Kufunyenwe iziphumo ezi-%(num)s (%(sources)s)"
 
-#: routes/games.py:691
+#: routes/games.py:697
 msgid "An error occurred during search"
 msgstr "Impazamo yenzekile ngexesha lokukhangela"
 
-#: routes/games.py:700
+#: routes/games.py:706
 msgid "Metadata updated successfully!"
 msgstr "Imetadata ihlaziywe ngempumelelo!"
 
-#: routes/games.py:704
+#: routes/games.py:710
 msgid "An error occurred updating metadata"
 msgstr "Impazamo yenzekile ngexesha lokuhlaziya imetadata"
 
-#: routes/games.py:739
+#: routes/games.py:745
 #, python-format
 msgid "All metadata cleared. Title reset to: %(title)s"
 msgstr "Yonke imetadata icinyiwe. Isihloko siseto kwakhona ku: %(title)s"
 
-#: routes/games.py:744
+#: routes/games.py:750
 msgid "An error occurred resetting metadata"
 msgstr "Impazamo yenzekile ngexesha lokuseta kwakhona imetadata"
 
-#: routes/games.py:750
+#: routes/games.py:756
 msgid "Game not found after update"
 msgstr "Umdlalo awufunyanwanga emva kohlaziyo"
 
-#: routes/games.py:1101
+#: routes/games.py:1107
 msgid "No game selected."
 msgstr "Akukho mdlalo ukhethiweyo."
 
-#: routes/games.py:1125
+#: routes/games.py:1131
 msgid "This metadata apply is no longer running."
 msgstr "Oku kufakwa kwemetadata akusaqhubeki."
 
-#: routes/games.py:1134
+#: routes/games.py:1140
 #, python-format
 msgid ""
 "Metadata applied from %(sources)s! (%(filled)d fields filled, %(missing)d"
@@ -1630,60 +1630,60 @@ msgstr ""
 "Imetadata ifakiwe isuka kwi-%(sources)s! (%(filled)d iindawo zizalisiwe, "
 "%(missing)d zisasilele)"
 
-#: routes/games.py:1143
+#: routes/games.py:1149
 msgid "Failed to apply metadata."
 msgstr "Ukufakwa kwemetadata akuphumelelanga."
 
-#: routes/games.py:1179
+#: routes/games.py:1185
 msgid "The play time the window opened with is not valid"
 msgstr "Ixesha lokudlala elivule ngalo ifestile alisebenzi"
 
-#: routes/games.py:1266 routes/games.py:1320
+#: routes/games.py:1272 routes/games.py:1326
 msgid "No fields to update"
 msgstr "Akukho ifildi zokuhlaziya"
 
-#: routes/games.py:1311 routes/platform_import.py:436
+#: routes/games.py:1317 routes/platform_import.py:436
 #: routes/platform_import.py:652 routes/platform_import.py:929
 #: routes/trophies.py:1328 templates/game_imports.html:622
 #: templates/game_imports.html:889
 msgid "No games selected"
 msgstr "Akukho midlalo ikhethiweyo"
 
-#: routes/games.py:1317
+#: routes/games.py:1323
 msgid "Invalid game selection"
 msgstr "Ukhetho lomdlalo olungasebenziyo"
 
-#: routes/games.py:1329
+#: routes/games.py:1335
 msgid "Invalid completion status"
 msgstr "Isimo sokugqiba esingasebenziyo"
 
-#: routes/games.py:1372
+#: routes/games.py:1378
 #, python-format
 msgid "%(field)s cannot be appended to"
 msgstr "Akunakongezwa kwi-%(field)s"
 
-#: routes/games.py:1376 services/api_helpers.py:114
+#: routes/games.py:1382 services/api_helpers.py:114
 #, python-format
 msgid "%(field)s must be text"
 msgstr "%(field)s kufuneka ibe sisicatshulwa"
 
-#: routes/games.py:1388
+#: routes/games.py:1394
 msgid "No valid fields to update"
 msgstr "Akukho ifildi ezivumelekileyo zokuhlaziya"
 
-#: routes/games.py:1506
+#: routes/games.py:1512
 msgid "Invalid status"
 msgstr "Isimo esingasebenziyo"
 
-#: routes/games.py:1547
+#: routes/games.py:1553
 msgid "Not authenticated"
 msgstr "Awuqinisekiswanga"
 
-#: routes/games.py:1571
+#: routes/games.py:1577
 msgid "Filter type and value required"
 msgstr "Kufuneka uhlobo lwesihluzi nexabiso"
 
-#: routes/games.py:1584
+#: routes/games.py:1590
 msgid "Invalid filter type"
 msgstr "Uhlobo lwesihluzi olungasebenziyo"
 
@@ -1702,7 +1702,7 @@ msgid "No filename provided"
 msgstr "Akukho gama lefayile linikeziweyo"
 
 #: routes/games_media.py:82 routes/reports.py:501 routes/reports.py:961
-#: routes/scrape_logs.py:40 routes/settings.py:361 routes/tools.py:846
+#: routes/scrape_logs.py:40 routes/settings.py:361 routes/tools.py:848
 msgid "Invalid filename"
 msgstr "Igama lefayile elingasebenziyo"
 
@@ -2271,7 +2271,7 @@ msgid "OpenXBL did not answer. Try again later."
 msgstr "I-OpenXBL ayiphendulanga. Zama kwakhona emva kwexesha."
 
 #: routes/platform_import.py:562 routes/xbox_achievements.py:119
-#: services/jobs/platform_sync.py:965
+#: services/jobs/platform_sync.py:983
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr "Qala ngokufaka isitshixo sakho se-OpenXBL kwiiSethingi > Iprofayile Yam."
 
@@ -2352,7 +2352,7 @@ msgstr "Akukho fayile ye-.cue okanye ye-.gdi ekhankanya le fayile"
 msgid "This folder has nothing in it"
 msgstr "Le folda ayinanto"
 
-#: routes/reports.py:444 routes/tools.py:1724
+#: routes/reports.py:444 routes/tools.py:1726
 msgid ""
 "ROM folder not found. Check the drive is connected, or set it in Settings"
 " → Paths."
@@ -2403,8 +2403,8 @@ msgstr ""
 msgid "Missing required parameters"
 msgstr "Kulahleke iiparamitha ezifunekayo"
 
-#: routes/reports.py:838 routes/reports.py:848 routes/tools.py:702
-#: routes/tools.py:767 routes/tools.py:820
+#: routes/reports.py:838 routes/reports.py:848 routes/tools.py:704
+#: routes/tools.py:769 routes/tools.py:822
 msgid "Invalid path"
 msgstr "Indlela engasebenziyo"
 
@@ -2413,7 +2413,7 @@ msgstr "Indlela engasebenziyo"
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s sele ikhona. Yihambise okanye uyiqambe ngokutsha igama kuqala."
 
-#: routes/reports.py:863 routes/tools.py:1687
+#: routes/reports.py:863 routes/tools.py:1689
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "Ifayile ayifunyenwanga: %(path)s"
@@ -2484,7 +2484,7 @@ msgstr "Ifayile yelog engasebenziyo"
 msgid "The log file could not be read"
 msgstr "Ifayile ye-log ayikwazanga ukufundwa"
 
-#: routes/scrape_logs.py:127 routes/tools.py:705 routes/tools.py:850
+#: routes/scrape_logs.py:127 routes/tools.py:707 routes/tools.py:852
 msgid "File not found"
 msgstr "Ifayile ayifunyanwanga"
 
@@ -2626,17 +2626,17 @@ msgid "The backup could not be copied in; nothing was changed."
 msgstr "Ugcino alikwazanga ukukopishelwa apha; akukho kutshintshileyo."
 
 #: routes/settings.py:543 routes/settings.py:620 routes/settings.py:668
-#: routes/tools.py:452 services/js_i18n_strings.py:1007
+#: routes/tools.py:454 services/js_i18n_strings.py:1007
 #: templates/settings.html:875 templates/settings.html:2674
 msgid "Failed to save settings"
 msgstr "Kwehlulekile ukugcina iisethingi"
 
-#: routes/settings.py:599 routes/tools.py:444
+#: routes/settings.py:599 routes/tools.py:446
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "Isitshixo sesethingi esingaziwayo: %(key)s"
 
-#: routes/settings.py:605 routes/tools.py:447
+#: routes/settings.py:605 routes/tools.py:449
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "Ixabiso elingasebenziyo le-'%(key)s': %(reason)s"
@@ -2699,19 +2699,19 @@ msgstr "Kufuneka i-ID yesistim"
 msgid "System type updated to %(type)s"
 msgstr "Uhlobo lwesistim luhlaziywe lwaba ngu-%(type)s"
 
-#: routes/tools.py:147
+#: routes/tools.py:149
 msgid "Invalid scan path"
 msgstr "Indlela yokuskena engasebenziyo"
 
-#: routes/tools.py:430
+#: routes/tools.py:432
 msgid "Administrator privileges required"
 msgstr "Kufuneka amalungelo omlawuli"
 
-#: routes/tools.py:434
+#: routes/tools.py:436
 msgid "Settings payload must be an object"
 msgstr "I-payload yeisethingi kufuneka ibe yinto"
 
-#: routes/tools.py:437
+#: routes/tools.py:439
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was saved. Fix"
 " or remove data/rom_tools_config.json."
@@ -2719,48 +2719,48 @@ msgstr ""
 "Useto olugciniweyo lwe-ROM Tools aluzange lufundeke, ngoko akukho nto "
 "igciniweyo. Lungisa okanye susa data/rom_tools_config.json."
 
-#: routes/tools.py:471
+#: routes/tools.py:473
 msgid "Set the ROM folder in Settings first"
 msgstr "Qala ngokubeka ifolda ye-ROM kuMiqondiso"
 
-#: routes/tools.py:487 routes/tools.py:1538
+#: routes/tools.py:489 routes/tools.py:1540
 #, python-format
 msgid "Path does not exist: %(path)s"
 msgstr "Indlela ayikho: %(path)s"
 
-#: routes/tools.py:553
+#: routes/tools.py:555
 msgid "Task not found"
 msgstr "Umsebenzi awufunyanwanga"
 
-#: routes/tools.py:590 routes/tools.py:608 routes/tools.py:630
+#: routes/tools.py:592 routes/tools.py:610 routes/tools.py:632
 msgid "Only an admin or the person who started this task can change it"
 msgstr "Kukho kuphela umlawuli okanye umntu owaqala lo msebenzi onokuwutshintsha"
 
-#: routes/tools.py:600 routes/tools.py:622
+#: routes/tools.py:602 routes/tools.py:624
 msgid "Task not found or not running"
 msgstr "Umsebenzi awufunyanwanga okanye awuqhubi"
 
-#: routes/tools.py:644
+#: routes/tools.py:646
 msgid "Task not found or not paused"
 msgstr "Umsebenzi awufunyanwanga okanye awumiswanga"
 
-#: routes/tools.py:699 routes/tools.py:764 routes/tools.py:817
+#: routes/tools.py:701 routes/tools.py:766 routes/tools.py:819
 msgid "No path provided"
 msgstr "Akukho ndlela inikeziweyo"
 
-#: routes/tools.py:734
+#: routes/tools.py:736
 msgid "No archive path provided"
 msgstr "Akukho ndlela ye-archive inikeziweyo"
 
-#: routes/tools.py:737
+#: routes/tools.py:739
 msgid "Invalid archive path"
 msgstr "Indlela ye-archive engasebenziyo"
 
-#: routes/tools.py:740
+#: routes/tools.py:742
 msgid "No files to remove"
 msgstr "Akukho fayile zokususa"
 
-#: routes/tools.py:772
+#: routes/tools.py:774
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was removed. "
 "Fix or remove data/rom_tools_config.json."
@@ -2768,102 +2768,102 @@ msgstr ""
 "Iisetingi ezigciniweyo ze-ROM Tools azikwazanga ukufundwa, ngoko akukho "
 "nto isusiweyo. Lungisa okanye ususe data/rom_tools_config.json."
 
-#: routes/tools.py:814
+#: routes/tools.py:816
 msgid "move_to_staging must be true or false"
 msgstr "move_to_staging kufuneka ibe yinyaniso okanye ubuxoki"
 
-#: routes/tools.py:854 scraper/rom_tools.py:1027 scraper/rom_tools.py:1071
-#: scraper/rom_tools.py:1237
+#: routes/tools.py:856 scraper/rom_tools.py:1059 scraper/rom_tools.py:1113
+#: scraper/rom_tools.py:1284
 #, python-format
 msgid "Unsupported archive type: %(type)s"
 msgstr "Uhlobo lwe-arhiv olungaxhaswayo: %(type)s"
 
-#: routes/tools.py:878
+#: routes/tools.py:880
 msgid "delete_archives must be true or false"
 msgstr "delete_archives kufuneka ibe yinyaniso okanye ubuxoki"
 
-#: routes/tools.py:881
+#: routes/tools.py:883
 msgid "No paths provided"
 msgstr "Akukho ndlela zinikeziweyo"
 
-#: routes/tools.py:970
+#: routes/tools.py:972
 msgid "This system's emulator cannot read CHD files"
 msgstr "I-emulator yale sistim ayikwazi ukufunda iifayile zeCHD"
 
-#: routes/tools.py:972
+#: routes/tools.py:974
 msgid "A .cue or .gdi file lists this as a track; convert that file instead"
 msgstr ""
 "Ifayile ye-.cue okanye ye-.gdi iyidwelisa le njengengoma; guqula loo "
 "fayile endaweni yale"
 
-#: routes/tools.py:973
+#: routes/tools.py:975
 msgid "chdman cannot read .mds files; convert it to .cue or .iso first"
 msgstr ""
 "I-chdman ayikwazi ukufunda iifayile ze-.mds; ziguqule kuqala zibe yi-.cue"
 " okanye i-.iso"
 
-#: routes/tools.py:994 routes/tools.py:1129
+#: routes/tools.py:996 routes/tools.py:1131
 msgid "chdman not found. Please install MAME tools."
 msgstr "i-chdman ayifunyanwanga. Nceda ufake izixhobo zeMAME."
 
-#: routes/tools.py:1215
+#: routes/tools.py:1217
 msgid "chdman not found"
 msgstr "i-chdman ayifunyanwanga"
 
-#: routes/tools.py:1532
+#: routes/tools.py:1534
 #, python-format
 msgid "Unknown duplicate method: %(method)s"
 msgstr "Indlela yokuphinda engaziwayo: %(method)s"
 
-#: routes/tools.py:1602 routes/tools.py:1663 routes/tools.py:2039
+#: routes/tools.py:1604 routes/tools.py:1665 routes/tools.py:2041
 msgid "These scan results have expired. Scan again, then delete."
 msgstr "Ezi ziphumo zokuskena ziphelelwe lixesha. Skena kwakhona, uze ucime."
 
-#: routes/tools.py:1611
+#: routes/tools.py:1613
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "Gcina ubuncinci ikopi enye yomdlalo ngamnye. Akukho nto icinyiweyo."
 
-#: routes/tools.py:1622
+#: routes/tools.py:1624
 #, python-format
 msgid "Not in the scan results: %(path)s"
 msgstr "Ayikho kwiziphumo zeskeni: %(path)s"
 
-#: routes/tools.py:1626
+#: routes/tools.py:1628
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "Indlela engasebenziyo: %(path)s"
 
-#: routes/tools.py:1631 routes/tools.py:1668
+#: routes/tools.py:1633 routes/tools.py:1670
 #, python-format
 msgid "A playlist lists this disc: %(path)s"
 msgstr "Uluhlu lokudlala lunale diski: %(path)s"
 
-#: routes/tools.py:1643
+#: routes/tools.py:1645
 #, python-format
 msgid "Not deleted, because the copy you are keeping is gone: %(path)s"
 msgstr "Ayicinywanga, kuba ikopi oyigcinayo ayisekho: %(path)s"
 
-#: routes/tools.py:1653
+#: routes/tools.py:1655
 #, python-format
 msgid ""
 "Not deleted, because the copy you are keeping is on another system: "
 "%(path)s"
 msgstr "Ayicinywanga, kuba ikopi oyigcinayo ikwenye inkqubo: %(path)s"
 
-#: routes/tools.py:1673
+#: routes/tools.py:1675
 #, python-format
 msgid "Cannot delete (folder is read-only): %(path)s"
 msgstr "Ayinakucinywa (ifolda ifundwa kuphela): %(path)s"
 
-#: routes/tools.py:1691
+#: routes/tools.py:1693
 msgid "An error occurred during processing"
 msgstr "Impazamo yenzekile ngexesha lokucubungula"
 
-#: routes/tools.py:1703
+#: routes/tools.py:1705
 msgid "A file with that name is there again. Move it away first, then restore."
 msgstr "Kukho ifayile enelo gama apho kwakhona. Yisuse kuqala, uze ubuyisele."
 
-#: routes/tools.py:1704
+#: routes/tools.py:1706
 msgid ""
 "The archive has changed since, so it was not replaced. Move it away "
 "first, then restore."
@@ -2871,37 +2871,37 @@ msgstr ""
 "I-archive itshintshile ukususela ngoko, ngoko ayizange ithatyathelwe "
 "indawo. Yisuse kuqala, uze ubuyisele."
 
-#: routes/tools.py:1706
+#: routes/tools.py:1708
 msgid "That is no longer in the recycle bin."
 msgstr "Oko akusekho kuMgqomo Wenkunkuma."
 
-#: routes/tools.py:1741
+#: routes/tools.py:1743
 msgid "The files could not be moved back. They are still in the recycle bin."
 msgstr "Iifayile azikwazanga ukubuyiselwa. ZisekuMgqomo Wenkunkuma."
 
-#: routes/tools.py:1983
+#: routes/tools.py:1985
 msgid "This system has no screenshot check"
 msgstr "Le sisitem ayinayo ukujonga ii-screenshot"
 
-#: routes/tools.py:2050
+#: routes/tools.py:2052
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr ""
 "Gcina ubuncinane ikopi enye yeshothi nganye yesikrini. Akukho nto "
 "icinyiweyo."
 
-#: routes/tools.py:2062
+#: routes/tools.py:2064
 msgid "Not one of the duplicates the scan found"
 msgstr "Asiyonto yazo iikopi ezifunyenwe sisikeni"
 
-#: routes/tools.py:2078
+#: routes/tools.py:2080
 msgid "The game no longer exists"
 msgstr "Umdlalo awusekho"
 
-#: routes/tools.py:2091
+#: routes/tools.py:2093
 msgid "Not listed on this game"
 msgstr "Awubhalwanga kulo mdlalo"
 
-#: routes/tools.py:2101
+#: routes/tools.py:2103
 msgid "The copy you are keeping is gone"
 msgstr "Ikopi oyigcinayo ayisekho"
 
@@ -2974,7 +2974,8 @@ msgstr "Kulahleke i-npwr_id okanye i-group_id"
 msgid "Name cannot be empty"
 msgstr "Igama alinakuba lingenanto"
 
-#: routes/trophies.py:1202 services/psn_client.py:133
+#: routes/trophies.py:1202 services/jobs/psn_refresh.py:361
+#: services/psn_client.py:133
 msgid "PSNAWP library not installed. Run: pip install psnawp"
 msgstr "Ilayibrari yePSNAWP ayifakwanga. Sebenzisa: pip install psnawp"
 
@@ -2986,7 +2987,7 @@ msgstr "Akukho thokheni ye-NPSSO inikeziweyo"
 msgid "Could not connect to PSN"
 msgstr "Ayikwazanga ukuxhuma kwi-PSN"
 
-#: routes/trophies.py:1334
+#: routes/trophies.py:1334 services/jobs/psn_refresh.py:122
 msgid "PSN NPSSO not configured"
 msgstr "I-PSN NPSSO ayimiselwanga"
 
@@ -3022,41 +3023,47 @@ msgstr "I-AI ayinikanga mpendulo isebenzisekayo. Zama kwakhona kamva."
 msgid "Game not found or not an Xbox game"
 msgstr "Umdlalo awufunyanwanga okanye asingomdlalo weXbox"
 
-#: routes/xbox_achievements.py:137 services/jobs/platform_sync.py:1114
+#: routes/xbox_achievements.py:137 services/jobs/platform_sync.py:1132
 msgid "Could not get achievements from Xbox. Try again later."
 msgstr ""
 "Ayikwazanga ukufumana izinto ezifezekisiweyo kwi-Xbox. Zama kwakhona "
 "kamva."
 
-#: scraper/rom_tools.py:157
+#: scraper/rom_tools.py:49
+#, python-format
+msgid "%(program)s is not installed or not on PATH. Install it, then try again."
+msgstr ""
+"I-%(program)s ayifakwanga okanye ayikho ku-PATH. Yifake, uze uzame "
+"kwakhona."
+
+#: scraper/rom_tools.py:137 scraper/rom_tools.py:189
 #, python-format
 msgid "the archive unpacks to more than the limit of %(size)s"
 msgstr "i-arhiv xa ikhutshiwe idlula umda ka-%(size)s"
 
-#: scraper/rom_tools.py:160
+#: scraper/rom_tools.py:192
 #, python-format
 msgid "nothing was unpacked for %(seconds)s seconds"
 msgstr "akukho nto ikhutshiweyo kwimizuzwana eyi-%(seconds)s"
 
-#: scraper/rom_tools.py:1031 scraper/rom_tools.py:1246
-#: scraper/rom_tools.py:1415 scraper/rom_tools.py:1437
+#: scraper/rom_tools.py:1074 scraper/rom_tools.py:1484
 msgid "The archive could not be read"
 msgstr "I-arhiv ayikwazanga ukufundwa"
 
-#: scraper/rom_tools.py:1074
+#: scraper/rom_tools.py:1116
 #, python-format
 msgid "Archive type %(type)s doesn't support file deletion"
 msgstr "Uhlobo lwe-arhiv %(type)s aluxhasi ukucinywa kweefayile"
 
-#: scraper/rom_tools.py:1079
+#: scraper/rom_tools.py:1121
 msgid "A name with * or ? cannot be removed from a .7z safely"
 msgstr "Igama elino-* okanye ? alinakususwa ngokukhuselekileyo kwi-.7z"
 
-#: scraper/rom_tools.py:1084
+#: scraper/rom_tools.py:1127
 msgid "The archive could not be read; nothing removed"
 msgstr "I-arhiv ayikwazanga ukufundwa; akukho nto isusiweyo"
 
-#: scraper/rom_tools.py:1093
+#: scraper/rom_tools.py:1136
 msgid ""
 "The archive could not be copied to the recycle bin, so nothing was "
 "removed. Check the free disk space."
@@ -3064,24 +3071,24 @@ msgstr ""
 "I-archive ayikwazanga ukukhutshelwa kuMgqomo Wenkunkuma, ngoko akukho nto"
 " isusiweyo. Khangela indawo ekhululekileyo kwidiski."
 
-#: scraper/rom_tools.py:1113
+#: scraper/rom_tools.py:1156
 msgid "File deletion not supported for this archive type"
 msgstr "Ukucinywa kweefayile akuxhaswa kolu hlobo lwe-arhiv"
 
-#: scraper/rom_tools.py:1130
+#: scraper/rom_tools.py:1177
 msgid "The archive could not be read again to check what was removed"
 msgstr "I-arhiv ayikwazanga ukufundwa kwakhona ukuze kuhlolwe okususiweyo"
 
-#: scraper/rom_tools.py:1143
+#: scraper/rom_tools.py:1190
 #, python-format
 msgid "Also removed: %(files)s"
 msgstr "Kususwe nezi: %(files)s"
 
-#: scraper/rom_tools.py:1156
+#: scraper/rom_tools.py:1203
 msgid "No files were removed. The filenames may not match exactly."
 msgstr "Akukho fayile zisusiweyo. Amagama eefayile anokungahambelani ngqo."
 
-#: scraper/rom_tools.py:1162
+#: scraper/rom_tools.py:1209
 #, python-format
 msgid ""
 "The %(tool)s tool could not remove the files from the archive (exit code "
@@ -3090,69 +3097,69 @@ msgstr ""
 "Isixhobo se-%(tool)s asikwazanga ukususa iifayile kwi-archive (ikhowudi "
 "yokuphuma %(code)s). Akukho nto iqinisekisiweyo ukuba isusiwe."
 
-#: scraper/rom_tools.py:1168
+#: scraper/rom_tools.py:1215
 msgid "Operation timed out after 120 seconds"
 msgstr "Umsebenzi uphelelwe lixesha emva kwemizuzwana eyi-120"
 
-#: scraper/rom_tools.py:1195
+#: scraper/rom_tools.py:1242
 msgid "No unwanted files found"
 msgstr "Akukho fayile zingafunekiyo zifunyenweyo"
 
-#: scraper/rom_tools.py:1201
+#: scraper/rom_tools.py:1248
 msgid "Unwanted patterns match every file in the archive; nothing removed"
 msgstr ""
 "Iipatheni zeefayile ezingafunekiyo zihambelana nayo yonke ifayile ekwi-"
 "arhiv; akukho nto isusiweyo"
 
-#: scraper/rom_tools.py:1233
+#: scraper/rom_tools.py:1280
 #, python-format
 msgid "Archive not found: %(path)s"
 msgstr "I-arhiv ayifunyanwanga: %(path)s"
 
-#: scraper/rom_tools.py:1253
+#: scraper/rom_tools.py:1300
 msgid "No ROM files found in archive"
 msgstr "Akukho fayile zeROM zifunyenwe kwi-arhiv"
 
-#: scraper/rom_tools.py:1268 scraper/rom_tools.py:1282
-#: scraper/rom_tools.py:1441
+#: scraper/rom_tools.py:1315 scraper/rom_tools.py:1329
+#: scraper/rom_tools.py:1488
 #, python-format
 msgid "%(name)s already exists; move or rename it first"
 msgstr "%(name)s sele ikho; yisuse okanye uyinike elinye igama kuqala"
 
-#: scraper/rom_tools.py:1292
+#: scraper/rom_tools.py:1339
 #, python-format
 msgid "Extraction not supported for %(type)s"
 msgstr "Ukukhupha akuxhaswa ku-%(type)s"
 
-#: scraper/rom_tools.py:1298 scraper/rom_tools.py:1432
+#: scraper/rom_tools.py:1345 scraper/rom_tools.py:1479
 msgid "Unknown extraction error"
 msgstr "Impazamo yokukhupha engaziwayo"
 
-#: scraper/rom_tools.py:1300 scraper/rom_tools.py:1433
-#: scraper/rom_tools.py:1448
+#: scraper/rom_tools.py:1347 scraper/rom_tools.py:1480
+#: scraper/rom_tools.py:1495
 #, python-format
 msgid "Extraction failed: %(reason)s"
 msgstr "Ukukhupha kusilele: %(reason)s"
 
-#: scraper/rom_tools.py:1348
+#: scraper/rom_tools.py:1395
 msgid "Extraction succeeded but no ROM files found in extracted folder"
 msgstr ""
 "Ukukhupha kuphumelele kodwa akukho fayile zeROM zifunyenwe kwifolda "
 "ekhutshiweyo"
 
-#: scraper/rom_tools.py:1351
+#: scraper/rom_tools.py:1398
 msgid "Not every disc listed in the archive was found after unpacking"
 msgstr "Ayizizo zonke iidiski ezidweliswe kwi-archive ezifunyenweyo emva kokuvulwa"
 
-#: scraper/rom_tools.py:1399
+#: scraper/rom_tools.py:1446
 msgid "Extraction timed out after 5 minutes"
 msgstr "Ukukhupha kuphelelwe lixesha emva kwemizuzu emi-5"
 
-#: scraper/rom_tools.py:1420
+#: scraper/rom_tools.py:1467
 msgid "This archive does not hold exactly one game file that its system reads"
 msgstr "Le archive ayinayo ifayile yomdlalo enye kanye efundwa sisistim yayo"
 
-#: scraper/rom_tools.py:1494
+#: scraper/rom_tools.py:1541
 #, python-format
 msgid "Failed to create staging folder: %(reason)s"
 msgstr "Kusilele ukwenza ifolda yokulungiselela: %(reason)s"
@@ -3925,7 +3932,7 @@ msgstr "I-avatar isusiwe"
 msgid "Avatar updated!"
 msgstr "I-avatar ihlaziyiwe!"
 
-#: services/js_i18n_strings.py:818 services/template_filters.py:134
+#: services/js_i18n_strings.py:818 services/template_filters.py:135
 #: templates/_macros/game_page.html:45 templates/_macros/game_page.html:97
 #: templates/_modals/game_edit_modal.html:69 templates/game_detail.html:646
 #: templates/local_trophy_detail.html:365 templates/psn_trophy_detail.html:184
@@ -4184,7 +4191,7 @@ msgstr "Isimo sokugqiba"
 msgid "Completion status updated"
 msgstr "Isimo sokugqiba sihlaziyiwe"
 
-#: services/js_i18n_strings.py:870 services/template_filters.py:134
+#: services/js_i18n_strings.py:870 services/template_filters.py:135
 #: templates/_macros/game_page.html:45 templates/_macros/game_page.html:93
 #: templates/_modals/edit_modal.html:157
 #: templates/_modals/game_edit_modal.html:65
@@ -5299,7 +5306,7 @@ msgstr ""
 "Kulahlekile unxibelelwano nokulandwa kwemifanekiso. Layisha kwakhona "
 "iphepha ukuze ubone ukuba kuhambe njani."
 
-#: services/js_i18n_strings.py:1107 services/template_filters.py:133
+#: services/js_i18n_strings.py:1107 services/template_filters.py:134
 #: templates/_macros/game_page.html:45 templates/_macros/game_page.html:89
 #: templates/_modals/edit_modal.html:154
 #: templates/_modals/game_edit_modal.html:61
@@ -5309,7 +5316,7 @@ msgstr ""
 msgid "Main + Extras"
 msgstr "Eyona + Ezongeziweyo"
 
-#: services/js_i18n_strings.py:1108 services/template_filters.py:133
+#: services/js_i18n_strings.py:1108 services/template_filters.py:134
 #: templates/_macros/game_page.html:45 templates/_macros/game_page.html:85
 #: templates/_modals/edit_modal.html:151
 #: templates/_modals/game_edit_modal.html:57
@@ -6484,8 +6491,8 @@ msgstr "Ezimeleyo"
 msgid "Starting {title}"
 msgstr "Iqala {title}"
 
-#: services/js_i18n_strings.py:1356 templates/archive_scanner.html:1639
-#: templates/psn_trophies.html:1558
+#: services/jobs/psn_refresh.py:30 services/js_i18n_strings.py:1356
+#: templates/archive_scanner.html:1639 templates/psn_trophies.html:1558
 msgid "Starting..."
 msgstr "Iyaqalisa..."
 
@@ -7147,12 +7154,12 @@ msgstr "{job} kwehlulekile: {error}"
 msgid "{job}: {current} of {total} ({percent}%)"
 msgstr "{job}: {current} kwi-{total} ({percent}%)"
 
-#: services/js_i18n_strings.py:1487 services/template_filters.py:126
+#: services/js_i18n_strings.py:1487 services/template_filters.py:127
 #, python-brace-format
 msgid "{n} hrs"
 msgstr "{n} iiyure"
 
-#: services/js_i18n_strings.py:1488 services/template_filters.py:126
+#: services/js_i18n_strings.py:1488 services/template_filters.py:127
 #, python-brace-format
 msgid "{n} mins"
 msgstr "{n} imiz"
@@ -8060,17 +8067,17 @@ msgid_plural "{title} ({count} versions)"
 msgstr[0] "{title} (inguqulelo engu-{count})"
 msgstr[1] "{title} (iinguqulelo ezi-{count})"
 
-#: services/launch_resolver.py:245
+#: services/launch_resolver.py:247
 #, python-format
 msgid "Unknown template variable: %(name)s"
 msgstr "Uguqulo lwetemplate olungaziwayo: %(name)s"
 
-#: services/launch_resolver.py:326 services/player.py:343
+#: services/launch_resolver.py:333 services/player.py:323
 #, python-format
 msgid "Cannot parse %(field)s %(value)s: %(error)s"
 msgstr "Ayikwazi ukufunda i-%(field)s %(value)s: %(error)s"
 
-#: services/launch_resolver.py:331
+#: services/launch_resolver.py:338
 msgid ""
 "Set the path at /settings/emulators (Edit row → Binary path override) or "
 "click Auto-detect, or install the emulator with your package manager so "
@@ -8080,83 +8087,83 @@ msgstr ""
 "ethatha indawo) okanye ucofe u-Fumanisa ngokuzenzekelayo, okanye ufake "
 "i-emulator ngomphathi weepakethe zakho ukuze ibe ku-PATH."
 
-#: services/launch_resolver.py:349
+#: services/launch_resolver.py:356
 #, python-format
 msgid "The binary path override is not a program that can run: %(path)s."
 msgstr "Indlela ye-binary ethatha indawo ayiyiyo inkqubo enokusebenza: %(path)s."
 
-#: services/launch_resolver.py:363
+#: services/launch_resolver.py:370
 #, python-format
 msgid "Emulator program not found on PATH: %(name)s."
 msgstr "Inkqubo ye-emulator ayifumaneki ku-PATH: %(name)s."
 
-#: services/launch_resolver.py:397
+#: services/launch_resolver.py:404
 #, python-format
 msgid "No emulator configured for system %(system)s"
 msgstr "Akukho i-emulator imiselweyo yesistim %(system)s"
 
-#: services/launch_resolver.py:548
+#: services/launch_resolver.py:555
 #, python-format
 msgid "%(name)s must be a whole argument in args_template, not part of %(token)s"
 msgstr ""
 "%(name)s kufuneka ibe yi-argument epheleleyo ku-args_template, ingabi "
 "yinxalenye ye-%(token)s"
 
-#: services/launch_resolver.py:553
+#: services/launch_resolver.py:560
 #, python-format
 msgid "Cannot read args_template at %(token)s: %(error)s"
 msgstr "Ayikwazi ukufunda i-args_template kwi-%(token)s: %(error)s"
 
-#: services/launch_resolver.py:585
+#: services/launch_resolver.py:592
 #, python-format
 msgid "ROM file not found: %(path)s"
 msgstr "Ifayile ye-ROM ayifumaneki: %(path)s"
 
-#: services/launch_resolver.py:587
+#: services/launch_resolver.py:594
 #, python-format
 msgid "ROM path is not a file or folder: %(path)s"
 msgstr "Indlela ye-ROM ayisiyo fayile okanye ifolda: %(path)s"
 
-#: services/launch_resolver.py:591
+#: services/launch_resolver.py:598
 #, python-format
 msgid "ROM path is outside the configured scan folders: %(path)s"
 msgstr "Indlela ye-ROM ingaphandle kweefolda zokuskena ezimiselweyo: %(path)s"
 
-#: services/launch_resolver.py:595
+#: services/launch_resolver.py:602
 #, python-format
 msgid "Not launching %(name)s: %(problem)s"
 msgstr "Ayiqalisi i-%(name)s: %(problem)s"
 
-#: services/launch_resolver.py:678
+#: services/launch_resolver.py:685
 #, python-format
 msgid "The player has no core for system %(system)s"
 msgstr "Isidlali asinayo i-core yesistim %(system)s"
 
-#: services/launch_resolver.py:683
+#: services/launch_resolver.py:690
 #, python-format
 msgid "No core for %(system)s is built for this computer."
 msgstr "Akukho i-core ye-%(system)s eyakhelwe le khompyutha."
 
-#: services/launch_resolver.py:703 services/player.py:402
+#: services/launch_resolver.py:710 services/player.py:382
 #, python-format
 msgid "Cannot write the player's settings (%(file)s): %(error)s"
 msgstr "Ayikwazi ukubhala iisethingi zesidlali (%(file)s): %(error)s"
 
-#: services/launch_resolver.py:746
+#: services/launch_resolver.py:753
 #, python-format
 msgid "Game %(id)s not found"
 msgstr "Umdlalo %(id)s awufumaneki"
 
-#: services/launch_resolver.py:752
+#: services/launch_resolver.py:759
 msgid "The emulator chosen for this game no longer exists"
 msgstr "I-emulator ekhethelwe lo mdlalo ayisekho"
 
-#: services/launch_resolver.py:754
+#: services/launch_resolver.py:761
 #, python-format
 msgid "The emulator %(name)s is turned off"
 msgstr "I-emulator %(name)s icinyiwe"
 
-#: services/launch_resolver.py:769
+#: services/launch_resolver.py:776
 #, python-format
 msgid ""
 "RetroArch is chosen for system %(system)s, but no RetroArch core is set "
@@ -8165,12 +8172,12 @@ msgstr ""
 "I-RetroArch ikhethelwe isistim %(system)s, kodwa akukho i-core ye-"
 "RetroArch isetelwe yona"
 
-#: services/launch_resolver.py:774
+#: services/launch_resolver.py:781
 #, python-format
 msgid "RetroArch core not found: %(path)s"
 msgstr "I-core ye-RetroArch ayifumaneki: %(path)s"
 
-#: services/player.py:335
+#: services/player.py:315
 #, python-format
 msgid "The player cannot use a path containing '|': %(path)s"
 msgstr "Isidlali asinakusebenzisa indlela enee-'|': %(path)s"
@@ -8198,7 +8205,7 @@ msgstr ""
 msgid "PSN authentication failed. Your NPSSO may have expired."
 msgstr "Ukungqinelana kwe-PSN kusilele. I-NPSSO yakho isenokuba iphelelwe lixesha."
 
-#: services/psn_client.py:203
+#: services/jobs/psn_refresh.py:31 services/psn_client.py:203
 msgid "PSN connection error. Check the log for details."
 msgstr "Impazamo yoqhagamshelo lwe-PSN. Jonga ilogi ukuze ufumane iinkcukacha."
 
@@ -8426,7 +8433,8 @@ msgstr ""
 "I-Steam ID ayigcinwanga (yongeze phantsi kwe-Iisethingi → Ukukhupha): "
 "kuzaliswe iinkcukacha zevenkile kuphela."
 
-#: services/jobs/platform_sync.py:526 services/jobs/platform_sync.py:866
+#: services/jobs/platform_sync.py:526 services/jobs/platform_sync.py:884
+#: services/jobs/psn_refresh.py:146
 msgid "Sync already running"
 msgstr "Ukulungelelanisa sele kuyasebenza"
 
@@ -8434,7 +8442,7 @@ msgstr "Ukulungelelanisa sele kuyasebenza"
 msgid "Steam sync is already running on another worker process."
 msgstr "Ukulungelelanisa kwe-Steam sele kuyasebenza kwenye inkqubo yomsebenzi."
 
-#: services/jobs/platform_sync.py:549 services/jobs/platform_sync.py:889
+#: services/jobs/platform_sync.py:549 services/jobs/platform_sync.py:907
 msgid "No running sync to cancel"
 msgstr "Akukho kulungelelanisa kusebenzayo ukuze kurhoxiswe"
 
@@ -8452,21 +8460,41 @@ msgstr ""
 "Isitshixo se-Steam API okanye i-Steam ID ayimiselwanga: kuzaliswe "
 "iinkcukacha zevenkile kuphela."
 
-#: services/jobs/platform_sync.py:871
+#: services/jobs/platform_sync.py:889
 msgid "Xbox sync is already running on another worker process."
 msgstr "Ukulungelelanisa kwe-Xbox sele kuyasebenza kwenye inkqubo yomsebenzi."
 
-#: services/jobs/platform_sync.py:1032
+#: services/jobs/platform_sync.py:1050
 msgid "No Xbox games found to sync"
 msgstr "Akukho midlalo ye-Xbox efunyenweyo yokulungelelanisa"
 
-#: services/jobs/platform_sync.py:1067
+#: services/jobs/platform_sync.py:1085
 msgid ""
 "OpenXBL's hourly limit was reached. Sync again in an hour: it starts with"
 " the games not synced yet."
 msgstr ""
 "Umda weyure we-OpenXBL ufikelelwe. Lungelelanisa kwakhona emva kweyure: "
 "kuya kuqala ngemidlalo engekalungelelaniswa."
+
+#: services/jobs/psn_refresh.py:28 templates/psn_trophies.html:1412
+msgid "Starting PSN sync..."
+msgstr "Iqalisa ukulungelelanisa i-PSN..."
+
+#: services/jobs/psn_refresh.py:29 templates/psn_trophies.html:1464
+msgid "Fetching game list from PSN..."
+msgstr "Kulandwa uluhlu lwemidlalo kwi-PSN..."
+
+#: services/jobs/psn_refresh.py:30 templates/dashboard.html:1059
+msgid "Resuming..."
+msgstr "Iyaqhubeka..."
+
+#: services/jobs/psn_refresh.py:119
+msgid "No games to refresh"
+msgstr "Akukho midlalo yokuhlaziywa"
+
+#: services/jobs/psn_refresh.py:425 templates/psn_trophies.html:51
+msgid "No PSN Trophies Found"
+msgstr "Akukho Ndebe zePSN Zifunyenweyo"
 
 #: services/jobs/ss_region_repair.py:68
 msgid "ScreenScraper is not answering, so the fix was stopped. Try again later."
@@ -11452,10 +11480,6 @@ msgstr "Imiselwe"
 msgid "Not Configured"
 msgstr "Ayimiselwanga"
 
-#: templates/dashboard.html:1059
-msgid "Resuming..."
-msgstr "Iyaqhubeka..."
-
 #: templates/dashboard.html:1065
 msgid "Job resumed successfully"
 msgstr "Umsebenzi uqhubeke kwakhona ngempumelelo"
@@ -13649,10 +13673,6 @@ msgstr ""
 "Misela ithokheni yakho ye-PSN NPSSO kwiisethingi zeprofayile yakho ukuze "
 "ulungelelanise iindebe zakho zePlayStation Network."
 
-#: templates/psn_trophies.html:51
-msgid "No PSN Trophies Found"
-msgstr "Akukho Ndebe zePSN Zifunyenweyo"
-
 #: templates/psn_trophies.html:54
 msgid ""
 "Click \"Sync Trophies\" to fetch your trophy data from PlayStation "
@@ -13813,18 +13833,10 @@ msgstr "Iindebe nganye zilungelelanisiwe"
 msgid "Trophy details not synced"
 msgstr "Iinkcukacha zeendebe azilungelelaniswanga"
 
-#: templates/psn_trophies.html:1412
-msgid "Starting PSN sync..."
-msgstr "Iqalisa ukulungelelanisa i-PSN..."
-
 #: templates/psn_trophies.html:1436
 #, python-brace-format
 msgid "Failed to start sync: {error}"
 msgstr "Ayiphumelelanga ukuqalisa ukulungelelanisa: {error}"
-
-#: templates/psn_trophies.html:1464
-msgid "Fetching game list from PSN..."
-msgstr "Kulandwa uluhlu lwemidlalo kwi-PSN..."
 
 #: templates/psn_trophies.html:1466
 #, python-brace-format
