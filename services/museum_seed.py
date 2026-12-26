@@ -156,7 +156,8 @@ def _seed_photo(row, item, shipped):
 
 def _shows_shipped(name, item):
     """Whether the picture `name` is the item's shipped photo, which its credit
-    belongs to: the same content as the shipped file, user folder first."""
+    belongs to: the same picture as the shipped file, user folder first. The
+    image tools may have saved it again at another size or quality."""
     shipped = item.get('image')
     if not name or not _shipped_photo(shipped):
         return False
@@ -164,7 +165,12 @@ def _shows_shipped(name, item):
     for root in (os.path.join(config.IMAGE_PATH, 'controllers'), folder):
         path = os.path.join(root, name)
         if os.path.isfile(path):
-            return filecmp.cmp(os.path.join(folder, shipped), path, shallow=False)
+            ours = os.path.join(folder, shipped)
+            if filecmp.cmp(ours, path, shallow=False):
+                return True
+            from scraper.image_dedup import compute_dhash, is_visual_duplicate
+            known = compute_dhash(ours)
+            return known is not None and is_visual_duplicate(path, [(shipped, known)])[0]
     return False
 
 

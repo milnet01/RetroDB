@@ -1,6 +1,7 @@
 """PASS-59-845 batch G9: museum figures and catalogue facts."""
 import json
 import logging
+import os
 
 import pytest
 
@@ -84,6 +85,28 @@ def test_the_shipped_photo_keeps_its_credit(photos):  # noqa: F811
 
     row = conn.execute("SELECT image, photo_credit FROM controllers").fetchone()
     assert row['image'] == '5.webp' and 'Someone' in row['photo_credit']
+
+
+def test_a_shipped_photo_the_image_tools_saved_again_keeps_its_credit(photos):  # noqa: F811
+    from PIL import Image
+
+    from services.museum_seed import apply_museum_seed
+    conn = _db()
+    item = {**SEED['controllers'][0], 'catalog_id': 'snes-pad',
+            'photo_credit': {'author': 'Someone', 'licence': 'CC BY 4.0', 'page': 'x'}}
+    seed = {'systems': {}, 'controllers': [item]}
+    shipped = os.path.join(config.STATIC_PATH, 'images', 'controllers', item['image'])
+    Image.radial_gradient('L').convert('RGB').save(shipped, 'WEBP', quality=95)
+    apply_museum_seed(conn, seed)
+    os.makedirs(os.path.join(config.IMAGE_PATH, 'controllers'))
+    with Image.open(shipped) as im:
+        im.resize((128, 128)).save(
+            os.path.join(config.IMAGE_PATH, 'controllers', '5.webp'), 'WEBP', quality=60)
+
+    apply_museum_seed(conn, seed)
+
+    row = conn.execute("SELECT photo_credit FROM controllers").fetchone()
+    assert 'Someone' in (row['photo_credit'] or '')
 
 
 def test_a_hardware_picture_is_found_in_the_user_folder(tmp_path, monkeypatch):
