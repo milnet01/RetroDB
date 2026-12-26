@@ -11683,8 +11683,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: feature.
   Source: ROM Tools feature review 2026-12-21 (user approved).
 
-- 📋 [PASS-59-769] **Storage report per system with CHD savings estimate (feature, LOW).**
+- ✅ [PASS-59-769] **Storage report per system with CHD savings estimate (feature, LOW).**
   Files, size, share already compressed, estimated CHD saving for convertible images, free disk space per drive.
+  Storage tab in ROM Reports (services/rom_storage.py).
   **Layman:** Shows where your disk space goes and whether converting to CHD is worth it.
   Kind: feature.
   Source: ROM Tools feature review 2026-12-21 (user approved).
