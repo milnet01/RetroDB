@@ -614,6 +614,20 @@ def test_box_regions_page_opens(admin_test_client):
     assert b'regionFixStatus' in page.data
 
 
+@pytest.mark.parametrize('games,opened', [(1000, True), (1001, False)])
+def test_a_long_list_starts_with_its_consoles_closed(admin_test_client, monkeypatch, games, opened):
+    """PASS-59-850: a browser draws no cards until a console is opened."""
+    from services.jobs import ss_region_repair as mod
+    client, _csrf = admin_test_client()
+    monkeypatch.setattr(mod, 'swapped_games', lambda: [
+        {'id': n, 'title': 'T', 'region': None, 'boxart': "a b's_ss_boxart_eu.webp", 'boxart_3d': None,
+         'manual': None, 'system_name': 'NES', 'changes': [('boxart', 'eu')]} for n in range(1, games + 1)])
+    page = client.get('/tools/box-regions/changes').get_data(as_text=True)
+    assert ('data-system="NES" open>' in page) is opened
+    assert 'href="/game/7"' in page
+    assert 'src="/static/images/boxart/a%20b%27s_ss_boxart_eu.webp"' in page
+
+
 # --- whose languages count ---------------------------------------------------
 
 def test_reading_languages_come_from_people_who_scrape(tmp_path, monkeypatch):

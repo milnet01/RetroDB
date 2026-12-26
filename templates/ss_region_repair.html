@@ -46,6 +46,9 @@
 }
 
 .region-fix-game {
+    /* A card off the screen is not drawn, so a console of thousands scrolls well. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 290px;
     display: flex;
     flex-direction: column;
     gap: var(--spacing-xs);
