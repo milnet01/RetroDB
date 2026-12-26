@@ -12500,8 +12500,14 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: fix.
   Source: noticed-2026-12-08-batch-10.
 
-- 📋 [PASS-59-689] **Time each scrape step before reordering the backup sources (investigate, MEDIUM).**
+- ✅ [PASS-59-689] **Time each scrape step before reordering the backup sources (investigate, MEDIUM).**
   Use the apply_progress timers to split a single-game and a bulk scrape into primary fetch, media download, AI and fallback stages. Ledger: .review-reports/2026-12-07/close-findings-review-code-bugs-perf.json PF02#1.
+  Measured 2026-12-26 on 1,742 logged bulk scrapes (four days, about 30
+  s a game): search 10%, main source and its pictures 20%, backup
+  sources 32%, AI 36%. Decision: leave the order of the sources alone.
+  Starting the backups early saves at most 6 s and can change a match;
+  overlapping whole games (PASS-55-4) saves more and changes none. The
+  timing line of PASS-59-129 had never reached the log; it does now.
   **Layman:** Backup sources wait for the main source to finish before they start. Time each step of a scrape first, then decide with real numbers whether starting them earlier is worth the risk of different matches.
   Kind: investigate.
   Source: Batch 11, finding PF02#1 (user chose measure first, 2026-12-08).
@@ -12612,13 +12618,17 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: perf.
   Source: user-request-2026-12-10.
 
-- 📋 [PASS-59-719] **Library pictures are fetched again on every page load: decide how long a browser may keep them.**
+- ✅ [PASS-59-719] **Library pictures are fetched again on every page load: decide how long a browser may keep them.**
   serve_static_image (app.py) sends no Cache-Control and
   SEND_FILE_MAX_AGE_DEFAULT is unset, so each picture is revalidated on
   every page view. Batch 22 removed the two sign-in queries per picture.
   Hazard: a re-scrape or upscale can write a new picture under the same
   file name, so a long max-age would show the old one; options are a short
   max-age, or a version in the picture address (as asset_url does).
+  Settled 2026-12-26: keep asking. A picture is not fetched again, only
+  checked: the server answers "not changed" in 0.6 ms, about 35 ms for a
+  page of 60 covers. A keep time would show the old cover after one is
+  replaced.
   **Layman:** Box pictures are checked with the server every time a page opens; letting the browser keep them for a while would make pages quicker.
   Kind: investigate.
   Source: Batch 22, PF01#4, 2026-12-10.
@@ -13067,7 +13077,7 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** Add type labels to the biggest code files so mistakes show up sooner.
   Kind: implement.
 
-- 📋 [PASS-55-4] **Overlap whole games in the bulk scrape (PERF, L) — NOT STARTED**
+- ✅ [PASS-55-4] **Overlap whole games in the bulk scrape (PERF, L) — NOT STARTED**
   - **Status**: considered, not started 2026-07-05. `BulkScrapeManager._run_scrape`
     processes games one at a time on a single daemon thread; a small worker pool
     (e.g. 3-4 games in flight) is the largest theoretical win. Risk is real:
@@ -13085,10 +13095,14 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   a game's time is waiting on a service's own spacing, which overlap cannot
   shorten.
   Moved to 4.0.x (user, 2026-12-26).
+  Shipped 2026-12-26: three games at once (GAMES_AT_ONCE). In a trial at
+  the measured step times, 27.7 s a game became 13.0 s; four at once
+  gave 13.0 s too, because MobyGames' spacing is then the limit. Not yet
+  run against the live services.
   **Layman:** Scrape several games at once to finish a bulk scrape sooner.
   Kind: implement.
 
-- 📋 [PASS-59-135] **Scrape speed: fetch by stored IGDB or ScreenScraper ID instead of searching (LOW, M).**
+- ✅ [PASS-59-135] **Scrape speed: fetch by stored IGDB or ScreenScraper ID instead of searching (LOW, M).**
   - **Status**: deferred
   - **Where**: `hybrid_scraper.py` writes `igdb_id` and `screenscraper_id`
     but no scrape reads them to skip a search; only
@@ -13106,6 +13120,9 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   library holds an ID (5,561 IGDB, 5,776 ScreenScraper of 11,954).
   Fill mode only, never Full Re-scrape.
   Moved to 4.0.x (user, 2026-12-26).
+  Shipped 2026-12-26 for MobyGames, whose turns set the pace once games
+  overlap. IGDB and ScreenScraper keep searching: their search no longer
+  holds anything up, and it guards against a wrong saved id.
   **Layman:** Look up games by their saved IGDB or ScreenScraper ID instead of searching again.
   Kind: implement.
 
