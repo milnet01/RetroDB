@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 
 import config
 import settings_manager
-from services.database import query, execute, safe_column
+from services.database import query, execute, safe_column, get_db_with_context
 from services.auth import login_required, editor_required, has_permission, permission_required
 from services.api_helpers import handle_api_errors, success, error
 from services.game_utils import (
@@ -572,7 +572,7 @@ class _MediaEdit:
                 remove_media_file(filename, media_type)
 
 
-def _write_changed_columns(game, values):
+def _write_changed_columns(conn, game, values):
     """Write only the columns this save changes: the rest may have been filled
     since the game was read, while the uploads were being processed. The
     callers' column names are literals, never input."""
@@ -580,8 +580,8 @@ def _write_changed_columns(game, values):
                if _as_stored(value) != _as_stored(game[column])}
     if changed:
         sets = ', '.join(f"{column} = NULLIF(?, '')" for column in changed)
-        execute(f"UPDATE games SET {sets} WHERE id = ?",  # noqa: S608
-                (*changed.values(), game['id']))
+        conn.execute(f"UPDATE games SET {sets} WHERE id = ?",  # noqa: S608
+                     (*changed.values(), game['id']))
 
 
 def _save_form_edit(game):
@@ -602,13 +602,14 @@ def _save_form_edit(game):
     launch = _edited_launch(game, normalized)
     media = _MediaEdit(game)
 
-    _note_hand_edits(game_id, payload)
-    _write_changed_columns(game, {
-        **text, **launch, **media.values, 'box_case': box_case,
-        'title_locked': edit_title_lock(
-            game['title'], game['title_locked'], normalized.get('title') or '',
-            request.form.get('edit_title_locked') == '1'),
-    })
+    with get_db_with_context() as conn:
+        _note_hand_edits(game_id, payload, conn)
+        _write_changed_columns(conn, game, {
+            **text, **launch, **media.values, 'box_case': box_case,
+            'title_locked': edit_title_lock(
+                game['title'], game['title_locked'], normalized.get('title') or '',
+                request.form.get('edit_title_locked') == '1'),
+        })
     media.delete_dropped()
 
     # A built box follows a new case or edition at once; an imported one is
@@ -1258,10 +1259,12 @@ def api_game_edit(game_id):
 
     values.append(game_id)
 
-    _note_hand_edits(game_id, payload)
-    execute(f"""
-        UPDATE games SET {', '.join(updates)} WHERE id = ?
-    """, tuple(values))
+    # The hand credit and the edit it credits, or neither.
+    with get_db_with_context() as conn:
+        _note_hand_edits(game_id, payload, conn)
+        conn.execute(f"""
+            UPDATE games SET {', '.join(updates)} WHERE id = ?
+        """, tuple(values))
 
     invalidate_filter_cache()
     invalidate_analytics_cache()
@@ -1375,8 +1378,6 @@ def api_games_bulk_edit():
         tuple(game_ids))]
     if not game_ids:
         return error(_('Game not found'), 404)
-
-    from services.database import get_db_with_context
 
     with get_db_with_context() as conn:
         cursor = conn.cursor()

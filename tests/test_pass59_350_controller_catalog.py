@@ -125,6 +125,7 @@ def editor_over_memory_db(photos, admin_test_client, monkeypatch):  # noqa: F811
         return cur.lastrowid
     monkeypatch.setattr(controllers, 'query', fake_query)
     monkeypatch.setattr(controllers, 'execute', fake_execute)
+    monkeypatch.setattr(controllers, 'get_db_with_context', lambda: conn)
     # The edit route's own connection: the same database, left open afterwards.
     monkeypatch.setattr(controllers, 'get_db', lambda: MagicMock(
         wraps=conn, __enter__=lambda _s: conn.__enter__(),

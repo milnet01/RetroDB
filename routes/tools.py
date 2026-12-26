@@ -957,6 +957,7 @@ def api_chd_converter_convert():
 
         # Files finished before a Cancel stay in the results, so the page can
         # show each one's real status (PASS-59-779).
+        made = set()  # outputs of this run: Game.iso and Game.cue share one
         for i, file_path in enumerate(files):
             _wait_if_paused(task)
             if task['status'] == 'cancelled':
@@ -971,15 +972,24 @@ def api_chd_converter_convert():
             _enter_file(task, i, len(files), file_path)
             task['logs'].append(f"[{_timestamp()}] Converting: {os.path.basename(file_path)}")
 
-            file_result = convert_one_to_chd(
-                file_path,
-                chdman_path,
-                system=chd_system_of(file_path, rom_root),
-                do_verify=do_verify,
-                delete_original=delete_originals,
-                skip_existing=skip_existing,
-            )
+            output = str(Path(file_path).with_suffix('.chd'))
+            if output in made:
+                file_result = {
+                    'source': file_path, 'destination': output, 'status': 'failed',
+                    'error': f"{os.path.basename(output)} was already made from "
+                             "another file in this run"}
+            else:
+                file_result = convert_one_to_chd(
+                    file_path,
+                    chdman_path,
+                    system=chd_system_of(file_path, rom_root),
+                    do_verify=do_verify,
+                    delete_original=delete_originals,
+                    skip_existing=skip_existing,
+                )
             status = file_result['status']
+            if status == 'success':
+                made.add(output)
             logger.info(f"CHD conversion {status}: {file_path}")
 
             if status == 'success':
@@ -1922,16 +1932,25 @@ def api_screenshot_dedup_delete():
                 results['failed_files'].append({'filename': fn, 'reason': str(e)})
                 logger.error(f"Error deleting screenshot {fn}: {e}")
 
-        new_list = [s for s in current if s not in removed]
-
-        # Update DB
-        db.execute(
-            "UPDATE games SET screenshots = ? WHERE id = ?",
-            [', '.join(new_list) if new_list else None, game_id]
-        )
-        # Before the next game asks who still lists a file.
-        db.commit()
-        results['db_updated'] += 1
+        # Written only over the list it was taken from, so a screenshot added
+        # during the file work stays; a changed list is read again. The commit
+        # comes before the next game asks who still lists a file.
+        stored = game['screenshots']
+        while True:
+            new_list = [s.strip() for s in (stored or '').split(',')
+                        if s.strip() and s.strip() not in removed]
+            written = db.execute(
+                "UPDATE games SET screenshots = ? WHERE id = ? AND screenshots IS ?",
+                [', '.join(new_list) if new_list else None, game_id, stored]
+            ).rowcount
+            db.commit()
+            if written:
+                results['db_updated'] += 1
+                break
+            row = db.execute("SELECT screenshots FROM games WHERE id = ?", [game_id]).fetchone()
+            if not row:
+                break
+            stored = row['screenshots']
 
     return success(results=results)
 

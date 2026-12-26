@@ -102,16 +102,13 @@ def upload_spy(monkeypatch):
 
 def test_failed_update_keeps_the_replaced_boxart(vdb, admin_test_client, monkeypatch, upload_spy):
     import routes.games as games_routes
-    real_execute = games_routes.execute
 
     raised = []
 
-    def failing(sql, args=()):
-        if 'UPDATE games SET' in sql and 'boxart = NULLIF' in sql:
-            raised.append(sql)
-            raise sqlite3.OperationalError('database is locked')
-        return real_execute(sql, args)
-    monkeypatch.setattr(games_routes, 'execute', failing)
+    def failing(_conn, _game, values):
+        raised.append(values['boxart'])
+        raise sqlite3.OperationalError('database is locked')
+    monkeypatch.setattr(games_routes, '_write_changed_columns', failing)
     game_id = vdb.game('Boxed', boxart='old.png')
     client, csrf = admin_test_client()
     resp = _post_boxart(client, csrf, game_id)

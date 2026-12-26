@@ -63,6 +63,7 @@ def record_session(user_id, game_id, emulator_id, started_at, seconds,
             ON CONFLICT (user_id, game_id) DO UPDATE SET
                 status = 'in_progress', set_by = 'play', ask_pending = 0,
                 updated_at = excluded.updated_at
+            WHERE user_game_status.set_by != 'hand'
         """, (user_id, game_id))
         return 'moved'
     if row and (row['asked'] or row['ask_pending']):
@@ -72,6 +73,7 @@ def record_session(user_id, game_id, emulator_id, started_at, seconds,
         VALUES (?, ?, 'not_started', 'play', 1, datetime('now'))
         ON CONFLICT (user_id, game_id) DO UPDATE SET
             ask_pending = 1, updated_at = excluded.updated_at
+        WHERE user_game_status.set_by != 'hand'
     """, (user_id, game_id))
     return 'ask'
 

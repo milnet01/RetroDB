@@ -384,7 +384,8 @@ def api_restore(filename):
             if 'no such table' not in str(e):
                 raise
             active_jobs = 0
-        if active_jobs:
+        from routes.trophies import psn_sync_running
+        if active_jobs or psn_sync_running():
             return error(
                 _('A background job is running. Wait for it to finish before restoring.'),
                 409,

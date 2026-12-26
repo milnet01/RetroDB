@@ -53,14 +53,11 @@ def test_removed_boxart_kept_when_the_save_fails(admin_test_client, edit_game):
     game_id, folder, row = edit_game
     client, csrf = admin_test_client()
     name, path = _stored_boxart(game_id, folder)
-    real_execute = games_routes.execute
 
-    def failing_update(sql, *args, **kwargs):
-        if 'boxart = NULLIF' in sql:
-            raise RuntimeError('database is locked')
-        return real_execute(sql, *args, **kwargs)
+    def failing_update(*_args):
+        raise RuntimeError('database is locked')
 
-    with patch.object(games_routes, 'execute', failing_update):
+    with patch.object(games_routes, '_write_changed_columns', failing_update):
         rv = _post(client, csrf, game_id, remove_boxart='1')
     assert rv.status_code == 200
     assert row()['boxart'] == name

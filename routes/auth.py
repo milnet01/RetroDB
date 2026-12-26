@@ -263,13 +263,13 @@ def api_create_user():
     password_hash = hash_password(raw_password)
     must_change = 1
 
-    user_id = execute("""
-        INSERT INTO users (username, display_name, password_hash, role, force_password_change)
-        VALUES (?, ?, ?, ?, ?)
-    """, (username, display_name, password_hash, role, must_change))
-
-    # Create user settings record
-    execute("INSERT INTO user_settings (user_id) VALUES (?)", (user_id,))
+    # The account and its settings row in one transaction: neither alone.
+    with get_db_with_context() as conn:
+        user_id = conn.execute("""
+            INSERT INTO users (username, display_name, password_hash, role, force_password_change)
+            VALUES (?, ?, ?, ?, ?)
+        """, (username, display_name, password_hash, role, must_change)).lastrowid
+        conn.execute("INSERT INTO user_settings (user_id) VALUES (?)", (user_id,))
 
     return success(user_id=user_id,
                    message=_('User "%(name)s" created successfully', name=username))
@@ -751,15 +751,14 @@ def api_upload_avatar():
         # PIL.verify() failed or decode error — treat as invalid upload.
         return error(_('Invalid image file'), code=422)
 
-    # Only now that the new picture is saved does the old one go, so a
-    # rejected upload keeps it (PASS-59-248).
-    _delete_custom_avatar(g.user['id'], keep=filename)
-
     # Update user settings. An account with no settings row would otherwise
     # match nothing and still answer 200.
     execute("INSERT OR IGNORE INTO user_settings (user_id) SELECT id FROM users WHERE id = ?",
             (g.user['id'],))
     execute("UPDATE user_settings SET avatar = ? WHERE user_id = ?", (filename, g.user['id']))
+    # Only now that the new picture is saved and named does the old one go, so
+    # a rejected upload or a failed write keeps it (PASS-59-248).
+    _delete_custom_avatar(g.user['id'], keep=filename)
 
     cache_bust = int(time.time())
     avatar_url = f'/static/images/avatars/{filename}?t={cache_bust}'

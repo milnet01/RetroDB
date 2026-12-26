@@ -831,6 +831,13 @@ def api_psn_sync_all():
     return success(started=True)
 
 
+def psn_sync_running():
+    """Whether any user's full PSN sync is running: a plain thread, so it is
+    not in job_queue."""
+    with _psn_sync_lock:
+        return any(state['running'] for state in _psn_sync_states.values())
+
+
 @bp.route('/api/psn/sync/status')
 @login_required
 def api_psn_sync_status():
@@ -859,11 +866,12 @@ def _run_psn_full_sync(psnawp, user_id):
             state['current_game'] = 'Fetching game list from PSN...'
 
         # Fetch trophy level and avatar URL from PSN profile
-        trophy_level = 0
+        # None while unknown, so a failed call keeps the stored value.
+        trophy_level = None
         avatar_url = None
         try:
             summary = client.trophy_summary()
-            trophy_level = summary.trophy_level or 0
+            trophy_level = summary.trophy_level or None
         except Exception as e:
             logger.warning(f"Could not fetch PSN trophy summary: {e}")
         try:
@@ -904,8 +912,8 @@ def _run_psn_full_sync(psnawp, user_id):
                     username = excluded.username,
                     sync_in_progress = excluded.sync_in_progress,
                     last_full_sync = excluded.last_full_sync,
-                    trophy_level = excluded.trophy_level,
-                    avatar_url = excluded.avatar_url
+                    trophy_level = COALESCE(excluded.trophy_level, trophy_level),
+                    avatar_url = COALESCE(excluded.avatar_url, avatar_url)
             """, (user_id, username, trophy_level, avatar_url))
             _commit_with_retry(conn)
 
