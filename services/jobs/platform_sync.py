@@ -419,7 +419,7 @@ def _upsert_xbox_achievements(cursor, game_id, achievements, user_id):
 
     count = 0
     for ach in achievements:
-        ach_id = str(ach.get('id', ''))
+        ach_id = str(ach.get('id') or '')
         if not ach_id:
             continue
 
@@ -430,7 +430,7 @@ def _upsert_xbox_achievements(cursor, game_id, achievements, user_id):
 
         # Extract gamerscore from rewards
         gamerscore = 0
-        for reward in ach.get('rewards', []):
+        for reward in ach.get('rewards') or []:
             if reward.get('type') == 'Gamerscore':
                 try:
                     gamerscore = int(reward.get('value', 0))
@@ -440,7 +440,7 @@ def _upsert_xbox_achievements(cursor, game_id, achievements, user_id):
         # Extract icon URLs from mediaAssets
         icon_url = ''
         icon_locked_url = ''
-        for asset in ach.get('mediaAssets', []):
+        for asset in ach.get('mediaAssets') or []:
             if asset.get('type') == 'Icon':
                 icon_url = asset.get('url', '')
             elif asset.get('type') == 'LockedIcon':
@@ -627,11 +627,13 @@ class SteamSyncJob:
             # The store needs no account, so a sync without one still fills
             # games from it. With nothing to fill, it has nothing to do.
             if not has_account and all(g is None or g['store_filled'] for g in games):
+                # Reads the database, so not under the lock a status poll takes.
+                problem = steam_account_problem(
+                    self._user_id, N_("Steam API key or Steam ID not configured"))
                 with self._lock:
                     self.completed = True
                     self.running = False
-                    self.error_message = steam_account_problem(
-                        self._user_id, N_("Steam API key or Steam ID not configured"))
+                    self.error_message = problem
                 release_singleton_fd(self)
                 return
 
@@ -684,7 +686,12 @@ class SteamSyncJob:
 
                     try:
                         if not game['store_filled']:
-                            _fill_from_steam_store(game)
+                            try:
+                                _fill_from_steam_store(game)
+                            except Exception as e:
+                                # Play time and achievements do not need the store.
+                                logger.warning(f"Steam store details not applied for game "
+                                               f"{game['id']}: {redact(str(e))}")
                         owned = owned_games.get(str(game['steam_app_id']))
                         if owned and self._user_id:
                             _save_steam_play_time(sync_cursor, game['id'], self._user_id, owned)
@@ -746,6 +753,14 @@ class SteamSyncJob:
             finally:
                 sync_conn.close()
 
+            note = None
+            if not has_account:
+                # The store filled what it could; say why nothing else was.
+                note = steam_account_problem(
+                    self._user_id,
+                    N_("Steam API key or Steam ID not configured: "
+                       "only store details were filled."),
+                    id_missing=_ID_NOT_SAVED_STORE_ONLY)
             with self._lock:
                 self.completed = True
                 self.running = False
@@ -754,13 +769,7 @@ class SteamSyncJob:
                     self.error_message = N_(
                         "Could not get achievements from Steam. Try again later, "
                         "and check that your game details are public.")
-                if not has_account:
-                    # The store filled what it could; say why nothing else was.
-                    self.note_message = steam_account_problem(
-                        self._user_id,
-                        N_("Steam API key or Steam ID not configured: "
-                           "only store details were filled."),
-                        id_missing=_ID_NOT_SAVED_STORE_ONLY)
+                self.note_message = note
             release_singleton_fd(self)
 
             if persist_id:
@@ -897,6 +906,13 @@ class XboxSyncJob:
 
         if not user_id:
             logger.info("Xbox sync resume skipped: params missing user_id (pre-Pass-27 snapshot)")
+            return False
+
+        # Checked before the old row is given up: a run that cannot start
+        # would lose its saved progress.
+        from scraper.scrape_xbox import load_tokens
+        if not load_tokens(user_id):
+            logger.info("Xbox sync resume refused: no OpenXBL key saved")
             return False
 
         if resume_index > 0 and game_ids:

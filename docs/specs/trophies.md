@@ -173,8 +173,9 @@ Also:
   token's 10-day life (PASS-59-243). It never falls back
   to the NPSSO and skips sessions already expired. When Sony refuses the
   refresh token, `create_psn_client` records the session as expired, which
-  raises the re-link notice and ends the retries. A server fault changes
-  nothing.
+  ends the retries. It raises no notice (§4.5: only a refused NPSSO does).
+  A server fault changes nothing. A failure for one user does not stop the
+  others.
 - **Rate limits.** The PSN, Steam and Xbox bulk starts are limited to two an
   hour (`app.py`). The RA job starts are not rate-limited.
 - **Upstream pacing.** PSN bulk refresh waits 2.5 s per game, Steam 1 s,
@@ -187,7 +188,7 @@ Also:
 ### 4.5 Token storage
 
 - `services/platform_tokens.py` is the one accessor for `user_platform_tokens`
-  (platforms `psn`, `xbox`). Tokens are JSON text, not encrypted; the module
+  (platforms `psn`, `xbox`, `retroachievements`). Tokens are JSON text, not encrypted; the module
   header records the reason (the database file is mode 0600).
 - Every accessor does nothing without a `user_id`.
 - PSN: `services/psn_client.py::create_psn_client` uses cached tokens while the
@@ -219,8 +220,8 @@ Also:
   The full sync's `upsert_psn_title` inserts `0` for a new title and keeps
   the stored value on conflict.
 - **RA sync.** When the reply lists no achievements but says the game has
-  some, the points columns keep their stored values (`skip_points`). The
-  achievement counts are still written. A reply with no `Achievements` block
+  some, the points columns keep their stored values. The achievement counts
+  are still written. A reply with no `Achievements` block
   is no answer: the single-game sync writes nothing.
 - **Steam and Xbox.** A failed call (`None`) writes nothing. An empty list
   writes zero earned and zero total. Steam's "no stats" answer (a 400) is a

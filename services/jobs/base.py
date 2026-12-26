@@ -20,6 +20,8 @@ from datetime import datetime, timezone
 
 import config
 
+from services.log_redactor import redact
+
 # Get logger
 logger = logging.getLogger(__name__)
 
@@ -459,8 +461,9 @@ def release_singleton_fd(job_obj, attr='_singleton_fd'):
     helper used by every job class with cross-process lock support."""
     fd = getattr(job_obj, attr, None)
     if fd is not None:
-        release_job_singleton_lock(fd)
+        # Cleared first: once the lock is free a new start may store its own.
         setattr(job_obj, attr, None)
+        release_job_singleton_lock(fd)
 
 
 # =============================================================================
@@ -605,7 +608,7 @@ def run_game_list_job(job, job_type, label, prepare, progress_counts, summary, l
         with job._lock:
             job.completed = True
             job.running = False
-            job.error_message = str(e)
+            job.error_message = redact(str(e))
         release_singleton_fd(job)
         if persist_id:
             persist_job_complete(persist_id, status='failed', error=str(e))
@@ -790,14 +793,17 @@ def get_recoverable_jobs():
             """)
             all_jobs = []
             for row in c.fetchall():
-                all_jobs.append({
-                    'id': row['id'],
-                    'job_type': row['job_type'],
-                    'status': row['status'],
-                    'params': json.loads(row['params']) if row['params'] else {},
-                    'progress': json.loads(row['progress']) if row['progress'] else {},
-                    'created_at': row['created_at']
-                })
+                try:
+                    all_jobs.append({
+                        'id': row['id'],
+                        'job_type': row['job_type'],
+                        'status': row['status'],
+                        'params': json.loads(row['params']) if row['params'] else {},
+                        'progress': json.loads(row['progress']) if row['progress'] else {},
+                        'created_at': row['created_at']
+                    })
+                except ValueError as e:
+                    logger.warning(f"Unreadable saved job {row['id']} left out: {e}")
 
             # Deduplicate: for bulk_scrape, two records of one (system_id,
             # scrape_mode) are one piece of work only when their game lists
@@ -1021,7 +1027,6 @@ def persist_job_complete(job_id, status='completed', error=None):
     if job_id is None:
         return
     if error:
-        from services.log_redactor import redact
         error = redact(error)
     try:
         def _do_complete():

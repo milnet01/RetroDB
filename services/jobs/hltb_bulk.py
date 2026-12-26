@@ -23,7 +23,8 @@ from datetime import datetime, timezone
 from flask_babel import gettext as _
 
 from services.hltb_service import (
-    extract_alt_titles, match_platform_text, playtime_text, write_match,
+    _drop_listing_caches, extract_alt_titles, match_platform_text, playtime_text,
+    write_match,
 )
 from services.jobs.base import (
     _get_conn, run_game_list_job, acquire_job_singleton_lock,
@@ -181,6 +182,7 @@ class HLTBBulkLookupJob:
                 f"{self.no_match_count} no match, {self.failed_count} failed"),
             log=logger,
         )
+        _drop_listing_caches()
 
     def _prepare(self):
         """The games to look up, and how to handle one (run_game_list_job)."""

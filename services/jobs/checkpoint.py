@@ -32,7 +32,9 @@ def resume_rows(conn, query, game_ids):
     """
     real_ids = [gid for gid in game_ids if gid is not None]
     rows = {}
-    if real_ids:
-        sql = query.replace('{ids}', ','.join('?' * len(real_ids)))
-        rows = {row['id']: dict(row) for row in conn.execute(sql, real_ids)}
+    # In batches: SQLite limits the placeholders in one statement.
+    for start in range(0, len(real_ids), 500):
+        batch = real_ids[start:start + 500]
+        sql = query.replace('{ids}', ','.join('?' * len(batch)))
+        rows.update((row['id'], dict(row)) for row in conn.execute(sql, batch))
     return [None if gid is None else rows.get(gid) for gid in game_ids]

@@ -425,7 +425,6 @@ class BulkScrapeJob:
                 self._singleton_fd = singleton_fd
 
                 self.reset()
-                clear_outcomes()  # a fresh run; jobs queued behind it add to its list
                 self.job_id = new_job_id
                 self.game_ids = game_ids
                 self.system_id = system_id
@@ -445,6 +444,9 @@ class BulkScrapeJob:
             self._persist_queued_entry(queued_job)
             return queued_reply
 
+        # A fresh run; jobs queued behind it add to its list. Outside the lock:
+        # the write can wait 30s on a busy database.
+        clear_outcomes()
         worker.start()
 
         return {
@@ -1164,6 +1166,18 @@ class BulkScrapeJob:
             'return_url': _return_url,
             'scrape_mode': _scrape_mode
         })
+        # A resumed run saves where it stands at once: interrupted again before
+        # the first periodic save, it would otherwise restart its counts at 0.
+        _restored = next((i for i, gid in enumerate(_game_ids) if gid is not None),
+                         len(_game_ids))
+        if _restored:
+            with self._lock:
+                _progress = {
+                    'current': _restored, 'total': len(_game_ids),
+                    'success': self.success_count, 'failed': self.failed_count,
+                    'skipped': self.skipped_count,
+                }
+            persist_job_progress(persist_id, _progress)
         _last_persist_time = time.time()
         _last_optimize_time = _last_persist_time
 

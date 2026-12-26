@@ -13,7 +13,7 @@ import logging
 import threading
 import time
 
-from services.jobs.base import persist_job_queued, remove_queued_job
+from services.jobs.base import persist_job_queued, remove_queued_job, shutdown_requested
 
 logger = logging.getLogger(__name__)
 
@@ -127,7 +127,8 @@ class RAQueue:
         # Start under the lock, so submit() cannot start a second job in the
         # gap between taking the entry and starting it.
         with self._lock:
-            if not self._items or self.busy():
+            # A job shutdown cancelled looks idle; a new one would miss that cancel.
+            if shutdown_requested.is_set() or not self._items or self.busy():
                 return None
             item = self._items.pop(0)
             result = self._start_job(item['kind'], item['system_id'],

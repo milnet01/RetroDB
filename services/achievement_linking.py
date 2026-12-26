@@ -344,7 +344,8 @@ def _ra_index(ra_games):
     index = _RA_INDEXES.get(id(ra_games))
     if index is None or index.ra_games is not ra_games:
         if len(_RA_INDEXES) >= _RA_INDEXES_MAX:
-            _RA_INDEXES.pop(next(iter(_RA_INDEXES)))
+            # Another thread may have evicted the same one.
+            _RA_INDEXES.pop(next(iter(_RA_INDEXES), None), None)
         index = _RA_INDEXES[id(ra_games)] = _RaIndex(ra_games)
     return index
 

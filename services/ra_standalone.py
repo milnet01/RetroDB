@@ -188,8 +188,12 @@ def apply_for_launch(game_id) -> None:
 def sign_out(username) -> None:
     """Take this RetroAchievements account back out of every emulator RetroDB
     signed it into. Never raises."""
-    rows = query("SELECT file_path FROM emulator_written_settings "
-                 "WHERE setting = 'ra_username' AND written = ?", (username,))
+    try:
+        rows = query("SELECT file_path FROM emulator_written_settings "
+                     "WHERE setting = 'ra_username' AND written = ?", (username,))
+    except Exception as e:  # noqa: BLE001 — the next launch still takes it back
+        logger.warning("RetroAchievements: emulators not cleared: %s", type(e).__name__)
+        return
     for row in rows:
         path = Path(row['file_path'])
         section = next((s for main, s in _FILES.values() if path.name == Path(main).name), None)

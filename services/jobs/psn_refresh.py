@@ -583,7 +583,15 @@ class PSNRefreshJob:
 
         fetch_thread = threading.Thread(target=_fetch_titles, daemon=True)
         fetch_thread.start()
-        fetch_thread.join(timeout=timeout)
+        deadline = time.monotonic() + timeout
+        # Short joins, so a cancel or shutdown does not wait out a hung API.
+        while (fetch_thread.is_alive() and time.monotonic() < deadline
+               and not self.cancelled and not shutdown_requested.is_set()):
+            fetch_thread.join(timeout=min(0.5, max(0.0, deadline - time.monotonic())))
+
+        if fetch_thread.is_alive() and (self.cancelled or shutdown_requested.is_set()):
+            fetch_cancelled.set()
+            return dict(titles)
 
         if fetch_thread.is_alive():
             # Not joined again: it is a daemon thread, and may be stuck on a

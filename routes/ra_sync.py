@@ -171,19 +171,20 @@ def api_clear_ra_data_system(system_id):
 
     game_ids = [g['id'] for g in games]
 
+    # Progress first: should this fail, the games stay linked and a retry
+    # finds them.
+    placeholders = ','.join('?' * len(game_ids))
+    execute(f"""
+        DELETE FROM game_achievement_progress
+        WHERE game_id IN ({placeholders}) AND {_RA_ROWS}
+    """, game_ids)
+
     # Clear ra_game_id from games table
     execute("""
         UPDATE games SET ra_game_id = NULL, ra_title = NULL, ra_achievement_count = NULL,
             ra_points = NULL, has_retroachievements = 0, ra_copy_fits = NULL
         WHERE system_id = ?
     """, (system_id,))
-
-    # Clear progress data
-    placeholders = ','.join('?' * len(game_ids))
-    execute(f"""
-        DELETE FROM game_achievement_progress
-        WHERE game_id IN ({placeholders}) AND {_RA_ROWS}
-    """, game_ids)
 
     invalidate_analytics_cache()
     return success(

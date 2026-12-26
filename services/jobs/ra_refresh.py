@@ -146,6 +146,11 @@ class RARefreshJob:
         game_ids = params.get('game_ids')
         resume_index = progress.get('current', 0) if progress else 0
 
+        # Refused before the old row is given up, so saved progress is kept.
+        if not all(_get_ra_credentials()):
+            logger.info("RA refresh resume refused: RA API key or username not configured")
+            return False
+
         if resume_index > 0 and game_ids:
             remaining_ids = game_ids[resume_index:]
             system_name = params.get('system_name', 'All Systems')
