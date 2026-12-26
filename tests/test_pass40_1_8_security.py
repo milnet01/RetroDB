@@ -651,11 +651,11 @@ class TestPass40_6RouteNormalization:
     def test_edit_metadata_normalizes_via_helper(self):
         from routes import games as games_mod
 
+        import inspect
         src = read_module_source(games_mod)
         idx = src.index("action == 'edit_metadata'")
-        # Within the surrounding ~3000 chars, the helper call must appear.
-        window = src[idx:idx + 3000]
-        assert 'normalize_game_edit' in window, \
+        assert '_save_form_edit(game)' in src[idx:idx + 300]
+        assert 'normalize_game_edit(' in inspect.getsource(games_mod._save_form_edit), \
             'edit_metadata must route through normalize_game_edit (Pass 42.1)'
 
     def test_helper_calls_normalize_players_value(self):

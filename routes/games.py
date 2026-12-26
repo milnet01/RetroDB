@@ -411,6 +411,229 @@ def _unreadable_date_message():
              "Write it as YYYY-MM-DD, YYYY-MM or YYYY.")
 
 
+def _posted_edit(game):
+    """The edit form's fields as normalize_game_edit takes them. A field the
+    form did not send keeps its stored value; it was blanked before
+    (PASS-59-242)."""
+    def stored(key):
+        value = game[key] if key in game.keys() else None
+        return '' if value is None else str(value)
+
+    # The launch arguments are the one field only the form carries.
+    payload = {k: request.form.get(f'edit_{k}', stored(k))
+               for k in (*EDITABLE_FIELDS, 'launch_args_override')}
+    # A typed controller comes before the one picked in the list.
+    if 'edit_controller_support' in request.form or 'edit_controller_support_custom' in request.form:
+        payload['controller_support'] = (
+            request.form.get('edit_controller_support_custom', '').strip()
+            or request.form.get('edit_controller_support', '').strip())
+    # A field still as the page showed it was not edited: it takes what is
+    # stored now, which a scrape may have filled since the page was opened.
+    for k, shown in _edit_loaded_from_form().items():
+        if k in payload and _as_posted(payload[k]) == _as_posted(shown):
+            payload[k] = stored(k)
+    return payload
+
+
+def _edited_text(game, payload, normalized):
+    """{column: value} of the form's EDITABLE_FIELDS."""
+    values = {k: normalized.get(k) or '' for k in EDITABLE_FIELDS}
+    values['title'] = values['title'] or game['title']
+    # Absent only for the stored value sent back unread.
+    values['release_date'] = normalized.get(
+        'release_date', payload['release_date'] and game['release_date']) or ''
+    # Numbers: a 0 is a value, not an empty box.
+    values['players'] = normalized.get('players')
+    values['units_sold'] = normalized.get('units_sold')
+    return values
+
+
+def _edited_box_case(game):
+    """The 3D box's case (PASS-59-329); '' lets the builder choose. A form
+    without the list keeps the stored one."""
+    from services.box3d import build as box_build
+    if 'edit_box_case' in request.form:
+        picked = request.form.get('edit_box_case', '').strip()
+        if not picked or picked in box_build.case_choices(game['system_folder']):
+            return picked
+    return game['box_case'] or ''
+
+
+def _edited_launch(game, normalized):
+    """{column: value} of the Launch section. A game with no ROM file to play
+    has no such section, and keeps what it has (PASS-59-149)."""
+    values = {k: game[k] for k in ('emulator_override_id', 'launch_args_override')}
+    if 'edit_emulator_override_id' not in request.form:
+        return values
+    picked = request.form['edit_emulator_override_id'].strip()
+    try:
+        values['emulator_override_id'] = int(picked) if picked else None
+    except ValueError:
+        values['emulator_override_id'] = None
+    # The args reach the emulator's argv, so only manage_settings may change
+    # them (PASS-59-53, PASS-59-64 §4.2).
+    if has_permission('manage_settings'):
+        values['launch_args_override'] = normalized.get('launch_args_override')
+    return values
+
+
+# One row per picture the edit form can remove or replace: its column, which
+# is also its media type and names its form fields, and the prefix of an
+# uploaded file's name.
+_EDIT_PICTURES = (
+    ('boxart', 'custom'), ('boxart_3d', 'custom_3d'), ('fanart', 'custom_fanart'),
+    ('game_logo', 'custom_logo'), ('boxart_back', 'custom_back'),
+)
+
+
+class _MediaEdit:
+    """The edit form's removed and uploaded files.
+
+    values: {column: filename} to save.
+    dropped: (filename, media type) of the files the game stops using. They
+        go only once the row no longer points at them, so a failed save loses
+        no picture (PASS-59-175).
+    upscale: an upload was small and waits for the background upscaler.
+    """
+
+    def __init__(self, game):
+        self.game_id = game['id']
+        self.values = {column: game[column] or ''
+                       for column in (*(c for c, _prefix in _EDIT_PICTURES), 'screenshots', 'video')}
+        self.dropped = []
+        self.upscale = False
+        for column in (*(c for c, _prefix in _EDIT_PICTURES), 'video'):
+            self._remove_if_ticked(column)
+        for column, prefix in _EDIT_PICTURES:
+            self._take_picture(column, prefix)
+        self._take_video()
+        self._take_screenshots()
+
+    def _remove_if_ticked(self, column):
+        if request.form.get(f'remove_{column}') == '1' and self.values[column]:
+            self.dropped.append((self.values[column], column))
+            self.values[column] = ''
+
+    def _take_picture(self, column, prefix):
+        """Uploads go through the scraper's image pipeline (format, size,
+        responsive variants), except that a small one is left for the
+        background upscaler, which the game is listed for after the save."""
+        chosen = request.files.get(f'custom_{column}')
+        with upscale_queue.defer_for(column) as deferred:
+            uploaded = save_upload(chosen, image_dir(media_folder(column)),
+                                   self.game_id, prefix, ALLOWED_IMAGE_EXT, image_type=column)
+        if not uploaded:
+            if chosen and chosen.filename:
+                _flash_picture_refused([chosen])
+            return
+        self.upscale |= deferred
+        if self.values[column] and self.values[column] != uploaded:
+            self.dropped.append((self.values[column], column))
+        self.values[column] = uploaded
+
+    def _take_video(self):
+        chosen = request.files.get('custom_video')
+        uploaded = save_upload(chosen, video_dir(), self.game_id, 'custom', ALLOWED_VIDEO_EXT)
+        if uploaded:
+            self.values['video'] = uploaded
+        elif chosen and chosen.filename:
+            flash(_("Video not saved: it must be an MP4, WebM or OGG file "
+                    "of up to %(mb)s MB.",
+                    mb=config.MAX_VIDEO_SIZE // (1024 * 1024)), "error")
+
+    def _take_screenshots(self):
+        def count(names):
+            return len([s for s in names.split(',') if s.strip()])
+
+        before = self.values['screenshots']
+        chosen = [f for f in request.files.getlist('custom_screenshots') if f and f.filename]
+        with upscale_queue.defer_for('screenshots') as deferred:
+            after, duplicates = save_screenshots(chosen, self.game_id, before)
+        if len(chosen) > count(after) - count(before) + duplicates:
+            _flash_picture_refused(chosen)
+        self.upscale |= deferred and after != before
+        if duplicates:
+            flash(_("Screenshots not added because they match ones the game "
+                    "already has: %(count)s", count=duplicates), "warning")
+        self.values['screenshots'] = after
+
+    def delete_dropped(self):
+        """Delete the dropped files. One another game or a wishlist item also
+        names stays (PASS-59-303, PASS-59-370)."""
+        if not self.dropped:
+            return
+        # The same "still named" check delete_unshared_media makes.
+        from services.media_cleanup import names_still_used
+        still_named = names_still_used([f for f, _type in self.dropped])
+        for filename, media_type in self.dropped:
+            if os.path.basename(filename) not in still_named:
+                remove_media_file(filename, media_type)
+
+
+def _write_changed_columns(game, values):
+    """Write only the columns this save changes: the rest may have been filled
+    since the game was read, while the uploads were being processed. The
+    callers' column names are literals, never input."""
+    changed = {column: value for column, value in values.items()
+               if _as_stored(value) != _as_stored(game[column])}
+    if changed:
+        sets = ', '.join(f"{column} = NULLIF(?, '')" for column in changed)
+        execute(f"UPDATE games SET {sets} WHERE id = ?",  # noqa: S608
+                (*changed.values(), game['id']))
+
+
+def _save_form_edit(game):
+    """Save the game page's edit form. False, with nothing written or
+    uploaded, when its release date cannot be read.
+
+    The text goes through normalize_game_edit, so this and the JSON edit
+    route agree on every transform (Pass 42.1).
+    """
+    game_id = game['id']
+    payload = _posted_edit(game)
+    normalized = normalize_game_edit(payload)
+    if refused_release_date(payload, normalized, game['release_date']):
+        return False
+
+    text = _edited_text(game, payload, normalized)
+    box_case = _edited_box_case(game)
+    launch = _edited_launch(game, normalized)
+    media = _MediaEdit(game)
+
+    _note_hand_edits(game_id, payload)
+    _write_changed_columns(game, {
+        **text, **launch, **media.values, 'box_case': box_case,
+        'title_locked': edit_title_lock(
+            game['title'], game['title_locked'], normalized.get('title') or '',
+            request.form.get('edit_title_locked') == '1'),
+    })
+    media.delete_dropped()
+
+    # A built box follows a new case or edition at once; an imported one is
+    # left alone (build_for_game never raises).
+    if box_case != (game['box_case'] or '') or text['edition'] != (game['edition'] or ''):
+        from services.box3d import build as box_build
+        box_build.build_for_game(game_id)
+    if media.upscale:
+        upscale_queue.enqueue(game_id)
+
+    bad_time = _save_typed_play_times(game_id, {
+        key: request.form[f'edit_playtime_{key}']
+        for key in ('main', 'extra', 'complete', 'loaded')
+        if f'edit_playtime_{key}' in request.form})
+    if bad_time:
+        flash(bad_time, 'error')
+
+    # The form sends every field; log the ones it changed.
+    _log_game_edit(game_id, game['title'],
+                   [k for k, v in normalized.items()
+                    if k in game.keys() and str(game[k] or '') != str(v or '')])
+    invalidate_filter_cache()
+    invalidate_analytics_cache()
+    upscale_queue.forget_cleared()
+    return True
+
+
 @bp.route('/game/<int:game_id>', methods=['GET', 'POST'])
 @login_required
 def game_detail(game_id):
@@ -460,7 +683,7 @@ def game_detail(game_id):
                         message = ngettext('Found %(num)s result (%(sources)s)',
                                            'Found %(num)s results (%(sources)s)',
                                            len(search_results),
-                                    sources=', '.join(f'{name}: {n}' for name, n in by_source.items()))
+                                           sources=', '.join(f'{name}: {n}' for name, n in by_source.items()))
                 except Exception as e:
                     message = _("An error occurred during search")
                     message_category = 'error'
@@ -468,267 +691,10 @@ def game_detail(game_id):
 
             elif action == 'edit_metadata':
                 try:
-                    # Pass 42.1 — normalize through the shared helper so the
-                    # form-POST and JSON edit paths agree on every transform
-                    # (strip + empty-as-None, release_date validation, players
-                    # coercion, rating cross-map, sort_title auto-generation,
-                    # similar_games re-join).  controller_support has a custom
-                    # text override that takes priority over the dropdown,
-                    # so it is built before the helper runs.
-                    controller_support_input = (
-                        request.form.get('edit_controller_support_custom', '').strip()
-                        or request.form.get('edit_controller_support', '').strip()
-                    )
-                    # controller_support is set just below; the launch
-                    # arguments only the form carries.
-                    _form_keys = tuple(k for k in EDITABLE_FIELDS
-                                       if k != 'controller_support') + ('launch_args_override',)
-                    # A field the form did not send keeps its value; it was
-                    # blanked before (PASS-59-242).
-                    def _stored(key):
-                        value = game[key] if key in game.keys() else None
-                        return '' if value is None else str(value)
-                    _payload = {
-                        k: request.form.get(f'edit_{k}', _stored(k))
-                        for k in _form_keys
-                    }
-                    _payload['controller_support'] = (
-                        controller_support_input
-                        if ('edit_controller_support' in request.form
-                            or 'edit_controller_support_custom' in request.form)
-                        else _stored('controller_support'))
-                    # A field still as the page showed it was not edited: it
-                    # takes what is stored now, which a scrape may have filled
-                    # since the page was opened.
-                    for k, shown in _edit_loaded_from_form().items():
-                        if k in _payload and _as_posted(_payload[k]) == _as_posted(shown):
-                            _payload[k] = _stored(k)
-                    _normalized = normalize_game_edit(_payload)
-                    # Refused before anything is written or uploaded.
-                    if refused_release_date(_payload, _normalized, game['release_date']):
+                    if not _save_form_edit(game):
                         flash(_unreadable_date_message(), 'error')
                         return redirect(url_for('games.game_detail', game_id=game_id))
-                    title = _normalized.get('title') or ''
-                    sort_title = _normalized.get('sort_title') or ''
-                    publisher = _normalized.get('publisher') or ''
-                    developer = _normalized.get('developer') or ''
-                    genre = _normalized.get('genre') or ''
-                    # Absent only for the stored value sent back unread.
-                    release_date = _normalized.get('release_date',
-                                                   _payload['release_date'] and game['release_date']) or ''
-                    region = _normalized.get('region') or ''
-                    franchise = _normalized.get('franchise') or ''
-                    other_platforms = _normalized.get('other_platforms') or ''
-                    modes = _normalized.get('modes') or ''
-                    campaign = _normalized.get('campaign') or ''
-                    game_structure = _normalized.get('game_structure') or ''
-                    perspective = _normalized.get('perspective') or ''
-                    dimension = _normalized.get('dimension') or ''
-                    controller_support = _normalized.get('controller_support') or ''
-                    players = _normalized.get('players')
-                    units_sold = _normalized.get('units_sold')
-                    esrb_rating = _normalized.get('esrb_rating') or ''
-                    pegi_rating = _normalized.get('pegi_rating') or ''
-                    cero_rating = _normalized.get('cero_rating') or ''
-                    usk_rating = _normalized.get('usk_rating') or ''
-                    acb_rating = _normalized.get('acb_rating') or ''
-                    fpb_rating = _normalized.get('fpb_rating') or ''
-                    grac_rating = _normalized.get('grac_rating') or ''
-                    classind_rating = _normalized.get('classind_rating') or ''
-                    china_rating = _normalized.get('china_rating') or ''
-                    save_type = _normalized.get('save_type') or ''
-                    similar_games = _normalized.get('similar_games') or ''
-                    edition = _normalized.get('edition') or ''
-                    description = _normalized.get('description') or ''
-                    # PASS-59-329 — the 3D box's case; '' lets the builder
-                    # choose. A form without the list keeps the stored one.
-                    from services.box3d import build as box_build
-                    box_case = game['box_case'] or ''
-                    if 'edit_box_case' in request.form:
-                        picked = request.form.get('edit_box_case', '').strip()
-                        if not picked or picked in box_build.case_choices(game['system_folder']):
-                            box_case = picked
-                    rebuild_box = (box_case != (game['box_case'] or '')
-                                   or edition != (game['edition'] or ''))
-
-                    # Pass 44 — multi-emulator launch overrides. INTEGER column,
-                    # parsed separately because normalize_game_edit() only
-                    # handles strings.
-                    # PASS-59-149 — no Launch section (no ROM file to play)
-                    # sends neither field; keep what the game has.
-                    has_launch_section = 'edit_emulator_override_id' in request.form
-                    emu_override_raw = request.form.get('edit_emulator_override_id', '').strip()
-                    try:
-                        emulator_override_id = int(emu_override_raw) if emu_override_raw else None
-                    except ValueError:
-                        emulator_override_id = None
-                    if not has_launch_section:
-                        emulator_override_id = game['emulator_override_id']
-                    # PASS-59-53 — the args reach the emulator's argv, so only
-                    # manage_settings may change them (PASS-59-64 §4.2).
-                    if has_permission('manage_settings') and has_launch_section:
-                        launch_args_override = _normalized.get('launch_args_override')
-                    else:
-                        launch_args_override = game['launch_args_override']
-
-                    boxart_filename = game['boxart']
-                    boxart_3d_filename = game['boxart_3d'] if game['boxart_3d'] else ''
-                    fanart_filename = game['fanart']
-                    logo_filename = game['game_logo'] or ''
-                    back_filename = game['boxart_back'] or ''
-                    screenshots = game['screenshots'] or ''
-                    video_filename = game['video'] if game['video'] else ''
-
-                    # Files go only once the UPDATE below no longer points
-                    # at them, so a failed save loses no picture (PASS-59-175):
-                    # a ticked removal, and the file an upload replaces. A
-                    # file another game or a wishlist item also names stays
-                    # (PASS-59-303, PASS-59-370: delete_unshared_media checks).
-                    to_delete = []
-
-                    def _drop_later(filename, media_type):
-                        to_delete.append((filename, media_type))
-
-                    def _remove(field, media_type, current):
-                        if request.form.get(field) == '1' and current:
-                            _drop_later(current, media_type)
-                            return ''
-                        return current
-
-                    boxart_filename = _remove('remove_boxart', 'boxart', boxart_filename)
-                    boxart_3d_filename = _remove('remove_boxart_3d', 'boxart_3d', boxart_3d_filename)
-                    fanart_filename = _remove('remove_fanart', 'fanart', fanart_filename)
-                    logo_filename = _remove('remove_game_logo', 'game_logo', logo_filename)
-                    back_filename = _remove('remove_boxart_back', 'boxart_back', back_filename)
-                    video_filename = _remove('remove_video', 'video', video_filename)
-
-                    # Uploads go through the scraper's image pipeline
-                    # (format, size, responsive variants), except that a
-                    # small one is left for the background upscaler, which
-                    # the game is listed for after the UPDATE.
-                    upscale_after_save = False
-
-                    def _upload(field, media_type, prefix, current):
-                        nonlocal upscale_after_save
-                        with upscale_queue.defer_for(media_type) as deferred:
-                            uploaded = save_upload(request.files.get(field), image_dir(media_folder(media_type)),
-                                                   game_id, prefix, ALLOWED_IMAGE_EXT, image_type=media_type)
-                        if not uploaded:
-                            chosen = request.files.get(field)
-                            if chosen and chosen.filename:
-                                _flash_picture_refused([chosen])
-                            return current
-                        upscale_after_save |= deferred
-                        if current and current != uploaded:
-                            _drop_later(current, media_type)
-                        return uploaded
-
-                    boxart_filename = _upload('custom_boxart', 'boxart', 'custom', boxart_filename)
-                    boxart_3d_filename = _upload('custom_boxart_3d', 'boxart_3d', 'custom_3d', boxart_3d_filename)
-                    fanart_filename = _upload('custom_fanart', 'fanart', 'custom_fanart', fanart_filename)
-                    logo_filename = _upload('custom_game_logo', 'game_logo', 'custom_logo', logo_filename)
-                    back_filename = _upload('custom_boxart_back', 'boxart_back', 'custom_back', back_filename)
-
-                    video_upload = request.files.get('custom_video')
-                    uploaded = save_upload(video_upload, video_dir(), game_id, 'custom', ALLOWED_VIDEO_EXT)
-                    if uploaded:
-                        video_filename = uploaded
-                    elif video_upload and video_upload.filename:
-                        flash(_("Video not saved: it must be an MP4, WebM or OGG file "
-                                "of up to %(mb)s MB.",
-                                mb=config.MAX_VIDEO_SIZE // (1024 * 1024)), "error")
-
-                    shots_before = screenshots
-                    chosen_shots = [f for f in request.files.getlist('custom_screenshots')
-                                    if f and f.filename]
-                    with upscale_queue.defer_for('screenshots') as deferred:
-                        screenshots, duplicate_shots = save_screenshots(
-                            chosen_shots,
-                            game_id,
-                            screenshots,
-                        )
-                    added = (len([s for s in screenshots.split(',') if s.strip()])
-                             - len([s for s in (shots_before or '').split(',') if s.strip()]))
-                    if len(chosen_shots) > added + duplicate_shots:
-                        _flash_picture_refused(chosen_shots)
-                    upscale_after_save |= deferred and screenshots != shots_before
-                    if duplicate_shots:
-                        flash(_("Screenshots not added because they match ones the game "
-                                "already has: %(count)s", count=duplicate_shots), "warning")
-
-                    _note_hand_edits(game_id, _payload)
-
-                    # Only the columns this save changes are written: the rest
-                    # may have been filled since the game was read above, while
-                    # the uploads were being processed.
-                    _new_values = {
-                        'title': title or game['title'], 'sort_title': sort_title,
-                        'publisher': publisher, 'developer': developer, 'genre': genre,
-                        'release_date': release_date, 'region': region,
-                        'franchise': franchise, 'other_platforms': other_platforms,
-                        'modes': modes, 'campaign': campaign,
-                        'game_structure': game_structure, 'perspective': perspective,
-                        'dimension': dimension, 'controller_support': controller_support,
-                        'players': players, 'units_sold': units_sold,
-                        'esrb_rating': esrb_rating, 'pegi_rating': pegi_rating,
-                        'cero_rating': cero_rating, 'usk_rating': usk_rating,
-                        'acb_rating': acb_rating, 'fpb_rating': fpb_rating,
-                        'grac_rating': grac_rating, 'classind_rating': classind_rating,
-                        'china_rating': china_rating, 'save_type': save_type,
-                        'similar_games': similar_games, 'edition': edition,
-                        'description': description, 'boxart': boxart_filename,
-                        'boxart_3d': boxart_3d_filename, 'fanart': fanart_filename,
-                        'game_logo': logo_filename, 'boxart_back': back_filename,
-                        'screenshots': screenshots, 'video': video_filename,
-                        'emulator_override_id': emulator_override_id,
-                        'launch_args_override': launch_args_override,
-                        'title_locked': edit_title_lock(
-                            game['title'], game['title_locked'], title,
-                            request.form.get('edit_title_locked') == '1'),
-                        'box_case': box_case,
-                    }
-                    _changed = {column: value for column, value in _new_values.items()
-                                if _as_stored(value) != _as_stored(game[column])}
-                    if _changed:
-                        # The column names are the literals above.
-                        sets = ', '.join(f"{column} = NULLIF(?, '')" for column in _changed)
-                        execute(f"UPDATE games SET {sets} WHERE id = ?",  # noqa: S608
-                                (*_changed.values(), game_id))
-                    if to_delete:
-                        # The same "still named" check delete_unshared_media makes.
-                        from services.media_cleanup import names_still_used
-                        still_named = names_still_used([f for f, _t in to_delete])
-                    for old_file, media_type in to_delete:
-                        if os.path.basename(old_file) not in still_named:
-                            remove_media_file(old_file, media_type)
-                    # A built box follows a new case or edition at once; an
-                    # imported one is left alone (build_for_game never raises).
-                    if rebuild_box:
-                        box_build.build_for_game(game_id)
-                    if upscale_after_save:
-                        upscale_queue.enqueue(game_id)
-
-                    bad_time = _save_typed_play_times(game_id, {
-                        key: request.form[f'edit_playtime_{key}']
-                        for key in ('main', 'extra', 'complete', 'loaded')
-                        if f'edit_playtime_{key}' in request.form})
-                    if bad_time:
-                        flash(bad_time, 'error')
-
-                    # The form sends every field; log the ones it changed.
-                    _log_game_edit(game_id, game['title'],
-                                   [k for k, v in _normalized.items()
-                                    if k in game.keys()
-                                    and str(game[k] or '') != str(v or '')])
                     message = _("Metadata updated successfully!")
-
-                    # Pass 42.1 — match api_game_edit's cache discipline.  The
-                    # filter + analytics caches were stale until the next
-                    # full-rescrape if the user edited only via the form.
-                    invalidate_filter_cache()
-                    invalidate_analytics_cache()
-                    upscale_queue.forget_cleared()
-
                     game = load_game(game_id)
 
                 except Exception as e:
