@@ -635,8 +635,10 @@ ARCHIVE_ROM_EXTENSIONS = (
 
 
 def _is_rom_member(name: str) -> bool:
-    """True when an archive member's name ends in an ARCHIVE_ROM_EXTENSIONS type."""
-    return name.lower().endswith(ARCHIVE_ROM_EXTENSIONS)
+    """True when an archive member's name ends in an ARCHIVE_ROM_EXTENSIONS
+    type and is no `._` file, which macOS adds beside each real one."""
+    base = name.replace('\\', '/').rsplit('/', 1)[-1]
+    return name.lower().endswith(ARCHIVE_ROM_EXTENSIONS) and not base.startswith('._')
 
 
 @dataclass
@@ -1302,7 +1304,8 @@ class ArchiveScanner:
                 # Try to find them
                 # PASS-59-51 — the archive may carry symlink members.
                 found = [str(f.relative_to(extract_folder))
-                         for f in find_files_by_suffix(extract_folder, ARCHIVE_ROM_EXTENSIONS)]
+                         for f in find_files_by_suffix(extract_folder, ARCHIVE_ROM_EXTENSIONS)
+                         if _is_rom_member(f.name)]
 
                 def read_extracted(name):
                     try:

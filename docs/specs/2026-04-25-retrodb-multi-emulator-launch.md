@@ -255,7 +255,8 @@ Unknown `{tokens}` raise `LaunchResolutionError("Unknown template variable: {x}"
 9. Validate `rom_path`: must exist, must be a regular file, must resolve under one of the configured ROM root directories (existing RetroDB scan paths; reject otherwise to defeat path traversal via DB tampering).
 A `.m3u` given to an emulator that opens none (PCSX2, RPCS3, Cemu, PPSSPP;
 the neocd, ppsspp and yabasanshiro cores) is replaced by its first disc that
-exists, which step 9 checks too (`_content_path`, PASS-59-827). PCSX2 opens no
+exists, which step 9 checks too (`_content_path`, PASS-59-827). So is one whose
+system lists no `.m3u` but reads every file it names (PASS-59-847). PCSX2 opens no
 `.cue` either, so it gets the sheet's first track that exists (PASS-59-828).
 
 10. Return `LaunchContext(binary=Path, argv=List[str], cwd=Path|None, env=dict|None, game_id, emulator_id, token=secrets.token_urlsafe(12))`.

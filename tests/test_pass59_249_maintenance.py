@@ -101,7 +101,7 @@ def test_there_is_one_scanner():
     own = {n for n, f in inspect.getmembers(rom_scanner, inspect.isfunction)
            if f.__module__ == rom_scanner.__name__}
     # Only helpers; any function that runs a scan would be a second scanner.
-    assert own == {'parse_systeminfo', 'rom_type_problem'}
+    assert own == {'lists_rom', 'parse_systeminfo', 'rom_type_problem'}
 
 
 # --- Calculate Storage on a folder game -------------------------------------------

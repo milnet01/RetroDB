@@ -56,7 +56,7 @@ from services.disc_files import playlist_discs, sheet_tracks
 from services.game_query import load_game
 from services.launcher.base import LaunchContext, LaunchResolutionError
 from services import cheats, player, player_cores, player_install, ra_sign_in
-from services.rom_scanner import rom_type_problem
+from services.rom_scanner import parse_systeminfo, rom_type_problem
 import config
 from settings_manager import get_setting
 
@@ -99,17 +99,25 @@ _NO_CUE_BINARIES = frozenset({'pcsx2-qt'})
 
 
 def _content_path(emu, core_path: str, rom_path: Path) -> Path:
-    """What the emulator is given: the ROM; for a playlist it cannot open, the
-    playlist's first disc that exists; for a .cue it cannot open, the sheet's
-    first track that exists."""
+    """What the emulator is given: the ROM; for a playlist it cannot open, or
+    whose system lists no playlists, the first disc that exists; for a .cue it
+    cannot open, the sheet's first track that exists."""
     binary = None if core_path else emu.get('binary_name')
     no_playlist = (Path(core_path).name.startswith(_NO_PLAYLIST_CORES) if core_path
                    else binary in _NO_PLAYLIST_BINARIES)
-    if no_playlist and rom_path.suffix.lower() == '.m3u':
+    if rom_path.suffix.lower() == '.m3u' and (no_playlist or not system_takes_playlists(rom_path)):
         rom_path = _first_on_disk(playlist_discs(str(rom_path)), rom_path)
     if binary in _NO_CUE_BINARIES and rom_path.suffix.lower() == '.cue':
         rom_path = _first_on_disk(sheet_tracks(str(rom_path)), rom_path)
     return rom_path
+
+
+def system_takes_playlists(m3u) -> bool:
+    """False when the playlist's system does not list .m3u. The library holds
+    such a playlist for the files it names (rom_scanner.lists_rom), and the
+    system's emulators open those, not the playlist (PASS-59-847)."""
+    listed = parse_systeminfo(str(Path(m3u).parent))
+    return not listed or '.m3u' in listed
 
 
 def _first_on_disk(paths, otherwise: Path) -> Path:

@@ -148,13 +148,15 @@ def write_new_playlist(m3u_path, text):
 
 def playlist_entry(line):
     """The path one .m3u line names, relative to the playlist; '' for a blank
-    or comment line. Every reader of a playlist line asks here: a first line
+    or comment line, or one naming a `._` file, which macOS writes beside a
+    real one and is never a disc (PASS-59-847). Every reader of a playlist line asks here: a first line
     may carry a byte-order mark, and a playlist made on Windows uses
     backslashes (PASS-59-845)."""
     entry = line.lstrip(chr(0xfeff)).strip()
     if not entry or entry.startswith('#'):
         return ''
-    return os.path.normpath(entry.replace('\\', '/'))
+    entry = os.path.normpath(entry.replace('\\', '/'))
+    return '' if os.path.basename(entry).startswith('._') else entry
 
 
 def _playlist_entries(m3u):
@@ -170,6 +172,15 @@ def _playlist_entries(m3u):
 def playlist_discs(m3u):
     """The disc paths a .m3u lists, in order, whether or not they exist."""
     return [path for _line, path in _playlist_entries(m3u)]
+
+
+def playlist_reads_as(m3u, extensions):
+    """Whether a .m3u is the game itself on a system whose list lacks .m3u:
+    it names at least one file, and each is there and of a listed type, as
+    with the tape sides of a ZX Spectrum game (PASS-59-847)."""
+    discs = playlist_discs(m3u)
+    return bool(discs) and all(
+        os.path.splitext(d)[1].lower() in extensions and os.path.isfile(d) for d in discs)
 
 
 def _listed_in(folder):

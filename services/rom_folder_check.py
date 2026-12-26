@@ -10,7 +10,7 @@ import os
 from scraper.scan_roms import is_folder_game
 from services.disc_files import SHEETS, named_tracks, playlist_discs, sheet_tracks, tracks_in
 from services.game_utils import DISC_SYSTEM_FOLDERS
-from services.rom_scanner import NOT_SYSTEM_FOLDERS, parse_systeminfo
+from services.rom_scanner import NOT_SYSTEM_FOLDERS, lists_rom, parse_systeminfo
 
 # Files people keep beside their games that were never games themselves.
 _NOT_GAMES = frozenset((
@@ -90,7 +90,9 @@ def skipped_files(rom_root):
         used = _in_use(path, files)
         for name in files:
             ext = _ext(name)
-            if ext in accepted or ext in _NOT_GAMES or os.path.realpath(os.path.join(path, name)) in used:
+            full = os.path.join(path, name)
+            readable = ext in accepted if is_ps3 else lists_rom(full, accepted)
+            if readable or ext in _NOT_GAMES or os.path.realpath(full) in used:
                 continue
             problems.append({
                 'system': folder, 'filename': name, 'kind': 'wrong-type', 'accepted': sorted(accepted - {'.'}),

@@ -29,7 +29,8 @@ from services.database import query
 from services.launcher import get_launcher, LauncherError
 from services.launcher.base import LaunchResolutionError
 from services import player, player_cores
-from services.launch_resolver import launches_on_player, resolve_launch_context
+from services.launch_resolver import (launches_on_player, resolve_launch_context,
+                                      system_takes_playlists)
 from services.retroarch_command import (
     RETROARCH_COMMAND_PORT, RetroArchNotListening, next_disk,
 )
@@ -340,7 +341,8 @@ def api_launch_kill(token):
 
 def _game_info(h):
     """Title, and whether the run can swap disks: RetroArch or the player
-    given a .m3u."""
+    given a .m3u, unless its system takes no playlists: then it was given the
+    first file, and holds no list to swap through."""
     row = query("""
         SELECT g.title, g.rom_path, e.is_retroarch, e.is_player
         FROM games g LEFT JOIN emulators e ON e.id = ?
@@ -354,7 +356,8 @@ def _game_info(h):
     return {
         'title': row['title'] or '',
         'disk_swap': bool(row['is_retroarch'] or row['is_player']) and listens
-                     and (row['rom_path'] or '').lower().endswith('.m3u'),
+                     and (row['rom_path'] or '').lower().endswith('.m3u')
+                     and system_takes_playlists(row['rom_path']),
     }
 
 

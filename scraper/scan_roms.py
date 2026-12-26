@@ -15,7 +15,7 @@ import config
 import settings_manager
 from services.system_catalog import SYSTEM_NAME_MAP
 from scraper.base_scraper import get_scraper_conn
-from services.rom_scanner import NOT_SYSTEM_FOLDERS, RomPathNotConfigured, parse_systeminfo
+from services.rom_scanner import NOT_SYSTEM_FOLDERS, RomPathNotConfigured, lists_rom, parse_systeminfo
 from services.game_utils import derive_title_from_filename, find_image_file, get_system_type
 
 logger = logging.getLogger(__name__)
@@ -35,7 +35,7 @@ def _rom_entries(system_path, is_ps3, extensions):
 
     PS3 keeps .PS3 game folders and .iso files, whatever systeminfo.txt
     lists; every other system keeps the regular files whose extension it
-    lists. Hidden entries and systeminfo.txt itself are never ROMs. A listing
+    lists, and a playlist of such files. Hidden entries and systeminfo.txt itself are never ROMs. A listing
     error reaches the caller, which records the system as failed.
     """
     names = os.listdir(system_path)
@@ -48,8 +48,7 @@ def _rom_entries(system_path, is_ps3, extensions):
             wanted = ((os.path.isdir(path) and is_folder_game(name))
                       or (os.path.isfile(path) and name.lower().endswith('.iso')))
         else:
-            wanted = (os.path.isfile(path)
-                      and os.path.splitext(name)[1].lower() in extensions)
+            wanted = os.path.isfile(path) and lists_rom(path, extensions)
         if wanted:
             yield path, name
 

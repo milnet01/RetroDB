@@ -9,6 +9,8 @@
 import logging
 import os
 
+from services.disc_files import playlist_reads_as
+
 
 logger = logging.getLogger(__name__)
 
@@ -56,6 +58,13 @@ def parse_systeminfo(system_path):
     return extensions
 
 
+def lists_rom(path, extensions):
+    """Whether a system that lists `extensions` has the file `path` as a ROM:
+    by its type, or as a playlist of files of its types (PASS-59-847)."""
+    ext = os.path.splitext(path)[1].lower()
+    return ext in extensions or (ext == '.m3u' and playlist_reads_as(path, extensions))
+
+
 def rom_type_problem(rom_path, rom_root, extensions_by_folder=None):
     """Why `rom_path` is not a ROM type its system lists, or None if it is.
 
@@ -90,7 +99,7 @@ def rom_type_problem(rom_path, rom_root, extensions_by_folder=None):
         return ("no file types are listed for this system: "
                 f"{os.path.join(system_path, 'systeminfo.txt')} is missing or empty")
     ext = os.path.splitext(rom_path)[1].lower()
-    if ext not in extensions:
+    if not lists_rom(rom_path, extensions):
         return (f"'{ext or '(none)'}' is not a ROM type for this system "
                 f"(allowed: {' '.join(sorted(extensions))})")
     return None
