@@ -21,17 +21,19 @@ from __future__ import annotations
 import glob
 import json
 import logging
+import os
 import re
 import shlex
 import socket
 import sys
+import threading
 import time
 from pathlib import Path
 from typing import Optional
 
 import config
 from flask_babel import gettext as _
-from services.atomic_io import atomic_write_text
+from services.atomic_io import atomic_write_bytes, atomic_write_text
 from services.launcher.base import LaunchResolutionError
 
 logger = logging.getLogger(__name__)
@@ -173,7 +175,7 @@ def _system_dir(core_path: str) -> str:
         return user
     from services import player_cores
     info_path = player_cores.info_file(core_path)
-    if info_path is None and player_cores.fetch_info():
+    if info_path is None and player_cores.fetch_info_backing_off():
         info_path = player_cores.info_file(core_path)
     info = _cfg(info_path) if info_path else {}
     try:
@@ -209,8 +211,10 @@ def _write(path: Path, values: dict, mode: int = 0o644) -> None:
 
 def _set_keys(path: Path, values: dict) -> None:
     """Set `values` in a cfg the player also writes: rewrite only those keys'
-    lines, append the missing ones, keep every other line (INV-9)."""
-    lines = path.read_text(encoding='utf-8').splitlines(True) if path.is_file() else []
+    lines, append the missing ones, keep every other line (INV-9), bytes that
+    are not UTF-8 included."""
+    lines = (path.read_text(encoding='utf-8', errors='surrogateescape').splitlines(True)
+             if path.is_file() else [])
     todo = dict(values)
     for i, line in enumerate(lines):
         m = _STRICT_CFG_LINE.match(line) or re.match(r'^\s*([A-Za-z0-9_]+)\s*=', line)
@@ -220,7 +224,7 @@ def _set_keys(path: Path, values: dict) -> None:
     if lines and not lines[-1].endswith('\n'):
         lines[-1] += '\n'
     lines += [f'{k} = "{v}"\n' for k, v in todo.items()]
-    atomic_write_text(path, ''.join(lines))
+    atomic_write_bytes(path, ''.join(lines).encode('utf-8', 'surrogateescape'))
 
 
 # -----------------------------------------------------------------------------
@@ -246,6 +250,7 @@ def _record(game_id: int) -> dict:
         logger.warning("Player settings of game %s are damaged (%s); kept as %s, starting "
                        "from the recommended ones", game_id, e, kept)
         rec = {}
+    rec.setdefault('seen', {})     # core options the player added on its own
     for part in ('written', 'user'):
         rec.setdefault(part, {}).setdefault('cfg', {})
         rec[part].setdefault('opt', {})
@@ -263,20 +268,30 @@ def _regenerate(game_id: int, rec: dict, part: str, recommended: dict) -> None:
     every recommended key the user has not set (INV-12)."""
     user = rec['user'][part]
     rec['written'][part] = {k: v for k, v in recommended.items() if k not in user}
+    if part == 'opt':
+        for key in rec['written'][part]:
+            rec['seen'].pop(key, None)
     _write(_game_file(game_id, part), _compose(rec, part))
 
 
 def _compose(rec: dict, part: str) -> dict:
-    """A game file's content: the user's keys, then RetroDB's."""
-    return {**rec['user'][part], **rec['written'][part]}
+    """A game file's content: the user's keys, then RetroDB's; for core
+    options also the values the player wrote on its own, so they last."""
+    seen = rec['seen'] if part == 'opt' else {}
+    return {**seen, **rec['user'][part], **rec['written'][part]}
+
+
+# Held over each read-then-write of a game's record.
+record_lock = threading.RLock()
 
 
 def release_keys(game_id: int, keys) -> None:
     """A choice saved in RetroDB's panel wins these keys back from the
     player's menu: the next launch writes RetroDB's value (PASS-59-81 §4.6)."""
-    rec = _record(game_id)
-    if [k for k in keys if rec['user']['cfg'].pop(k, None) is not None]:
-        _save_record(game_id, rec)
+    with record_lock:
+        rec = _record(game_id)
+        if [k for k in keys if rec['user']['cfg'].pop(k, None) is not None]:
+            _save_record(game_id, rec)
 
 
 def is_customised(game_id: int) -> bool:
@@ -362,12 +377,13 @@ def launch_args(game: dict, sys_emu: Optional[dict], core_path: str,
         for sub in ('config', 'saves', 'states', 'remaps', 'cores'):
             (profile / sub).mkdir(parents=True, exist_ok=True)
         _set_keys(base, keys)
-        rec = _record(game['id'])
-        _regenerate(game['id'], rec, 'cfg', dict(
-            rec_values.get('cfg', {}),
-            core_options_path=str(_game_file(game['id'], 'opt'))))
-        _regenerate(game['id'], rec, 'opt', rec_values.get('opt', {}))
-        _save_record(game['id'], rec)
+        with record_lock:
+            rec = _record(game['id'])
+            _regenerate(game['id'], rec, 'cfg', dict(
+                rec_values.get('cfg', {}),
+                core_options_path=str(_game_file(game['id'], 'opt'))))
+            _regenerate(game['id'], rec, 'opt', rec_values.get('opt', {}))
+            _save_record(game['id'], rec)
         layers = [str(system_cfg)] if system_cfg.is_file() else []
         layers.append(str(game_cfg))
         # One player session at a time (INV-17), so any run layer still here
@@ -446,11 +462,95 @@ def after_session(game_id: int, rom_path: Path, token: str) -> None:
     once per player session, from the launcher, whatever the exit code.
     The run layer is deleted even when the rest fails: it can hold a sign-in
     token (PASS-59-240)."""
+    with record_lock:
+        try:
+            _keep_session_changes(game_id, rom_path, token)
+        finally:
+            (profile_dir() / 'run' / f'{token}.cfg').unlink(missing_ok=True)
+            _clear_saved_sign_in()
+            _forget_session(token)
+
+
+# -----------------------------------------------------------------------------
+# A session RetroDB restarted during
+# -----------------------------------------------------------------------------
+# The end hook lives in memory. This file says which session is open, so one
+# whose RetroDB went away is still settled.
+
+def _session_file() -> Path:
+    return profile_dir() / 'run' / 'session.json'
+
+
+def note_session(game_id: int, rom_path: Path, token: str, pid: int) -> None:
+    """Record the player session just started. Never raises."""
     try:
-        _keep_session_changes(game_id, rom_path, token)
-    finally:
-        (profile_dir() / 'run' / f'{token}.cfg').unlink(missing_ok=True)
-        _clear_saved_sign_in()
+        atomic_write_text(_session_file(), json.dumps(
+            {'game_id': game_id, 'rom': str(rom_path), 'token': token, 'pid': pid}))
+    except OSError as e:
+        logger.warning("Player session not recorded: %s", e)
+
+
+def _open_session() -> Optional[dict]:
+    try:
+        noted = json.loads(_session_file().read_text(encoding='utf-8'))
+        return noted if {'game_id', 'rom', 'token', 'pid'} <= set(noted) else None
+    except (OSError, ValueError, TypeError):
+        return None
+
+
+def _forget_session(token: str) -> None:
+    if (_open_session() or {}).get('token') == token:
+        _session_file().unlink(missing_ok=True)
+
+
+def settle_left_session() -> bool:
+    """For a session this process is not watching: True while its player
+    still runs; otherwise run its end hook now. Never raises."""
+    with record_lock:
+        noted = _open_session()
+        if noted is None:
+            return False
+        if _still_running(noted['pid'], noted['rom']):
+            return True
+        try:
+            after_session(noted['game_id'], Path(noted['rom']), noted['token'])
+        except Exception:  # noqa: BLE001 — a damaged session never blocks Play
+            logger.exception("Player session of game %s not settled", noted['game_id'])
+            _forget_session(noted['token'])
+        return False
+
+
+def _still_running(pid: int, rom: str) -> bool:
+    """Is process `pid` still the player on `rom`? Where its command line
+    cannot be read, a live process with that id counts."""
+    if sys.platform == 'win32':
+        import ctypes
+        kernel = ctypes.windll.kernel32          # os.kill would end it there
+        handle = kernel.OpenProcess(0x1000, False, pid)   # query, limited
+        if not handle:
+            return False
+        code = ctypes.c_ulong()
+        kernel.GetExitCodeProcess(handle, ctypes.byref(code))
+        kernel.CloseHandle(handle)
+        return code.value == 259                 # STILL_ACTIVE
+    try:
+        # A restart by exec keeps the player as our child: reap it if ended.
+        if os.waitpid(pid, os.WNOHANG)[0] == pid:
+            return False
+    except (ChildProcessError, OSError):
+        pass
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        pass
+    try:
+        return os.fsencode(rom) in Path(f'/proc/{pid}/cmdline').read_bytes()
+    except FileNotFoundError:
+        return True
+    except OSError:
+        return True
 
 
 def _clear_saved_sign_in() -> None:
@@ -473,8 +573,16 @@ def _keep_session_changes(game_id: int, rom_path: Path, token: str) -> None:
             if key in rec['user'][part]:
                 rec['user'][part][key] = value
             elif rec['written'][part].get(key) != value and key not in _PROTECTED_KEYS:
+                # RetroArch writes every core option with its default. One
+                # RetroDB never wrote counts as the user's only once it
+                # differs from the value first seen.
+                if part == 'opt' and key not in rec['written'][part] \
+                        and rec['seen'].get(key, value) == value:
+                    rec['seen'][key] = value
+                    continue
                 rec['user'][part][key] = value
                 rec['written'][part].pop(key, None)
+                rec['seen'].pop(key, None)
     for path in _overrides(rom_path):
         values = _read(path)
         if values is None:

@@ -2346,6 +2346,10 @@ if __name__ == '__main__':
         # the hour's allowance ran out.
         from services.jobs import mobygames_catch_up_job
         mobygames_catch_up_job.start_if_pending()
+        # A player session RetroDB was restarted during is ended now.
+        from services import player
+        with app.app_context():
+            player.settle_left_session()
 
     host = config.SERVER_HOST
     local_ip = get_local_ip()

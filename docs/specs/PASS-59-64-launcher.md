@@ -2,7 +2,8 @@
 
 **Status:** accepted (2026-09-26). The player's clauses (§4.4–4.6) built in v3.31.0 (2026-10-22); only Linux is tested.
 Amended by PASS-59-139 (2026-10-23): the player is the official RetroArch,
-downloaded by Get RetroArch (`services/player_install.py`), and network
+downloaded by Get RetroArch (`services/player_install.py`; installing again
+keeps the files made in the old program's own folders), and network
 commands are on only in a launch's run layer, where RetroDB sends a command.
 Linux and Windows installs tested; macOS untested.
 **Kind:** implement.
@@ -338,7 +339,14 @@ contain `|`.
   second session's core or folder override would otherwise be absorbed into
   whichever game exited first. `api_launch_game` refuses a player launch
   with 409 while another player session is running, whatever
-  `launch_concurrent_same_game` says.
+  `launch_concurrent_same_game` says. When the other session is another game,
+  the reply carries its `existing_token` and a `confirm` sentence naming it,
+  which the page asks before stopping it.
+- **A restart during play.** The launcher's list and the hook live in memory,
+  so each player launch also writes `<profile>/run/session.json` (game, ROM,
+  token, process id). A player launch with no player listed, and each start of
+  RetroDB, read it: while that process still runs, a launch is refused with
+  409; otherwise the hook runs then (`services/player.py::settle_left_session`).
 - **When the hook runs.** The post-exit hook runs once per player session,
   synchronously, inside the call that first marks the registry entry
   exited: `status()`, `kill()` or `active()` (§4.3). `api_launch_game`
@@ -349,7 +357,9 @@ contain `|`.
   value RetroDB last wrote to each file, the keys the user has set, and the
   *customised* mark. After a session, a key whose value differs from what
   RetroDB wrote, or that was absorbed from an override, becomes a user-set
-  key and marks the game *customised*. From then on RetroDB regenerates
+  key and marks the game *customised*. RetroArch writes every core option to
+  the `.opt`, defaults included: an option RetroDB never wrote is only noted
+  (`seen`) and kept in the file, and becomes user-set when it later differs. From then on RetroDB regenerates
   only the keys that are not user-set. A damaged `.json` is kept beside
   it as `<game_id>.json.corrupt-<time>`. One that cannot be read at that
   moment stops the launch, so an empty record is never saved over it.
@@ -362,10 +372,12 @@ contain `|`.
 ### 4.6 Output and shutdown
 
 Output is unchanged from `services/launcher/local.py::LocalLauncher`:
-`stdin` and `stdout` are `DEVNULL`, and stderr is drained into a tail of
-`_STDERR_TAIL_BYTES` (4096) shown to the user on exit. For a launch with a
-`user_id`, the same thread then waits for the child and records the play
-session (`docs/specs/PASS-59-332-play-sessions.md` §4.3).
+`stdin` and `stdout` are `DEVNULL`, and stderr goes to a per-launch file
+under the logs folder, never to a pipe: a restart would close its reader and
+the running game would die of SIGPIPE. A watcher thread waits for the child,
+keeps the file's last `_STDERR_TAIL_BYTES` (4096) to show on exit, and
+removes it. For a launch with a `user_id`, the same thread then records the
+play session (`docs/specs/PASS-59-332-play-sessions.md` §4.3).
 
 Stopping a player, as the fork session read its source:
 
@@ -529,9 +541,9 @@ Stopping a player, as the fork session read its source:
 - **INV-14** — The launcher keeps at most 4096 bytes of a child's stderr,
   and `stdin` and `stdout` are null.
   *Test:* `grep -c "_STDERR_TAIL_BYTES = 4096" services/launcher/local.py`
-  → `1`; `tests/test_launcher_local.py` covers the drain.
-  *Breaks when:* the constant is raised without a cap, or `stdout` is
-  piped and never drained, which blocks the child on a full pipe.
+  → `1`; `tests/test_launcher_local.py` covers the tail.
+  *Breaks when:* the constant is raised without a cap, or `stdout` or
+  `stderr` is piped to RetroDB.
 
 - **INV-15** — A launched process receives SIGTERM at most once, however
   many kill requests arrive.

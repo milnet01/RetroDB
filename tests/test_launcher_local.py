@@ -212,19 +212,19 @@ def test_kill_does_not_mark_a_surviving_child_exited(local_launcher):
 
 def test_quick_exit_status_carries_stderr(local_launcher, monkeypatch):
     """The first status read after a quick exit carries the error text, even
-    when the stderr reader finishes a moment after the process."""
+    when the watcher finishes a moment after the process."""
     import sys
     import time
     from services.launcher.base import LaunchContext
     from services.launcher.local import LocalLauncher
 
-    original = LocalLauncher._drain_stderr
+    original = LocalLauncher._watch
 
-    def slow_drain(self, token, proc):
+    def slow_watch(self, token, proc, path):
         time.sleep(0.3)
-        original(self, token, proc)
+        original(self, token, proc, path)
 
-    monkeypatch.setattr(LocalLauncher, '_drain_stderr', slow_drain)
+    monkeypatch.setattr(LocalLauncher, '_watch', slow_watch)
     launcher = local_launcher
     ctx = LaunchContext(game_id=5, emulator_id=5, binary=Path(sys.executable),
                         argv=[sys.executable, '-c',

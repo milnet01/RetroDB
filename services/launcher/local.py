@@ -13,20 +13,26 @@
 #   exit      -> the call that first marks an entry exited runs its on_exit
 #   wait()    -> block until the child exits; raises TimeoutExpired after timeout_s
 #
-# stderr is drained into a 4KB ring buffer (last bytes wins) so a quickly-
-# exiting emulator's failure can be surfaced to the user. The same thread
-# then waits for the child and records the play session (PASS-59-332), so
-# a session's end is the process's own, polled or not.
+# stderr goes to a file per launch, never to a pipe RetroDB holds: a restart
+# would close its reader, and the running emulator would die of SIGPIPE at
+# its next write. A watcher thread waits for the child, keeps the file's last
+# 4KB so a quickly-exiting emulator's failure can be shown, and records the
+# play session (PASS-59-332), so a session's end is the process's own,
+# polled or not.
 # =============================================================================
 
 from __future__ import annotations
 
 import logging
+import os
 import signal
 import subprocess
 import threading
 import time
+from pathlib import Path
 from typing import Optional
+
+import config
 
 from services.child_env import host_env
 from services.launcher.base import (
@@ -41,6 +47,8 @@ logger = logging.getLogger(__name__)
 
 _STDERR_TAIL_BYTES = 4096
 _DRAIN_JOIN_S = 0.5
+# An error file a restart left behind is removed after this long.
+_STDERR_KEEP_S = 7 * 24 * 3600
 # How long a second exit watcher waits for the first one's on_exit. Bounded,
 # so a hung clean-up cannot hang every status poll with it.
 _ON_EXIT_WAIT_S = 30.0
@@ -55,6 +63,7 @@ class LocalLauncher:
     # ---------------- Launcher protocol --------------------------------------
 
     def launch(self, ctx: LaunchContext) -> LaunchHandle:
+        errors, stderr_path = _open_stderr_file(ctx.token)
         try:
             proc = subprocess.Popen(
                 ctx.argv,
@@ -62,11 +71,16 @@ class LocalLauncher:
                 env=host_env(ctx.env),
                 stdin=subprocess.DEVNULL,
                 stdout=subprocess.DEVNULL,
-                stderr=subprocess.PIPE,
+                stderr=errors or subprocess.DEVNULL,
                 close_fds=True,
             )
         except OSError as e:
+            if stderr_path:
+                stderr_path.unlink(missing_ok=True)
             raise LauncherError(f"failed to spawn {ctx.argv[0]}: {e}") from e
+        finally:
+            if errors:
+                errors.close()      # the child holds its own handle
 
         handle = self._registry.register(
             token=ctx.token, proc=proc,
@@ -75,12 +89,14 @@ class LocalLauncher:
             quit_port=ctx.quit_port, command_port=ctx.command_port,
             user_id=ctx.user_id, save_check=ctx.save_check,
         )
-        drain = threading.Thread(target=self._drain_stderr, args=(ctx.token, proc),
-                                 daemon=True)
-        drain.start()
+        if ctx.on_start is not None:
+            ctx.on_start(proc.pid)
+        watcher = threading.Thread(target=self._watch, args=(ctx.token, proc, stderr_path),
+                                   daemon=True)
+        watcher.start()
         # Listed once running: a status read joins it, and joining a thread
         # not yet started raises.
-        self._registry.get(ctx.token).drain = drain
+        self._registry.get(ctx.token).watcher = watcher
 
         logger.info("launched game=%s emulator=%s pid=%s argv=%s",
                     ctx.game_id, ctx.emulator_id, proc.pid, ctx.argv)
@@ -199,12 +215,11 @@ class LocalLauncher:
         if rc is None:
             return LaunchStatus(state='running', exit_code=None, runtime_s=runtime,
                                 user_id=entry.user_id)
-        # The reader may still be on the last of stderr when the process is
-        # already gone; give it a moment so the first status read carries
-        # the error text. Bounded, because a grandchild that inherited
-        # stderr keeps the pipe open past the child's exit.
-        if entry.drain is not None:
-            entry.drain.join(timeout=_DRAIN_JOIN_S)
+        # The watcher may not have read the error file yet when the process
+        # is already gone; give it a moment so the first status read carries
+        # the error text.
+        if entry.watcher is not None:
+            entry.watcher.join(timeout=_DRAIN_JOIN_S)
         if entry.exit_time is None:
             self._mark_exited(entry, time.time())
         if entry.exit_time:
@@ -212,28 +227,57 @@ class LocalLauncher:
         return LaunchStatus(state='exited', exit_code=rc, runtime_s=runtime,
                             stderr_tail=entry.stderr_tail, user_id=entry.user_id)
 
-    def _drain_stderr(self, token: str, proc):
-        """Background thread: read stderr in chunks, retain last 4KB; then,
-        for a launch someone pressed Play on, record the session."""
+    def _watch(self, token: str, proc, stderr_path: Optional[Path]):
+        """Background thread: wait for the child, keep the last 4KB of its
+        stderr; then, for a launch someone pressed Play on, record the
+        session."""
         try:
-            tail = b''
-            while True:
-                chunk = proc.stderr.read(1024) if proc.stderr else b''
-                if not chunk:
-                    break
-                tail = (tail + chunk)[-_STDERR_TAIL_BYTES:]
+            proc.wait()
             entry = self._registry.get(token)
             if entry is not None:
-                entry.stderr_tail = tail.decode('utf-8', errors='replace')
+                entry.stderr_tail = _take_tail(stderr_path)
         except Exception as e:
-            logger.warning("stderr drain failed for %s: %s", token, e)
+            logger.warning("waiting for %s failed: %s", token, e)
             return
-        entry = self._registry.get(token)
         if entry is None or entry.user_id is None:
             return
         try:
-            proc.wait()
-            session_ended(entry, time.time())
+            session_ended(entry, time.time(),
+                          seconds=time.monotonic() - entry.started_steady)
         except Exception:
             # PASS-59-332 INV-8: never out of this thread.
             logger.exception("play session for %s not recorded", token)
+
+
+def _open_stderr_file(token: str):
+    """(open file, its path) for a launch's error output, and (None, None)
+    when it cannot be made: the game still starts."""
+    folder = Path(getattr(config, 'LOGS_DIR', os.path.join(config.BASE_DIR, 'logs'))) / 'emulator'
+    try:
+        folder.mkdir(parents=True, exist_ok=True)
+        cutoff = time.time() - _STDERR_KEEP_S
+        for old in folder.glob('*.err'):
+            if old.stat().st_mtime < cutoff:
+                old.unlink(missing_ok=True)
+        path = folder / f'{token}.err'
+        return open(path, 'wb'), path
+    except OSError as e:
+        logger.warning("emulator error output is not kept: %s", e)
+        return None, None
+
+
+def _take_tail(path: Optional[Path]) -> str:
+    """The last of a launch's error file, which is then removed."""
+    if path is None:
+        return ''
+    try:
+        with open(path, 'rb') as f:
+            f.seek(max(0, f.seek(0, os.SEEK_END) - _STDERR_TAIL_BYTES))
+            tail = f.read()
+    except OSError:
+        return ''   # the logs were cleared during play: the session still counts
+    try:
+        path.unlink()
+    except OSError:
+        pass        # a helper process still holds it (Windows)
+    return tail.decode('utf-8', errors='replace')

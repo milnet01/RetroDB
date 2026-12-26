@@ -168,6 +168,8 @@ def api_update_emulator(emulator_id):
         return error(_('nothing to update'), 400)
     sets = [f"{k} = ?" for k in fields] + ["updated_at = datetime('now')"]
     args = list(fields.values()) + [emulator_id]
+    if not query("SELECT 1 FROM emulators WHERE id = ?", (emulator_id,), one=True):
+        return error(_('Emulator not found'), 404)
     execute(f"UPDATE emulators SET {', '.join(sets)} WHERE id = ?", tuple(args))
     return success()
 

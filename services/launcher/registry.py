@@ -27,9 +27,10 @@ class ProcessEntry:
     proc: object                 # subprocess.Popen — typed as object to avoid
                                  # importing subprocess just for an annotation
     exit_time: Optional[float] = None
-    stderr_tail: str = ''        # set by LocalLauncher's stderr reader at EOF
+    stderr_tail: str = ''        # set by LocalLauncher's watcher at exit
     term_sent_at: Optional[float] = None  # first SIGTERM (monotonic); kill() sends one
-    drain: Optional[threading.Thread] = None  # that stderr reader
+    watcher: Optional[threading.Thread] = None  # that waiter
+    started_steady: float = field(default_factory=time.monotonic)  # measures the session
     on_exit: Optional[Callable[[], None]] = None  # LaunchContext.on_exit
     quit_port: Optional[int] = None  # LaunchContext.quit_port
     command_port: Optional[int] = None  # LaunchContext.command_port

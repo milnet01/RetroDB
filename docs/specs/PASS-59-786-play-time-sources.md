@@ -75,7 +75,9 @@ confidence rules and bulk classification keep working unchanged.
 Order, stopping at the first answer with at least one figure. A title-search
 hit (steps 2 and 3) is dropped when `may_be_same_game` says it is another game:
 it scores under `TITLE_FLOOR` and neither title is the other without its
-subtitle.
+subtitle. When a title search finds a near-exact title, only near-exact
+candidates are considered, with or without times: a lesser match never lends
+its times to a game whose own entry has none.
 
 1. **IGDB by id.** When the game has `games.igdb_id`, one request:
    `fields game_id,hastily,normally,completely,count; where game_id = N;`

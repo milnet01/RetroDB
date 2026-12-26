@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 17:40+0200\n"
+"POT-Creation-Date: 2026-12-26 17:44+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zu\n"
@@ -231,14 +231,15 @@ msgstr "Isistimu ayitholakali noma ayinamidlalo yezimpumelelo"
 #: routes/achievements.py:179 routes/achievements.py:469
 #: routes/bonus_discs.py:314 routes/bonus_discs.py:366 routes/cheats.py:31
 #: routes/cheats.py:49 routes/collections.py:323 routes/collections.py:595
-#: routes/emulators.py:330 routes/emulators.py:343 routes/games.py:668
+#: routes/emulators.py:332 routes/emulators.py:345 routes/games.py:668
 #: routes/games.py:976 routes/games.py:1105 routes/games.py:1233
 #: routes/games.py:1404 routes/games.py:1516 routes/games.py:1557
 #: routes/games_ai.py:43 routes/games_media.py:42 routes/games_media.py:88
 #: routes/games_media.py:160 routes/games_media.py:227
-#: routes/games_media.py:260 routes/launch.py:279 routes/reports.py:925
-#: routes/reports.py:1027 routes/trophies.py:1023 services/cheats.py:1082
+#: routes/games_media.py:260 routes/launch.py:299 routes/reports.py:925
+#: routes/reports.py:1027 routes/trophies.py:1023 services/cheats.py:1125
 #: services/hltb_service.py:291 services/hltb_service.py:417
+#: services/hltb_service.py:530
 msgid "Game not found"
 msgstr "Umdlalo awutholakali"
 
@@ -696,7 +697,7 @@ msgstr "Azikho ama-ID omdlalo anikeziwe"
 msgid "Unknown scrape mode"
 msgstr "Imodi yokukhipha idatha engaziwa"
 
-#: routes/cheats.py:47 services/cheats.py:614 services/cheats.py:1015
+#: routes/cheats.py:47 services/cheats.py:629 services/cheats.py:1058
 msgid "Send the names of the cheats to switch on."
 msgstr "Thumela amagama ama-cheat okufanele avulwe."
 
@@ -1504,41 +1505,41 @@ msgstr "i-name, i-binary_name, i-args_template ziyadingeka"
 msgid "nothing to update"
 msgstr "akukho okuzobuyekezwa"
 
-#: routes/emulators.py:261
+#: routes/emulators.py:172 routes/emulators.py:359 routes/emulators.py:369
+msgid "Emulator not found"
+msgstr "I-emulator ayitholakali"
+
+#: routes/emulators.py:263
 msgid "system_id and emulator_id required"
 msgstr "Kudingeka i-system_id ne-emulator_id"
 
-#: routes/emulators.py:264
+#: routes/emulators.py:266
 msgid "No such system or emulator."
 msgstr "Asikho isistimu noma i-emulator enjalo."
 
-#: routes/emulators.py:308
+#: routes/emulators.py:310
 msgid "Send at least one setting."
 msgstr "Thumela okungenani isilungiselelo esisodwa."
 
-#: routes/emulators.py:313
+#: routes/emulators.py:315
 msgid "RetroDB does not manage that setting for this emulator."
 msgstr "I-RetroDB ayisiphathi lesi silungiselelo kule emulator."
 
-#: routes/emulators.py:315
+#: routes/emulators.py:317
 msgid "Fullscreen is set per system, in Settings > Emulators."
 msgstr ""
 "Isikrini esigcwele sisethwa ngesistimu ngayinye, ku-Izilungiselelo > Ama-"
 "emulator."
 
-#: routes/emulators.py:317
+#: routes/emulators.py:319
 msgid "That value is not one of the choices."
 msgstr "Lelo nani akulona olunye lokukhetha."
 
-#: routes/emulators.py:345 services/standalone_settings.py:329
+#: routes/emulators.py:347 services/standalone_settings.py:332
 msgid "RetroDB manages per-game settings for DuckStation, PCSX2 and RPCS3 only."
 msgstr ""
 "I-RetroDB iphatha izilungiselelo zomdlalo ngamunye ku-DuckStation, PCSX2 "
 "ne-RPCS3 kuphela."
-
-#: routes/emulators.py:357 routes/emulators.py:367
-msgid "Emulator not found"
-msgstr "I-emulator ayitholakali"
 
 #: routes/games.py:92 routes/museum.py:865
 #, python-format
@@ -1804,45 +1805,50 @@ msgstr "Ifayela lebhokisi alikwazanga ukungeniswa."
 msgid "Title required"
 msgstr "Kudingeka isihloko"
 
-#: routes/launch.py:94
+#: routes/launch.py:113
 #, python-format
 msgid "This action requires the \"%(perm)s\" permission"
 msgstr "Lesi senzo sidinga imvume ye-\"%(perm)s\""
 
-#: routes/launch.py:115
+#: routes/launch.py:136 routes/launch.py:142
 msgid "The player is already running another game"
 msgstr "Isidlali sesivele sidlala omunye umdlalo"
 
-#: routes/launch.py:126
+#: routes/launch.py:138
+#, python-format
+msgid "%(title)s is running in the player. Stop it and start this game?"
+msgstr ""
+
+#: routes/launch.py:152
 msgid "This game is already running"
 msgstr "Lo mdlalo usuvele uyasebenza"
 
-#: routes/launch.py:133
+#: routes/launch.py:161
 msgid "Could not stop the copy of this game that is already running."
 msgstr "Ayikwazanga ukumisa ikhophi yalo mdlalo osuvele usebenza."
 
-#: routes/launch.py:180
+#: routes/launch.py:200
 #, python-format
 msgid "Could not start %(program)s. The server log has the details."
 msgstr "Ayikwazanga ukuqala i-%(program)s. Imininingwane iku-log yeseva."
 
-#: routes/launch.py:222
+#: routes/launch.py:242
 msgid "RetroArch is not built for this computer."
 msgstr "I-RetroArch ayakhelwanga le khompyutha."
 
-#: routes/launch.py:234
+#: routes/launch.py:254
 msgid "Cores are not built for this computer."
 msgstr "Ama-core awakhelwe le khompyutha."
 
-#: routes/launch.py:237
+#: routes/launch.py:257
 msgid "The player is not installed."
 msgstr "Isidlali asifakiwe."
 
-#: routes/launch.py:246
+#: routes/launch.py:266
 msgid "No system with games has a player core."
 msgstr "Ayikho isistimu enemidlalo ene-core yesidlali."
 
-#: routes/launch.py:258
+#: routes/launch.py:278
 msgid ""
 "Could not fetch the list of cores. Check the internet connection and try "
 "again."
@@ -1850,23 +1856,23 @@ msgstr ""
 "Asikwazanga ukuthola uhlu lwama-core. Hlola uxhumano lwe-inthanethi bese "
 "uzama futhi."
 
-#: routes/launch.py:263
+#: routes/launch.py:283
 msgid "Every core is up to date."
 msgstr "Wonke ama-core asesikhathini."
 
-#: routes/launch.py:281
+#: routes/launch.py:301
 msgid "Player settings reset to recommended"
 msgstr "Izilungiselelo zesidlali zibuyiselwe kwezinconyiwe"
 
-#: routes/launch.py:295 routes/launch.py:313 routes/launch.py:359
+#: routes/launch.py:315 routes/launch.py:333 routes/launch.py:382
 msgid "That game is no longer running"
 msgstr "Lo mdlalo awusasebenzi"
 
-#: routes/launch.py:361
+#: routes/launch.py:384
 msgid "This game has no disk list to swap through"
 msgstr "Lo mdlalo awunalo uhlu lwamadiski ongashintshana ngalo"
 
-#: routes/launch.py:368
+#: routes/launch.py:391
 #, python-format
 msgid ""
 "RetroArch is not accepting commands. In RetroArch, turn on Settings > "
@@ -1875,7 +1881,7 @@ msgstr ""
 "I-RetroArch ayamukeli imiyalo. Ku-RetroArch, vula i-Settings > Network > "
 "Network Commands (iphothi %(port)s)."
 
-#: routes/launch.py:371
+#: routes/launch.py:394
 msgid "Next disk inserted"
 msgstr "Idiski elandelayo ifakiwe"
 
@@ -3157,77 +3163,82 @@ msgstr "Anayo imvume yokufinyelela lesi sici"
 msgid "This action requires administrator privileges"
 msgstr "Lesi senzo sidinga amalungelo omlawuli"
 
-#: services/cheats.py:156
+#: services/cheats.py:157
 #, python-format
 msgid "%(name)s is too large to be a cheat file."
 msgstr "I-%(name)s inkulu kakhulu ukuba ifayela le-cheat."
 
-#: services/cheats.py:276 services/cheats.py:282 services/cheats.py:301
+#: services/cheats.py:279 services/cheats.py:285 services/cheats.py:304
 msgid "Not a cheat file."
 msgstr "Akulona ifayela le-cheat."
 
-#: services/cheats.py:288
+#: services/cheats.py:291
 msgid "A PCSX2 file with no CRC in its name or its gametitle line."
 msgstr ""
 "Ifayela le-PCSX2 elingenayo i-CRC egameni lalo noma kulayini walo we-"
 "gametitle."
 
-#: services/cheats.py:295
+#: services/cheats.py:298
 msgid "A RetroArch file whose folder names no single system."
 msgstr "Ifayela le-RetroArch elinegama lefolda elingahambisani nesistimu eyodwa."
 
-#: services/cheats.py:300
+#: services/cheats.py:303
 msgid "A DuckStation file not named by its serial."
 msgstr "Ifayela le-DuckStation elingaqanjwanga ngenombolo yalo ye-serial."
 
-#: services/cheats.py:309
+#: services/cheats.py:312
 msgid "That folder was not found."
 msgstr "Leyo folda ayitholakalanga."
 
-#: services/cheats.py:312
+#: services/cheats.py:315
 msgid "That folder is RetroDB's own cheat store."
 msgstr "Leyo folda iyisitolo sama-cheat se-RetroDB uqobo."
 
-#: services/cheats.py:454
+#: services/cheats.py:457
 msgid "RetroDB cannot read cheat.7z on this computer."
 msgstr "I-RetroDB ayikwazi ukufunda i-cheat.7z kule khompyutha."
 
-#: services/cheats.py:470
+#: services/cheats.py:473
 #, python-format
 msgid "7-Zip could not be fetched: %(error)s"
 msgstr "I-7-Zip ayikwazanga ukulandwa: %(error)s"
 
-#: services/cheats.py:474
+#: services/cheats.py:477
 msgid "cheat.7z holds no MAME cheat files."
 msgstr "I-cheat.7z ayinawo amafayela e-cheat e-MAME."
 
-#: services/cheats.py:488 services/cheats.py:520 services/cheats.py:531
+#: services/cheats.py:491 services/cheats.py:526 services/cheats.py:537
+#: services/cheats.py:552
 msgid "cheat.7z could not be read."
 msgstr "I-cheat.7z ayikwazanga ukufundwa."
 
-#: services/cheats.py:509
+#: services/cheats.py:512
 msgid "cheat.7z is larger than 1 GiB unpacked."
 msgstr "I-cheat.7z inkulu kuno-1 GiB uma ivuliwe."
 
-#: services/cheats.py:617 services/cheats.py:874 services/cheats.py:897
-#: services/cheats.py:1013 services/cheats.py:1048 services/cheats.py:1056
-#: services/cheats.py:1064 services/cheats.py:1071
+#: services/cheats.py:632 services/cheats.py:902 services/cheats.py:939
+#: services/cheats.py:1056 services/cheats.py:1091 services/cheats.py:1099
+#: services/cheats.py:1107 services/cheats.py:1114
 msgid "No cheats were found for this game."
 msgstr "Awekho ama-cheat atholakele kulo mdlalo."
 
-#: services/cheats.py:865 services/cheats.py:883
+#: services/cheats.py:893 services/cheats.py:925
 msgid "The player has no cheats for this system."
 msgstr "Isidlali asinawo ama-cheat ale sistimu."
 
-#: services/cheats.py:889
+#: services/cheats.py:917
+msgid "This game is running. Change its cheats after you close it."
+msgstr ""
+
+#: services/cheats.py:931
 msgid "That cheat list is not one of this game's."
 msgstr "Lolo hlu lwama-cheat akulona olwalo mdlalo."
 
-#: services/cheats.py:1060 services/cheats.py:1092
+#: services/cheats.py:1103 services/cheats.py:1135
 msgid "Cheats work in the player, DuckStation, PCSX2 and MAME."
 msgstr "Ama-cheat asebenza kumdlali, ku-DuckStation, ku-PCSX2 nase-MAME."
 
-#: services/cheats.py:1085
+#: services/cheats.py:1128
 msgid "FinalBurn Neo's cheats are switched on in RetroArch's menu while you play."
 msgstr "Ama-cheat e-FinalBurn Neo avulwa kumenyu ye-RetroArch ngenkathi udlala."
 
@@ -3242,31 +3253,31 @@ msgstr ""
 "Isikhathi sokudlala kumele sibe yinombolo yamahora kusuka ku-0 kuya "
 "ku-%(max)s"
 
-#: services/hltb_service.py:429 services/hltb_service.py:504
+#: services/hltb_service.py:432 services/hltb_service.py:509
 msgid "The play time sources are not answering. Try again later."
 msgstr ""
 "Imithombo yesikhathi sokudlala ayiphenduli. Zama futhi ngemuva "
 "kwesikhathi."
 
-#: services/hltb_service.py:432
+#: services/hltb_service.py:435
 #, python-format
 msgid "No play time found for \"%(title)s\""
 msgstr "Asikho isikhathi sokudlala esitholakele se-“%(title)s”"
 
-#: services/hltb_service.py:468
+#: services/hltb_service.py:473
 msgid "No search query provided"
 msgstr "Awukho umbuzo wosesho onikeziwe"
 
-#: services/hltb_service.py:507
+#: services/hltb_service.py:512
 #, python-format
 msgid "No play time found for \"%(query)s\""
 msgstr "Asikho isikhathi sokudlala esitholakele se-“%(query)s”"
 
-#: services/hltb_service.py:523
+#: services/hltb_service.py:528
 msgid "No playtime provided"
 msgstr "Asikho isikhathi sokudlala esinikeziwe"
 
-#: services/hltb_service.py:605
+#: services/hltb_service.py:613
 msgid "Pending match not found"
 msgstr "Okufanayo okulindile akutholakali"
 
@@ -8001,17 +8012,17 @@ msgid_plural "{title} ({count} versions)"
 msgstr[0] "{title} (inguqulo engu-{count})"
 msgstr[1] "{title} (izinguqulo ezingu-{count})"
 
-#: services/launch_resolver.py:233
+#: services/launch_resolver.py:237
 #, python-format
 msgid "Unknown template variable: %(name)s"
 msgstr "Okuguquguqukayo kwe-template okungaziwa: %(name)s"
 
-#: services/launch_resolver.py:314 services/player.py:328
+#: services/launch_resolver.py:318 services/player.py:343
 #, python-format
 msgid "Cannot parse %(field)s %(value)s: %(error)s"
 msgstr "Ayikwazi ukufunda i-%(field)s %(value)s: %(error)s"
 
-#: services/launch_resolver.py:319
+#: services/launch_resolver.py:323
 msgid ""
 "Set the path at /settings/emulators (Edit row → Binary path override) or "
 "click Auto-detect, or install the emulator with your package manager so "
@@ -8021,83 +8032,83 @@ msgstr ""
 "ethatha indawo) noma uchofoze u-Thola ngokuzenzakalela, noma ufake "
 "i-emulator ngomphathi wamaphakheji wakho ukuze ibe ku-PATH."
 
-#: services/launch_resolver.py:333
+#: services/launch_resolver.py:341
 #, python-format
 msgid "The binary path override is not a program that can run: %(path)s."
 msgstr "Indlela ye-binary ethatha indawo akusiyo uhlelo olungasebenza: %(path)s."
 
-#: services/launch_resolver.py:347
+#: services/launch_resolver.py:355
 #, python-format
 msgid "Emulator program not found on PATH: %(name)s."
 msgstr "Uhlelo lwe-emulator alutholakalanga ku-PATH: %(name)s."
 
-#: services/launch_resolver.py:381
+#: services/launch_resolver.py:389
 #, python-format
 msgid "No emulator configured for system %(system)s"
 msgstr "Ayikho i-emulator elungiselelwe isistimu %(system)s"
 
-#: services/launch_resolver.py:528
+#: services/launch_resolver.py:540
 #, python-format
 msgid "%(name)s must be a whole argument in args_template, not part of %(token)s"
 msgstr ""
 "%(name)s kumele ibe i-argument ephelele ku-args_template, hhayi ingxenye "
 "ye-%(token)s"
 
-#: services/launch_resolver.py:533
+#: services/launch_resolver.py:545
 #, python-format
 msgid "Cannot read args_template at %(token)s: %(error)s"
 msgstr "Ayikwazi ukufunda i-args_template ku-%(token)s: %(error)s"
 
-#: services/launch_resolver.py:565
+#: services/launch_resolver.py:577
 #, python-format
 msgid "ROM file not found: %(path)s"
 msgstr "Ifayela le-ROM alitholakalanga: %(path)s"
 
-#: services/launch_resolver.py:567
+#: services/launch_resolver.py:579
 #, python-format
 msgid "ROM path is not a file or folder: %(path)s"
 msgstr "Indlela ye-ROM akulona ifayela noma ifolda: %(path)s"
 
-#: services/launch_resolver.py:571
+#: services/launch_resolver.py:583
 #, python-format
 msgid "ROM path is outside the configured scan folders: %(path)s"
 msgstr "Indlela ye-ROM ingaphandle kwamafolda okuskena alungiselelwe: %(path)s"
 
-#: services/launch_resolver.py:575
+#: services/launch_resolver.py:587
 #, python-format
 msgid "Not launching %(name)s: %(problem)s"
 msgstr "Ayiqali i-%(name)s: %(problem)s"
 
-#: services/launch_resolver.py:658
+#: services/launch_resolver.py:670
 #, python-format
 msgid "The player has no core for system %(system)s"
 msgstr "Isidlali asinayo i-core yesistimu %(system)s"
 
-#: services/launch_resolver.py:663
+#: services/launch_resolver.py:675
 #, python-format
 msgid "No core for %(system)s is built for this computer."
 msgstr "Ayikho i-core ye-%(system)s eyakhelwe le khompyutha."
 
-#: services/launch_resolver.py:683 services/player.py:386
+#: services/launch_resolver.py:695 services/player.py:402
 #, python-format
 msgid "Cannot write the player's settings (%(file)s): %(error)s"
 msgstr "Ayikwazi ukubhala izilungiselelo zesidlali (%(file)s): %(error)s"
 
-#: services/launch_resolver.py:725
+#: services/launch_resolver.py:738
 #, python-format
 msgid "Game %(id)s not found"
 msgstr "Umdlalo %(id)s awutholakalanga"
 
-#: services/launch_resolver.py:731
+#: services/launch_resolver.py:744
 msgid "The emulator chosen for this game no longer exists"
 msgstr "I-emulator ekhethelwe lo mdlalo ayisekho"
 
-#: services/launch_resolver.py:733
+#: services/launch_resolver.py:746
 #, python-format
 msgid "The emulator %(name)s is turned off"
 msgstr "I-emulator %(name)s ivaliwe"
 
-#: services/launch_resolver.py:748
+#: services/launch_resolver.py:761
 #, python-format
 msgid ""
 "RetroArch is chosen for system %(system)s, but no RetroArch core is set "
@@ -8106,17 +8117,17 @@ msgstr ""
 "I-RetroArch ikhethelwe isistimu %(system)s, kodwa ayikho i-core ye-"
 "RetroArch esethelwe yona"
 
-#: services/launch_resolver.py:753
+#: services/launch_resolver.py:766
 #, python-format
 msgid "RetroArch core not found: %(path)s"
 msgstr "I-core ye-RetroArch ayitholakalanga: %(path)s"
 
-#: services/player.py:320
+#: services/player.py:335
 #, python-format
 msgid "The player cannot use a path containing '|': %(path)s"
 msgstr "Isidlali asikwazi ukusebenzisa indlela equkethe '|': %(path)s"
 
-#: services/player_cores.py:630
+#: services/player_cores.py:661
 #, python-format
 msgid "Player core not found: %(path)s"
 msgstr "I-core yesidlali ayitholakalanga: %(path)s"
@@ -8274,7 +8285,7 @@ msgstr ""
 "%(service)sithi umkhawulo wayo usufinyelelwe. I-RetroDB ngeke iyibuze "
 "futhi kuze kube ngu-%(when)s."
 
-#: services/standalone_settings.py:336
+#: services/standalone_settings.py:339
 msgid ""
 "RetroDB could not read this disc's serial, so it cannot name the "
 "emulator's per-game settings file."
@@ -8282,7 +8293,7 @@ msgstr ""
 "I-RetroDB ayikwazanga ukufunda inombolo ye-serial yale diski, ngakho "
 "ayikwazi ukuqamba ifayela lezilungiselelo zomdlalo ngamunye le-emulator."
 
-#: services/standalone_settings.py:346
+#: services/standalone_settings.py:349
 msgid ""
 "PCSX2 has two or more settings files for this game; remove the ones you "
 "do not use."
@@ -8290,7 +8301,7 @@ msgstr ""
 "I-PCSX2 inamafayela ezilungiselelo amabili noma ngaphezulu alo mdlalo; "
 "susa lawo ongawasebenzisi."
 
-#: services/standalone_settings.py:354
+#: services/standalone_settings.py:357
 msgid ""
 "RetroDB could not read this disc's boot file, so it cannot name PCSX2's "
 "per-game settings file."
@@ -8298,22 +8309,22 @@ msgstr ""
 "I-RetroDB ayikwazanga ukufunda ifayela lokuqalisa lale diski, ngakho "
 "ayikwazi ukuqamba ifayela lezilungiselelo zomdlalo ngamunye le-PCSX2."
 
-#: services/standalone_settings.py:364
+#: services/standalone_settings.py:367
 msgid "Settings path outside the data folder."
 msgstr "Indlela yezilungiselelo ingaphandle kwefolda yedatha."
 
-#: services/standalone_settings.py:385 templates/game_detail.html:113
+#: services/standalone_settings.py:388 templates/game_detail.html:113
 msgid "No emulator is set up for this system."
 msgstr "Ayikho i-emulator esethelwe le sistimu."
 
-#: services/standalone_settings.py:402
+#: services/standalone_settings.py:405
 #, python-format
 msgid "Run %(name)s once so it creates its settings, then play again."
 msgstr ""
 "Qalisa i-%(name)s kanye ukuze idale izilungiselelo zayo, bese udlala "
 "futhi."
 
-#: services/standalone_settings.py:513
+#: services/standalone_settings.py:516
 msgid "The player has no core for this system."
 msgstr "Isidlali asinayo i-core yalesi sistimu."
 

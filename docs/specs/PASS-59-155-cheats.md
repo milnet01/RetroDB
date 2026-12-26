@@ -99,7 +99,7 @@ resolves outside it, then swap the staging folder in with `os.replace`. The
 pack's old folder goes only after the swap. No checksum is published for
 any pack, so none is checked. Only files with the pack's own extension are
 kept. Redirects are followed: GitHub serves both its packs from other
-hosts. The download fails unless it ends on a libretro or GitHub host
+hosts. A download holding no such file fails, and the old pack stays. The download fails unless it ends on a libretro or GitHub host
 (`services/cheats.py::_PACK_HOSTS`).
 
 ### 4.3 Import
@@ -162,7 +162,10 @@ which reads the disc the first time and stores both.
 **Player.** The game's own list lives at
 `data/player/settings/game/<id>.cht`, a copy of its `cheat_source`, made
 the first time the panel saves. A switch sets that cheat's
-`cheatN_enable = "true"` or `"false"`. Two keys join `_BASE_KEYS` (and so
+`cheatN_enable = "true"` or `"false"`. A save is refused while the game runs:
+the session's end would copy RetroArch's file over it. A description used
+twice is numbered (`Name (2)`), so each cheat has its own switch. No more
+rows are read than the file's highest `cheatN_` index, nor than 10,000. Two keys join `_BASE_KEYS` (and so
 `_PROTECTED_KEYS`): `cheat_database_path` (the profile's `cheats/`) and
 `apply_cheats_after_load = "true"`. At launch, `launch_args` copies the
 game's `.cht` to

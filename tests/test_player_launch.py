@@ -404,12 +404,14 @@ def test_inv17_second_player_session_refused(launch_client, monkeypatch):
     launcher.active.return_value = [running]
     monkeypatch.setattr('routes.launch.get_launcher', lambda: launcher)
     monkeypatch.setattr('routes.launch.launches_on_player', lambda gid: True)
-    monkeypatch.setattr('routes.launch.query', lambda sql, args=(), one=False: [{'id': 7}])
+    monkeypatch.setattr('routes.launch.query', lambda sql, args=(), one=False:
+                        {'title': 'Other Game'} if one else [{'id': 7}])
     resolve = MagicMock()
     monkeypatch.setattr('routes.launch.resolve_launch_context', resolve)
     rv = launch_client.post('/api/game/2/launch', headers={'X-CSRF-Token': 'test-csrf-token'})
     assert rv.status_code == 409
     assert rv.get_json()['existing_token'] == 'tok-a'
+    assert 'Other Game' in rv.get_json()['confirm']
     resolve.assert_not_called()
     launcher.launch.assert_not_called()
 

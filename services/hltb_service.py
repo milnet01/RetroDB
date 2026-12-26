@@ -416,14 +416,17 @@ class HLTBLookup:
         if not game:
             raise GameNotFound(_('Game not found'))
 
-        title = search_title or game['title']
-        alt_titles = extract_alt_titles(game.get('alternate_titles'))
+        title = str(search_title or '').strip() or game['title']
+        # The stored IGDB id and alternate titles stand for the game's own
+        # title; typed text is searched as typed.
+        own = title.casefold() == (game.get('title') or '').strip().casefold()
+        alt_titles = extract_alt_titles(game.get('alternate_titles')) if own else None
 
         try:
             result = lookup_playtime(title, game['system_folder'],
                                      year=release_year(game.get('release_date')),
                                      alternate_titles=alt_titles, raise_unavailable=True,
-                                     igdb_id=game.get('igdb_id'),
+                                     igdb_id=game.get('igdb_id') if own else None,
                                      platform_name=game.get('system_name'))
         except HLTBUnavailable:
             raise HLTBNotAnswering(_('The play time sources are not answering. Try again later.')) from None
@@ -442,6 +445,8 @@ class HLTBLookup:
                         hltb_id=result.get('game_id'), players=result.get('players'),
                         reviewed=False, source=result.get('source'))
             _drop_listing_caches()
+            # An older queued row must not later clear or replace this match.
+            _drop_queued(game_id)
 
         return {
             **reply,
@@ -521,6 +526,8 @@ class HLTBLookup:
         playtime = payload.get('playtime')
         if not playtime:
             raise MissingPlaytime(_('No playtime provided'))
+        if not query("SELECT 1 FROM games WHERE id = ?", (game_id,), one=True):
+            raise GameNotFound(_('Game not found'))
 
         write_match(execute, game_id, playtime=playtime,
                     match_name=payload.get('match_name'),
@@ -576,8 +583,10 @@ class HLTBPendingQueue:
         return items
 
     def _apply(self, pending_row):
-        # keep_old: queue_stored_suspects queues a saved match without its
-        # source ID or report count, so applying that row must not erase them.
+        # queue_stored_suspects queues a saved match without its source ID or
+        # report count, so applying that row must not erase them.
+        keep = (('hltb_id', 'hltb_players', 'playtime_source_id', 'playtime_reports')
+                if pending_row.get('reason') in STORED_REASONS else ())
         write_match(execute, pending_row['game_id'],
                     playtime=pending_row.get('playtime'),
                     match_name=pending_row.get('match_name'),
@@ -586,8 +595,7 @@ class HLTBPendingQueue:
                     hltb_id=pending_row.get('hltb_id'),
                     players=pending_row.get('players'),
                     reviewed=True,
-                    keep_old=('hltb_id', 'hltb_players', 'playtime_source_id',
-                              'playtime_reports'),
+                    keep_old=keep,
                     source=_lookup_source(pending_row.get('source')))
         _drop_listing_caches()
         execute("DELETE FROM hltb_pending_matches WHERE id = ?", (pending_row['id'],))

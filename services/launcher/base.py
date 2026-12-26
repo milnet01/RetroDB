@@ -56,6 +56,8 @@ class LaunchContext:
     # player a check that says whether the game's save files changed.
     user_id: Optional[int] = None
     save_check: Optional[Callable[[], bool]] = None
+    # Called with the process id once the player has started.
+    on_start: Optional[Callable[[int], None]] = None
 
 
 @dataclass(frozen=True)

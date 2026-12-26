@@ -69,8 +69,9 @@ def _status_to_dict(s):
 # -----------------------------------------------------------------------------
 
 # Held from the one-session check to the spawn: two launches at once both
-# passed the check (PASS-59-244). A launch takes moments; a core download
-# runs in the background, not under it.
+# passed the check (PASS-59-244). Network calls stay outside it, so a blocked
+# network holds up one person's Play, not everyone's: core information is
+# fetched before it, and a missing core is answered after it.
 _launch_lock = threading.Lock()
 
 
@@ -78,8 +79,26 @@ _launch_lock = threading.Lock()
 @login_required
 @handle_api_errors
 def api_launch_game(game_id):
-    with _launch_lock:
-        return _launch_game(game_id)
+    from services import player_bios
+    if player_bios.bios_folder() is not None:
+        player_cores.fetch_info_backing_off()
+    try:
+        with _launch_lock:
+            return _launch_game(game_id)
+    except player_cores.CoreMissing as e:
+        return _install_core(e)
+
+
+def _install_core(e):
+    """PASS-59-81 §4.5 — download the core in the background and let the Play
+    button send the launch again when it lands."""
+    if not get_setting('player_core_downloads', True) or player_cores.buildbot_dir() is None:
+        return error(str(e), 422)
+    from services.jobs import player_cores_job
+    job_id = player_cores_job.request([(e.core, e.system_id)])
+    return success(installing={'core': e.core, 'system': e.system_name,
+                               'bytes': player_cores.download_size(e.core),
+                               'job_id': job_id}), 202
 
 
 def _launch_denied():
@@ -112,8 +131,15 @@ def _launch_game(game_id):
         player_ids = {r['id'] for r in query("SELECT id FROM emulators WHERE is_player = 1")}
         busy = next((h for h in running if h.emulator_id in player_ids), None)
         if busy and busy.game_id != game_id:
+            other = query("SELECT title FROM games WHERE id = ?", (busy.game_id,), one=True)
+            title = (other or {}).get('title') or ''
             return error(_('The player is already running another game'), 409,
-                         existing_token=busy.token)
+                         existing_token=busy.token,
+                         confirm=_('%(title)s is running in the player. Stop it and '
+                                   'start this game?', title=title))
+        # A player started before RetroDB restarted is in no list here.
+        if not busy and player.settle_left_session():
+            return error(_('The player is already running another game'), 409)
 
     # 409 if same game already running and policy is reject
     policy = get_setting('launch_concurrent_same_game', 'reject')
@@ -127,24 +153,18 @@ def _launch_game(game_id):
                      existing_token=existing.token)
     if existing and policy == 'kill_and_relaunch':
         try:
-            launcher.kill(existing.token, timeout_s=5.0)
+            stopped = launcher.kill(existing.token, timeout_s=5.0).state != 'running'
         except LauncherError as e:
             logger.warning('Could not stop game %s before relaunch: %s', game_id, e)
+            stopped = False
+        if not stopped:
             return error(_('Could not stop the copy of this game that is already running.'), 500)
 
     # Resolve
     try:
         ctx = resolve_launch_context(game_id)
-    except player_cores.CoreMissing as e:
-        # PASS-59-81 §4.5 — download the core in the background and let the
-        # Play button send the launch again when it lands.
-        if not get_setting('player_core_downloads', True) or player_cores.buildbot_dir() is None:
-            return error(str(e), 422)
-        from services.jobs import player_cores_job
-        job_id = player_cores_job.request([(e.core, e.system_id)])
-        return success(installing={'core': e.core, 'system': e.system_name,
-                                   'bytes': player_cores.download_size(e.core),
-                                   'job_id': job_id}), 202
+    except player_cores.CoreMissing:
+        raise       # answered outside the launch lock
     except LaunchResolutionError as e:
         return error(str(e), 422)
     if ctx.is_player:
@@ -328,9 +348,12 @@ def _game_info(h):
     """, (h.emulator_id, h.game_id), one=True)
     if not row:
         return {'title': '', 'disk_swap': False}
+    # The player takes commands only on its launch's own port; without one
+    # the command would reach the user's own RetroArch.
+    listens = not row['is_player'] or bool(get_launcher().command_port(h.token))
     return {
         'title': row['title'] or '',
-        'disk_swap': bool(row['is_retroarch'] or row['is_player'])
+        'disk_swap': bool(row['is_retroarch'] or row['is_player']) and listens
                      and (row['rom_path'] or '').lower().endswith('.m3u'),
     }
 

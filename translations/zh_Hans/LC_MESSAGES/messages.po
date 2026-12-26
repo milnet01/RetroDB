@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 17:40+0200\n"
+"POT-Creation-Date: 2026-12-26 17:44+0200\n"
 "PO-Revision-Date: 2026-07-01 09:16+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hans\n"
@@ -222,14 +222,15 @@ msgstr "未找到系统，或该系统没有包含成就的游戏"
 #: routes/achievements.py:179 routes/achievements.py:469
 #: routes/bonus_discs.py:314 routes/bonus_discs.py:366 routes/cheats.py:31
 #: routes/cheats.py:49 routes/collections.py:323 routes/collections.py:595
-#: routes/emulators.py:330 routes/emulators.py:343 routes/games.py:668
+#: routes/emulators.py:332 routes/emulators.py:345 routes/games.py:668
 #: routes/games.py:976 routes/games.py:1105 routes/games.py:1233
 #: routes/games.py:1404 routes/games.py:1516 routes/games.py:1557
 #: routes/games_ai.py:43 routes/games_media.py:42 routes/games_media.py:88
 #: routes/games_media.py:160 routes/games_media.py:227
-#: routes/games_media.py:260 routes/launch.py:279 routes/reports.py:925
-#: routes/reports.py:1027 routes/trophies.py:1023 services/cheats.py:1082
+#: routes/games_media.py:260 routes/launch.py:299 routes/reports.py:925
+#: routes/reports.py:1027 routes/trophies.py:1023 services/cheats.py:1125
 #: services/hltb_service.py:291 services/hltb_service.py:417
+#: services/hltb_service.py:530
 msgid "Game not found"
 msgstr "未找到游戏"
 
@@ -681,7 +682,7 @@ msgstr "未提供游戏 ID"
 msgid "Unknown scrape mode"
 msgstr "未知的抓取模式"
 
-#: routes/cheats.py:47 services/cheats.py:614 services/cheats.py:1015
+#: routes/cheats.py:47 services/cheats.py:629 services/cheats.py:1058
 msgid "Send the names of the cheats to switch on."
 msgstr "请发送要开启的金手指名称。"
 
@@ -1482,37 +1483,37 @@ msgstr "name、binary_name、args_template 为必填项"
 msgid "nothing to update"
 msgstr "无内容可更新"
 
-#: routes/emulators.py:261
+#: routes/emulators.py:172 routes/emulators.py:359 routes/emulators.py:369
+msgid "Emulator not found"
+msgstr "未找到模拟器"
+
+#: routes/emulators.py:263
 msgid "system_id and emulator_id required"
 msgstr "需要 system_id 和 emulator_id"
 
-#: routes/emulators.py:264
+#: routes/emulators.py:266
 msgid "No such system or emulator."
 msgstr "没有这个系统或模拟器。"
 
-#: routes/emulators.py:308
+#: routes/emulators.py:310
 msgid "Send at least one setting."
 msgstr "请至少发送一项设置。"
 
-#: routes/emulators.py:313
+#: routes/emulators.py:315
 msgid "RetroDB does not manage that setting for this emulator."
 msgstr "RetroDB 不管理此模拟器的该项设置。"
 
-#: routes/emulators.py:315
+#: routes/emulators.py:317
 msgid "Fullscreen is set per system, in Settings > Emulators."
 msgstr "全屏按系统设置，位于 设置 > 模拟器。"
 
-#: routes/emulators.py:317
+#: routes/emulators.py:319
 msgid "That value is not one of the choices."
 msgstr "该值不在可选项中。"
 
-#: routes/emulators.py:345 services/standalone_settings.py:329
+#: routes/emulators.py:347 services/standalone_settings.py:332
 msgid "RetroDB manages per-game settings for DuckStation, PCSX2 and RPCS3 only."
 msgstr "RetroDB 仅为 DuckStation、PCSX2 和 RPCS3 管理单个游戏的设置。"
-
-#: routes/emulators.py:357 routes/emulators.py:367
-msgid "Emulator not found"
-msgstr "未找到模拟器"
 
 #: routes/games.py:92 routes/museum.py:865
 #, python-format
@@ -1762,67 +1763,72 @@ msgstr "无法导入该盒子文件。"
 msgid "Title required"
 msgstr "必须填写标题"
 
-#: routes/launch.py:94
+#: routes/launch.py:113
 #, python-format
 msgid "This action requires the \"%(perm)s\" permission"
 msgstr "此操作需要“%(perm)s”权限"
 
-#: routes/launch.py:115
+#: routes/launch.py:136 routes/launch.py:142
 msgid "The player is already running another game"
 msgstr "播放器正在运行另一个游戏"
 
-#: routes/launch.py:126
+#: routes/launch.py:138
+#, python-format
+msgid "%(title)s is running in the player. Stop it and start this game?"
+msgstr ""
+
+#: routes/launch.py:152
 msgid "This game is already running"
 msgstr "该游戏已在运行中"
 
-#: routes/launch.py:133
+#: routes/launch.py:161
 msgid "Could not stop the copy of this game that is already running."
 msgstr "无法停止已在运行的这个游戏副本。"
 
-#: routes/launch.py:180
+#: routes/launch.py:200
 #, python-format
 msgid "Could not start %(program)s. The server log has the details."
 msgstr "无法启动 %(program)s。详情请查看服务器日志。"
 
-#: routes/launch.py:222
+#: routes/launch.py:242
 msgid "RetroArch is not built for this computer."
 msgstr "RetroArch 没有适用于这台电脑的版本。"
 
-#: routes/launch.py:234
+#: routes/launch.py:254
 msgid "Cores are not built for this computer."
 msgstr "没有为这台电脑构建的核心。"
 
-#: routes/launch.py:237
+#: routes/launch.py:257
 msgid "The player is not installed."
 msgstr "播放器未安装。"
 
-#: routes/launch.py:246
+#: routes/launch.py:266
 msgid "No system with games has a player core."
 msgstr "没有任何有游戏的系统拥有播放器核心。"
 
-#: routes/launch.py:258
+#: routes/launch.py:278
 msgid ""
 "Could not fetch the list of cores. Check the internet connection and try "
 "again."
 msgstr "无法获取核心列表。请检查网络连接后重试。"
 
-#: routes/launch.py:263
+#: routes/launch.py:283
 msgid "Every core is up to date."
 msgstr "所有核心均为最新。"
 
-#: routes/launch.py:281
+#: routes/launch.py:301
 msgid "Player settings reset to recommended"
 msgstr "播放器设置已重置为推荐值"
 
-#: routes/launch.py:295 routes/launch.py:313 routes/launch.py:359
+#: routes/launch.py:315 routes/launch.py:333 routes/launch.py:382
 msgid "That game is no longer running"
 msgstr "该游戏已不在运行"
 
-#: routes/launch.py:361
+#: routes/launch.py:384
 msgid "This game has no disk list to swap through"
 msgstr "此游戏没有可切换的光盘列表"
 
-#: routes/launch.py:368
+#: routes/launch.py:391
 #, python-format
 msgid ""
 "RetroArch is not accepting commands. In RetroArch, turn on Settings > "
@@ -1831,7 +1837,7 @@ msgstr ""
 "RetroArch 未接受命令。请在 RetroArch 中打开 Settings > Network > Network Commands（端口"
 " %(port)s）。"
 
-#: routes/launch.py:371
+#: routes/launch.py:394
 msgid "Next disk inserted"
 msgstr "已插入下一张光盘"
 
@@ -3042,75 +3048,80 @@ msgstr "你没有权限使用此功能"
 msgid "This action requires administrator privileges"
 msgstr "此操作需要管理员权限"
 
-#: services/cheats.py:156
+#: services/cheats.py:157
 #, python-format
 msgid "%(name)s is too large to be a cheat file."
 msgstr "%(name)s 太大，不可能是金手指文件。"
 
-#: services/cheats.py:276 services/cheats.py:282 services/cheats.py:301
+#: services/cheats.py:279 services/cheats.py:285 services/cheats.py:304
 msgid "Not a cheat file."
 msgstr "不是金手指文件。"
 
-#: services/cheats.py:288
+#: services/cheats.py:291
 msgid "A PCSX2 file with no CRC in its name or its gametitle line."
 msgstr "PCSX2 文件的名称和 gametitle 行中都没有 CRC。"
 
-#: services/cheats.py:295
+#: services/cheats.py:298
 msgid "A RetroArch file whose folder names no single system."
 msgstr "RetroArch 文件所在的文件夹没有对应到单一系统。"
 
-#: services/cheats.py:300
+#: services/cheats.py:303
 msgid "A DuckStation file not named by its serial."
 msgstr "DuckStation 文件没有以序列号命名。"
 
-#: services/cheats.py:309
+#: services/cheats.py:312
 msgid "That folder was not found."
 msgstr "未找到该文件夹。"
 
-#: services/cheats.py:312
+#: services/cheats.py:315
 msgid "That folder is RetroDB's own cheat store."
 msgstr "该文件夹是 RetroDB 自己的金手指存储位置。"
 
-#: services/cheats.py:454
+#: services/cheats.py:457
 msgid "RetroDB cannot read cheat.7z on this computer."
 msgstr "RetroDB 无法在这台电脑上读取 cheat.7z。"
 
-#: services/cheats.py:470
+#: services/cheats.py:473
 #, python-format
 msgid "7-Zip could not be fetched: %(error)s"
 msgstr "无法获取 7-Zip：%(error)s"
 
-#: services/cheats.py:474
+#: services/cheats.py:477
 msgid "cheat.7z holds no MAME cheat files."
 msgstr "cheat.7z 中没有 MAME 金手指文件。"
 
-#: services/cheats.py:488 services/cheats.py:520 services/cheats.py:531
+#: services/cheats.py:491 services/cheats.py:526 services/cheats.py:537
+#: services/cheats.py:552
 msgid "cheat.7z could not be read."
 msgstr "无法读取 cheat.7z。"
 
-#: services/cheats.py:509
+#: services/cheats.py:512
 msgid "cheat.7z is larger than 1 GiB unpacked."
 msgstr "cheat.7z 解压后超过 1 GiB。"
 
-#: services/cheats.py:617 services/cheats.py:874 services/cheats.py:897
-#: services/cheats.py:1013 services/cheats.py:1048 services/cheats.py:1056
-#: services/cheats.py:1064 services/cheats.py:1071
+#: services/cheats.py:632 services/cheats.py:902 services/cheats.py:939
+#: services/cheats.py:1056 services/cheats.py:1091 services/cheats.py:1099
+#: services/cheats.py:1107 services/cheats.py:1114
 msgid "No cheats were found for this game."
 msgstr "未找到此游戏的金手指。"
 
-#: services/cheats.py:865 services/cheats.py:883
+#: services/cheats.py:893 services/cheats.py:925
 msgid "The player has no cheats for this system."
 msgstr "播放器没有此系统的金手指。"
 
-#: services/cheats.py:889
+#: services/cheats.py:917
+msgid "This game is running. Change its cheats after you close it."
+msgstr ""
+
+#: services/cheats.py:931
 msgid "That cheat list is not one of this game's."
 msgstr "该金手指列表不属于此游戏。"
 
-#: services/cheats.py:1060 services/cheats.py:1092
+#: services/cheats.py:1103 services/cheats.py:1135
 msgid "Cheats work in the player, DuckStation, PCSX2 and MAME."
 msgstr "金手指可在播放器、DuckStation、PCSX2 和 MAME 中使用。"
 
-#: services/cheats.py:1085
+#: services/cheats.py:1128
 msgid "FinalBurn Neo's cheats are switched on in RetroArch's menu while you play."
 msgstr "FinalBurn Neo 的金手指需要在游玩时通过 RetroArch 菜单开启。"
 
@@ -3123,29 +3134,29 @@ msgstr "未知的审核筛选条件"
 msgid "A play time must be a number of hours from 0 to %(max)s"
 msgstr "游玩时长必须是 0 到 %(max)s 之间的小时数"
 
-#: services/hltb_service.py:429 services/hltb_service.py:504
+#: services/hltb_service.py:432 services/hltb_service.py:509
 msgid "The play time sources are not answering. Try again later."
 msgstr "游玩时长来源没有响应。请稍后再试。"
 
-#: services/hltb_service.py:432
+#: services/hltb_service.py:435
 #, python-format
 msgid "No play time found for \"%(title)s\""
 msgstr "未找到“%(title)s”的游玩时长"
 
-#: services/hltb_service.py:468
+#: services/hltb_service.py:473
 msgid "No search query provided"
 msgstr "未提供搜索关键词"
 
-#: services/hltb_service.py:507
+#: services/hltb_service.py:512
 #, python-format
 msgid "No play time found for \"%(query)s\""
 msgstr "未找到“%(query)s”的游玩时长"
 
-#: services/hltb_service.py:523
+#: services/hltb_service.py:528
 msgid "No playtime provided"
 msgstr "未提供游玩时长"
 
-#: services/hltb_service.py:605
+#: services/hltb_service.py:613
 msgid "Pending match not found"
 msgstr "未找到待处理的匹配项"
 
@@ -7563,17 +7574,17 @@ msgid "{title} ({count} version)"
 msgid_plural "{title} ({count} versions)"
 msgstr[0] "{title}（{count} 个版本）"
 
-#: services/launch_resolver.py:233
+#: services/launch_resolver.py:237
 #, python-format
 msgid "Unknown template variable: %(name)s"
 msgstr "未知的模板变量：%(name)s"
 
-#: services/launch_resolver.py:314 services/player.py:328
+#: services/launch_resolver.py:318 services/player.py:343
 #, python-format
 msgid "Cannot parse %(field)s %(value)s: %(error)s"
 msgstr "无法解析 %(field)s %(value)s：%(error)s"
 
-#: services/launch_resolver.py:319
+#: services/launch_resolver.py:323
 msgid ""
 "Set the path at /settings/emulators (Edit row → Binary path override) or "
 "click Auto-detect, or install the emulator with your package manager so "
@@ -7582,98 +7593,98 @@ msgstr ""
 "请在 /settings/emulators 设置路径（该行的“编辑”→“程序路径覆盖”）或点击“自动检测”，或用包管理器安装该模拟器，使其位于 "
 "PATH 中。"
 
-#: services/launch_resolver.py:333
+#: services/launch_resolver.py:341
 #, python-format
 msgid "The binary path override is not a program that can run: %(path)s."
 msgstr "程序路径覆盖指向的不是可运行的程序：%(path)s。"
 
-#: services/launch_resolver.py:347
+#: services/launch_resolver.py:355
 #, python-format
 msgid "Emulator program not found on PATH: %(name)s."
 msgstr "在 PATH 中找不到模拟器程序：%(name)s。"
 
-#: services/launch_resolver.py:381
+#: services/launch_resolver.py:389
 #, python-format
 msgid "No emulator configured for system %(system)s"
 msgstr "系统 %(system)s 未配置模拟器"
 
-#: services/launch_resolver.py:528
+#: services/launch_resolver.py:540
 #, python-format
 msgid "%(name)s must be a whole argument in args_template, not part of %(token)s"
 msgstr "%(name)s 必须是 args_template 中的一个完整参数，而不是 %(token)s 的一部分"
 
-#: services/launch_resolver.py:533
+#: services/launch_resolver.py:545
 #, python-format
 msgid "Cannot read args_template at %(token)s: %(error)s"
 msgstr "无法读取 args_template 中的 %(token)s：%(error)s"
 
-#: services/launch_resolver.py:565
+#: services/launch_resolver.py:577
 #, python-format
 msgid "ROM file not found: %(path)s"
 msgstr "找不到 ROM 文件：%(path)s"
 
-#: services/launch_resolver.py:567
+#: services/launch_resolver.py:579
 #, python-format
 msgid "ROM path is not a file or folder: %(path)s"
 msgstr "ROM 路径既不是文件也不是文件夹：%(path)s"
 
-#: services/launch_resolver.py:571
+#: services/launch_resolver.py:583
 #, python-format
 msgid "ROM path is outside the configured scan folders: %(path)s"
 msgstr "ROM 路径在已配置的扫描文件夹之外：%(path)s"
 
-#: services/launch_resolver.py:575
+#: services/launch_resolver.py:587
 #, python-format
 msgid "Not launching %(name)s: %(problem)s"
 msgstr "不启动 %(name)s：%(problem)s"
 
-#: services/launch_resolver.py:658
+#: services/launch_resolver.py:670
 #, python-format
 msgid "The player has no core for system %(system)s"
 msgstr "播放器没有系统 %(system)s 的核心"
 
-#: services/launch_resolver.py:663
+#: services/launch_resolver.py:675
 #, python-format
 msgid "No core for %(system)s is built for this computer."
 msgstr "没有为这台电脑构建的 %(system)s 核心。"
 
-#: services/launch_resolver.py:683 services/player.py:386
+#: services/launch_resolver.py:695 services/player.py:402
 #, python-format
 msgid "Cannot write the player's settings (%(file)s): %(error)s"
 msgstr "无法写入播放器设置（%(file)s）：%(error)s"
 
-#: services/launch_resolver.py:725
+#: services/launch_resolver.py:738
 #, python-format
 msgid "Game %(id)s not found"
 msgstr "找不到游戏 %(id)s"
 
-#: services/launch_resolver.py:731
+#: services/launch_resolver.py:744
 msgid "The emulator chosen for this game no longer exists"
 msgstr "为这个游戏选择的模拟器已不存在"
 
-#: services/launch_resolver.py:733
+#: services/launch_resolver.py:746
 #, python-format
 msgid "The emulator %(name)s is turned off"
 msgstr "模拟器 %(name)s 已关闭"
 
-#: services/launch_resolver.py:748
+#: services/launch_resolver.py:761
 #, python-format
 msgid ""
 "RetroArch is chosen for system %(system)s, but no RetroArch core is set "
 "for it"
 msgstr "系统 %(system)s 选择了 RetroArch，但没有为它设置 RetroArch 核心"
 
-#: services/launch_resolver.py:753
+#: services/launch_resolver.py:766
 #, python-format
 msgid "RetroArch core not found: %(path)s"
 msgstr "找不到 RetroArch 核心：%(path)s"
 
-#: services/player.py:320
+#: services/player.py:335
 #, python-format
 msgid "The player cannot use a path containing '|': %(path)s"
 msgstr "播放器无法使用包含 '|' 的路径：%(path)s"
 
-#: services/player_cores.py:630
+#: services/player_cores.py:661
 #, python-format
 msgid "Player core not found: %(path)s"
 msgstr "找不到播放器核心：%(path)s"
@@ -7812,38 +7823,38 @@ msgid ""
 "until %(when)s."
 msgstr "%(service)s 表示已达到其限额。在 %(when)s 之前,RetroDB 不会再次向它请求。"
 
-#: services/standalone_settings.py:336
+#: services/standalone_settings.py:339
 msgid ""
 "RetroDB could not read this disc's serial, so it cannot name the "
 "emulator's per-game settings file."
 msgstr "RetroDB 无法读取此光盘的序列号，因此无法确定模拟器的单个游戏设置文件名。"
 
-#: services/standalone_settings.py:346
+#: services/standalone_settings.py:349
 msgid ""
 "PCSX2 has two or more settings files for this game; remove the ones you "
 "do not use."
 msgstr "PCSX2 中此游戏有两个或更多设置文件；请删除不用的文件。"
 
-#: services/standalone_settings.py:354
+#: services/standalone_settings.py:357
 msgid ""
 "RetroDB could not read this disc's boot file, so it cannot name PCSX2's "
 "per-game settings file."
 msgstr "RetroDB 无法读取此光盘的引导文件，因此无法确定 PCSX2 的单个游戏设置文件名。"
 
-#: services/standalone_settings.py:364
+#: services/standalone_settings.py:367
 msgid "Settings path outside the data folder."
 msgstr "设置路径位于数据文件夹之外。"
 
-#: services/standalone_settings.py:385 templates/game_detail.html:113
+#: services/standalone_settings.py:388 templates/game_detail.html:113
 msgid "No emulator is set up for this system."
 msgstr "此系统尚未设置模拟器。"
 
-#: services/standalone_settings.py:402
+#: services/standalone_settings.py:405
 #, python-format
 msgid "Run %(name)s once so it creates its settings, then play again."
 msgstr "请先运行一次 %(name)s 以生成其设置，然后再次游玩。"
 
-#: services/standalone_settings.py:513
+#: services/standalone_settings.py:516
 msgid "The player has no core for this system."
 msgstr "播放器没有此系统的核心。"
 

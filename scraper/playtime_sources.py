@@ -151,6 +151,12 @@ def _has_a_time(figures):
                                             'average'))
 
 
+def _near_exact_or_all(scored):
+    """Only the near-exact titles when there is one: a lesser match must not
+    lend its times to a game whose own entry has none."""
+    return [c for c in scored if c[1] >= GOOD_MATCH] or scored
+
+
 class _Lookup:
     """One lookup_playtime call: its inputs and what each source reported."""
 
@@ -282,7 +288,7 @@ class _Lookup:
             return None
         try:
             token = scrape_igdb.igdb_auth()
-        except ValueError:
+        except scrape_igdb.IGDBNotConfigured:
             logger.info("Play time: IGDB credentials not set; asking RAWG")
             self.skipped.append('igdb')
             return None
@@ -305,6 +311,7 @@ class _Lookup:
                     term, self.system_folder or None)])
             if not candidates:
                 return None
+            candidates = _near_exact_or_all(candidates)
             candidates.sort(key=self._rank, reverse=True)
             candidates = candidates[:_MAX_CANDIDATES]
             times = self._igdb_times(token, [c[0]['id'] for c in candidates], several=True)
@@ -328,7 +335,7 @@ class _Lookup:
 
         def search(term):
             return [_rawg_candidate(hit) for hit in scrape_rawg.search_games(
-                term, self.system_folder or None) if (hit.get('playtime') or 0) > 0]
+                term, self.system_folder or None)]
 
         try:
             candidates = self._gather(search)
@@ -336,6 +343,8 @@ class _Lookup:
             logger.warning(f"Play time: RAWG did not answer for '{self.game_title}': {e}")
             self.failed.append('rawg')
             return None
+        candidates = [c for c in _near_exact_or_all(candidates)
+                      if (c[0]['playtime'] or 0) > 0]
         if service_limits.stopped(service_limits.RAWG) and not candidates:
             self.failed.append('rawg')
             return None

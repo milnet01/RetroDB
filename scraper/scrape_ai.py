@@ -16,6 +16,7 @@
 # =============================================================================
 
 import json
+import math
 import re
 import logging
 import os
@@ -662,7 +663,7 @@ def call_gemini(prompt, api_key, model, project_id=''):
             # concatenate all text parts to find the JSON
             texts = [p['text'] for p in parts if 'text' in p]
             if texts:
-                return '\n'.join(texts)
+                return ''.join(texts)
             logger.error("Gemini response: no text parts found")
             return None
         except (KeyError, IndexError, TypeError) as e:
@@ -829,6 +830,11 @@ def call_claude(prompt, api_key, model, web_search=False, **_kwargs):
 # RESPONSE PARSING & VALIDATION
 # =============================================================================
 
+# The keys a reply to the details prompt answers with.
+_ANSWER_KEYS = (*AI_FILLABLE_FIELDS, 'official_title')
+_SALES_KEYS = ('units_sold', 'all_platforms_units')
+
+
 def _parse_ai_response(raw_text):
     """Extract and validate JSON from AI response text.
 
@@ -858,7 +864,7 @@ def _parse_ai_response(raw_text):
         pass
 
     # Try to find JSON object in text
-    data = json_object(text)
+    data = json_object(text, _ANSWER_KEYS)
     if data:
         return _validate_all_fields(data)
 
@@ -933,6 +939,8 @@ def parse_units_sold(value):
             number = float(digits)
         except ValueError:
             return None
+    if not math.isfinite(number * scale):
+        return None
     count = int(round(number * scale))
     return count if _MIN_UNITS_SOLD <= count <= _MAX_UNITS_SOLD else None
 
@@ -970,7 +978,7 @@ def _says_no_value(raw_text, asked, ignored=()):
     unknown, so a reply leaving one out has not answered it, except a key in
     _COMPANION_OF whose main key is there. Unreadable text, or a value that
     was refused, is not this."""
-    data = json_object(raw_text) or {}
+    data = json_object(raw_text, asked) or {}
     keys = [key for key in asked
             if key in data or _COMPANION_OF.get(key) not in data]
     return bool(keys) and all(key in data for key in keys) and all(
@@ -1053,8 +1061,10 @@ def _validate_field(field_name, value):
 
     # An object, not text: stored as JSON, one date per region.
     if field_name == 'release_dates':
-        from services.release_dates import release_dates_json
-        return release_dates_json(value) or ''
+        # Cut like any source's: a padded day is only its year.
+        from services.release_dates import parse_release_dates, release_dates_json, source_date
+        dates = {code: source_date(when) for code, when in parse_release_dates(value).items()}
+        return release_dates_json({code: when for code, when in dates.items() if when}) or ''
 
     # A list is a comma-separated field written the JSON way, not text.
     if isinstance(value, (list, tuple)):
@@ -1209,7 +1219,7 @@ def _parse_sales(raw_text, title):
 
     An answer parse_units_sold refuses is logged as written, so a figure the
     parser should have read can be found (PASS-59-343)."""
-    data = json_object(raw_text) or {}
+    data = json_object(raw_text, _SALES_KEYS) or {}
     out = {}
 
     def read(key):
@@ -1337,7 +1347,7 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
             answered = True
             result = _parse_ai_response(raw_text)
             reply_text = raw_text
-            half_lost = not json_object(raw_text)
+            half_lost = not json_object(raw_text, _ANSWER_KEYS)
         else:
             half_lost = True
             said_none.append(False)  # no reply is not "no value"
@@ -1369,8 +1379,8 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
         if raw_text:
             answered = True
             result.update(_parse_sales(raw_text, title))
-            said_none.append(_says_no_value(raw_text, ('units_sold', 'all_platforms_units')))
-            half_lost = half_lost or not json_object(raw_text)
+            said_none.append(_says_no_value(raw_text, _SALES_KEYS))
+            half_lost = half_lost or not json_object(raw_text, _SALES_KEYS)
         else:
             half_lost = True
             said_none.append(False)
@@ -1448,9 +1458,11 @@ Respond with JSON only, in this shape:
 {{"differences": ["one short sentence per difference"]}}"""
 
 
-def json_object(raw_text):
+def json_object(raw_text, keys=None):
     """The JSON object an AI reply holds, fenced or with words around it; None
-    when there is none."""
+    when there is none. With `keys`, an object found among other text counts
+    only if it holds one of them, so a nested object of a cut-off reply is not
+    taken for the answer."""
     if not raw_text:
         return None
     text = raw_text.strip()
@@ -1469,7 +1481,7 @@ def json_object(raw_text):
                 found, _ = decoder.raw_decode(text, start)
             except json.JSONDecodeError:
                 continue
-            if isinstance(found, dict):
+            if isinstance(found, dict) and (keys is None or any(k in found for k in keys)):
                 data = found
                 break
         if data is None:

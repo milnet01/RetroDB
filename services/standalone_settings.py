@@ -145,6 +145,9 @@ def set_choice(emulator_id, scope, scope_id, setting, value) -> None:
             """, (emulator_id, scope, scope_id, setting, value))
         conn.commit()
     emu = query("SELECT * FROM emulators WHERE id = ?", (emulator_id,), one=True)
+    if scope == 'system' and emu.get('is_player') and setting == 'core':
+        from services import player_cores
+        player_cores.sync_system_core(scope_id)
     if scope == 'game' and emu.get('is_player') and setting != 'core':
         from services import player, player_cores
         player.release_keys(scope_id, player_cores.setting_keys(setting))
