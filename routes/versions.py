@@ -12,7 +12,7 @@ from flask_babel import gettext as _
 
 from services.auth import editor_required
 from services.game_query import systems_with_games
-from services.api_helpers import handle_api_errors, success, error
+from services.api_helpers import handle_api_errors, json_body, success, error
 from services import version_groups
 
 bp = Blueprint('versions', __name__)
@@ -30,7 +30,7 @@ def _link_error(exc):
 
 
 def _game_ids():
-    data = request.get_json(silent=True) or {}
+    data = json_body()
     ids = data.get('game_ids')
     return ids if isinstance(ids, list) else []
 

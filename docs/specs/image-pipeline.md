@@ -789,5 +789,8 @@ is a regression — flag it in code review.
 10. **The fill-only invariant extends to media columns.** Scraper
     UPDATEs wrap every `?` in
     `COALESCE(?, column_name)` (see CLAUDE.md "Scraper fill-only
-    invariant"); the pre-populate stale-clear step is the only place
-    that ever NULLs a media column outside of Full Re-scrape mode.
+    invariant"); outside Full Re-scrape mode, the pre-populate
+    stale-clear step is the only place a scrape NULLs a media column.
+    Actions a user asks for empty them too: Clear Missing References,
+    Clear RAWG Covers, Clear Scraped Data, the game page's Reset and
+    edit form, and deleting a screenshot.

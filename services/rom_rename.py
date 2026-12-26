@@ -7,6 +7,7 @@ file is deleted by Clean Missing ROMs, so a half-done rename is never kept.
 """
 import logging
 import os
+import threading
 
 from flask_babel import gettext as _
 
@@ -14,6 +15,10 @@ from services.database import get_db_with_context
 from services.disc_files import playlist_entry, rename_disc
 
 logger = logging.getLogger(__name__)
+
+# One rename at a time: os.rename overwrites on Linux and macOS, so two renames
+# to one name must not both pass the "is it taken?" check.
+_renaming = threading.Lock()
 
 
 class RenameRefused(Exception):
@@ -27,11 +32,10 @@ class RenameRefused(Exception):
 
 def _undo(done):
     """Put back what `done` records: 'file' and 'folder' (old, new) pairs,
-    and 'contents', the playlist's (path, text) before its rewrite."""
+    and 'contents', the (path, text) of each playlist before its rewrite."""
     def write_back():
-        path, text = done['contents']
-        with open(path, 'w', encoding='utf-8', errors='surrogateescape', newline='') as f:
-            f.write(text)
+        for path, text in done['contents']:
+            _replace_text(path, text)
 
     # Each step on its own, so one that fails does not stop the others.
     steps = (('file', lambda: rename_disc(done['file'][1], done['file'][0])),
@@ -62,12 +66,25 @@ def _record(game_id, new_path, done):
         return False
 
 
+def _replace_text(path, text):
+    """Write `text` to a temporary file that then replaces `path`, so a failed
+    write leaves the old file whole. Bytes that are not UTF-8 are kept."""
+    tmp = path + '.renaming'
+    try:
+        with open(tmp, 'w', encoding='utf-8', errors='surrogateescape', newline='') as f:
+            f.write(text)
+        os.replace(tmp, path)
+    except OSError:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        raise
+
+
 def _rewrite_playlist(m3u_path, old_base, new_base):
-    """Point the playlist's lines at its renamed folder; returns the old
-    text. A line names the folder when the path it names starts with it;
-    only that name changes, so the line keeps its own form. The new text goes to a
-    temporary file that then replaces the playlist, so a failed write
-    leaves the old playlist whole. Bytes that are not UTF-8 are kept."""
+    """Point the playlist's lines at a renamed folder; returns the old text,
+    or None when no line named it. A line names the folder when the path it
+    names starts with it; only that name changes, so the line keeps its own
+    form."""
     with open(m3u_path, encoding='utf-8', errors='surrogateescape', newline='') as f:
         text = f.read()
     lines = []
@@ -75,16 +92,22 @@ def _rewrite_playlist(m3u_path, old_base, new_base):
         if playlist_entry(line).startswith(old_base + os.sep):
             line = line.replace(old_base, new_base, 1)
         lines.append(line)
-    tmp = m3u_path + '.renaming'
-    try:
-        with open(tmp, 'w', encoding='utf-8', errors='surrogateescape', newline='') as f:
-            f.write(''.join(lines))
-        os.replace(tmp, m3u_path)
-    except OSError:
-        if os.path.exists(tmp):
-            os.remove(tmp)
-        raise
+    new_text = ''.join(lines)
+    if new_text == text:
+        return None
+    _replace_text(m3u_path, new_text)
     return text
+
+
+def _repoint_folder(folder, old_base, new_base, rewritten):
+    """Rewrite every playlist in `folder` that lists files in the renamed
+    folder, adding (path, old text) to `rewritten` as each one changes."""
+    for entry in sorted(os.listdir(folder)):
+        path = os.path.join(folder, entry)
+        if entry.lower().endswith('.m3u') and os.path.isfile(path):
+            old_text = _rewrite_playlist(path, old_base, new_base)
+            if old_text is not None:
+                rewritten.append((path, old_text))
 
 
 def rename_game_file(game_id, old_path, new_path):
@@ -94,6 +117,14 @@ def rename_game_file(game_id, old_path, new_path):
     the same name with it, and its lines are rewritten to match. Raises
     RenameRefused, with every file put back, when any step fails.
     """
+    with _renaming:
+        _rename_game_file(game_id, old_path, new_path)
+
+
+def _rename_game_file(game_id, old_path, new_path):
+    if (new_path != old_path and os.path.exists(new_path)
+            and not os.path.samefile(new_path, old_path)):
+        raise RenameRefused(_('A file with that name already exists'))
     done = {}
     if old_path.lower().endswith('.m3u'):
         folder = os.path.dirname(old_path)
@@ -109,7 +140,8 @@ def rename_game_file(game_id, old_path, new_path):
             try:
                 os.rename(old_folder, new_folder)
                 done['folder'] = (old_folder, new_folder)
-                done['contents'] = (old_path, _rewrite_playlist(old_path, old_base, new_base))
+                done['contents'] = []
+                _repoint_folder(folder, old_base, new_base, done['contents'])
             except OSError as e:
                 logger.error(f"Playlist rename of {old_path} undone: {e}")
                 _undo(done)

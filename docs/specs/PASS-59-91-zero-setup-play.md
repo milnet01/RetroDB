@@ -297,7 +297,8 @@ def read_disc_ids(rom_path: Path, system_folder: str) -> tuple[str, str | None]
   ELF named by `BOOT2`, as PCSX2 names its per-game files.
 - **When.** At the first launch of the game through a settings adapter, or
   the first GET of its emulator settings (§4.6 Routes), whichever comes first;
-  the result is stored. A missing `chdman` gives `''`.
+  the result is stored. `chdman` is the one saved on the ROM Tools page, by
+  default the one on `PATH`; when it is not found the serial is `''`.
 
 Probe, 2026-10-15, on this machine's library: a scratch prototype of this
 reader returned a serial for 40 of 40 `.chd` files picked by `shuf -n 40`
@@ -513,7 +514,7 @@ binary detection (§4.2) only.
   its first track's type.
   *Test:* `tests/test_disc_serial.py` — stub `chdman` reporting `TYPE:MODE1`
   and then `TYPE:MODE2_RAW` over the same fixture sectors laid out for each;
-  both give the serial. No `chdman` on `PATH` → `('', None)`.
+  both give the serial. No `chdman` found → `('', None)`.
   *Breaks when:* one fixed offset is used, which breaks every `MODE1` PS2
   CHD (the prototype's second version read 2 of 25).
 

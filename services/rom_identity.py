@@ -8,6 +8,7 @@
 
 import hashlib
 import logging
+import lzma
 import os
 import zipfile
 import zlib
@@ -62,7 +63,8 @@ def file_md5(rom_path, limit=MAX_MD5_FILE, raise_unreadable=False):
             with open(rom_path, 'rb') as f:
                 _read_into(digest, f)
         return digest.hexdigest()
-    except (OSError, ValueError, RuntimeError, EOFError, zipfile.BadZipFile, zlib.error) as e:
+    except (OSError, ValueError, RuntimeError, EOFError, zipfile.BadZipFile, zlib.error,
+            lzma.LZMAError) as e:
         logger.debug(f"Could not read {rom_path}: {e}")
         if raise_unreadable:
             raise OSError(f"Could not read {rom_path}: {e}") from e

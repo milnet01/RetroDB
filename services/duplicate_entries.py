@@ -104,6 +104,10 @@ def find_groups(system_id=None):
 def reject(game_ids):
     """Mark the games as not duplicates of each other."""
     ids = _clean_ids(game_ids)
+    found = query(f"SELECT COUNT(*) AS n FROM games WHERE id IN ({','.join('?' * len(ids))})",
+                  tuple(ids), one=True)['n']
+    if found != len(ids):
+        raise MergeError('not_found')
     for i, a in enumerate(ids):
         for b in ids[i + 1:]:
             execute("INSERT OR IGNORE INTO duplicate_rejections (game_a, game_b) VALUES (?, ?)",
@@ -251,8 +255,13 @@ def merge(keep_id, remove_ids, copies=False):
                              (keep_id, gone_id))
                 conn.execute(f"DELETE FROM {table} WHERE {column} = ?", (gone_id,))
             _move_setting_choices(conn, keep_id, gone_id)
-            conn.execute("UPDATE games SET parent_game_id = ? WHERE parent_game_id = ? AND id != ?",
-                         (keep_id, gone_id, keep_id))
+            # A disc hangs off a game, never off another disc: with a bonus
+            # disc kept, the removed game's discs go to that disc's parent.
+            owner = keep.get('parent_game_id')
+            if not keep.get('is_bonus_disc') or owner in (None, gone_id):
+                owner = keep_id
+            conn.execute("UPDATE games SET parent_game_id = ? WHERE parent_game_id = ? "
+                         "AND id NOT IN (?, ?)", (owner, gone_id, keep_id, owner))
             if keep.get('parent_game_id') == gone_id:
                 sets['parent_game_id'] = None
                 # PASS-59-796 — the kept disc is now the game itself. Left a

@@ -187,7 +187,9 @@ def _game_follows(old_path, new_path):
     if not gone:
         return
     if kept is None:
-        execute("UPDATE games SET rom_path = ? WHERE id = ?", (new_path, gone[0]))
+        size = os.path.getsize(new_path) if os.path.isfile(new_path) else None
+        execute("UPDATE games SET rom_path = ?, file_size = COALESCE(?, file_size) WHERE id = ?",
+                (new_path, size, gone[0]))
         kept, gone = {'id': gone[0]}, gone[1:]
     if gone:
         merge(kept['id'], gone, copies=True)
@@ -737,6 +739,12 @@ def api_archive_scanner_clean():
 
     if safe_path(path, _get_rom_path()) is None:
         return error(_('Invalid path'), 400)
+
+    # The default patterns would stand in for the saved list, which may
+    # remove nothing at all.
+    if rom_tools_config_unreadable():
+        return error(_('The saved ROM Tools settings could not be read, so nothing was '
+                       'removed. Fix or remove data/rom_tools_config.json.'), 409)
 
     settings = load_rom_tools_config()
     unwanted_patterns = settings.get('unwanted_patterns', [])

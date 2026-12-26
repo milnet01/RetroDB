@@ -10,7 +10,7 @@ from flask_babel import gettext as _
 
 from services.auth import editor_required
 from services.game_query import systems_with_games
-from services.api_helpers import handle_api_errors, success, error
+from services.api_helpers import handle_api_errors, json_body, success, error
 from services import duplicate_entries
 
 bp = Blueprint('duplicate_entries', __name__)
@@ -47,7 +47,7 @@ def api_duplicate_entries():
 @editor_required
 @handle_api_errors
 def api_duplicate_entries_merge():
-    data = request.get_json(silent=True) or {}
+    data = json_body()
     remove = data.get('remove_ids')
     if not isinstance(remove, list):
         remove = []
@@ -62,7 +62,7 @@ def api_duplicate_entries_merge():
 @editor_required
 @handle_api_errors
 def api_duplicate_entries_reject():
-    data = request.get_json(silent=True) or {}
+    data = json_body()
     ids = data.get('game_ids')
     try:
         duplicate_entries.reject(ids if isinstance(ids, list) else [])

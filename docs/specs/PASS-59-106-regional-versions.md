@@ -109,8 +109,8 @@ ALTER TABLE games ADD COLUMN screenscraper_id INTEGER;
 ```
 
 Group rules. `services/version_groups.py` keeps them on link and unlink.
-RetroDB never turns `PRAGMA foreign_keys` on, so the `ON DELETE` clauses
-above do nothing; the migration's triggers keep the rules when a row is
+`get_db()` turns `PRAGMA foreign_keys` on, so the `ON DELETE` clauses
+above apply; the migration's triggers keep the group rules when a row is
 deleted, becomes a bonus disc, or changes system:
 
 - Every member of a group has the same `system_id`.
