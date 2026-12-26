@@ -1,6 +1,9 @@
 - version: 4.0.0
   date: '2026-12-09'
   tags:
+  - type: performance
+    label: "Les récupérations en masse prennent environ deux fois moins de temps. RetroDB traite maintenant trois jeux à la fois, sans interroger aucun service plus vite qu'il ne l'autorise. En cas de pause ou d'annulation, ces trois jeux se terminent d'abord"
+    en: "Bulk scrapes take about half the time. RetroDB now works on three games at once, while still asking each service no faster than it allows. Pausing or cancelling lets those three finish first"
   - type: feature
     label: "Fichiers ignorés peut décompresser une archive que son système ne lit pas. Le jeu est placé à côté de l'archive sous le même nom, et l'archive est déplacée dans la Corbeille"
     en: "Skipped Files can unpack an archive its system does not read. The game goes beside the archive under the same name, and the archive moves to the Recycle Bin"

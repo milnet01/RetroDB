@@ -1,6 +1,9 @@
 - version: 4.0.0
   date: '2026-12-09'
   tags:
+  - type: performance
+    label: "批量抓取所需的时间减少了大约一半。RetroDB 现在同时处理三个游戏，而对每个服务的请求仍不会超过其允许的速度。暂停或取消时，这三个游戏会先完成"
+    en: "Bulk scrapes take about half the time. RetroDB now works on three games at once, while still asking each service no faster than it allows. Pausing or cancelling lets those three finish first"
   - type: feature
     label: "“跳过的文件”现在可以解压其系统无法读取的压缩包。游戏以相同名称放在压缩包旁边，压缩包则移到回收站"
     en: "Skipped Files can unpack an archive its system does not read. The game goes beside the archive under the same name, and the archive moves to the Recycle Bin"

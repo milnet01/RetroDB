@@ -1,6 +1,9 @@
 - version: 4.0.0
   date: '2026-12-09'
   tags:
+  - type: performance
+    label: "Los scrapeos masivos tardan más o menos la mitad. RetroDB trabaja ahora en tres juegos a la vez, sin consultar a ningún servicio más rápido de lo que permite. Al pausar o cancelar, esos tres terminan primero"
+    en: "Bulk scrapes take about half the time. RetroDB now works on three games at once, while still asking each service no faster than it allows. Pausing or cancelling lets those three finish first"
   - type: feature
     label: "Archivos omitidos puede descomprimir un archivo comprimido que su sistema no lee. El juego se coloca junto al archivo comprimido con el mismo nombre, y el archivo comprimido pasa a la Papelera de reciclaje"
     en: "Skipped Files can unpack an archive its system does not read. The game goes beside the archive under the same name, and the archive moves to the Recycle Bin"

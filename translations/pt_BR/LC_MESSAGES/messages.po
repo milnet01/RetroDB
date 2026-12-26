@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 19:27+0200\n"
+"POT-Creation-Date: 2026-12-26 20:47+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -160,11 +160,11 @@ msgstr "%(job)s foi colocado na fila"
 
 #: app.py:1557 services/js_i18n_strings.py:1264
 #: templates/archive_scanner.html:1668 templates/psn_trophies.html:1599
-#: templates/ss_region_repair.html:111
+#: templates/ss_region_repair.html:114
 msgid "Resume"
 msgstr "Retomar"
 
-#: app.py:1557 templates/ss_region_repair.html:109
+#: app.py:1557 templates/ss_region_repair.html:112
 msgid "Start"
 msgstr "Iniciar"
 
@@ -3876,15 +3876,14 @@ msgstr "Aplicando…"
 msgid ""
 "Are you sure you want to cancel the bulk scrape?\n"
 "\n"
-"Note: the current game will finish scraping (usually 10–60 seconds) "
-"before the cancel takes effect — the progress toast will keep updating "
-"during that window."
+"Note: the games being scraped (up to three) will finish first, usually in"
+" 10–60 seconds, and the progress toast will keep updating until then."
 msgstr ""
 "Tem certeza de que deseja cancelar a busca em lote?\n"
 "\n"
-"Observação: o jogo atual terminará de ser processado (normalmente 10–60 "
-"segundos) antes do cancelamento entrar em vigor — a notificação de "
-"progresso continuará sendo atualizada durante esse período."
+"Observação: os jogos que estão sendo processados (até três) terminam "
+"primeiro, normalmente em 10–60 segundos, e a notificação de progresso "
+"continua sendo atualizada até lá."
 
 #: services/js_i18n_strings.py:806
 msgid "Are you sure you want to cancel?"
@@ -5765,7 +5764,7 @@ msgstr "Parte de uma Série"
 #: templates/duplicate_finder.html:208 templates/multi_disc_organizer.html:157
 #: templates/psn_trophies.html:274 templates/psn_trophies.html:1531
 #: templates/psn_trophies.html:1605 templates/screenshot_dedup.html:273
-#: templates/ss_region_repair.html:110
+#: templates/ss_region_repair.html:113
 msgid "Pause"
 msgstr "Pausar"
 
@@ -8559,7 +8558,7 @@ msgstr "Plano de fundo"
 msgid "Load More"
 msgstr "Carregar mais"
 
-#: templates/_ss_region_changes.html:7
+#: templates/_ss_region_changes.html:12
 msgid ""
 "Each game below has a box, 3D box or manual this fix swapped. The picture"
 " is its box now. Open a game to look at it closely. The old files were "
@@ -8569,17 +8568,17 @@ msgstr ""
 "trocou. A imagem é a caixa atual. Abra um jogo para vê-la de perto. Os "
 "arquivos antigos foram excluídos, então só a nova região é mostrada."
 
-#: templates/_ss_region_changes.html:24
+#: templates/_ss_region_changes.html:29
 #, python-format
 msgid "Your copy: %(region)s"
 msgstr "Sua cópia: %(region)s"
 
-#: templates/_ss_region_changes.html:26
+#: templates/_ss_region_changes.html:31
 #, python-format
 msgid "%(kind)s now from: %(region)s"
 msgstr "%(kind)s agora de: %(region)s"
 
-#: templates/_ss_region_changes.html:36
+#: templates/_ss_region_changes.html:41
 msgid "Nothing has been swapped yet."
 msgstr "Nada foi trocado ainda."
 
@@ -8958,7 +8957,7 @@ msgid "All systems"
 msgstr "Todos os Sistemas"
 
 #: templates/ai_fill_bulk.html:97 templates/mame_names.html:60
-#: templates/ss_region_repair.html:112
+#: templates/ss_region_repair.html:115
 msgid "Stop"
 msgstr "Parar"
 
@@ -14879,12 +14878,12 @@ msgstr ""
 "as mais suspeitas primeiro, e você decide o que remover."
 
 #: templates/_macros/nav_tabs.html:62 templates/rom_tools_hub.html:464
-#: templates/ss_region_repair.html:5 templates/ss_region_repair.html:98
-#: templates/ss_region_repair.html:117 templates/ss_region_repair.html:139
+#: templates/ss_region_repair.html:5 templates/ss_region_repair.html:101
+#: templates/ss_region_repair.html:120 templates/ss_region_repair.html:142
 msgid "Fix Box and Manual Regions"
 msgstr "Corrigir Regiões de Caixas e Manuais"
 
-#: templates/rom_tools_hub.html:467 templates/ss_region_repair.html:99
+#: templates/rom_tools_hub.html:467 templates/ss_region_repair.html:102
 msgid ""
 "Older ScreenScraper scrapes could give a game another region's box or "
 "manual, such as a European box on a USA game. This looks each one up "
@@ -14900,7 +14899,7 @@ msgstr ""
 msgid "ScreenScraper account found"
 msgstr "Conta do ScreenScraper encontrada"
 
-#: templates/rom_tools_hub.html:470 templates/ss_region_repair.html:106
+#: templates/rom_tools_hub.html:470 templates/ss_region_repair.html:109
 msgid "Needs a ScreenScraper account"
 msgstr "Requer uma conta do ScreenScraper"
 
@@ -16942,15 +16941,15 @@ msgstr ""
 msgid "Setup failed."
 msgstr "Falha na configuração."
 
-#: templates/ss_region_repair.html:106
+#: templates/ss_region_repair.html:109
 msgid "ScreenScraper account found. Ready to start."
 msgstr "Conta do ScreenScraper encontrada. Pronto para começar."
 
-#: templates/ss_region_repair.html:126
+#: templates/ss_region_repair.html:129
 msgid "What changed"
 msgstr "O que mudou"
 
-#: templates/ss_region_repair.html:140
+#: templates/ss_region_repair.html:143
 msgid ""
 "Each game with a ScreenScraper box or manual is looked up again. Where "
 "another region suits it better, the file is downloaded and the old one is"
@@ -16968,11 +16967,11 @@ msgstr ""
 "diária do ScreenScraper e pode demorar bastante. Você pode sair desta "
 "página e voltar para pausar ou parar."
 
-#: templates/ss_region_repair.html:141
+#: templates/ss_region_repair.html:144
 msgid "Could not start the fix"
 msgstr "Não foi possível iniciar a correção"
 
-#: templates/ss_region_repair.html:142
+#: templates/ss_region_repair.html:145
 msgid ""
 "Stop the fix? Files already swapped stay as they are, and a later run "
 "carries on with the rest."
@@ -16980,7 +16979,7 @@ msgstr ""
 "Parar a correção? Os arquivos já trocados continuam como estão, e uma "
 "execução futura continua com o resto."
 
-#: templates/ss_region_repair.html:143
+#: templates/ss_region_repair.html:146
 #, python-brace-format
 msgid ""
 "The fix stopped with an error. Files swapped: {replaced}. The log has the"
@@ -16989,17 +16988,17 @@ msgstr ""
 "A correção parou com um erro. Arquivos trocados: {replaced}. O registro "
 "tem os detalhes."
 
-#: templates/ss_region_repair.html:144
+#: templates/ss_region_repair.html:147
 #, python-brace-format
 msgid "Checked {current} of {total} games. Files swapped: {replaced}."
 msgstr "{current} de {total} jogos verificados. Arquivos trocados: {replaced}."
 
-#: templates/ss_region_repair.html:145
+#: templates/ss_region_repair.html:148
 #, python-brace-format
 msgid "Paused after {current} of {total} games. Files swapped: {replaced}."
 msgstr "Pausado após {current} de {total} jogos. Arquivos trocados: {replaced}."
 
-#: templates/ss_region_repair.html:146
+#: templates/ss_region_repair.html:149
 #, python-brace-format
 msgid ""
 "Finished. Files swapped: {replaced}. Games not found: {no_match}. Could "
@@ -17008,12 +17007,12 @@ msgstr ""
 "Concluído. Arquivos trocados: {replaced}. Jogos não encontrados: "
 "{no_match}. Não foi possível baixar: {failed}."
 
-#: templates/ss_region_repair.html:147
+#: templates/ss_region_repair.html:150
 #, python-brace-format
 msgid "Stopped. Files swapped: {replaced}."
 msgstr "Parado. Arquivos trocados: {replaced}."
 
-#: templates/ss_region_repair.html:148
+#: templates/ss_region_repair.html:151
 msgid "The server did not accept that. Try again."
 msgstr "O servidor não aceitou isso. Tente novamente."
 

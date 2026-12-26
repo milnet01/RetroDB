@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 19:27+0200\n"
+"POT-Creation-Date: 2026-12-26 20:47+0200\n"
 "PO-Revision-Date: 2026-06-30 14:26+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -153,11 +153,11 @@ msgstr "%(job)s 작업이 대기열에 추가되었습니다"
 
 #: app.py:1557 services/js_i18n_strings.py:1264
 #: templates/archive_scanner.html:1668 templates/psn_trophies.html:1599
-#: templates/ss_region_repair.html:111
+#: templates/ss_region_repair.html:114
 msgid "Resume"
 msgstr "재개"
 
-#: app.py:1557 templates/ss_region_repair.html:109
+#: app.py:1557 templates/ss_region_repair.html:112
 msgid "Start"
 msgstr "시작"
 
@@ -3749,13 +3749,12 @@ msgstr "적용 중…"
 msgid ""
 "Are you sure you want to cancel the bulk scrape?\n"
 "\n"
-"Note: the current game will finish scraping (usually 10–60 seconds) "
-"before the cancel takes effect — the progress toast will keep updating "
-"during that window."
+"Note: the games being scraped (up to three) will finish first, usually in"
+" 10–60 seconds, and the progress toast will keep updating until then."
 msgstr ""
 "대량 스크래핑을 취소하시겠습니까?\n"
 "\n"
-"참고: 취소가 적용되기 전에 현재 게임의 스크래핑이 완료됩니다(보통 10~60초). 그동안 진행 상황 알림은 계속 업데이트됩니다."
+"참고: 스크래핑 중인 게임(최대 3개)이 먼저 끝납니다. 보통 10~60초가 걸리며, 그때까지 진행 상황 알림은 계속 업데이트됩니다."
 
 #: services/js_i18n_strings.py:806
 msgid "Are you sure you want to cancel?"
@@ -5590,7 +5589,7 @@ msgstr "시리즈의 일부"
 #: templates/duplicate_finder.html:208 templates/multi_disc_organizer.html:157
 #: templates/psn_trophies.html:274 templates/psn_trophies.html:1531
 #: templates/psn_trophies.html:1605 templates/screenshot_dedup.html:273
-#: templates/ss_region_repair.html:110
+#: templates/ss_region_repair.html:113
 msgid "Pause"
 msgstr "일시정지"
 
@@ -8118,7 +8117,7 @@ msgstr "백그라운드"
 msgid "Load More"
 msgstr "더 보기"
 
-#: templates/_ss_region_changes.html:7
+#: templates/_ss_region_changes.html:12
 msgid ""
 "Each game below has a box, 3D box or manual this fix swapped. The picture"
 " is its box now. Open a game to look at it closely. The old files were "
@@ -8127,17 +8126,17 @@ msgstr ""
 "아래 각 게임은 이번 수정으로 박스, 3D 박스 또는 설명서가 교체되었습니다. 그림은 현재 박스입니다. 게임을 열어 자세히 확인해 "
 "보세요. 이전 파일은 삭제되었으므로 새 지역만 표시됩니다."
 
-#: templates/_ss_region_changes.html:24
+#: templates/_ss_region_changes.html:29
 #, python-format
 msgid "Your copy: %(region)s"
 msgstr "내 사본: %(region)s"
 
-#: templates/_ss_region_changes.html:26
+#: templates/_ss_region_changes.html:31
 #, python-format
 msgid "%(kind)s now from: %(region)s"
 msgstr "%(kind)s 새 출처: %(region)s"
 
-#: templates/_ss_region_changes.html:36
+#: templates/_ss_region_changes.html:41
 msgid "Nothing has been swapped yet."
 msgstr "아직 교체된 항목이 없습니다."
 
@@ -8498,7 +8497,7 @@ msgid "All systems"
 msgstr "모든 시스템"
 
 #: templates/ai_fill_bulk.html:97 templates/mame_names.html:60
-#: templates/ss_region_repair.html:112
+#: templates/ss_region_repair.html:115
 msgid "Stop"
 msgstr "중지"
 
@@ -14218,12 +14217,12 @@ msgstr ""
 "스크린샷은 의심스러운 순서대로 표시되며, 삭제할 항목은 직접 선택합니다."
 
 #: templates/_macros/nav_tabs.html:62 templates/rom_tools_hub.html:464
-#: templates/ss_region_repair.html:5 templates/ss_region_repair.html:98
-#: templates/ss_region_repair.html:117 templates/ss_region_repair.html:139
+#: templates/ss_region_repair.html:5 templates/ss_region_repair.html:101
+#: templates/ss_region_repair.html:120 templates/ss_region_repair.html:142
 msgid "Fix Box and Manual Regions"
 msgstr "박스와 설명서 지역 수정"
 
-#: templates/rom_tools_hub.html:467 templates/ss_region_repair.html:99
+#: templates/rom_tools_hub.html:467 templates/ss_region_repair.html:102
 msgid ""
 "Older ScreenScraper scrapes could give a game another region's box or "
 "manual, such as a European box on a USA game. This looks each one up "
@@ -14237,7 +14236,7 @@ msgstr ""
 msgid "ScreenScraper account found"
 msgstr "ScreenScraper 계정을 찾았습니다"
 
-#: templates/rom_tools_hub.html:470 templates/ss_region_repair.html:106
+#: templates/rom_tools_hub.html:470 templates/ss_region_repair.html:109
 msgid "Needs a ScreenScraper account"
 msgstr "ScreenScraper 계정 필요"
 
@@ -16169,15 +16168,15 @@ msgstr "설정을 완료하려면 라이선스와 약관에 동의해야 합니�
 msgid "Setup failed."
 msgstr "설정에 실패했습니다."
 
-#: templates/ss_region_repair.html:106
+#: templates/ss_region_repair.html:109
 msgid "ScreenScraper account found. Ready to start."
 msgstr "ScreenScraper 계정을 찾았습니다. 시작할 준비가 되었습니다."
 
-#: templates/ss_region_repair.html:126
+#: templates/ss_region_repair.html:129
 msgid "What changed"
 msgstr "변경 내용"
 
-#: templates/ss_region_repair.html:140
+#: templates/ss_region_repair.html:143
 msgid ""
 "Each game with a ScreenScraper box or manual is looked up again. Where "
 "another region suits it better, the file is downloaded and the old one is"
@@ -16193,46 +16192,46 @@ msgstr ""
 "직접 수정한 게임은 건드리지 않습니다. ScreenScraper의 하루 사용량을 쓰며 시간이 오래 걸릴 수 있습니다. 이 페이지를 "
 "나갔다가 돌아와서 일시 중지하거나 중단할 수 있습니다."
 
-#: templates/ss_region_repair.html:141
+#: templates/ss_region_repair.html:144
 msgid "Could not start the fix"
 msgstr "수정 작업을 시작할 수 없습니다"
 
-#: templates/ss_region_repair.html:142
+#: templates/ss_region_repair.html:145
 msgid ""
 "Stop the fix? Files already swapped stay as they are, and a later run "
 "carries on with the rest."
 msgstr "수정을 중지할까요? 이미 교체된 파일은 그대로 유지되며, 다음 실행 때 나머지를 이어서 처리합니다."
 
-#: templates/ss_region_repair.html:143
+#: templates/ss_region_repair.html:146
 #, python-brace-format
 msgid ""
 "The fix stopped with an error. Files swapped: {replaced}. The log has the"
 " details."
 msgstr "수정 작업이 오류로 중지되었습니다. 교체된 파일: {replaced}개. 자세한 내용은 로그를 확인하세요."
 
-#: templates/ss_region_repair.html:144
+#: templates/ss_region_repair.html:147
 #, python-brace-format
 msgid "Checked {current} of {total} games. Files swapped: {replaced}."
 msgstr "게임 {total}개 중 {current}개 확인함. 교체된 파일: {replaced}개."
 
-#: templates/ss_region_repair.html:145
+#: templates/ss_region_repair.html:148
 #, python-brace-format
 msgid "Paused after {current} of {total} games. Files swapped: {replaced}."
 msgstr "게임 {total}개 중 {current}개 처리 후 일시 중지됨. 교체한 파일: {replaced}개."
 
-#: templates/ss_region_repair.html:146
+#: templates/ss_region_repair.html:149
 #, python-brace-format
 msgid ""
 "Finished. Files swapped: {replaced}. Games not found: {no_match}. Could "
 "not download: {failed}."
 msgstr "완료. 교체된 파일: {replaced}개. 찾지 못한 게임: {no_match}개. 다운로드 실패: {failed}개."
 
-#: templates/ss_region_repair.html:147
+#: templates/ss_region_repair.html:150
 #, python-brace-format
 msgid "Stopped. Files swapped: {replaced}."
 msgstr "중지됨. 교체된 파일: {replaced}개."
 
-#: templates/ss_region_repair.html:148
+#: templates/ss_region_repair.html:151
 msgid "The server did not accept that. Try again."
 msgstr "서버가 이를 받아들이지 않았습니다. 다시 시도하세요."
 

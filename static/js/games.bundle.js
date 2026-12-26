@@ -392,7 +392,7 @@ const BulkScrapeController = {
         const _wi2 = getThemedIcon('warning');
         showConfirm(
             _wi2 + ' ' + t('Cancel Bulk Scrape'),
-            t('Are you sure you want to cancel the bulk scrape?\n\nNote: the current game will finish scraping (usually 10–60 seconds) before the cancel takes effect — the progress toast will keep updating during that window.'),
+            t('Are you sure you want to cancel the bulk scrape?\n\nNote: the games being scraped (up to three) will finish first, usually in 10–60 seconds, and the progress toast will keep updating until then.'),
             async () => {
             try {
                 const data = await API.post('/api/bulk-scrape-job/cancel');

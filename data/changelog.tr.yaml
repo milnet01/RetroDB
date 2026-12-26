@@ -1,6 +1,9 @@
 - version: 4.0.0
   date: '2026-12-09'
   tags:
+  - type: performance
+    label: "Toplu kazımalar yaklaşık yarı sürede tamamlanıyor. RetroDB artık aynı anda üç oyun üzerinde çalışıyor ve yine hiçbir hizmete izin verdiğinden daha hızlı istek göndermiyor. Duraklattığınızda veya iptal ettiğinizde önce bu üç oyun biter"
+    en: "Bulk scrapes take about half the time. RetroDB now works on three games at once, while still asking each service no faster than it allows. Pausing or cancelling lets those three finish first"
   - type: feature
     label: "Atlanan Dosyalar, sisteminin okumadığı bir arşivin paketini açabiliyor. Oyun aynı adla arşivin yanına konur ve arşiv Geri Dönüşüm Kutusu'na taşınır"
     en: "Skipped Files can unpack an archive its system does not read. The game goes beside the archive under the same name, and the archive moves to the Recycle Bin"

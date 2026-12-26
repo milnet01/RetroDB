@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 19:27+0200\n"
+"POT-Creation-Date: 2026-12-26 20:47+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: tr\n"
@@ -156,11 +156,11 @@ msgstr "%(job)s sıraya alındı"
 
 #: app.py:1557 services/js_i18n_strings.py:1264
 #: templates/archive_scanner.html:1668 templates/psn_trophies.html:1599
-#: templates/ss_region_repair.html:111
+#: templates/ss_region_repair.html:114
 msgid "Resume"
 msgstr "Sürdür"
 
-#: app.py:1557 templates/ss_region_repair.html:109
+#: app.py:1557 templates/ss_region_repair.html:112
 msgid "Start"
 msgstr "Başlat"
 
@@ -3839,15 +3839,14 @@ msgstr "Uygulanıyor…"
 msgid ""
 "Are you sure you want to cancel the bulk scrape?\n"
 "\n"
-"Note: the current game will finish scraping (usually 10–60 seconds) "
-"before the cancel takes effect — the progress toast will keep updating "
-"during that window."
+"Note: the games being scraped (up to three) will finish first, usually in"
+" 10–60 seconds, and the progress toast will keep updating until then."
 msgstr ""
 "Toplu kazımayı iptal etmek istediğinizden emin misiniz?\n"
 "\n"
-"Not: iptal işleminin devreye girmesinden önce mevcut oyunun kazıma işlemi"
-" tamamlanacaktır (genellikle 10-60 saniye) — bu süre boyunca ilerleme "
-"bildirimi güncellenmeye devam edecek."
+"Not: kazınmakta olan oyunlar (en fazla üç) önce biter, bu genellikle "
+"10-60 saniye sürer ve ilerleme bildirimi o zamana kadar güncellenmeye "
+"devam eder."
 
 #: services/js_i18n_strings.py:806
 msgid "Are you sure you want to cancel?"
@@ -5724,7 +5723,7 @@ msgstr "Bir Serinin Parçası"
 #: templates/duplicate_finder.html:208 templates/multi_disc_organizer.html:157
 #: templates/psn_trophies.html:274 templates/psn_trophies.html:1531
 #: templates/psn_trophies.html:1605 templates/screenshot_dedup.html:273
-#: templates/ss_region_repair.html:110
+#: templates/ss_region_repair.html:113
 msgid "Pause"
 msgstr "Duraklat"
 
@@ -8374,7 +8373,7 @@ msgstr "Arka Plan"
 msgid "Load More"
 msgstr "Daha Fazla Yükle"
 
-#: templates/_ss_region_changes.html:7
+#: templates/_ss_region_changes.html:12
 msgid ""
 "Each game below has a box, 3D box or manual this fix swapped. The picture"
 " is its box now. Open a game to look at it closely. The old files were "
@@ -8385,17 +8384,17 @@ msgstr ""
 "oyunu açın. Eski dosyalar silindi, bu yüzden yalnızca yeni bölge "
 "gösteriliyor."
 
-#: templates/_ss_region_changes.html:24
+#: templates/_ss_region_changes.html:29
 #, python-format
 msgid "Your copy: %(region)s"
 msgstr "Sizdeki: %(region)s"
 
-#: templates/_ss_region_changes.html:26
+#: templates/_ss_region_changes.html:31
 #, python-format
 msgid "%(kind)s now from: %(region)s"
 msgstr "%(kind)s şimdi şuradan: %(region)s"
 
-#: templates/_ss_region_changes.html:36
+#: templates/_ss_region_changes.html:41
 msgid "Nothing has been swapped yet."
 msgstr "Henüz hiçbir şey değiştirilmedi."
 
@@ -8772,7 +8771,7 @@ msgid "All systems"
 msgstr "Tüm sistemler"
 
 #: templates/ai_fill_bulk.html:97 templates/mame_names.html:60
-#: templates/ss_region_repair.html:112
+#: templates/ss_region_repair.html:115
 msgid "Stop"
 msgstr "Durdur"
 
@@ -14650,12 +14649,12 @@ msgstr ""
 "karar verirsiniz."
 
 #: templates/_macros/nav_tabs.html:62 templates/rom_tools_hub.html:464
-#: templates/ss_region_repair.html:5 templates/ss_region_repair.html:98
-#: templates/ss_region_repair.html:117 templates/ss_region_repair.html:139
+#: templates/ss_region_repair.html:5 templates/ss_region_repair.html:101
+#: templates/ss_region_repair.html:120 templates/ss_region_repair.html:142
 msgid "Fix Box and Manual Regions"
 msgstr "Kutu ve Kılavuz Bölgelerini Düzelt"
 
-#: templates/rom_tools_hub.html:467 templates/ss_region_repair.html:99
+#: templates/rom_tools_hub.html:467 templates/ss_region_repair.html:102
 msgid ""
 "Older ScreenScraper scrapes could give a game another region's box or "
 "manual, such as a European box on a USA game. This looks each one up "
@@ -14671,7 +14670,7 @@ msgstr ""
 msgid "ScreenScraper account found"
 msgstr "ScreenScraper hesabı bulundu"
 
-#: templates/rom_tools_hub.html:470 templates/ss_region_repair.html:106
+#: templates/rom_tools_hub.html:470 templates/ss_region_repair.html:109
 msgid "Needs a ScreenScraper account"
 msgstr "ScreenScraper hesabı gerekir"
 
@@ -16693,15 +16692,15 @@ msgstr "Kurulumu tamamlamadan önce lisansı ve şartları kabul etmelisiniz."
 msgid "Setup failed."
 msgstr "Kurulum başarısız oldu."
 
-#: templates/ss_region_repair.html:106
+#: templates/ss_region_repair.html:109
 msgid "ScreenScraper account found. Ready to start."
 msgstr "ScreenScraper hesabı bulundu. Başlamaya hazır."
 
-#: templates/ss_region_repair.html:126
+#: templates/ss_region_repair.html:129
 msgid "What changed"
 msgstr "Neler değişti"
 
-#: templates/ss_region_repair.html:140
+#: templates/ss_region_repair.html:143
 msgid ""
 "Each game with a ScreenScraper box or manual is looked up again. Where "
 "another region suits it better, the file is downloaded and the old one is"
@@ -16718,11 +16717,11 @@ msgstr ""
 "hakkınızı kullanır ve uzun sürebilir. Bu sayfadan ayrılıp geri gelerek "
 "işlemi duraklatabilir veya durdurabilirsiniz."
 
-#: templates/ss_region_repair.html:141
+#: templates/ss_region_repair.html:144
 msgid "Could not start the fix"
 msgstr "Düzeltme başlatılamadı"
 
-#: templates/ss_region_repair.html:142
+#: templates/ss_region_repair.html:145
 msgid ""
 "Stop the fix? Files already swapped stay as they are, and a later run "
 "carries on with the rest."
@@ -16730,7 +16729,7 @@ msgstr ""
 "Düzeltme durdurulsun mu? Değiştirilen dosyalar olduğu gibi kalır, sonraki"
 " çalıştırma kalanlarla devam eder."
 
-#: templates/ss_region_repair.html:143
+#: templates/ss_region_repair.html:146
 #, python-brace-format
 msgid ""
 "The fix stopped with an error. Files swapped: {replaced}. The log has the"
@@ -16739,21 +16738,21 @@ msgstr ""
 "Düzeltme bir hatayla durdu. Değiştirilen dosya: {replaced}. Ayrıntılar "
 "günlükte."
 
-#: templates/ss_region_repair.html:144
+#: templates/ss_region_repair.html:147
 #, python-brace-format
 msgid "Checked {current} of {total} games. Files swapped: {replaced}."
 msgstr ""
 "{total} oyundan {current} tanesi denetlendi. Değiştirilen dosya: "
 "{replaced}."
 
-#: templates/ss_region_repair.html:145
+#: templates/ss_region_repair.html:148
 #, python-brace-format
 msgid "Paused after {current} of {total} games. Files swapped: {replaced}."
 msgstr ""
 "{total} oyunun {current} tanesinden sonra duraklatıldı. Değiştirilen "
 "dosyalar: {replaced}."
 
-#: templates/ss_region_repair.html:146
+#: templates/ss_region_repair.html:149
 #, python-brace-format
 msgid ""
 "Finished. Files swapped: {replaced}. Games not found: {no_match}. Could "
@@ -16762,12 +16761,12 @@ msgstr ""
 "Bitti. Değiştirilen dosya: {replaced}. Bulunamayan oyun: {no_match}. "
 "İndirilemeyen: {failed}."
 
-#: templates/ss_region_repair.html:147
+#: templates/ss_region_repair.html:150
 #, python-brace-format
 msgid "Stopped. Files swapped: {replaced}."
 msgstr "Durduruldu. Değiştirilen dosya: {replaced}."
 
-#: templates/ss_region_repair.html:148
+#: templates/ss_region_repair.html:151
 msgid "The server did not accept that. Try again."
 msgstr "Sunucu bunu kabul etmedi. Tekrar deneyin."
 

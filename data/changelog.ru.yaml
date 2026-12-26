@@ -1,6 +1,9 @@
 - version: 4.0.0
   date: '2026-12-09'
   tags:
+  - type: performance
+    label: "Массовый скрапинг занимает примерно вдвое меньше времени. RetroDB теперь обрабатывает три игры одновременно и по-прежнему не обращается ни к одному сервису быстрее, чем тот разрешает. При паузе или отмене эти три игры сначала дорабатываются"
+    en: "Bulk scrapes take about half the time. RetroDB now works on three games at once, while still asking each service no faster than it allows. Pausing or cancelling lets those three finish first"
   - type: feature
     label: "В разделе «Пропущенные файлы» можно распаковать архив, который не читает его система. Игра оказывается рядом с архивом под тем же именем, а архив перемещается в Корзину"
     en: "Skipped Files can unpack an archive its system does not read. The game goes beside the archive under the same name, and the archive moves to the Recycle Bin"

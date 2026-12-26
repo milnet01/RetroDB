@@ -331,13 +331,13 @@ const BulkScrapeController = {
     cancel() {
         const _wi2 = getThemedIcon('warning');
         // v3.6.7 — cancel is cooperative: the scrape loop only checks the
-        // cancel flag between games, so the *current* game's scrape still
-        // finishes (typically 10-60 s for a single API + media download).
+        // cancel flag before it starts a game, so the games under way still
+        // finish (typically 10-60 s).
         // Surface that explicitly so users don't think cancel is broken
         // when the progress toast keeps ticking for a bit after they confirm.
         showConfirm(
             _wi2 + ' ' + t('Cancel Bulk Scrape'),
-            t('Are you sure you want to cancel the bulk scrape?\n\nNote: the current game will finish scraping (usually 10–60 seconds) before the cancel takes effect — the progress toast will keep updating during that window.'),
+            t('Are you sure you want to cancel the bulk scrape?\n\nNote: the games being scraped (up to three) will finish first, usually in 10–60 seconds, and the progress toast will keep updating until then.'),
             async () => {
             try {
                 const data = await API.post('/api/bulk-scrape-job/cancel');

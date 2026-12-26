@@ -1,6 +1,9 @@
 - version: 4.0.0
   date: '2026-12-09'
   tags:
+  - type: performance
+    label: "대량 스크래핑에 걸리는 시간이 절반 정도로 줄었습니다. 이제 RetroDB는 게임 3개를 동시에 처리하며, 어떤 서비스에도 허용된 속도보다 빠르게 요청하지 않습니다. 일시 중지하거나 취소하면 처리 중인 3개가 먼저 끝납니다"
+    en: "Bulk scrapes take about half the time. RetroDB now works on three games at once, while still asking each service no faster than it allows. Pausing or cancelling lets those three finish first"
   - type: feature
     label: "건너뛴 파일에서 시스템이 읽지 못하는 아카이브의 압축을 해제할 수 있습니다. 게임은 아카이브 옆에 같은 이름으로 저장되고, 아카이브는 휴지통으로 이동합니다"
     en: "Skipped Files can unpack an archive its system does not read. The game goes beside the archive under the same name, and the archive moves to the Recycle Bin"
