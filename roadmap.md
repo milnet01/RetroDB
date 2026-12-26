@@ -4222,18 +4222,20 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: enhancement.
   Source: user-request-2026-11-25.
 
-- 📋 [PASS-59-340] **When no 3D box picture can be downloaded, draw one from the game's own box, in the scrapers' look and angle.**
+- ✅ [PASS-59-340] **When no 3D box picture can be downloaded, draw one from the game's own box, in the scrapers' look and angle.**
   Fills boxart_3d only when empty and no source has one (fill-only). Render
   the box the viewer already builds (box faces, case shape) at the angle
   and lighting ScreenScraper's 3D boxes use, on a transparent background,
   and save it as the game's 3D box picture. Credit it as made by RetroDB,
   so a later scrape that finds a real one replaces it. Related: PASS-59-326,
   PASS-59-331.
+  services/box3d/picture.py, drawn after a box is built; name holds
+  _retrodb3d_.
   **Layman:** A game with no downloadable 3D box art gets one made by RetroDB, matching the angle and style of the ones from ScreenScraper.
   Kind: feature.
   Source: user-request-2026-11-25.
 
-- 📋 [PASS-59-341] **Add and replace box scans (cover inside, disc, manual) from the game's edit screen.**
+- 🚧 [PASS-59-341] **Add and replace box scans (cover inside, disc, manual) from the game's edit screen.**
   The user asked for this while reviewing the PS3 case inside (PASS-59-329).
   Today only scrapes fill games.box_scans (services/box_scans.py); the edit
   modal has no way to add one. Only 18 of 152 built PS3 boxes had an
@@ -4242,6 +4244,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   (inside, media, manual), credited as a hand edit so a scrape does not
   replace it, and Clear. Read docs/specs/PASS-59-183-mobygames-source.md
   first: it owns box_scans' shape.
+  Started 2026-12-26.
   **Layman:** Lets you give a game a picture of the inside of its cover, its disc or its manual yourself, so the opened 3D box shows them when no scraper has them.
   Kind: feature.
   Source: user-request-2026-11-25.
