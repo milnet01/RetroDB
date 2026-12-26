@@ -835,8 +835,13 @@ function openGameDetailFilterModal(filterType, filterValue, sortBy = null) {
             if (seq !== filterRequestSeq) return;
             if (data.games && data.games.length > 0) {
                 const n = data.games.length;
+                // A cut list says so, in place of "Showing all games".
+                if (data.truncated) {
+                    subtitleEl.textContent = t('Showing the first {shown} of {total} games with “{value}”',
+                        {shown: n, total: data.total, value: tField(filterValue)});
+                }
                 const found = tn('Found {n} game', 'Found {n} games', n);
-                let html = `<div class="filter-results-count">${escapeHtml(found)}</div>`;
+                let html = data.truncated ? '' : `<div class="filter-results-count">${escapeHtml(found)}</div>`;
                 
                 data.games.forEach(game => {
                     const thumbUrl = game.boxart 
@@ -1331,6 +1336,7 @@ async function loadSimilarGames(grid) {
     try {
         const resp = await fetch(`/api/games/${gameId}/similar`);
         const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || 'HTTP ' + resp.status);
         if (data.games && data.games.length > 0) {
             grid.innerHTML = data.games.map(g => {
                 const boxart = g.boxart ? `/static/images/boxart/${encodeURIComponent(g.boxart)}` : '/static/images/placeholder.png';

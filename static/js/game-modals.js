@@ -1501,6 +1501,8 @@ const GameEditModal = {
         document.getElementById('gemHltbLookupBtn').disabled = false;
         document.getElementById('gemHltbLookupBtn').innerHTML = t('🔍 Look Up Play Time');
 
+        this.loadedFields = this.collectFields();
+
         // Show modal (PASS-59-63: push the focus trap on the first open only)
         const wasOpen = editModal.classList.contains('active');
         editModal.classList.add('active');
@@ -1551,15 +1553,10 @@ const GameEditModal = {
     },
 
     /**
-     * Save game edits
+     * The window's fields, as a save sends them
      */
-    save() {
-        if (!this.currentData) return;
-        // Closing the window mid-save empties currentData (PASS-59-454).
-        const game = this.currentData;
-
-        // Collect all form data
-        const formData = {
+    collectFields() {
+        return {
             title: document.getElementById('gemTitle_field').value.trim(),
             title_locked: document.getElementById('gemTitleLocked').checked,
             sort_title: document.getElementById('gemSortTitle').value.trim(),
@@ -1591,6 +1588,19 @@ const GameEditModal = {
             playtime_complete: document.getElementById('gemPlaytimeComplete').value.trim(),
             playtime_loaded: document.getElementById('gemPlaytimeLoaded').value
         };
+    },
+
+    /**
+     * Save game edits
+     */
+    save() {
+        if (!this.currentData) return;
+        // Closing the window mid-save empties currentData (PASS-59-454).
+        const game = this.currentData;
+
+        // What the window showed at opening goes too: the server keeps the
+        // stored value of a field left as it was.
+        const formData = {...this.collectFields(), loaded: this.loadedFields};
 
         // Show saving state
         const saveBtn = document.querySelector('.gem-footer-right .btn-primary');

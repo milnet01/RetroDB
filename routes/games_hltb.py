@@ -7,10 +7,11 @@
 
 from scraper.service_limits import IGDB, RAWG
 from services.service_stop_text import stop_sentences
-from flask import Blueprint, render_template, request
+from flask import Blueprint, render_template
+from flask_babel import gettext as _
 
 from services.auth import login_required, admin_required, editor_required, permission_required
-from services.api_helpers import handle_api_errors, success, error, job_reply
+from services.api_helpers import handle_api_errors, json_body, success, error, job_reply
 from services.hltb_service import (
     lookup_service, pending_queue, bulk_orchestrator,
     HLTBError,
@@ -28,7 +29,7 @@ bp = Blueprint('games_hltb', __name__)
 @handle_api_errors
 def api_hltb_lookup(game_id):
     """Look up playtime from HLTB for a game."""
-    data = request.get_json() or {}
+    data = json_body()
     try:
         result = lookup_service.lookup(
             game_id,
@@ -46,7 +47,7 @@ def api_hltb_lookup(game_id):
 def api_hltb_save(game_id):
     """Save HLTB playtime data to the database."""
     try:
-        lookup_service.save_result(game_id, request.get_json() or {})
+        lookup_service.save_result(game_id, json_body())
     except HLTBError as e:
         return error(e.message, e.status_code)
     return success()
@@ -66,7 +67,7 @@ def api_hltb_clear(game_id):
 @handle_api_errors
 def api_hltb_search():
     """Generic HLTB search by title (game detail, PSN trophies, achievements)."""
-    data = request.get_json() or {}
+    data = json_body()
     try:
         result = lookup_service.search(
             data.get('query', ''),
@@ -96,12 +97,16 @@ def hltb_review_page():
 @handle_api_errors
 def api_hltb_bulk_start():
     """Kick off a bulk HLTB lookup across the library."""
-    data = request.get_json(silent=True) or {}
+    data = json_body()
     # The job class already returns a canonical {'success': ..., ...} dict;
     # job_reply passes it through and answers 409 on a refusal.
+    try:
+        threshold = int(data.get('confidence_threshold', 95))
+    except (TypeError, ValueError, OverflowError):
+        return error(_('Invalid value'), 422, field='confidence_threshold')
     return job_reply(bulk_orchestrator.start(
         only_missing=bool(data.get('only_missing', True)),
-        confidence_threshold=int(data.get('confidence_threshold', 95)),
+        confidence_threshold=threshold,
     ))
 
 
@@ -151,7 +156,7 @@ def api_hltb_pending_list():
 def api_hltb_pending_approve(pending_id):
     """Approve a single pending match — write it to the game row. A `choice`
     in the body (a lookup result the person picked) is saved instead."""
-    data = request.get_json(silent=True) or {}
+    data = json_body()
     choice = data.get('choice')
     try:
         pending_queue.approve(pending_id, choice if isinstance(choice, dict) else None)
@@ -174,7 +179,7 @@ def api_hltb_pending_reject(pending_id):
 @handle_api_errors
 def api_hltb_pending_approve_all():
     """Approve every pending match matching the current filter."""
-    data = request.get_json(silent=True) or {}
+    data = json_body()
     try:
         applied = pending_queue.approve_all(data.get('filter'))
     except HLTBError as e:
@@ -187,7 +192,7 @@ def api_hltb_pending_approve_all():
 @handle_api_errors
 def api_hltb_pending_reject_all():
     """Drop every pending match matching the current filter."""
-    data = request.get_json(silent=True) or {}
+    data = json_body()
     try:
         rejected = pending_queue.reject_all(data.get('filter'))
     except HLTBError as e:

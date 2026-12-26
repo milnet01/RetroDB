@@ -19,7 +19,7 @@ import config
 import settings_manager
 from services.database import query, execute, safe_column, get_db_with_context
 from services.auth import login_required, editor_required, has_permission, permission_required
-from services.api_helpers import handle_api_errors, success, error
+from services.api_helpers import handle_api_errors, json_body, success, error
 from services.game_utils import (
     reset_game_title_from_filename,
     get_ra_supported_systems,
@@ -584,6 +584,13 @@ def _write_changed_columns(conn, game, values):
                      (*changed.values(), game['id']))
 
 
+def _typed_values(payload, normalized):
+    """payload without the ratings sent blank that the cross-map then filled:
+    nobody typed what they hold now, so they are not credited (PASS-59-257)."""
+    return {k: v for k, v in payload.items()
+            if not (k in RATING_COLUMNS and not str(v or '').strip() and normalized.get(k))}
+
+
 def _save_form_edit(game):
     """Save the game page's edit form. False, with nothing written or
     uploaded, when its release date cannot be read.
@@ -603,7 +610,7 @@ def _save_form_edit(game):
     media = _MediaEdit(game)
 
     with get_db_with_context() as conn:
-        _note_hand_edits(game_id, payload, conn)
+        _note_hand_edits(game_id, _typed_values(payload, normalized), conn)
         _write_changed_columns(conn, game, {
             **text, **launch, **media.values, 'box_case': box_case,
             'title_locked': edit_title_lock(
@@ -641,6 +648,19 @@ def _save_form_edit(game):
 @login_required
 def game_detail(game_id):
     """Individual game detail and scraping page"""
+    # Refused before the try below, which turns every error into a 500.
+    if request.method == 'POST':
+        posted = request.form.get('action')
+        # Pass 31.8 — the sibling JSON route /api/game/<id>/edit uses
+        # @editor_required; this form-POST dispatcher must match it so
+        # viewer role can't mutate games by POSTing multipart/form-data.
+        if posted in ('apply', 'edit_metadata', 'reset') and not has_permission('edit'):
+            abort(403)
+        # 'search' writes nothing but asks every scraper, spending their
+        # allowance, so it needs the scrape permission (PASS-59-363).
+        if posted == 'search' and not has_permission('scrape'):
+            abort(403)
+
     try:
         game = load_game(game_id)
 
@@ -657,16 +677,6 @@ def game_detail(game_id):
 
         if request.method == 'POST':
             action = request.form.get('action')
-
-            # Pass 31.8 — the sibling JSON route /api/game/<id>/edit uses
-            # @editor_required; this form-POST dispatcher must match it so
-            # viewer role can't mutate games by POSTing multipart/form-data.
-            if action in ('apply', 'edit_metadata', 'reset') and not has_permission('edit'):
-                abort(403)
-            # 'search' writes nothing but asks every scraper, spending their
-            # allowance, so it needs the scrape permission (PASS-59-363).
-            if action == 'search' and not has_permission('scrape'):
-                abort(403)
 
             if action == 'search':
                 title = request.form.get('title', game['title'])
@@ -690,7 +700,7 @@ def game_detail(game_id):
                 except Exception as e:
                     message = _("An error occurred during search")
                     message_category = 'error'
-                    logger.error(f"Search error: {e}")
+                    logger.error(f"Search error: {e}", exc_info=True)
 
             elif action == 'edit_metadata':
                 try:
@@ -743,7 +753,7 @@ def game_detail(game_id):
                 except Exception as e:
                     message = _("An error occurred resetting metadata")
                     message_category = 'error'
-                    logger.error(f"Reset error: {e}")
+                    logger.error(f"Reset error: {e}", exc_info=True)
 
         # Parse scrape_history JSON if present
         if game is None:
@@ -831,6 +841,9 @@ def game_detail(game_id):
                    pg.total_trophies AS defined_total
             FROM psn_games pg
             WHERE pg.linked_game_id = ? AND pg.user_id = ?
+            -- Two trophy sets can link to one game: the card's pick.
+            ORDER BY pg.progress DESC, pg.id
+            LIMIT 1
         """, (game_id, g.user['id']), one=True)
 
         # Steam achievement count (Pass 31.2 — per user).
@@ -981,7 +994,10 @@ def api_game_detail(game_id):
         FROM psn_games pg
         LEFT JOIN psn_trophies pt ON pt.psn_game_id = pg.id
         WHERE pg.linked_game_id = ? AND pg.user_id = ?
-        GROUP BY pg.linked_game_id
+        -- One trophy set, the most progressed, as the card shows.
+        GROUP BY pg.id
+        ORDER BY pg.progress DESC, pg.id
+        LIMIT 1
     """, (game_id, g.user['id']), one=True)
 
     try:
@@ -1078,7 +1094,7 @@ def api_game_apply_metadata(game_id):
     gauge. Fallbacks are the ticked results, fetched by ID, plus AI; with
     none ticked, only AI (PASS-59-134).
     """
-    data = request.get_json() or {}
+    data = json_body()
 
     game = query("""
         SELECT g.id, s.folder AS system_folder
@@ -1210,10 +1226,9 @@ def _note_hand_edits(game_id, new_values, conn=None):
 @handle_api_errors
 def api_game_edit(game_id):
     """Save game edits from modal"""
-    data = request.get_json() or {}
+    data = json_body()
 
-    game = query("SELECT id, title, title_locked, edition, release_date FROM games WHERE id = ?",
-                 (game_id,), one=True)
+    game = query("SELECT * FROM games WHERE id = ?", (game_id,), one=True)
     if not game:
         return error(_('Game not found'), 404)
 
@@ -1223,6 +1238,15 @@ def api_game_edit(game_id):
     # path: strip + empty-as-None, release_date validation, players coercion
     # (Pass 40.6), rating cross-map, sort_title auto-generation.
     payload = {k: data[k] for k in allowed_fields if k in data}
+    # As on the form (_posted_edit): a field still as the window was opened
+    # with takes what is stored now, which may be newer than the window's copy.
+    loaded = data.get('loaded')
+    if isinstance(loaded, dict):
+        for k in payload:
+            if k in loaded and _as_posted(payload[k]) == _as_posted(loaded[k]):
+                payload[k] = _as_stored(game[k])
+        if data.get('title_locked') == loaded.get('title_locked'):
+            data.pop('title_locked', None)
     normalized = normalize_game_edit(payload)
     if refused_release_date(payload, normalized, game['release_date']):
         return error(_unreadable_date_message(), 422, field='release_date')
@@ -1261,7 +1285,7 @@ def api_game_edit(game_id):
 
     # The hand credit and the edit it credits, or neither.
     with get_db_with_context() as conn:
-        _note_hand_edits(game_id, payload, conn)
+        _note_hand_edits(game_id, _typed_values(payload, normalized), conn)
         conn.execute(f"""
             UPDATE games SET {', '.join(updates)} WHERE id = ?
         """, tuple(values))
@@ -1286,7 +1310,7 @@ def api_game_edit(game_id):
 @handle_api_errors
 def api_games_bulk_edit():
     """Bulk edit multiple games at once"""
-    data = request.get_json() or {}
+    data = json_body()
     game_ids = data.get('game_ids', [])
     fields = data.get('fields', {})
     field_modes = data.get('field_modes', {})
@@ -1381,52 +1405,46 @@ def api_games_bulk_edit():
 
     with get_db_with_context() as conn:
         cursor = conn.cursor()
-        edited = {f: v for f, v in fields.items()
-                  if f in bulk_allowed_fields and f != 'completion_status'}
+        # What each game's appends will store, worked out first: only a game
+        # one changes is written and credited.
+        appended = {}
+        placeholders = ','.join('?' for _ in game_ids)
+        for field, new_value in append_fields.items():
+            safe_field = safe_column(field, bulk_allowed_fields)
+            # split_names keeps "Name, Inc." whole, so it is not appended twice.
+            names = {name.lower(): name for name in split_names(new_value)}
+            rows = cursor.execute(
+                f"SELECT id, {safe_field} FROM games WHERE id IN ({placeholders})",  # noqa: S608
+                tuple(game_ids)
+            ).fetchall()
+            for row in rows:
+                current = row[1] or ''
+                have = {v.lower() for v in split_names(current)}
+                missing = [name for key, name in names.items() if key not in have]
+                if missing:
+                    text = ', '.join([current, *missing] if current else missing)
+                    appended.setdefault(row[0], {})[safe_field] = text
+
+        replaced = {f: v for f, v in fields.items()
+                    if f in bulk_allowed_fields and f != 'completion_status'
+                    and f not in append_fields}
         for bulk_game_id in game_ids:
-            _note_hand_edits(bulk_game_id, edited, conn)
+            _note_hand_edits(bulk_game_id, {**replaced, **appended.get(bulk_game_id, {})}, conn)
 
         # Handle standard replace updates
         if replace_updates:
-            placeholders = ','.join('?' for _ in game_ids)
             values = replace_values + list(game_ids)
             cursor.execute(f"""
                 UPDATE games SET {', '.join(replace_updates)}
                 WHERE id IN ({placeholders})
             """, tuple(values))
 
-        # Handle append fields — batch updates per field. Pass 32.12:
-        # re-validate through safe_column() at every interpolation site so
-        # the contract holds even if the outer loop's allowlist logic is
-        # ever refactored.
-        if append_fields:
-            placeholders = ','.join('?' for _ in game_ids)
-            for field, new_value in append_fields.items():
-                safe_field = safe_column(field, bulk_allowed_fields)
-                # Games with empty field: set directly in one batch
-                cursor.execute(
-                    f"UPDATE games SET {safe_field} = ? WHERE id IN ({placeholders}) AND ({safe_field} IS NULL OR {safe_field} = '')",
-                    (new_value, *game_ids)
-                )
-                # Games with existing values: check for duplicates, batch the appends
-                rows = cursor.execute(
-                    f"SELECT id, {safe_field} FROM games WHERE id IN ({placeholders}) AND {safe_field} IS NOT NULL AND {safe_field} != ''",
-                    tuple(game_ids)
-                ).fetchall()
-
-                updates = []
-                for row in rows:
-                    current = row[1]
-                    # split_names keeps "Name, Inc." whole, so it is not appended twice.
-                    existing = [v.lower() for v in split_names(current)]
-                    if new_value.lower() not in existing:
-                        updates.append((f"{current}, {new_value}", row[0]))
-
-                if updates:
-                    cursor.executemany(
-                        f"UPDATE games SET {safe_field} = ? WHERE id = ?",
-                        updates
-                    )
+        # Pass 32.12: re-validate through safe_column() at every interpolation
+        # site.
+        for bulk_game_id, changed in appended.items():
+            sets = ', '.join(f"{safe_column(f, bulk_allowed_fields)} = ?" for f in changed)
+            cursor.execute(f"UPDATE games SET {sets} WHERE id = ?",  # noqa: S608
+                           (*changed.values(), bulk_game_id))
 
         # Pass 48.5 — cross-map ratings like the single-edit path. When a bulk
         # edit set any rating system, fill each game's still-empty rating
@@ -1484,23 +1502,23 @@ def api_games_bulk_edit():
 
 @bp.route('/api/game/<int:game_id>/completion', methods=['POST'])
 @permission_required('track_progress')
+@handle_api_errors
 def api_update_completion(game_id):
     """Set the signed-in person's own completion status (PASS-59-332):
     a self-tracking action, so 'track_progress' is enough."""
-    try:
-        data = request.get_json() or {}
-        status = data.get('status', 'not_started')
+    # Not json_body(): an unreadable body must not count as "not started".
+    data = request.get_json() or {}
+    status = data.get('status', 'not_started') if isinstance(data, dict) else None
 
-        if status not in VALID_COMPLETION_STATUSES:
-            return error(_('Invalid status'), 422, field='status')
+    if status not in VALID_COMPLETION_STATUSES:
+        return error(_('Invalid status'), 422, field='status')
+    if not query("SELECT 1 FROM games WHERE id = ?", (game_id,), one=True):
+        return error(_('Game not found'), 404)
 
-        game_status.set_by_hand(g.user['id'], [game_id], status)
-        invalidate_analytics_cache()
+    game_status.set_by_hand(g.user['id'], [game_id], status)
+    invalidate_analytics_cache()
 
-        return success(status=status)
-    except Exception as e:
-        logger.error(f"Completion update error: {e}")
-        return error(_('An internal error occurred'), 500)
+    return success(status=status)
 
 
 @bp.route('/api/game/<int:game_id>/play-question', methods=['GET', 'POST'])
@@ -1513,7 +1531,7 @@ def api_play_question(game_id):
     uid = g.user['id']
     if request.method == 'GET':
         return success(question=game_status.pending_question(uid, game_id))
-    yes = bool((request.get_json(silent=True) or {}).get('answer'))
+    yes = bool(json_body().get('answer'))
     answered = game_status.answer(uid, game_id, yes)
     if answered and yes:
         invalidate_analytics_cache()
@@ -1522,6 +1540,7 @@ def api_play_question(game_id):
 
 @bp.route('/api/game/<int:game_id>/track-view', methods=['POST'])
 @permission_required('track_progress')
+@handle_api_errors
 def api_track_view(game_id):
     """Track that a game was viewed (for recently viewed).
 
@@ -1531,22 +1550,20 @@ def api_track_view(game_id):
     on (user_id, game_id) so each user's panel reflects only their own
     navigation.
     """
-    try:
-        user_id = g.user['id'] if g.user else None
-        if user_id is None:
-            return error(_('Not authenticated'), 401)
-        now_iso = datetime.now(timezone.utc).isoformat()
-        execute(
-            "INSERT INTO user_game_views (user_id, game_id, last_viewed) "
-            "VALUES (?, ?, ?) "
-            "ON CONFLICT(user_id, game_id) DO UPDATE SET "
-            "last_viewed = excluded.last_viewed",
-            (user_id, game_id, now_iso),
-        )
-        return success()
-    except Exception as e:
-        logger.error(f"track-view error: {e}")
-        return error(_('An internal error occurred'), 500)
+    user_id = g.user['id'] if g.user else None
+    if user_id is None:
+        return error(_('Not authenticated'), 401)
+    if not query("SELECT 1 FROM games WHERE id = ?", (game_id,), one=True):
+        return error(_('Game not found'), 404)
+    now_iso = datetime.now(timezone.utc).isoformat()
+    execute(
+        "INSERT INTO user_game_views (user_id, game_id, last_viewed) "
+        "VALUES (?, ?, ?) "
+        "ON CONFLICT(user_id, game_id) DO UPDATE SET "
+        "last_viewed = excluded.last_viewed",
+        (user_id, game_id, now_iso),
+    )
+    return success()
 
 
 @bp.route('/api/filter-games')
@@ -1583,15 +1600,16 @@ def api_filter_games():
 
     # Pass 25.8 — hard row cap. Previously uncapped; a filter matching every
     # genre on a 50 000-game library would ship every row in one response.
-    limit_clause = f"LIMIT {int(getattr(config, 'MAX_LIST_ROWS', 500))}"
+    limit = int(getattr(config, 'MAX_LIST_ROWS', 500))
+    limit_clause = f"LIMIT {limit}"
 
     # The Library's own rules: no bonus discs or BIOS sets, and one row per
     # version group (PASS-59-249). The dashboard's "Single" and "Multi" player
     # buckets also match by player count; every other value matches whole, as
     # the Library's modes filter does.
-    if filter_type == 'modes' and 'single' in filter_value.lower():
+    if filter_type == 'modes' and filter_value.lower() == 'single':
         match, match_values = f"(g.{column} LIKE '%Single%' OR g.players = 1)", []
-    elif filter_type == 'modes' and 'multi' in filter_value.lower():
+    elif filter_type == 'modes' and filter_value.lower() == 'multi':
         match, match_values = f"(g.{column} LIKE '%Multi%' OR g.players > 1)", []
     else:
         match = whole_value_sql(f'g.{column}')
@@ -1620,6 +1638,13 @@ def api_filter_games():
             'developer': row['developer']
         })
 
-    return success(games=result_games, sort=sort_by)
+    # A full page may have been cut: say how many there really are.
+    total = len(result_games)
+    if total == limit:
+        total = query(f"SELECT COUNT(*) AS n FROM games g WHERE {where}",  # noqa: S608
+                      tuple(values), one=True)['n']
+
+    return success(games=result_games, sort=sort_by, total=total,
+                   truncated=total > len(result_games))
 
 

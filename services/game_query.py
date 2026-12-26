@@ -330,16 +330,20 @@ LEFT JOIN (
 LEFT JOIN game_achievement_progress gap ON gap.game_id = g.id AND gap.user_id = ?
 {STATUS_JOIN}
 LEFT JOIN (
+    -- Two trophy sets can link to one game (merged duplicates): each is
+    -- counted by itself and the most progressed one is shown.
     SELECT pg.linked_game_id,
            (pg.earned_bronze + pg.earned_silver + pg.earned_gold + pg.earned_platinum) AS psn_earned,
            COUNT(pt.id) AS psn_total,
-           pg.progress AS psn_progress
+           pg.progress AS psn_progress,
+           ROW_NUMBER() OVER (PARTITION BY pg.linked_game_id
+                              ORDER BY pg.progress DESC, pg.id) AS psn_pick
     FROM psn_games pg
     LEFT JOIN psn_trophies pt ON pt.psn_game_id = pg.id
     WHERE pg.linked_game_id IS NOT NULL
       AND pg.user_id = ?
-    GROUP BY pg.linked_game_id
-) psn ON psn.linked_game_id = g.id
+    GROUP BY pg.id
+) psn ON psn.linked_game_id = g.id AND psn.psn_pick = 1
 """
 
 
