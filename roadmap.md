@@ -1091,7 +1091,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Every theme colours the whole page, with no leftover fixed blue-green.
   Kind: implement.
 
-- 📋 [PASS-59-256] **Numbers and sizes are written the way the reader's language writes them (i18n, S).**
+- ✅ [PASS-59-256] **Numbers and sizes are written the way the reader's language writes them (i18n, S).**
   - **Status**: todo
   - **Why**: `formatNumber` (thin-space thousands) and `formatBytes` in
     `static/js/utils.js`, and the Jinja `format_number` filter, ignore the
@@ -1112,6 +1112,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
     ledger.
 
   ---
+  Done 2026-12-26. Thousands keep the space in every language, as design
+  standards 18 says, instead of each language's own grouping; the
+  decimal mark and size units follow the reader.
   **Layman:** Numbers and file sizes are written the way your language writes them.
   Kind: implement.
 
@@ -1398,7 +1401,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** RetroDB tells you when the AI service refuses a scrape, instead of failing silently.
   Kind: implement.
 
-- 📋 [PASS-59-254] **Syncing one PlayStation game asks Sony about that game only (perf, S).**
+- ✅ [PASS-59-254] **Syncing one PlayStation game asks Sony about that game only (perf, S).**
   - **Status**: todo
   - **Why**: `routes/trophies.py::api_psn_sync_game` pulls the user's whole
     trophy-title list (`client.trophy_titles()`) to find one game, then
@@ -1411,6 +1414,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
     not done untested in PASS-59-243.
 
   ---
+  Done 2026-12-26: the title list is read a page at a time and stops at
+  the game; icons already downloaded in parallel. Checked with
+  stand-ins, not a live PSN account.
   **Layman:** Syncing one PlayStation game asks Sony about that game only, so it is faster.
   Kind: implement.
 
@@ -11153,12 +11159,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: Batch 15 fixes, 2026-12-09.
 
-- 📋 [PASS-59-708] **Measure whether PS3 trophy matching slows the Library page on big libraries.**
+- ✅ [PASS-59-708] **Measure whether PS3 trophy matching slows the Library page on big libraries.**
   Since Batch 15 (A12#9), build_rpcs3_trophy_map runs
   _ps_match_candidates() on each /games and /system page that shows a PS3
   row, reading every PlayStation-family game, and the game page builds
   the same set for one game. Time it on a large library; if it costs
   more than a few ms, cache the candidates or the finished map.
+  Measured 2026-12-26 on a copy of the library: 6 ms a page with 1,708
+  PlayStation games, 33 ms with 8,540. Cleaned titles are now
+  remembered: 3 ms and 19 ms.
   **Layman:** Check that showing PS3 trophy progress on Library cards has not made the Library slower.
   Kind: investigate.
   Source: Batch 15 /simplify, 2026-12-09.
@@ -11331,7 +11340,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: live probe and web search, 2026-12-14.
 
-- 📋 [PASS-59-729] **Play times cannot be typed in by hand: no field in the edit window (FEATURE, S).**
+- ✅ [PASS-59-729] **Play times cannot be typed in by hand: no field in the edit window (FEATURE, S).**
   Seen by the user 2026-12-14 in the game page's edit window. Checked:
   templates/_modals/edit_modal.html has no play-time field, and
   api_game_edit in routes/games.py does not accept hltb_main,
@@ -11342,6 +11351,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   static/js/game-modals.js),
   call _note_hand_edits, and credit the source as entered by hand
   (PASS-59-727). Ships in 4.0.0 with PASS-59-727.
+  Already built as PASS-59-786: both edit windows have Main Story, Main
+  + Extras and Completionist boxes, credited as typed by hand. Closed
+  2026-12-26.
   **Layman:** Let people type a game's play times themselves in the edit window, and show that they were entered by hand.
   Kind: feature.
   Source: user-report-2026-12-14.
