@@ -241,7 +241,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: implement.
   Lanes: psn, ui.
 
-- 🚧 [PASS-59-155] **Cheats for games played in the player, and later the standalone emulators (MEDIUM, M).**
+- ✅ [PASS-59-155] **Cheats for games played in the player, and later the standalone emulators (MEDIUM, M).**
   - **Status**: in-progress
   - **Ask** (user, 2026-10-22): handle cheats for the emulators, worked
     out with the RetroArch fork session.
@@ -318,6 +318,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   user-tested (spec says built). Only spec §14 (does RetroArch's exit
   rewrite keep cheats it could not apply) is open; PPSSPP and RPCS3 are
   later items.
+  Closed 2026-12-26: spec §14 was answered on 2026-11-04 from
+  RetroArch's source, and cheat_manager.c of 1.22.2, the version RetroDB
+  installs, writes the whole loaded list back too. PPSSPP and RPCS3
+  cheats are PASS-59-171 and PASS-59-172.
   **Layman:** Turn cheats on for a game before you play it.
   Kind: implement.
 
@@ -5197,6 +5201,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   not yet in the app; Game Gear awaits its last review; PS Vita failed its
   first review, fixes measured but not applied. Per-model state, shipping
   steps and next action: Scratchpad/RetroDB/models351/STATUS.md.
+  2026-12-26: PC Engine and Game Boy Advance are in the app (54 consoles
+  and computers). Next in models351/STATUS.md: Game Gear, PS Vita, DS
+  and Switch, which wait for cold reviews; the user paused new review
+  lanes until 31 December.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
@@ -11853,6 +11861,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - 📋 [PASS-59-790] **Recheck HowLongToBeat later and turn it back on if it opens to programs (chore, LOW).**
   PASS-59-786 turned the HLTB lookup off because howlongtobeat.com serves a JavaScript Client Challenge to every request (2026-12-21). scraper/hltb_lookup.py stays in the tree. Recheck with one plain request; if it answers JSON again without a challenge, decide with the user whether HLTB becomes a third source. Never bypass the challenge.
+  Rechecked 2026-12-26: howlongtobeat.com still answers a plain request
+  with its Client Challenge page. Stays off.
   **Layman:** We look again later at whether HowLongToBeat lets programs ask for play times.
   Kind: chore.
   Source: PASS-59-786 spec §9, 2026-12-21.
@@ -12878,7 +12888,7 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Source: review-code 2026-12-23, confirmed by finding-checker 2026-12-24.
   Priority: 3.
 
-- 📋 [PASS-59-839] **A locally built standalone uses the example config (MEDIUM, S).**
+- ✅ [PASS-59-839] **A locally built standalone uses the example config (MEDIUM, S).**
   - `build_dist.py` bundles the working `config.py`. The release
     workflow swaps in `config.example.py` first; the local build does
     not. Make it do the same.
@@ -12893,6 +12903,9 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   sharing a self-built copy. Checked the same day: every key and secret
   field in the working config.py is empty. Left: look at the config.py
   inside the next real standalone build.
+  Closed 2026-12-26: a real Linux standalone was built from a folder
+  whose config.py held a marker. The marker is in no file of the build,
+  and not in the config module inside the program.
   **Layman:** A package built on the developer machine would contain that machine's own settings file.
   Kind: security.
   Source: review-code 2026-12-23, confirmed by finding-checker 2026-12-24.
