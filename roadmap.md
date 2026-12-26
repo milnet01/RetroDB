@@ -5248,6 +5248,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   (FM-7, X1, X68000, PC-88/98) need Japanese Wikipedia. Also the shipped
   controllers' 248 older photos carry no credit (from earlier web
   searches): find their source or a free replacement.
+  2026-12-26: the 11 photos Commons had refused are in (657c015f), each
+  credited; 146 items now have a free photo. About 497 still have none,
+  and pass 1 found no free photo for them.
   **Layman:** More of the museum's controllers and add-ons get a picture, and consoles whose accessories were only half found get the rest.
   Kind: research.
   Source: user-request-2026-11-30.
