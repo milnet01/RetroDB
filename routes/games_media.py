@@ -17,8 +17,7 @@ from services.api_helpers import handle_api_errors, success, error
 from services import upscale_queue
 from services.auth import editor_required, login_required
 from services.database import query, execute, get_db_with_context
-from services.game_cleanup import delete_games_detached
-from services.game_query import invalidate_filter_cache
+from services.game_cleanup import after_removal, delete_games_detached
 from services.disc_files import sheets_naming
 from services.game_utils import is_arcade_set
 from services.rom_rename import RenameRefused, rename_game_file
@@ -44,11 +43,9 @@ def api_delete_game(game_id):
 
     with get_db_with_context() as conn:
         delete_games_detached(conn, [game_id])
-    upscale_queue.forget_cleared()
-    delete_unshared_media(game)
-
-    invalidate_filter_cache()
     invalidate_analytics_cache()
+    # Logs a file it cannot delete: the game is gone either way.
+    after_removal([game])
 
     # Pass 34.7: structured so grep and external log shippers can parse
     # mutation history consistently. user_id may be None in legacy paths

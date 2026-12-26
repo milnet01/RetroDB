@@ -337,8 +337,14 @@ def save_screenshots(file_storages, game_id, existing_csv):
             continue
         if not _validate_image_bytes(raw):
             continue
-        ss_filename = f"{game_id}_ss{next_idx}{_upload_extension('screenshots', ext)}"
-        ss_path = os.path.join(ss_dir, ss_filename)
+        # A name already on disk may be another row's picture, kept when
+        # this game dropped it, so it is never written over.
+        while True:
+            ss_filename = f"{game_id}_ss{next_idx}{_upload_extension('screenshots', ext)}"
+            ss_path = os.path.join(ss_dir, ss_filename)
+            if not os.path.exists(ss_path):
+                break
+            next_idx += 1
         # Pass 32.9: atomic write so a mid-save failure never leaves a
         # truncated screenshot visible at its final path.
         _atomic_write_bytes(ss_path, raw)

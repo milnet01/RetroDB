@@ -28,7 +28,7 @@ def _run(monkeypatch, rom_path, current_path=None):
     monkeypatch.setattr(gc, 'query',
                         lambda *a, **k: [{'id': 1, 'title': 'G', 'rom_path': str(rom_path)}])
     monkeypatch.setattr(gc, 'get_db_with_context', lambda: contextlib.nullcontext(conn))
-    monkeypatch.setattr(gc, '_after_removal', lambda rows: None)
+    monkeypatch.setattr(gc, 'after_removal', lambda rows: None)
     count, _ = gc.clean_missing_roms()
     return count, conn.deleted
 

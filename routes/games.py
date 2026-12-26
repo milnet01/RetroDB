@@ -535,6 +535,8 @@ class _MediaEdit:
         chosen = request.files.get('custom_video')
         uploaded = save_upload(chosen, video_dir(), self.game_id, 'custom', ALLOWED_VIDEO_EXT)
         if uploaded:
+            if self.values['video'] and self.values['video'] != uploaded:
+                self.dropped.append((self.values['video'], 'video'))
             self.values['video'] = uploaded
         elif chosen and chosen.filename:
             flash(_("Video not saved: it must be an MP4, WebM or OGG file "

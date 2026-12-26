@@ -60,7 +60,7 @@ def delete_games_detached(conn, game_ids):
     """Delete these games on `conn`, first unlinking every row that points at
     them: bonus discs lose their parent and PSN games their link. A new table
     that points at games is unlinked here, once. The caller owns the
-    transaction and the clean-up after it (_after_removal)."""
+    transaction and the clean-up after it (after_removal)."""
     ids = list(game_ids)
     CHUNK = 500   # SQLite caps host parameters near 999
     for start in range(0, len(ids), CHUNK):
@@ -173,7 +173,7 @@ def clean_missing_roms():
 
     if not missing:
         return 0, []
-    _after_removal(rows)
+    after_removal(rows)
     for m in missing:
         logger.info(f"Removed missing ROM: {m['title']} ({m['path']})")
 
@@ -203,13 +203,13 @@ def clear_clz_imports():
     with get_db_with_context() as conn:
         rows = conn.execute("SELECT * FROM games WHERE rom_path LIKE 'clz_import/%'").fetchall()
         delete_games_detached(conn, [row['id'] for row in rows])
-    _after_removal(rows)
+    after_removal(rows)
     logger.info(f"Removed {count} CLZ Import games")
 
     return count, removed_games
 
 
-def _after_removal(rows):
+def after_removal(rows):
     """Delete the removed games' pictures and other files, except any another
     row still names, and refresh the library's filter lists, as deleting one
     game does (PASS-59-548). Runs after the rows' DELETE, so a failure
@@ -272,8 +272,8 @@ def clear_scraped_data(system_id=None, delete_images=False):
     # files, then UPDATE) leaves dangling boxart/screenshot pointers site-wide
     # if the UPDATE raises (lock, disk-full, interrupt): the files are gone but
     # the columns still name them. Doing the UPDATE first means a later
-    # delete_game_images() failure only strands orphan files on disk — harmless
-    # and reclaimable by the media-cleanup sweep — never a broken DB reference.
+    # delete_game_images() failure only strands files on disk, never a broken DB
+    # reference. The orphan sweep keeps them while their game is live.
     # `games` already holds the captured paths, so the delete still has them.
     if system_id:
         execute(
