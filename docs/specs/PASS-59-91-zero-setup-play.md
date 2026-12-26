@@ -235,7 +235,11 @@ the row. Where that binary is an AppImage, or a `.sh` launcher beside one
 (the AppImage named like the script, else the only one there; several with
 none named like it give `unknown`, PASS-59-407), and `<AppImage>.home/.config/retroarch/retroarch.cfg` exists, that file is
 read; a `flatpak run` binary gives `unknown`; else
-`~/.config/retroarch/retroarch.cfg`. A leading `~` in
+`~/.config/retroarch/retroarch.cfg`. On Windows the file beside
+`retroarch.exe` is read first, and on macOS the one in
+`~/Library/Application Support/RetroArch`; a leading `:` in one of its paths is
+that folder, whose `cores` folder is used when the file names none
+(`emulator_adapters.retroarch_place`). A leading `~` in
 `system_directory` is expanded against the same home. The same file's
 `libretro_directory` is where a RetroArch row's cores are found while the
 `retroarch_cores_dir` setting is empty (`launch_resolver.core_file`, then

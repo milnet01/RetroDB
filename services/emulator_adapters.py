@@ -204,12 +204,41 @@ def _cfg(path: Path) -> dict:
     return out
 
 
-def retroarch_cfg(binary) -> Optional[tuple]:
-    """(home, retroarch.cfg) for the RetroArch a binary runs (§4.4): the
-    AppImage's own home when it holds the file, else ~. None for a Flatpak
-    or when neither file exists."""
+def retroarch_place(binary) -> Optional[tuple]:
+    """(cfg files to try, its own config folder) for a RetroArch that keeps
+    both apart from ~/.config: a Flatpak, and the Windows and macOS builds.
+    None for any other."""
+    if binary and _FLATPAK_RE.match(binary):
+        base = Path.home() / '.var/app' / binary.split()[2] / 'config/retroarch'
+        return [base / 'retroarch.cfg'], base
+    if sys.platform == 'darwin':
+        base = Path.home() / 'Library/Application Support/RetroArch'
+        return [base / 'config/retroarch.cfg', base / 'retroarch.cfg'], base
+    if sys.platform == 'win32' and binary:
+        base = Path(binary).parent
+        return [base / 'retroarch.cfg'], base
+    return None
+
+
+def retroarch_folder(binary) -> Optional[Path]:
+    """The folder a Windows or macOS RetroArch keeps its cores and settings
+    in, which ":" in its retroarch.cfg stands for. None for any other."""
     if _FLATPAK_RE.match(str(binary)):
         return None
+    place = retroarch_place(str(binary))
+    return place[1] if place else None
+
+
+def retroarch_cfg(binary) -> Optional[tuple]:
+    """(home, retroarch.cfg) for the RetroArch a binary runs (§4.4): the one
+    in a Windows or macOS build's own folder, else in the AppImage's own home,
+    else in ~. None for a Flatpak or when no such file exists."""
+    if _FLATPAK_RE.match(str(binary)):
+        return None
+    place = retroarch_place(str(binary))
+    for cfg_path in place[0] if place else ():
+        if cfg_path.is_file():
+            return Path.home(), cfg_path
     for home in (_home_of(Path(binary)), Path.home()):
         cfg_path = home / '.config/retroarch/retroarch.cfg' if home else None
         if cfg_path and cfg_path.is_file():
@@ -217,10 +246,13 @@ def retroarch_cfg(binary) -> Optional[tuple]:
     return None
 
 
-def retroarch_path(value: str, home: Path) -> str:
+def retroarch_path(value: str, home: Path, folder: Optional[Path] = None) -> str:
     """A path from retroarch.cfg with a leading ~ expanded against `home`,
-    the one retroarch_cfg returned. An AppImage's own home is not the server
-    user's, so expanduser() would point at the wrong folder."""
+    the one retroarch_cfg returned, and a leading ":" against `folder`, from
+    retroarch_folder. An AppImage's own home is not the server user's, so
+    expanduser() would point at the wrong folder."""
+    if folder and value.startswith(':'):
+        return str(folder / value[1:].lstrip('\\/').replace('\\', '/'))
     return str(home) + value[1:] if value.startswith('~') else value
 
 
@@ -232,7 +264,7 @@ def _retroarch_bios(binary, data_dir, sys_emu):
     system_dir = _cfg(cfg_path).get('system_directory', '')
     if not system_dir or system_dir == 'default':
         return dict(_UNKNOWN)
-    system_dir = retroarch_path(system_dir, home)
+    system_dir = retroarch_path(system_dir, home, retroarch_folder(binary))
     from services import player_bios, player_cores
     info_path = player_cores.info_file(core_file(sys_emu['retroarch_core'], str(binary)))
     if info_path is None:

@@ -109,30 +109,13 @@ def _game_file(game_id: int, ext: str) -> Path:
     return profile_dir() / 'settings' / 'game' / f'{game_id}.{ext}'
 
 
-def _retroarch_place(binary) -> Optional[tuple]:
-    """(cfg files to try, its own config folder) for a RetroArch that keeps
-    both apart from ~/.config: a Flatpak, and the Windows and macOS builds.
-    None for any other."""
-    from services.launch_resolver import _FLATPAK_RE
-    if binary and _FLATPAK_RE.match(binary):
-        base = Path.home() / '.var/app' / binary.split()[2] / 'config/retroarch'
-        return [base / 'retroarch.cfg'], base
-    if sys.platform == 'darwin':
-        base = Path.home() / 'Library/Application Support/RetroArch'
-        return [base / 'config/retroarch.cfg', base / 'retroarch.cfg'], base
-    if sys.platform == 'win32' and binary:
-        base = Path(binary).parent
-        return [base / 'retroarch.cfg'], base
-    return None
-
-
 def _user_system_dir() -> str:
     """The user's RetroArch system (BIOS) directory, which the player reads
     and never writes (§3.7): from the user's RetroArch row's retroarch.cfg,
     else RetroArch's default."""
     # Imported here: launch_resolver imports this module at load time.
     from services.database import query
-    from services.emulator_adapters import _cfg, retroarch_cfg, retroarch_path
+    from services.emulator_adapters import _cfg, retroarch_cfg, retroarch_path, retroarch_place
     from services.launch_resolver import _resolve_binary
     row = query("SELECT * FROM emulators WHERE is_retroarch = 1 ORDER BY id LIMIT 1",
                 one=True)
@@ -140,7 +123,7 @@ def _user_system_dir() -> str:
         binary = _resolve_binary(row, None) if row else None
     except LaunchResolutionError:
         binary = None
-    place = _retroarch_place(binary)
+    place = retroarch_place(binary)
     if place:
         cfg_files, base = place
         cfg_path = next((p for p in cfg_files if p.is_file()), None)
@@ -153,13 +136,10 @@ def _user_system_dir() -> str:
         home, cfg_path = found
         value = _cfg(cfg_path).get('system_directory', '')
         if value and value != 'default':
-            # ":" is RetroArch's own folder on Windows; "/var/config" is how
-            # a Flatpak sees its config folder.
-            if place and value.startswith(':'):
-                return str(place[1] / value[1:].lstrip('\\/').replace('\\', '/'))
+            # "/var/config" is how a Flatpak sees its config folder.
             if place and value.startswith('/var/config/'):
                 return str(place[1].parent / value[len('/var/config/'):])
-            return retroarch_path(value, home)
+            return retroarch_path(value, home, place[1] if place else None)
     return str(default)
 
 
