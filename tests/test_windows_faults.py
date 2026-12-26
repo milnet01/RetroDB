@@ -139,14 +139,28 @@ def _zip(path, *names):
     return str(path)
 
 
-def test_a_missing_unzip_is_named(tmp_path, no_programs, scanner):
-    pair = _zip(tmp_path / 'Pair.zip', 'G (Disc 1).nds', 'G (Disc 2).nds')
-    one = _zip(tmp_path / 'One.zip', 'G.nds')
-    for reply in (scanner.create_m3u_playlist(pair, move_to_staging=False),
-                  scanner.unpack_game(one, {'.nds'}, lambda paths: None)):
-        assert reply['success'] is False
-        assert 'unzip is not installed' in reply['error']
-    assert sorted(p.name for p in tmp_path.iterdir()) == ['One.zip', 'Pair.zip', 'no programs']
+def test_a_zip_is_unpacked_where_unzip_is_missing(tmp_path, no_programs, scanner):
+    pair = _zip(tmp_path / 'Pair é.zip', 'G (Disc 1).nds', 'G (Disc 2).nds')
+    one = _zip(tmp_path / 'One ポ.zip', 'G.nds')
+    assert scanner.create_m3u_playlist(pair, move_to_staging=False)['success'] is True
+    assert scanner.unpack_game(one, {'.nds'}, lambda paths: None)['success'] is True
+    assert (tmp_path / 'One ポ.nds').read_bytes() == b'G.nds'
+
+
+def test_unpacking_without_unzip_keeps_the_size_limit_and_the_folder(tmp_path, no_programs):
+    from scraper import rom_tools
+    out = tmp_path / 'out'
+    out.mkdir()
+
+    def unpack(path, **limit):
+        return rom_tools._run_extract(rom_tools._extract_command('.zip', path, out), out, **limit)
+
+    big = unpack(_zip(tmp_path / 'big.zip', 'a' * 50), max_bytes=10)
+    assert big.returncode != 0 and 'limit' in big.stderr and not list(out.iterdir())
+    assert unpack(_zip(tmp_path / 'sly.zip', '../sly.nds')).returncode == 0
+    assert not (tmp_path / 'sly.nds').exists()
+    (tmp_path / 'bad.zip').write_bytes(b'not a zip')
+    assert unpack(tmp_path / 'bad.zip').returncode not in (0, 1)
 
 
 def test_a_missing_zip_is_named_and_the_kept_copy_is_let_go(tmp_path, no_programs, scanner):

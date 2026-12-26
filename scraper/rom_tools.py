@@ -125,6 +125,25 @@ def _reserve_name(folder, stem, ext):
             counter += 1
 
 
+def _unzip(path, folder, max_bytes):
+    """Unpack a .zip without the unzip program, which Windows does not have.
+    Returns (returncode, stderr) as unzip would. zipfile keeps every name
+    inside `folder` and reads no more of a member than its stated size."""
+    import zipfile
+    import zlib
+    try:
+        with zipfile.ZipFile(path) as zf:
+            if sum(member.file_size for member in zf.infolist()) > max_bytes:
+                return -9, _('the archive unpacks to more than the limit of %(size)s',
+                             size=format_size(max_bytes))
+            zf.extractall(folder)
+    except (zipfile.BadZipFile, zlib.error, EOFError, OSError) as e:
+        return 3, str(e)
+    except (RuntimeError, NotImplementedError) as e:  # a password, or a packing it cannot read
+        return 82, str(e)
+    return 0, ''
+
+
 def _run_extract(cmd, folder, max_bytes=None, timeout=300):
     """Run an extraction command, stopping it when it writes too much.
 
@@ -134,7 +153,8 @@ def _run_extract(cmd, folder, max_bytes=None, timeout=300):
     less 1 GB) or when it writes nothing for `timeout` seconds, so a big archive
     on a slow drive may take as long as it needs. The check reads what is on disk,
     so an archive whose header lies about its sizes is still stopped. A
-    command that is not installed gives returncode 127 and says so in stderr.
+    command that is not installed gives returncode 127 and says so in stderr,
+    but for unzip, whose work _unzip does.
     """
     import signal
     import types
@@ -148,7 +168,9 @@ def _run_extract(cmd, folder, max_bytes=None, timeout=300):
         proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                 encoding='utf-8', errors='replace', start_new_session=True, env=host_env())
     except FileNotFoundError:
-        return types.SimpleNamespace(returncode=127, stdout='', stderr=_missing_program(cmd[0]))
+        code, reason = (_unzip(cmd[4], folder, max_bytes) if cmd[0] == 'unzip'
+                        else (127, _missing_program(cmd[0])))
+        return types.SimpleNamespace(returncode=code, stdout='', stderr=reason)
     collected = []
     reader = threading.Thread(target=lambda: collected.append(proc.communicate()), daemon=True)
     reader.start()
@@ -1674,7 +1696,7 @@ def format_size(size: int) -> str:
 def check_tool_availability() -> dict[str, bool]:
     """Check which tools are available"""
     return {
-        "unzip": shutil.which("unzip") is not None,
+        "unzip": True,  # _unzip stands in where it is not installed
         "7z": shutil.which("7z") is not None,
         "unrar": shutil.which("unrar") is not None or shutil.which("rar") is not None,
         "chdman": shutil.which("chdman") is not None

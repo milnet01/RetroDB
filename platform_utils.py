@@ -62,7 +62,7 @@ def get_tool_install_instructions():
         }
     else:  # Windows
         return {
-            'unzip': 'Built-in on Windows (PowerShell) or install 7-Zip',
+            'unzip': 'Built-in on Windows',
             'zip': 'Info-ZIP zip.exe on PATH (only to remove files from a .zip)',
             '7z': 'Download 7-Zip from https://www.7-zip.org/',
             'unrar': 'Download WinRAR from https://www.win-rar.com/',

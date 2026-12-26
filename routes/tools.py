@@ -316,7 +316,7 @@ def check_rom_tools_availability():
     from platform_utils import get_tool_install_instructions, PLATFORM_NAME
     instructions = get_tool_install_instructions()
     tools = {
-        'unzip': shutil.which('unzip') is not None,
+        'unzip': True,  # rom_tools._unzip stands in where it is not installed
         'zip': shutil.which('zip') is not None,
         '7z': shutil.which('7z') is not None,
         'unrar': shutil.which('unrar') is not None or shutil.which('rar') is not None,
