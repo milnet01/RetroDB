@@ -32,7 +32,7 @@
                 {% if trophy.trophy_type == 'P' %}{{ _('Platinum') }}{% elif trophy.trophy_type == 'G' %}{{ _('Gold') }}{% elif trophy.trophy_type == 'S' %}{{ _('Silver') }}{% else %}{{ _('Bronze') }}{% endif %}
             </span>
             {% if trophy.rarity %}
-            <span class="psn-trophy-rarity">{{ trophy.rarity|round(1) }}% {{ trophy.rarity_label or '' }}</span>
+            <span class="psn-trophy-rarity">{{ trophy.rarity|round(1)|format_number }}% {{ trophy.rarity_label or '' }}</span>
             {% endif %}
             {% if unlocked and trophy.earned_date %}
             <span class="trophy-timestamp">🕐 {{ trophy.earned_date|tz('short') }}</span>
@@ -128,7 +128,7 @@
                     <div class="trophy-progress-bar large">
                         <div class="trophy-progress-fill" style="width: {{ psn_game.progress|round(1) }}%"></div>
                     </div>
-                    <span class="trophy-progress-percent">{{ psn_game.progress|round(1) }}%</span>
+                    <span class="trophy-progress-percent">{{ psn_game.progress|round(1)|format_number }}%</span>
                 </div>
                 <div class="trophy-summary-counts">
                     <span class="trophy-count platinum">

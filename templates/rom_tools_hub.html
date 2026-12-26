@@ -654,7 +654,7 @@ async function refreshHltbPendingCount() {
         if (card && badge) {
             if (count > 0) {
                 card.style.display = '';
-                badge.textContent = count;
+                badge.textContent = formatNumber(count);
             } else {
                 card.style.display = 'none';
             }

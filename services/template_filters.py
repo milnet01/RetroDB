@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 from flask import g
 
-from services.formatters import format_size
+from services.formatters import format_size, number_style
 from services.image_srcset import boxart_srcset
 from services.normalization import split_names
 
@@ -20,10 +20,14 @@ def trophy_type_name_filter(trophy_type):
 
 
 def format_number_filter(num):
-    """Format number with space as thousand separator (e.g., 12573 → 12 573)."""
+    """Format number with space as thousand separator (e.g., 12573 → 12 573).
+    A fraction keeps up to two places, with the reader's decimal mark."""
     if num is None:
         return '0'
     try:
+        if isinstance(num, float) and not num.is_integer():
+            text = f'{num:,.2f}'.rstrip('0').rstrip('.')
+            return text.replace(',', ' ').replace('.', number_style()['decimal'])
         n = int(num)
         return '{:,}'.format(n).replace(',', ' ')
     except (ValueError, TypeError):

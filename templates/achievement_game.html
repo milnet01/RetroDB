@@ -94,7 +94,7 @@
                     <div class="trophy-progress-bar large">
                         <div class="trophy-progress-fill" style="width: {{ progress.completion_percentage }}%"></div>
                     </div>
-                    <span class="trophy-progress-percent">{{ progress.completion_percentage }}%</span>
+                    <span class="trophy-progress-percent">{{ progress.completion_percentage|format_number }}%</span>
                 </div>
                 <div class="trophy-summary-counts">
                     <span class="trophy-count">
@@ -213,7 +213,7 @@
                             <div class="trophy-item-meta">
                                 <span class="trophy-type-label achievement-points">{{ ach.points }} pts</span>
                                 {% if ach.earned_percent is not none %}
-                                <span class="trophy-timestamp">{% trans pct=ach.earned_percent %}Earned by {{ pct }}% of players{% endtrans %}</span>
+                                <span class="trophy-timestamp">{% trans pct=ach.earned_percent|format_number %}Earned by {{ pct }}% of players{% endtrans %}</span>
                                 {% endif %}
                                 {% if ach.is_unlocked_hardcore %}
                                 <span class="trophy-type-label hardcore">🔥 {{ _('Hardcore') }}</span>
@@ -258,7 +258,7 @@
                             <div class="trophy-item-meta">
                                 <span class="trophy-type-label achievement-points-locked">{{ ach.points }} pts</span>
                                 {% if ach.earned_percent is not none %}
-                                <span class="trophy-timestamp">{% trans pct=ach.earned_percent %}Earned by {{ pct }}% of players{% endtrans %}</span>
+                                <span class="trophy-timestamp">{% trans pct=ach.earned_percent|format_number %}Earned by {{ pct }}% of players{% endtrans %}</span>
                                 {% endif %}
                             </div>
                         </div>

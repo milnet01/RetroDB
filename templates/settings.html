@@ -3024,12 +3024,11 @@ async function loadLogFiles() {
             `;
             
             data.files.forEach(file => {
-                const sizeKB = (file.size / 1024).toFixed(1);
                 html += `
                     <tr>
                         <td><span class="log-badge ${escapeHtml(file.category)}">${escapeHtml(file.category.replace('_', ' '))}</span></td>
                         <td>${escapeHtml(file.date)}</td>
-                        <td>${sizeKB} KB</td>
+                        <td>${formatBytes(file.size, 1)}</td>
                         <td>
                             <button type="button" data-on-click="viewLogFile" data-args="${actionArgs(String(file.filename))}" class="btn btn-sm btn-secondary">
                                 👁️ ${escapeHtml({{ _('View')|tojson }})}

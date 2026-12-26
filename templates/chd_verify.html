@@ -250,7 +250,7 @@ function renderFileList() {
     
     document.getElementById('fileList').innerHTML = html;
     setVerifyDisabled(false);
-    document.getElementById('statTotal').textContent = foundFiles.length;
+    document.getElementById('statTotal').textContent = formatNumber(foundFiles.length);
 }
 
 const taskCallbacks = {
@@ -262,7 +262,7 @@ const taskCallbacks = {
             : {{ _('Processing...')|tojson }};
 
         if (task.results) {
-            document.getElementById('statTotal').textContent = task.results.total || 0;
+            document.getElementById('statTotal').textContent = formatNumber(task.results.total || 0);
             document.getElementById('statValid').textContent = task.results.valid || 0;
             document.getElementById('statInvalid').textContent = task.results.invalid || 0;
             document.getElementById('statSize').textContent = formatBytes(task.results.total_size || 0);

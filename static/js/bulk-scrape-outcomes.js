@@ -28,7 +28,7 @@ const BulkScrapeOutcomes = {
     },
 
     _item(game) {
-        const name = escapeHtml(game.title || t('Game {id}', {id: game.game_id}));
+        const name = escapeHtml(game.title || t('Game {id}', {id: String(game.game_id)}));
         const link = game.game_id ? `<a href="/game/${encodeURIComponent(game.game_id)}">${name}</a>` : name;
         const detail = game.detail ? `: ${escapeHtml(game.detail)}` : '';
         return `<li>${link} <span class="bulk-outcome-reason">${escapeHtml(this.reasonText(game.reason))}${detail}</span></li>`;

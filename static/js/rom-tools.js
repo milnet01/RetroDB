@@ -375,26 +375,6 @@ function toggleAll(masterCheckbox) {
 }
 
 // =============================================================================
-// FILE SIZE FORMATTER
-// =============================================================================
-
-/**
- * Format bytes to human readable size
- * @param {number} bytes - Size in bytes
- * @param {number} decimals - Decimal places
- * @returns {string} Formatted size string
- */
-function formatFileSize(bytes, decimals = 2) {
-    if (!bytes || bytes === 0) return '0 B';
-
-    const k = 1024;
-    const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
-    const i = Math.floor(Math.log(bytes) / Math.log(k));
-
-    return parseFloat((bytes / Math.pow(k, i)).toFixed(decimals)) + ' ' + sizes[i];
-}
-
-// =============================================================================
 // PAUSE BUTTON CONTROLLER
 // =============================================================================
 
@@ -507,5 +487,4 @@ window.PauseButton = PauseButton;
 window.toggleTaskPause = toggleTaskPause;
 window.updateToggleLabel = updateToggleLabel;
 window.toggleAll = toggleAll;
-window.formatFileSize = formatFileSize;
 window.romSubPath = romSubPath;

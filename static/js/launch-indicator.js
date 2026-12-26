@@ -124,7 +124,7 @@
             const row = document.createElement('div');
             row.className = 'launch-indicator-popover-row';
             const label = document.createElement('span');
-            const name = h.title || t('game #{id} (pid {pid})', {id: h.game_id, pid: h.pid});
+            const name = h.title || t('game #{id} (pid {pid})', {id: String(h.game_id), pid: String(h.pid)});
             label.textContent = name;
             row.appendChild(label);
             if (h.disk_swap) {

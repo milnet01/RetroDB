@@ -91,7 +91,7 @@
                     <div class="trophy-progress-bar large">
                         <div class="trophy-progress-fill" style="width: {{ progress.completion_percentage or 0 }}%"></div>
                     </div>
-                    <span class="trophy-progress-percent">{{ progress.completion_percentage or 0 }}%</span>
+                    <span class="trophy-progress-percent">{{ (progress.completion_percentage or 0)|format_number }}%</span>
                 </div>
                 {% if progress.last_synced %}
                 <div class="trophy-summary-counts">

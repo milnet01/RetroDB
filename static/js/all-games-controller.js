@@ -1471,9 +1471,9 @@ const AllGamesController = (function() {
 
     function updateSelectedCount() {
         const el = document.getElementById('selectedCount');
-        if (el) el.textContent = selectedGames.size;
+        if (el) el.textContent = formatNumber(selectedGames.size);
         const editEl = document.getElementById('selectedEditCount');
-        if (editEl) editEl.textContent = selectedGames.size;
+        if (editEl) editEl.textContent = formatNumber(selectedGames.size);
     }
 
     function startBulkScrape() {

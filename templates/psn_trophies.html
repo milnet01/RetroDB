@@ -1124,7 +1124,7 @@ const PSNTrophyController = (function() {
 
         const progress = Math.round(game.progress || 0);
         const isComplete = progress >= 100;
-        const progressRound = (game.progress || 0).toFixed(1);
+        const progressRound = formatNumber(Number((game.progress || 0).toFixed(1)));
         const platformLower = (game.platform || '').toLowerCase();
 
         // Trophy count display — show just earned if 100%, else earned/total
@@ -1358,7 +1358,7 @@ const PSNTrophyController = (function() {
 
     function updateSelectedCount() {
         const countEl = document.getElementById('psnSelectedCount');
-        if (countEl) countEl.textContent = selectedGames.size;
+        if (countEl) countEl.textContent = formatNumber(selectedGames.size);
     }
 
     function getSelectedIds() {

@@ -42,7 +42,7 @@
         <div class="collector-rank-next">
             <div class="collector-rank-next-label">
                 {% trans next_name=rank.next_name, next_threshold=rank.next_threshold %}Next: <strong>{{ next_name }}</strong> at {{ next_threshold }} pts{% endtrans %}
-                <span class="collector-rank-next-pct">({{ rank.progress_percent }}%)</span>
+                <span class="collector-rank-next-pct">({{ rank.progress_percent|format_number }}%)</span>
             </div>
             <div class="collector-rank-next-bar">
                 <div class="collector-rank-next-fill" style="width: {{ rank.progress_percent }}%;"></div>

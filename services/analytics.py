@@ -11,7 +11,7 @@ import time
 
 import settings_manager
 from services.database import query
-from services.formatters import format_size, get_manufacturer
+from services.formatters import get_manufacturer
 from services.normalization import split_names
 from services.game_utils import RATING_SYSTEM_KEYS, RATING_SYSTEMS, RATING_VALUES
 from services.playtime import main_story_hours
@@ -43,7 +43,7 @@ def _get_analytics_stats(user_id):
     stats = {
         'total_games': total_games,
         'total_systems': total_systems,
-        'total_storage': format_size(total_bytes),
+        'total_storage': total_bytes or 0,
         'completion_rate': completion_rate
     }
 
@@ -152,8 +152,10 @@ def _get_top_systems():
         sys_dict = dict(row)
         sys_dict['manufacturer'] = get_manufacturer(row['folder'])
         total_size = row['total_size'] or 0
-        sys_dict['storage_formatted'] = format_size(total_size)
-        sys_dict['avg_size_formatted'] = format_size(total_size // row['game_count']) if row['game_count'] > 0 else "N/A"
+        # Sizes stay numbers: this is remembered, and the page writes them
+        # for whoever is reading (PASS-59-256).
+        sys_dict['total_size'] = total_size
+        sys_dict['avg_size'] = total_size // row['game_count']
         top_systems_list.append(sys_dict)
 
     return top_systems_list
@@ -170,13 +172,7 @@ def _get_largest_games():
         LIMIT 20
     """)
 
-    largest_list = []
-    for game in largest_games:
-        g = dict(game)
-        g['size_formatted'] = format_size(game['file_size'])
-        largest_list.append(g)
-
-    return largest_list
+    return [dict(game) for game in largest_games]
 
 
 def _get_ra_statistics(total_games):

@@ -88,7 +88,7 @@ async function clearScrapedData() {
                 const data = await response.json();
                 
                 if (data.success) {
-                    showResultBox(resultDiv, 'success', `✅ ${tn('Cleared scraped data from {count} game.', 'Cleared scraped data from {count} games.', data.cleared, {count: '<strong>' + data.cleared + '</strong>'})}${data.images_deleted ? ' ' + tn('Deleted {count} image file.', 'Deleted {count} image files.', data.images_deleted, {count: '<strong>' + data.images_deleted + '</strong>'}) : ''}`);
+                    showResultBox(resultDiv, 'success', `✅ ${tn('Cleared scraped data from {count} game.', 'Cleared scraped data from {count} games.', data.cleared, {count: '<strong>' + formatNumber(data.cleared) + '</strong>'})}${data.images_deleted ? ' ' + tn('Deleted {count} image file.', 'Deleted {count} image files.', data.images_deleted, {count: '<strong>' + data.images_deleted + '</strong>'}) : ''}`);
                 } else {
                     showResultError(resultDiv, data.error || t('Failed to clear data'));
                 }
@@ -137,7 +137,7 @@ async function previewOrphanedMedia() {
                     `<li><strong>${escapeHtml(type)}</strong>: ${escapeHtml(tn('{count} file', '{count} files', files.length))}</li>`
                 ).join('');
                 
-                showResultBox(resultDiv, 'warning', `<strong>${escapeHtml(tn('Found {count} orphaned file ({size} MB)', 'Found {count} orphaned files ({size} MB)', data.files.length, {size: totalSize}))}</strong>
+                showResultBox(resultDiv, 'warning', `<strong>${escapeHtml(tn('Found {count} orphaned file ({size} MB)', 'Found {count} orphaned files ({size} MB)', data.files.length, {size: formatNumber(totalSize)}))}</strong>
                 <ul style="margin: 0.5rem 0 0 1rem; padding: 0;">
                 ${summaryHtml}
                 </ul>`);
@@ -183,7 +183,7 @@ async function cleanOrphanedMedia() {
                 const data = await response.json();
                 
                 if (data.success) {
-                    showResultBox(resultDiv, 'success', `✅ ${tn('Deleted {count} orphaned file.', 'Deleted {count} orphaned files.', data.deleted, {count: '<strong>' + data.deleted + '</strong>'})}${data.freed_mb ? ' ' + t('Freed {size} MB of disk space.', {size: '<strong>' + data.freed_mb.toFixed(2) + '</strong>'}) : ''}${data.errors > 0 ? ` <span style="color: var(--neon-orange);">⚠️ ${escapeHtml(tn('{count} file could not be deleted.', '{count} files could not be deleted.', data.errors))}</span>` : ''}`);
+                    showResultBox(resultDiv, 'success', `✅ ${tn('Deleted {count} orphaned file.', 'Deleted {count} orphaned files.', data.deleted, {count: '<strong>' + formatNumber(data.deleted) + '</strong>'})}${data.freed_mb ? ' ' + t('Freed {size} MB of disk space.', {size: '<strong>' + formatNumber(data.freed_mb.toFixed(2)) + '</strong>'}) : ''}${data.errors > 0 ? ` <span style="color: var(--neon-orange);">⚠️ ${escapeHtml(tn('{count} file could not be deleted.', '{count} files could not be deleted.', data.errors))}</span>` : ''}`);
                     orphanedMediaList = null;
                     btn.style.display = 'none';
                 } else {
@@ -239,7 +239,7 @@ async function previewMissingMediaRefs() {
             if (missingMediaRefsCount === 0) {
                 showResultBox(resultDiv, 'success', `✅ ${escapeHtml(t('No clearable missing-media references found.'))}`, guardHtml);
             } else {
-                showResultBox(resultDiv, 'warning', `${t('References to files no longer on disk: {refs}. Games affected: {games}.', {refs: '<strong>' + missingMediaRefsCount + '</strong>', games: data.game_count})}`, guardHtml);
+                showResultBox(resultDiv, 'warning', `${t('References to files no longer on disk: {refs}. Games affected: {games}.', {refs: '<strong>' + formatNumber(missingMediaRefsCount) + '</strong>', games: data.game_count})}`, guardHtml);
                 clearBtn.style.display = 'inline-flex';
             }
         } else {
@@ -281,7 +281,7 @@ async function clearMissingMediaRefs() {
                     const guardNote = guarded.length > 0
                         ? ` <span style="color: var(--neon-orange);">⚠️ ${escapeHtml(tn('{count} reference in a missing, empty or unreadable folder was preserved.', '{count} references in missing, empty or unreadable folders were preserved.', guarded.reduce((n, g) => n + g.count, 0)))}</span>`
                         : '';
-                    showResultBox(resultDiv, 'success', `✅ ${t('References cleared: {refs}. Games affected: {games}.', {refs: '<strong>' + data.cleared + '</strong>', games: '<strong>' + data.game_count + '</strong>'})}${guardNote}`);
+                    showResultBox(resultDiv, 'success', `✅ ${t('References cleared: {refs}. Games affected: {games}.', {refs: '<strong>' + formatNumber(data.cleared) + '</strong>', games: '<strong>' + data.game_count + '</strong>'})}${guardNote}`);
                     missingMediaRefsCount = 0;
                     btn.style.display = 'none';
                 } else {
@@ -310,9 +310,9 @@ async function optimizeDatabase() {
         const data = await response.json();
         if (data.success) {
             const saved = (data.size_before_mb - data.size_after_mb).toFixed(2);
-            showResultBox(resultDiv, 'success', `✅ ${t('Database optimized successfully in {seconds}s.', {seconds: '<strong>' + data.duration_seconds + '</strong>'})}<br>
-                ${t('Size: {before} MB → {after} MB', {before: '<strong>' + data.size_before_mb + '</strong>', after: '<strong>' + data.size_after_mb + '</strong>'})}
-                ${saved > 0 ? ' ' + t('(saved {size} MB)', {size: '<strong>' + saved + '</strong>'}) : ''}`);
+            showResultBox(resultDiv, 'success', `✅ ${t('Database optimized successfully in {seconds}s.', {seconds: '<strong>' + formatNumber(data.duration_seconds) + '</strong>'})}<br>
+                ${t('Size: {before} MB → {after} MB', {before: '<strong>' + formatNumber(data.size_before_mb) + '</strong>', after: '<strong>' + formatNumber(data.size_after_mb) + '</strong>'})}
+                ${saved > 0 ? ' ' + t('(saved {size} MB)', {size: '<strong>' + formatNumber(saved) + '</strong>'}) : ''}`);
         } else {
             showResultError(resultDiv, data.error || t('Failed to optimize database'));
         }

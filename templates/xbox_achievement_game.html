@@ -80,7 +80,7 @@
                     <div class="trophy-progress-bar large">
                         <div class="trophy-progress-fill" style="width: {{ progress.completion_percentage or 0 }}%; background: linear-gradient(90deg, var(--neon-green), #14b873);"></div>
                     </div>
-                    <span class="trophy-progress-percent">{{ progress.completion_percentage or 0 }}%</span>
+                    <span class="trophy-progress-percent">{{ (progress.completion_percentage or 0)|format_number }}%</span>
                 </div>
                 <div class="trophy-summary-counts">
                     <span class="trophy-count">

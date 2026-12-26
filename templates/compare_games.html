@@ -108,7 +108,7 @@
                 <td class="compare-label">{{ label }}</td>
                 <td class="compare-value">
                     {% if field == 'file_size' and val0 %}
-                        {{ val0|filesizeformat }}
+                        {{ val0|format_size }}
                     {% elif field == 'scraped' %}
                         {{ _('Yes') if val0 else _('No') }}
                     {% elif field == 'description' and val0 %}
@@ -121,7 +121,7 @@
                 </td>
                 <td class="compare-value">
                     {% if field == 'file_size' and val1 %}
-                        {{ val1|filesizeformat }}
+                        {{ val1|format_size }}
                     {% elif field == 'scraped' %}
                         {{ _('Yes') if val1 else _('No') }}
                     {% elif field == 'description' and val1 %}

@@ -88,14 +88,14 @@
             <span class="stat-label">{{ _('Total Storage') }}</span>
             <div class="stat-icon">💾</div>
         </div>
-        {{ stat_figure(stats.total_storage) }}
+        {{ stat_figure(stats.total_storage|format_size) }}
     </div>
     <div class="stat-card">
         <div class="stat-card-header">
             <span class="stat-label">{{ _('Completion Rate') }}</span>
             <div class="stat-icon">📊</div>
         </div>
-        {{ stat_figure(stats.completion_rate ~ '%') }}
+        {{ stat_figure(stats.completion_rate|format_number ~ '%') }}
     </div>
 </div>
 
@@ -247,7 +247,7 @@
 
     <div class="playtime-stats-overview">
         <div class="playtime-stat-box">
-            <div class="playtime-stat-value">{{ avg_length or _('N/A') }}{% if avg_length %}<span class="playtime-unit"> {{ _('hrs') }}</span>{% endif %}</div>
+            <div class="playtime-stat-value">{{ avg_length|format_number if avg_length else _('N/A') }}{% if avg_length %}<span class="playtime-unit"> {{ _('hrs') }}</span>{% endif %}</div>
             <div class="playtime-stat-label">{{ _('Average Game Length') }}</div>
         </div>
         <div class="playtime-stat-box">
@@ -278,13 +278,13 @@
         </div>
         <div class="score-stat-box">
             <div class="score-stat-value {{ rating_class(score_stats.avg_critic) }}">
-                {{ score_stats.avg_critic or _('N/A') }}{% if score_stats.avg_critic %}<span class="score-unit"> / 100</span>{% endif %}
+                {{ score_stats.avg_critic|format_number if score_stats.avg_critic else _('N/A') }}{% if score_stats.avg_critic %}<span class="score-unit"> / 100</span>{% endif %}
             </div>
             <div class="score-stat-label">{{ _('Average Critic Score') }}</div>
         </div>
         <div class="score-stat-box">
             <div class="score-stat-value {{ rating_class(score_stats.avg_user) }}">
-                {{ score_stats.avg_user or _('N/A') }}{% if score_stats.avg_user %}<span class="score-unit"> / 100</span>{% endif %}
+                {{ score_stats.avg_user|format_number if score_stats.avg_user else _('N/A') }}{% if score_stats.avg_user %}<span class="score-unit"> / 100</span>{% endif %}
             </div>
             <div class="score-stat-label">{{ _('Average User Score') }}</div>
         </div>
@@ -475,7 +475,7 @@
             <div class="ra-stat-label">{{ _('Games with Achievements') }}</div>
         </div>
         <div class="ra-stat-box">
-            <div class="ra-stat-value">{{ ra_percentage }}%</div>
+            <div class="ra-stat-value">{{ ra_percentage|format_number }}%</div>
             <div class="ra-stat-label">{{ _('Library Coverage') }}</div>
         </div>
         <div class="ra-stat-box">
@@ -503,7 +503,7 @@
                     </div>
                     <div class="ra-coverage-stats">
                         <span class="ra-count">{{ sys.ra_games|format_number }} / {{ sys.total_games|format_number }}</span>
-                        <span class="ra-percent">{{ sys.coverage }}%</span>
+                        <span class="ra-percent">{{ sys.coverage|format_number }}%</span>
                     </div>
                 </div>
                 {% endfor %}
@@ -552,7 +552,7 @@
                 <div class="metadata-bar-item">
                     <div class="metadata-bar-header">
                         <span class="metadata-bar-label">{{ label }}</span>
-                        <span class="metadata-bar-value {% if pct >= 75 %}meta-good{% elif pct >= 40 %}meta-mixed{% else %}meta-low{% endif %}">{{ pct }}%</span>
+                        <span class="metadata-bar-value {% if pct >= 75 %}meta-good{% elif pct >= 40 %}meta-mixed{% else %}meta-low{% endif %}">{{ pct|format_number }}%</span>
                     </div>
                     <div class="metadata-bar-track">
                         <div class="metadata-bar-fill {% if pct >= 75 %}meta-good{% elif pct >= 40 %}meta-mixed{% else %}meta-low{% endif %}" style="width: {{ pct }}%"></div>
@@ -639,8 +639,8 @@
                             </td>
                             <td>{{ system.manufacturer or _('Unknown') }}</td>
                             <td>{{ system.game_count|format_number }}</td>
-                            <td>{{ system.storage_formatted }}</td>
-                            <td>{{ system.avg_size_formatted }}</td>
+                            <td>{{ system.total_size|format_size }}</td>
+                            <td>{{ system.avg_size|format_size }}</td>
                         </tr>
                         {% endfor %}
                     </tbody>
@@ -669,7 +669,7 @@
                                 <a href="{{ url_for('games.game_detail', game_id=game.id) }}">{{ game.title }}</a>
                             </td>
                             <td>{{ game.system_name }}</td>
-                            <td>{{ game.size_formatted }}</td>
+                            <td>{{ game.file_size|format_size }}</td>
                         </tr>
                         {% endfor %}
                     </tbody>
@@ -1556,6 +1556,11 @@ Chart.defaults.color = theme.textSoft;
 Chart.defaults.borderColor = withAlpha(theme.border, 0.5);
 Chart.defaults.plugins.legend.labels.usePointStyle = true;
 Chart.defaults.plugins.legend.labels.padding = 20;
+// Chart.js writes numbers the browser's way; these write them as the page does.
+Chart.defaults.scales.linear.ticks.callback = (value) => formatNumber(Number(value.toFixed(2)));
+Chart.defaults.plugins.tooltip.callbacks.label = (item) =>
+    (item.dataset.label ? item.dataset.label + ': ' : '')
+    + (typeof item.raw === 'number' ? formatNumber(item.raw) : item.formattedValue);
 // The CSS reduced-motion rule does not reach canvas drawing; Chart.js needs telling.
 if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     Chart.defaults.animation = false;
@@ -2497,10 +2502,10 @@ function exportAsCSV() {
     const stats = _getStatsData();
     const rows = [['Metric', 'Value']];
 
-    // A number keeps no thousands separator (format_number uses spaces,
-    // formatNumber thin spaces), so a spreadsheet reads it as a number
+    // A number keeps no thousands space, so a spreadsheet reads it as a
+    // number. A comma is a decimal mark in some languages and stays.
     Object.entries(stats).forEach(([label, value]) => {
-        rows.push([label, /^[\d\s,]+$/.test(value) ? value.replace(/[\s,]/g, '') : value]);
+        rows.push([label, /^[\d\s]+$/.test(value) ? value.replace(/\s/g, '') : value]);
     });
 
     // A chart not yet scrolled into view is built first so the export has it.

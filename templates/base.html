@@ -437,6 +437,7 @@
         window.I18N = {{ js_i18n_map() | tojson }}; // nosemgrep: var-in-script-tag
         window.I18N_PLURALS = {{ js_i18n_plurals() | tojson }}; // nosemgrep: var-in-script-tag
         window.PLURAL_INDEX = {{ js_plural_table() | tojson }}; // nosemgrep: var-in-script-tag
+        window.NUMBER_STYLE = {{ number_style() | tojson }}; // nosemgrep: var-in-script-tag
         window.FIELD_LABELS = {{ field_labels_map() | tojson }}; // nosemgrep: var-in-script-tag
         // The only names data-on-* may run; fixed, so injected HTML cannot add one (PASS-59-276).
         Object.defineProperty(window, 'RETRODB_ACTIONS', {value: Object.freeze({{ page_action_names() | tojson }})}); // nosemgrep: var-in-script-tag

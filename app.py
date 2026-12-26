@@ -100,6 +100,7 @@ from services.auth import (
     has_permission, login_required, ROLE_PERMISSIONS,
     MIN_PASSWORD_LENGTH,
 )
+from services.formatters import number_style
 from services.game_utils import (
     get_rating_image_map_js, get_rating_system_names_js,
     get_rating_crossmap_js, RATING_SYSTEM_KEYS, RATING_VALUES
@@ -345,6 +346,7 @@ app.jinja_env.globals['js_i18n_plurals'] = js_i18n_plurals
 app.jinja_env.globals['display_field_value'] = display_field_value
 app.jinja_env.globals['field_labels_map'] = field_labels_map
 app.jinja_env.globals['js_i18n_map'] = js_i18n_map
+app.jinja_env.globals['number_style'] = number_style
 
 
 def page_action_names():

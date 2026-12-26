@@ -120,7 +120,7 @@ const LogViewer = {
     updateCategoryCounts() {
         const countEl = (id, count) => {
             const el = document.getElementById(id);
-            if (el) el.textContent = count || 0;
+            if (el) el.textContent = formatNumber(count || 0);
         };
 
         let total = 0;
@@ -166,14 +166,14 @@ const LogViewer = {
         select.innerHTML = `<option value="">${t('-- Select log file --')}</option>`;
 
         files.forEach(f => {
-            const sizeKB = (f.size / 1024).toFixed(1);
+            const size = formatBytes(f.size, 1);
             const opt = document.createElement('option');
             opt.value = f.filename;
 
             // Show category prefix when viewing "All"
             const label = this.currentCategory
-                ? `${f.date} (${sizeKB} KB)`
-                : `[${this.CATEGORY_LABELS[f.category] || f.category}] ${f.date} (${sizeKB} KB)`;
+                ? `${f.date} (${size})`
+                : `[${this.CATEGORY_LABELS[f.category] || f.category}] ${f.date} (${size})`;
             opt.textContent = label;
             select.appendChild(opt);
         });

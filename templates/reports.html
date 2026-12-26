@@ -785,8 +785,8 @@ async function runFullScan() {
     }
 
     // Update tab counts
-    document.getElementById('count-naming').textContent = namingIssues.length;
-    document.getElementById('count-mismatch').textContent = mismatchIssues.length;
+    document.getElementById('count-naming').textContent = formatNumber(namingIssues.length);
+    document.getElementById('count-mismatch').textContent = formatNumber(mismatchIssues.length);
 
     // Save results only from a scan that worked, so a failed scan never
     // stamps old results as "just now"
@@ -965,7 +965,7 @@ function updateBatchCount(buttonId, countId, count) {
     const countSpan = document.getElementById(countId);
     if (!btn || !countSpan) return;  // viewers have no rename controls
 
-    countSpan.textContent = count;
+    countSpan.textContent = formatNumber(count);
     btn.disabled = count === 0;
 }
 
@@ -1205,7 +1205,7 @@ function renameToScraped(item) {
                 // Remove from local data and re-render
                 const idx = mismatchIssues.findIndex(m => m.game_id === item.game_id);
                 if (idx !== -1) mismatchIssues.splice(idx, 1);
-                document.getElementById('count-mismatch').textContent = mismatchIssues.length;
+                document.getElementById('count-mismatch').textContent = formatNumber(mismatchIssues.length);
                 updateMismatchResults();
                 saveScanResults();
             } else {
@@ -1325,7 +1325,7 @@ function openBatchModal(kindName) {
         const select = document.getElementById(id);
         return select.options[select.selectedIndex].text;
     };
-    document.getElementById('batchTotalCount').textContent = items.length;
+    document.getElementById('batchTotalCount').textContent = formatNumber(items.length);
     document.getElementById('batchFilterSystem').textContent = selectedText(kind.systemFilter);
     document.getElementById('batchFilterIssue').textContent = selectedText(kind.typeFilter);
 
@@ -1384,7 +1384,7 @@ async function executeBatchRename() {
     // Update initial counts
     document.getElementById('batchSuccessCount').textContent = '0';
     document.getElementById('batchFailedCount').textContent = '0';
-    document.getElementById('batchRemainingCount').textContent = total;
+    document.getElementById('batchRemainingCount').textContent = formatNumber(total);
     
     for (let i = 0; i < items.length; i++) {
         if (batchRenameCancelled || runToken !== batchRunToken) break;
@@ -1427,11 +1427,11 @@ async function executeBatchRename() {
         // Update counts
         document.getElementById('batchSuccessCount').textContent = success;
         document.getElementById('batchFailedCount').textContent = failed;
-        document.getElementById('batchRemainingCount').textContent = total - (i + 1);
+        document.getElementById('batchRemainingCount').textContent = formatNumber(total - (i + 1));
     }
     
     // The table shows the renames done, even by a cancelled run.
-    document.getElementById(kind.countId).textContent = kind.rows().length;
+    document.getElementById(kind.countId).textContent = formatNumber(kind.rows().length);
     saveScanResults();
     kind.refresh();
 
@@ -1477,8 +1477,8 @@ document.addEventListener('DOMContentLoaded', function() {
         // Now render with filters applied
         updateNamingResults();
         updateMismatchResults();
-        document.getElementById('count-naming').textContent = namingIssues.length;
-        document.getElementById('count-mismatch').textContent = mismatchIssues.length;
+        document.getElementById('count-naming').textContent = formatNumber(namingIssues.length);
+        document.getElementById('count-mismatch').textContent = formatNumber(mismatchIssues.length);
         updateLastScanIndicator(timestamp);
     }
     

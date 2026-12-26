@@ -100,31 +100,34 @@ function throttle(func, limit) {
 }
 
 /**
- * Format bytes to human readable string
+ * Format bytes to human readable string, in the reader's size units
  * @param {number} bytes - Size in bytes
  * @param {number} decimals - Decimal places
  * @returns {string} - Formatted string
  */
 function formatBytes(bytes, decimals = 2) {
-    if (!bytes || bytes === 0) return '0 Bytes';
+    const units = window.NUMBER_STYLE ? window.NUMBER_STYLE.units : ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
+    if (!bytes) return '0 ' + units[0];
 
     const k = 1024;
-    const dm = decimals < 0 ? 0 : decimals;
-    const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+    const i = Math.min(Math.floor(Math.log(bytes) / Math.log(k)), units.length - 1);
 
-    const i = Math.floor(Math.log(bytes) / Math.log(k));
-
-    return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+    return formatNumber(parseFloat((bytes / Math.pow(k, i)).toFixed(Math.max(decimals, 0)))) + ' ' + units[i];
 }
 
 /**
- * Format number with spaces as thousand separators (e.g., 12573 → 12 573)
+ * Format number with spaces as thousand separators (e.g., 12573 → 12 573) and
+ * the reader's decimal mark. window.NUMBER_STYLE is number_style() in
+ * services/formatters.py; a page without it reads as English.
  * @param {number} num - Number to format
  * @returns {string} - Formatted string
  */
 function formatNumber(num) {
     if (num === null || num === undefined) return '0';
-    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    const [whole, fraction] = num.toString().split('.');
+    const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    if (fraction === undefined) return grouped;
+    return grouped + (window.NUMBER_STYLE ? window.NUMBER_STYLE.decimal : '.') + fraction;
 }
 
 /**
@@ -193,14 +196,16 @@ function playTimeSourceHtml(source, reports) {
  * @param {string} msgid - English source string (must be a literal at call
  *   sites so build_js.py / pybabel can extract it).
  * @param {Object} [params] - Optional {key: value} for `{key}` brace
- *   substitution, e.g. t('Scraped {n} games', {n: 5}).
+ *   substitution, e.g. t('Scraped {n} games', {n: 5}). A number is written
+ *   with formatNumber, so pass an ID as String(id).
  * @returns {string} - Translated string, or the source if untranslated.
  */
 function t(msgid, params) {
     let s = (window.I18N && window.I18N[msgid]) || msgid;
     if (params) {
         for (const k in params) {
-            s = s.split('{' + k + '}').join(params[k]);
+            const value = typeof params[k] === 'number' ? formatNumber(params[k]) : params[k];
+            s = s.split('{' + k + '}').join(value);
         }
     }
     return s;
@@ -3235,7 +3240,7 @@ const BulkScrapeOutcomes = {
     },
 
     _item(game) {
-        const name = escapeHtml(game.title || t('Game {id}', {id: game.game_id}));
+        const name = escapeHtml(game.title || t('Game {id}', {id: String(game.game_id)}));
         const link = game.game_id ? `<a href="/game/${encodeURIComponent(game.game_id)}">${name}</a>` : name;
         const detail = game.detail ? `: ${escapeHtml(game.detail)}` : '';
         return `<li>${link} <span class="bulk-outcome-reason">${escapeHtml(this.reasonText(game.reason))}${detail}</span></li>`;

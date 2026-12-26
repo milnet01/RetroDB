@@ -247,7 +247,7 @@ function hltbRenderPending() {
     const storedCount = pendingMatches.filter(m => hltbInFilter(m, 'stored')).length;
 
     summary.innerHTML = pendingMatches.length
-        ? `<strong>${REVIEW_TEXT.summary_pending.replace('{count}', pendingMatches.length)}</strong> &middot; ${REVIEW_TEXT.summary_alt(altCount)} &middot; ${REVIEW_TEXT.summary_low.replace('{count}', lowCount)} &middot; ${REVIEW_TEXT.other_game_count.replace('{count}', otherCount)} &middot; ${REVIEW_TEXT.stored_count.replace('{count}', storedCount)}`
+        ? `<strong>${REVIEW_TEXT.summary_pending.replace('{count}', formatNumber(pendingMatches.length))}</strong> &middot; ${REVIEW_TEXT.summary_alt(altCount)} &middot; ${REVIEW_TEXT.summary_low.replace('{count}', formatNumber(lowCount))} &middot; ${REVIEW_TEXT.other_game_count.replace('{count}', formatNumber(otherCount))} &middot; ${REVIEW_TEXT.stored_count.replace('{count}', formatNumber(storedCount))}`
         : '';
 
     if (!pendingMatches.length) {

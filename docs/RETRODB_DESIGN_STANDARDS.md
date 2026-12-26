@@ -954,6 +954,10 @@ Use the global `formatNumber()` function from `utils.js`:
 ```javascript
 formatNumber(12573)  // → "12 573"
 ```
+`t()` does this for any number given to it, so pass an ID as `String(id)`.
+
+### Decimal marks and sizes
+The decimal mark and the size units follow the reader's language: `1.5 GB` in English, `1,5 Go` in French. The thousands space does not change. `number_style()` in `services/formatters.py` decides both; use `|format_number` and `|format_size` in templates, `formatNumber()` and `formatBytes()` in scripts. Never store a formatted size: the next reader may use another language.
 
 ### Ratios (X / Y)
 Whenever a number is shown as a ratio, use spaces around the slash: `X / Y`, never `X/Y`.

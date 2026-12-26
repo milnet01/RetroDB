@@ -102,7 +102,7 @@
                     <div class="trophy-progress-bar large">
                         <div class="trophy-progress-fill" style="width: {{ trophy_set.completion_percentage|round(1) }}%"></div>
                     </div>
-                    <span class="trophy-progress-percent">{{ trophy_set.completion_percentage|round(1) }}%</span>
+                    <span class="trophy-progress-percent">{{ trophy_set.completion_percentage|round(1)|format_number }}%</span>
                 </div>
                 <div class="trophy-summary-counts">
                     <span class="trophy-count platinum">

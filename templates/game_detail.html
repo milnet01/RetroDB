@@ -492,7 +492,7 @@
                         <span class="achievement-label">{{ _('RPCS3 Trophies') }}</span>
                         <div class="achievement-progress">
                             <span class="achievement-bar"><span class="achievement-fill rpcs3-fill" style="width: {{ trophy_set.completion_percentage|round(1) }}%"></span></span>
-                            <span class="achievement-stats">{{ trophy_set.completion_percentage|round(1) }}%</span>
+                            <span class="achievement-stats">{{ trophy_set.completion_percentage|round(1)|format_number }}%</span>
                         </div>
                         <span class="trophy-type-counts">
                             <span class="tc-mini platinum">🏆 {{ counts.P[0] }} / {{ counts.P[1] }}</span>
@@ -861,7 +861,7 @@
                             <td>{{ v.title }}</td>
                             <td>{{ v.release_date or '—' }}</td>
                             <td>{{ v.publisher or '—' }}</td>
-                            <td>{{ v.file_size|filesizeformat if v.file_size is not none else '—' }}</td>
+                            <td>{{ v.file_size|format_size if v.file_size is not none else '—' }}</td>
                             <td>{{ v.dump_tags.revision or '—' }}</td>
                             <td>{{ v.dump_tags.languages|join(', ') or '—' }}</td>
                             <td>{% if v.critic_score %}⭐ {{ v.critic_score|round|int }}{% endif %}{% if v.user_score %} 👤 {{ v.user_score|round|int }}{% endif %}{% if not v.critic_score and not v.user_score %}—{% endif %}</td>

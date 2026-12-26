@@ -213,7 +213,7 @@
             <span class="stat-label">{{ _('Completion Rate') }}</span>
             <div class="stat-icon">🏆</div>
         </div>
-        {{ stat_figure(stats.completion_rate ~ '%') }}
+        {{ stat_figure(stats.completion_rate|format_number ~ '%') }}
         <div class="stat-subtitle">{% trans count=stats.completed_games, n=stats.completed_games|format_number %}{{ n }} game beaten{% pluralize %}{{ n }} games beaten{% endtrans %}</div>
     </div>
 
@@ -1099,7 +1099,7 @@ async function settleRecoverableJobs(items, url, failText) {
             animateOutItem(item);
             return true;
         } catch (e) {
-            showNotification(e.message || t(failText, {id: jobId}), 'error');
+            showNotification(e.message || t(failText, {id: String(jobId)}), 'error');
             return false;
         }
     }));
