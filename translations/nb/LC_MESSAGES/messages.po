@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 17:09+0200\n"
+"POT-Creation-Date: 2026-12-26 17:13+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nb\n"
@@ -2379,7 +2379,7 @@ msgstr "Ugyldig sti"
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s finnes allerede. Flytt den eller endre navnet først."
 
-#: routes/reports.py:800 routes/tools.py:1568
+#: routes/reports.py:800 routes/tools.py:1633
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "Fant ikke filen: %(path)s"
@@ -2693,7 +2693,7 @@ msgstr ""
 msgid "Set the ROM folder in Settings first"
 msgstr "Angi ROM-mappen i Innstillinger først"
 
-#: routes/tools.py:462 routes/tools.py:1417
+#: routes/tools.py:462 routes/tools.py:1482
 #, python-format
 msgid "Path does not exist: %(path)s"
 msgstr "Stien finnes ikke: %(path)s"
@@ -2752,62 +2752,62 @@ msgstr "delete_archives må være sann eller usann"
 msgid "No paths provided"
 msgstr "Ingen stier angitt"
 
-#: routes/tools.py:910
+#: routes/tools.py:917
 msgid "This system's emulator cannot read CHD files"
 msgstr "Emulatoren for dette systemet kan ikke lese CHD-filer"
 
-#: routes/tools.py:912
+#: routes/tools.py:919
 msgid "A .cue or .gdi file lists this as a track; convert that file instead"
 msgstr ""
 "En .cue- eller .gdi-fil fører denne opp som et spor; konverter den filen "
 "i stedet"
 
-#: routes/tools.py:913
+#: routes/tools.py:920
 msgid "chdman cannot read .mds files; convert it to .cue or .iso first"
 msgstr "chdman kan ikke lese .mds-filer; konverter den til .cue eller .iso først"
 
-#: routes/tools.py:934
+#: routes/tools.py:941 routes/tools.py:1073
 msgid "chdman not found. Please install MAME tools."
 msgstr "chdman ble ikke funnet. Installer MAME-verktøyene."
 
-#: routes/tools.py:1094
+#: routes/tools.py:1159
 msgid "chdman not found"
 msgstr "chdman ble ikke funnet"
 
-#: routes/tools.py:1411
+#: routes/tools.py:1476
 #, python-format
 msgid "Unknown duplicate method: %(method)s"
 msgstr "Ukjent duplikatmetode: %(method)s"
 
-#: routes/tools.py:1481 routes/tools.py:1541 routes/tools.py:1854
+#: routes/tools.py:1546 routes/tools.py:1606 routes/tools.py:1919
 msgid "These scan results have expired. Scan again, then delete."
 msgstr "Disse skanneresultatene er utløpt. Skann på nytt, og slett deretter."
 
-#: routes/tools.py:1490
+#: routes/tools.py:1555
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "Behold minst én kopi av hvert spill. Ingenting ble slettet."
 
-#: routes/tools.py:1500
+#: routes/tools.py:1565
 #, python-format
 msgid "Not in the scan results: %(path)s"
 msgstr "Ikke i skanneresultatene: %(path)s"
 
-#: routes/tools.py:1504
+#: routes/tools.py:1569
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "Ugyldig sti: %(path)s"
 
-#: routes/tools.py:1509 routes/tools.py:1546
+#: routes/tools.py:1574 routes/tools.py:1611
 #, python-format
 msgid "A playlist lists this disc: %(path)s"
 msgstr "En spilleliste inneholder denne platen: %(path)s"
 
-#: routes/tools.py:1521
+#: routes/tools.py:1586
 #, python-format
 msgid "Not deleted, because the copy you are keeping is gone: %(path)s"
 msgstr "Ikke slettet, fordi kopien du beholder er borte: %(path)s"
 
-#: routes/tools.py:1531
+#: routes/tools.py:1596
 #, python-format
 msgid ""
 "Not deleted, because the copy you are keeping is on another system: "
@@ -2816,36 +2816,36 @@ msgstr ""
 "Ikke slettet, fordi kopien du beholder, ligger på et annet system: "
 "%(path)s"
 
-#: routes/tools.py:1551
+#: routes/tools.py:1616
 #, python-format
 msgid "Cannot delete (folder is read-only): %(path)s"
 msgstr "Kan ikke slette (mappen er skrivebeskyttet): %(path)s"
 
-#: routes/tools.py:1572
+#: routes/tools.py:1637
 msgid "An error occurred during processing"
 msgstr "Det oppstod en feil under behandlingen"
 
-#: routes/tools.py:1798
+#: routes/tools.py:1863
 msgid "This system has no screenshot check"
 msgstr "Dette systemet har ingen kontroll av skjermbilder"
 
-#: routes/tools.py:1865
+#: routes/tools.py:1930
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "Behold minst én kopi av hvert skjermbilde. Ingenting ble slettet."
 
-#: routes/tools.py:1877
+#: routes/tools.py:1942
 msgid "Not one of the duplicates the scan found"
 msgstr "Ikke en av duplikatene skanningen fant"
 
-#: routes/tools.py:1893
+#: routes/tools.py:1958
 msgid "The game no longer exists"
 msgstr "Spillet finnes ikke lenger"
 
-#: routes/tools.py:1906
+#: routes/tools.py:1971
 msgid "Not listed on this game"
 msgstr "Ikke oppført for dette spillet"
 
-#: routes/tools.py:1916
+#: routes/tools.py:1981
 msgid "The copy you are keeping is gone"
 msgstr "Kopien du beholder er borte"
 
@@ -3913,7 +3913,7 @@ msgstr "CRT-skjerm"
 #: templates/_settings_tabs/account.html:836 templates/archive_scanner.html:618
 #: templates/archive_scanner.html:758 templates/base.html:346
 #: templates/base.html:364 templates/base.html:889
-#: templates/chd_converter.html:156 templates/chd_verify.html:129
+#: templates/chd_converter.html:165 templates/chd_verify.html:129
 #: templates/controllers.html:307 templates/game_detail.html:653
 #: templates/lists.html:83 templates/login.html:252
 #: templates/museum/_parts/browse_head.html:27
@@ -4504,8 +4504,8 @@ msgstr "Oppføringene er slått sammen."
 #: templates/archive_scanner.html:1140 templates/archive_scanner.html:1412
 #: templates/archive_scanner.html:1415 templates/archive_scanner.html:1439
 #: templates/archive_scanner.html:1442 templates/archive_scanner.html:1500
-#: templates/archive_scanner.html:1503 templates/chd_converter.html:385
-#: templates/chd_converter.html:468 templates/chd_converter.html:472
+#: templates/archive_scanner.html:1503 templates/chd_converter.html:430
+#: templates/chd_converter.html:518 templates/chd_converter.html:522
 #: templates/chd_verify.html:290 templates/chd_verify.html:371
 #: templates/chd_verify.html:375 templates/controllers.html:915
 #: templates/controllers.html:919 templates/controllers.html:962
@@ -4624,7 +4624,7 @@ msgid "Exclusive"
 msgstr "Eksklusiv"
 
 #: services/js_i18n_strings.py:971 templates/archive_scanner.html:746
-#: templates/chd_converter.html:221 templates/game_imports.html:698
+#: templates/chd_converter.html:237 templates/game_imports.html:698
 #: templates/logs.html:786 templates/reports.html:621
 #: templates/wishlist.html:472
 msgid "Failed"
@@ -5651,7 +5651,7 @@ msgstr "Del av en serie"
 #: services/js_i18n_strings.py:1195 templates/_bulk_scrape_modal.html:47
 #: templates/archive_scanner.html:615 templates/archive_scanner.html:755
 #: templates/archive_scanner.html:1641 templates/archive_scanner.html:1672
-#: templates/chd_converter.html:154 templates/chd_verify.html:127
+#: templates/chd_converter.html:163 templates/chd_verify.html:127
 #: templates/duplicate_finder.html:208 templates/multi_disc_organizer.html:157
 #: templates/psn_trophies.html:274 templates/psn_trophies.html:1531
 #: templates/psn_trophies.html:1605 templates/screenshot_dedup.html:273
@@ -5744,7 +5744,7 @@ msgid "Processing images…"
 msgstr "Behandler bilder…"
 
 #: services/js_i18n_strings.py:1216 templates/archive_scanner.html:1161
-#: templates/chd_converter.html:215 templates/chd_verify.html:262
+#: templates/chd_converter.html:224 templates/chd_verify.html:262
 #: templates/duplicate_finder.html:367 templates/game_imports.html:425
 #: templates/psn_trophies.html:1589 templates/screenshot_dedup.html:366
 msgid "Processing..."
@@ -6055,7 +6055,7 @@ msgstr "Skanning mislyktes: {error}"
 msgid "Scanned {paths} paths · found {found} matches."
 msgstr "Skannet {paths} stier · fant {found} treff."
 
-#: services/js_i18n_strings.py:1282 templates/chd_converter.html:204
+#: services/js_i18n_strings.py:1282 templates/chd_converter.html:213
 #: templates/chd_verify.html:202 templates/duplicate_finder.html:431
 #: templates/duplicate_finder.html:448 templates/multi_disc_organizer.html:167
 #: templates/multi_disc_organizer.html:225 templates/reports.html:901
@@ -6186,7 +6186,7 @@ msgstr "Velg kilde"
 msgid "Select for hybrid scraping"
 msgstr "Velg for hybrid skraping"
 
-#: services/js_i18n_strings.py:1311 templates/chd_converter.html:201
+#: services/js_i18n_strings.py:1311 templates/chd_converter.html:210
 #: templates/chd_verify.html:174 templates/game_imports.html:429
 #: templates/psn_trophies.html:745
 #, python-brace-format
@@ -6306,7 +6306,7 @@ msgstr "Logger inn…"
 msgid "Size: {before} MB → {after} MB"
 msgstr "Størrelse: {before} MB → {after} MB"
 
-#: services/js_i18n_strings.py:1335 templates/chd_converter.html:220
+#: services/js_i18n_strings.py:1335 templates/chd_converter.html:236
 #: templates/logs.html:785
 msgid "Skipped"
 msgstr "Hoppet over"
@@ -6755,7 +6755,7 @@ msgid "Unknown System"
 msgstr "Ukjent system"
 
 #: services/js_i18n_strings.py:1420 templates/base.html:642
-#: templates/base.html:723 templates/chd_converter.html:205
+#: templates/base.html:723 templates/chd_converter.html:214
 #: templates/chd_verify.html:217 templates/duplicate_finder.html:394
 #: templates/rom_tools_settings.html:512 templates/screenshot_dedup.html:393
 #: templates/settings.html:1747
@@ -8364,7 +8364,7 @@ msgstr "Franchise"
 msgid "Bulk Scraping"
 msgstr "Masseskraping"
 
-#: templates/_bulk_scrape_modal.html:13 templates/chd_converter.html:163
+#: templates/_bulk_scrape_modal.html:13 templates/chd_converter.html:172
 #: templates/chd_verify.html:136 templates/reports.html:634
 msgid "Preparing..."
 msgstr "Forbereder..."
@@ -9245,7 +9245,7 @@ msgstr "Største spill"
 msgid "Game"
 msgstr "Spill"
 
-#: templates/analytics.html:661 templates/chd_converter.html:210
+#: templates/analytics.html:661 templates/chd_converter.html:219
 #: templates/chd_verify.html:235 templates/settings.html:3019
 msgid "Size"
 msgstr "Størrelse"
@@ -9398,7 +9398,7 @@ msgstr "Skannekonfigurasjon"
 msgid "ROMs Folder Path"
 msgstr "Mappesti for ROM-er"
 
-#: templates/archive_scanner.html:536 templates/chd_converter.html:75
+#: templates/archive_scanner.html:536 templates/chd_converter.html:84
 #: templates/chd_verify.html:103 templates/duplicate_finder.html:186
 msgid "subfolder (optional)"
 msgstr "undermappe (valgfritt)"
@@ -9526,7 +9526,7 @@ msgid "Date & Time"
 msgstr "Dato og tid"
 
 #: templates/_settings_tabs/customization.html:50
-#: templates/archive_scanner.html:683 templates/chd_converter.html:211
+#: templates/archive_scanner.html:683 templates/chd_converter.html:220
 #: templates/reports.html:569 templates/settings_emulators.html:201
 #: templates/systems.html:692
 msgid "Type"
@@ -9601,7 +9601,7 @@ msgstr ""
 msgid "No paths excluded"
 msgstr "Ingen stier ekskludert"
 
-#: templates/archive_scanner.html:1029 templates/chd_converter.html:241
+#: templates/archive_scanner.html:1029 templates/chd_converter.html:286
 #: templates/chd_verify.html:192 templates/duplicate_finder.html:328
 msgid "That folder is outside the ROM folder, so it cannot be scanned."
 msgstr "Den mappen ligger utenfor ROM-mappen, så den kan ikke skannes."
@@ -9677,7 +9677,7 @@ msgid "View"
 msgstr "Vis"
 
 #: templates/archive_scanner.html:1348 templates/archive_scanner.html:1352
-#: templates/chd_converter.html:207 templates/duplicate_finder.html:482
+#: templates/chd_converter.html:216 templates/duplicate_finder.html:482
 #: templates/duplicate_finder.html:486 templates/screenshot_dedup.html:468
 #: templates/screenshot_dedup.html:472
 #, python-brace-format
@@ -9689,12 +9689,12 @@ msgid "Could not read archive"
 msgstr "Kunne ikke lese arkivet"
 
 #: templates/archive_scanner.html:1352 templates/base.html:645
-#: templates/base.html:726 templates/chd_converter.html:206
+#: templates/base.html:726 templates/chd_converter.html:215
 #: templates/chd_verify.html:220
 msgid "An error occurred"
 msgstr "Det oppstod en feil"
 
-#: templates/archive_scanner.html:1368 templates/chd_converter.html:438
+#: templates/archive_scanner.html:1368 templates/chd_converter.html:487
 #: templates/chd_verify.html:340 templates/duplicate_finder.html:613
 #: templates/psn_trophies.html:1513
 msgid "No Selection"
@@ -10280,115 +10280,129 @@ msgstr "Om CHD-formatet"
 msgid ""
 "CHD (Compressed Hunks of Data) is a lossless compression format designed "
 "for disc images. It can reduce file sizes by %(saving)s while maintaining"
-" perfect compatibility with emulators like PCSX2, Dolphin, and MAME."
+" perfect compatibility with emulators like PCSX2, DuckStation and MAME."
 msgstr ""
-"CHD (Compressed Hunks of Data) er et tapsfritt komprimeringsformat laget "
-"for platebilder. Det kan redusere filstørrelser med %(saving)s og "
-"beholder samtidig perfekt kompatibilitet med emulatorer som PCSX2, "
-"Dolphin og MAME."
 
 #: templates/chd_converter.html:67
 msgid "Source Files"
 msgstr "Kildefiler"
 
-#: templates/chd_converter.html:71 templates/chd_verify.html:99
+#: templates/chd_converter.html:71
+msgid "What to do"
+msgstr ""
+
+#: templates/chd_converter.html:73
+msgid "Turn disc files into CHD"
+msgstr ""
+
+#: templates/chd_converter.html:74
+msgid "Turn CHD back into disc files"
+msgstr ""
+
+#: templates/chd_converter.html:76
+msgid ""
+"The disc files are written beside each CHD. The CHD stays, and nothing is"
+" overwritten."
+msgstr ""
+
+#: templates/chd_converter.html:80 templates/chd_verify.html:99
 #: templates/duplicate_finder.html:182
 msgid "Source Folder"
 msgstr "Kildemappe"
 
-#: templates/chd_converter.html:78 templates/chd_verify.html:106
+#: templates/chd_converter.html:87 templates/chd_verify.html:106
 #: templates/dashboard.html:264 templates/settings_emulators.html:174
 msgid "Scan"
 msgstr "Skann"
 
-#: templates/chd_converter.html:84
+#: templates/chd_converter.html:93
 msgid "File Types to Convert"
 msgstr "Filtyper å konvertere"
 
-#: templates/chd_converter.html:88
+#: templates/chd_converter.html:97
 msgid "Convert ISO files"
 msgstr "Konverter ISO-filer"
 
-#: templates/chd_converter.html:91
+#: templates/chd_converter.html:100
 msgid "ISO (.iso)"
 msgstr "ISO (.iso)"
 
-#: templates/chd_converter.html:95
+#: templates/chd_converter.html:104
 msgid "Convert BIN/CUE files"
 msgstr "Konverter BIN/CUE-filer"
 
-#: templates/chd_converter.html:98
+#: templates/chd_converter.html:107
 msgid "BIN/CUE (.cue)"
 msgstr "BIN/CUE (.cue)"
 
-#: templates/chd_converter.html:102
+#: templates/chd_converter.html:111
 msgid "Convert GDI files"
 msgstr "Konverter GDI-filer"
 
-#: templates/chd_converter.html:105
+#: templates/chd_converter.html:114
 msgid "GDI (.gdi)"
 msgstr "GDI (.gdi)"
 
-#: templates/chd_converter.html:113
+#: templates/chd_converter.html:122
 msgid "Click \"Scan for Files\" to find disc images"
 msgstr "Klikk «Skann etter filer» for å finne platebilder"
 
-#: templates/chd_converter.html:120 templates/rom_tools_settings.html:316
+#: templates/chd_converter.html:129 templates/rom_tools_settings.html:316
 msgid "Conversion Options"
 msgstr "Konverteringsalternativer"
 
-#: templates/chd_converter.html:127 templates/chd_converter.html:130
+#: templates/chd_converter.html:136 templates/chd_converter.html:139
 msgid "Verify after conversion"
 msgstr "Verifiser etter konvertering"
 
-#: templates/chd_converter.html:134 templates/chd_converter.html:137
+#: templates/chd_converter.html:143 templates/chd_converter.html:146
 msgid "Delete original files after success"
 msgstr "Slett originalfiler etter vellykket konvertering"
 
-#: templates/chd_converter.html:141 templates/chd_converter.html:144
+#: templates/chd_converter.html:150 templates/chd_converter.html:153
 msgid "Skip existing CHD files"
 msgstr "Hopp over eksisterende CHD-filer"
 
-#: templates/chd_converter.html:151
+#: templates/chd_converter.html:160 templates/chd_converter.html:230
 msgid "Start Conversion"
 msgstr "Start konvertering"
 
-#: templates/chd_converter.html:172
+#: templates/chd_converter.html:181
 msgid "Conversion Statistics"
 msgstr "Konverteringsstatistikk"
 
-#: templates/chd_converter.html:178
+#: templates/chd_converter.html:187
 msgid "Files Converted"
 msgstr "Filer konvertert"
 
-#: templates/chd_converter.html:182
+#: templates/chd_converter.html:191
 msgid "Original Size"
 msgstr "Opprinnelig størrelse"
 
-#: templates/chd_converter.html:186
+#: templates/chd_converter.html:195
 msgid "Compressed Size"
 msgstr "Komprimert størrelse"
 
-#: templates/chd_converter.html:190
+#: templates/chd_converter.html:199
 msgid "Space Saved"
 msgstr "Spart plass"
 
-#: templates/chd_converter.html:202 templates/chd_verify.html:175
+#: templates/chd_converter.html:211 templates/chd_verify.html:175
 #: templates/game_imports.html:232 templates/game_imports.html:286
 #: templates/game_imports.html:347 templates/game_imports.html:409
 msgid "Select all"
 msgstr "Velg alle"
 
-#: templates/chd_converter.html:208
+#: templates/chd_converter.html:217
 msgid "No convertible files found"
 msgstr "Fant ingen filer som kan konverteres"
 
-#: templates/chd_converter.html:209 templates/chd_verify.html:234
+#: templates/chd_converter.html:218 templates/chd_verify.html:234
 #: templates/reports.html:567
 msgid "Filename"
 msgstr "Filnavn"
 
-#: templates/chd_converter.html:212 templates/chd_verify.html:236
+#: templates/chd_converter.html:221 templates/chd_verify.html:236
 #: templates/dashboard.html:25 templates/dashboard.html:387
 #: templates/dashboard.html:506 templates/game_imports.html:235
 #: templates/game_imports.html:287 templates/game_imports.html:348
@@ -10396,33 +10410,54 @@ msgstr "Filnavn"
 msgid "Status"
 msgstr "Status"
 
-#: templates/chd_converter.html:213 templates/chd_verify.html:246
+#: templates/chd_converter.html:222 templates/chd_verify.html:246
 msgid "Pending"
 msgstr "Venter"
 
-#: templates/chd_converter.html:214
+#: templates/chd_converter.html:223
 #, python-brace-format
 msgid "Converting: {file}"
 msgstr "Konverterer: {file}"
 
-#: templates/chd_converter.html:216
+#: templates/chd_converter.html:225
 msgid "Converting"
 msgstr "Konverterer"
 
-#: templates/chd_converter.html:217
+#: templates/chd_converter.html:226
+#, python-brace-format
+msgid "Extracting: {file}"
+msgstr ""
+
+#: templates/chd_converter.html:227
+msgid "Extracting"
+msgstr ""
+
+#: templates/chd_converter.html:228
+msgid "Extracted"
+msgstr ""
+
+#: templates/chd_converter.html:229
+msgid "No CHD files found that still need extracting"
+msgstr ""
+
+#: templates/chd_converter.html:231
+msgid "Start Extraction"
+msgstr ""
+
+#: templates/chd_converter.html:233
 #, python-brace-format
 msgid "Not offered ({count}):"
 msgstr "Ikke tilbudt ({count}):"
 
-#: templates/chd_converter.html:219
+#: templates/chd_converter.html:235
 msgid "Converted"
 msgstr "Konvertert"
 
-#: templates/chd_converter.html:385
+#: templates/chd_converter.html:430
 msgid "Conversion failed"
 msgstr "Konverteringen mislyktes"
 
-#: templates/chd_converter.html:438 templates/chd_verify.html:340
+#: templates/chd_converter.html:487 templates/chd_verify.html:340
 msgid "No files selected"
 msgstr "Ingen filer valgt"
 

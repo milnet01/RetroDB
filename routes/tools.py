@@ -870,6 +870,13 @@ def api_chd_converter_scan():
     skip_existing = _run_option(data, 'skip_existing', settings, 'chd_skip_existing', True)
 
     from scraper.rom_tools import CHD_SCAN_SUFFIXES, chd_skip_reason, find_files_by_suffix
+    if data.get('mode') == 'extract':
+        # PASS-59-766 — CHDs whose disc files are not already beside them.
+        from scraper.chd_extract import existing_output
+        chds = [str(p) for p in find_files_by_suffix(path, ['.chd'])]
+        return success(skipped=[], files=[
+            {'path': f, 'name': os.path.basename(f), 'size': os.path.getsize(f), 'type': 'CHD'}
+            for f in chds if existing_output(f) is None])
     # PASS-59-380/405 — one walk, and no glob pattern built from the path.
     # Always walks subfolders; the saved "recursive" setting is not read here.
     files = [str(p) for p in find_files_by_suffix(path, list(CHD_SCAN_SUFFIXES))]
@@ -1051,6 +1058,64 @@ def api_chd_converter_convert():
 
     return success(task_id=task['task_id'])
     
+
+
+@tools_bp.route('/api/rom-tools/chd-converter/extract', methods=['POST'])
+@admin_required
+@handle_api_errors
+def api_chd_converter_extract():
+    """Turn CHDs back into their disc files, written beside each CHD
+    (PASS-59-766). Admin-only like convert: it writes across the ROM tree."""
+    data = request.get_json() or {}
+    files = data.get('files', [])
+    chdman_path = load_rom_tools_config().get('chdman_path', 'chdman')
+    if not shutil.which(chdman_path):
+        return error(_('chdman not found. Please install MAME tools.'), 400)
+
+    task = _start_task(
+        'chd_extract', f"Starting extraction of {len(files)} files", total=len(files),
+        results={
+            'converted': 0, 'failed': 0, 'skipped': 0,
+            'original_size': 0, 'compressed_size': 0, 'files': []
+        })
+    results = task['results']
+    rom_root = _get_rom_path()
+
+    def run_extraction():
+        from scraper.chd_extract import extract_one_chd
+        counted = {'success': 'converted', 'skipped': 'skipped', 'failed': 'failed'}
+        for i, file_path in enumerate(files):
+            _wait_if_paused(task)
+            if task['status'] == 'cancelled':
+                task['logs'].append(f"[{_timestamp()}] Extraction cancelled")
+                break
+            if _rejected_outside_library(task, i, file_path, rom_root):
+                results['failed'] += 1
+                results['files'].append({'source': file_path, 'status': 'failed'})
+                continue
+            _enter_file(task, i, len(files), file_path)
+            task['logs'].append(f"[{_timestamp()}] Extracting: {os.path.basename(file_path)}")
+            file_result = extract_one_chd(file_path, chdman_path)
+            status = file_result['status']
+            logger.info(f"CHD extraction {status}: {file_path}")
+            results[counted[status]] += 1
+            results['files'].append(file_result)
+            if status == 'success':
+                results['original_size'] += file_result['original_size']
+                results['compressed_size'] += file_result['compressed_size']
+                task['logs'].append(
+                    f"[{_timestamp()}] ✓ Extracted: {os.path.basename(file_result['destination'])}")
+            else:
+                mark = '↷ Skipped' if status == 'skipped' else '✗ Failed'
+                task['logs'].append(f"[{_timestamp()}] {mark}: {file_result['error']}")
+        task['logs'].append(f"[{_timestamp()}] Extraction completed")
+        if task['status'] != 'cancelled':
+            task['status'] = 'completed'
+        task['end_time'] = datetime.now()
+
+    _run_task(task, run_extraction)
+
+    return success(task_id=task['task_id'])
 
 
 # =============================================================================

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 17:09+0200\n"
+"POT-Creation-Date: 2026-12-26 17:13+0200\n"
 "PO-Revision-Date: 2026-07-01 09:16+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hans\n"
@@ -2331,7 +2331,7 @@ msgstr "路径无效"
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s 已存在。请先移动它或重命名。"
 
-#: routes/reports.py:800 routes/tools.py:1568
+#: routes/reports.py:800 routes/tools.py:1633
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "未找到文件:%(path)s"
@@ -2625,7 +2625,7 @@ msgstr "无法读取已保存的 ROM Tools 设置，因此未保存任何内容�
 msgid "Set the ROM folder in Settings first"
 msgstr "请先在设置中指定 ROM 文件夹"
 
-#: routes/tools.py:462 routes/tools.py:1417
+#: routes/tools.py:462 routes/tools.py:1482
 #, python-format
 msgid "Path does not exist: %(path)s"
 msgstr "路径不存在：%(path)s"
@@ -2680,96 +2680,96 @@ msgstr "delete_archives 必须为 true 或 false"
 msgid "No paths provided"
 msgstr "未提供路径"
 
-#: routes/tools.py:910
+#: routes/tools.py:917
 msgid "This system's emulator cannot read CHD files"
 msgstr "此系统的模拟器无法读取 CHD 文件"
 
-#: routes/tools.py:912
+#: routes/tools.py:919
 msgid "A .cue or .gdi file lists this as a track; convert that file instead"
 msgstr "某个 .cue 或 .gdi 文件将此文件列为音轨；请改为转换那个文件"
 
-#: routes/tools.py:913
+#: routes/tools.py:920
 msgid "chdman cannot read .mds files; convert it to .cue or .iso first"
 msgstr "chdman 无法读取 .mds 文件；请先将其转换为 .cue 或 .iso"
 
-#: routes/tools.py:934
+#: routes/tools.py:941 routes/tools.py:1073
 msgid "chdman not found. Please install MAME tools."
 msgstr "未找到 chdman。请安装 MAME 工具。"
 
-#: routes/tools.py:1094
+#: routes/tools.py:1159
 msgid "chdman not found"
 msgstr "未找到 chdman"
 
-#: routes/tools.py:1411
+#: routes/tools.py:1476
 #, python-format
 msgid "Unknown duplicate method: %(method)s"
 msgstr "未知的重复检测方式：%(method)s"
 
-#: routes/tools.py:1481 routes/tools.py:1541 routes/tools.py:1854
+#: routes/tools.py:1546 routes/tools.py:1606 routes/tools.py:1919
 msgid "These scan results have expired. Scan again, then delete."
 msgstr "这些扫描结果已过期。请重新扫描后再删除。"
 
-#: routes/tools.py:1490
+#: routes/tools.py:1555
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "每个游戏至少保留一份副本。未删除任何内容。"
 
-#: routes/tools.py:1500
+#: routes/tools.py:1565
 #, python-format
 msgid "Not in the scan results: %(path)s"
 msgstr "不在扫描结果中:%(path)s"
 
-#: routes/tools.py:1504
+#: routes/tools.py:1569
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "路径无效：%(path)s"
 
-#: routes/tools.py:1509 routes/tools.py:1546
+#: routes/tools.py:1574 routes/tools.py:1611
 #, python-format
 msgid "A playlist lists this disc: %(path)s"
 msgstr "播放列表包含此光盘:%(path)s"
 
-#: routes/tools.py:1521
+#: routes/tools.py:1586
 #, python-format
 msgid "Not deleted, because the copy you are keeping is gone: %(path)s"
 msgstr "未删除，因为你要保留的副本已不存在：%(path)s"
 
-#: routes/tools.py:1531
+#: routes/tools.py:1596
 #, python-format
 msgid ""
 "Not deleted, because the copy you are keeping is on another system: "
 "%(path)s"
 msgstr "未删除，因为您保留的副本位于另一个系统上：%(path)s"
 
-#: routes/tools.py:1551
+#: routes/tools.py:1616
 #, python-format
 msgid "Cannot delete (folder is read-only): %(path)s"
 msgstr "无法删除(文件夹为只读):%(path)s"
 
-#: routes/tools.py:1572
+#: routes/tools.py:1637
 msgid "An error occurred during processing"
 msgstr "处理过程中出现错误"
 
-#: routes/tools.py:1798
+#: routes/tools.py:1863
 msgid "This system has no screenshot check"
 msgstr "此系统没有截图检查"
 
-#: routes/tools.py:1865
+#: routes/tools.py:1930
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "每张截图至少要保留一份。没有任何内容被删除。"
 
-#: routes/tools.py:1877
+#: routes/tools.py:1942
 msgid "Not one of the duplicates the scan found"
 msgstr "不是扫描发现的重复项之一"
 
-#: routes/tools.py:1893
+#: routes/tools.py:1958
 msgid "The game no longer exists"
 msgstr "该游戏已不存在"
 
-#: routes/tools.py:1906
+#: routes/tools.py:1971
 msgid "Not listed on this game"
 msgstr "此游戏中未列出"
 
-#: routes/tools.py:1916
+#: routes/tools.py:1981
 msgid "The copy you are keeping is gone"
 msgstr "你要保留的副本已不存在"
 
@@ -3821,7 +3821,7 @@ msgstr "CRT 屏幕"
 #: templates/_settings_tabs/account.html:836 templates/archive_scanner.html:618
 #: templates/archive_scanner.html:758 templates/base.html:346
 #: templates/base.html:364 templates/base.html:889
-#: templates/chd_converter.html:156 templates/chd_verify.html:129
+#: templates/chd_converter.html:165 templates/chd_verify.html:129
 #: templates/controllers.html:307 templates/game_detail.html:653
 #: templates/lists.html:83 templates/login.html:252
 #: templates/museum/_parts/browse_head.html:27
@@ -4401,8 +4401,8 @@ msgstr "条目已合并。"
 #: templates/archive_scanner.html:1140 templates/archive_scanner.html:1412
 #: templates/archive_scanner.html:1415 templates/archive_scanner.html:1439
 #: templates/archive_scanner.html:1442 templates/archive_scanner.html:1500
-#: templates/archive_scanner.html:1503 templates/chd_converter.html:385
-#: templates/chd_converter.html:468 templates/chd_converter.html:472
+#: templates/archive_scanner.html:1503 templates/chd_converter.html:430
+#: templates/chd_converter.html:518 templates/chd_converter.html:522
 #: templates/chd_verify.html:290 templates/chd_verify.html:371
 #: templates/chd_verify.html:375 templates/controllers.html:915
 #: templates/controllers.html:919 templates/controllers.html:962
@@ -4521,7 +4521,7 @@ msgid "Exclusive"
 msgstr "独占"
 
 #: services/js_i18n_strings.py:971 templates/archive_scanner.html:746
-#: templates/chd_converter.html:221 templates/game_imports.html:698
+#: templates/chd_converter.html:237 templates/game_imports.html:698
 #: templates/logs.html:786 templates/reports.html:621
 #: templates/wishlist.html:472
 msgid "Failed"
@@ -5518,7 +5518,7 @@ msgstr "系列作品之一"
 #: services/js_i18n_strings.py:1195 templates/_bulk_scrape_modal.html:47
 #: templates/archive_scanner.html:615 templates/archive_scanner.html:755
 #: templates/archive_scanner.html:1641 templates/archive_scanner.html:1672
-#: templates/chd_converter.html:154 templates/chd_verify.html:127
+#: templates/chd_converter.html:163 templates/chd_verify.html:127
 #: templates/duplicate_finder.html:208 templates/multi_disc_organizer.html:157
 #: templates/psn_trophies.html:274 templates/psn_trophies.html:1531
 #: templates/psn_trophies.html:1605 templates/screenshot_dedup.html:273
@@ -5611,7 +5611,7 @@ msgid "Processing images…"
 msgstr "正在处理图像…"
 
 #: services/js_i18n_strings.py:1216 templates/archive_scanner.html:1161
-#: templates/chd_converter.html:215 templates/chd_verify.html:262
+#: templates/chd_converter.html:224 templates/chd_verify.html:262
 #: templates/duplicate_finder.html:367 templates/game_imports.html:425
 #: templates/psn_trophies.html:1589 templates/screenshot_dedup.html:366
 msgid "Processing..."
@@ -5907,7 +5907,7 @@ msgstr "扫描失败：{error}"
 msgid "Scanned {paths} paths · found {found} matches."
 msgstr "已扫描 {paths} 个路径 · 找到 {found} 个匹配项。"
 
-#: services/js_i18n_strings.py:1282 templates/chd_converter.html:204
+#: services/js_i18n_strings.py:1282 templates/chd_converter.html:213
 #: templates/chd_verify.html:202 templates/duplicate_finder.html:431
 #: templates/duplicate_finder.html:448 templates/multi_disc_organizer.html:167
 #: templates/multi_disc_organizer.html:225 templates/reports.html:901
@@ -6038,7 +6038,7 @@ msgstr "选择来源"
 msgid "Select for hybrid scraping"
 msgstr "选择用于混合抓取"
 
-#: services/js_i18n_strings.py:1311 templates/chd_converter.html:201
+#: services/js_i18n_strings.py:1311 templates/chd_converter.html:210
 #: templates/chd_verify.html:174 templates/game_imports.html:429
 #: templates/psn_trophies.html:745
 #, python-brace-format
@@ -6154,7 +6154,7 @@ msgstr "正在登录…"
 msgid "Size: {before} MB → {after} MB"
 msgstr "大小：{before} MB → {after} MB"
 
-#: services/js_i18n_strings.py:1335 templates/chd_converter.html:220
+#: services/js_i18n_strings.py:1335 templates/chd_converter.html:236
 #: templates/logs.html:785
 msgid "Skipped"
 msgstr "已跳过"
@@ -6566,7 +6566,7 @@ msgid "Unknown System"
 msgstr "未知系统"
 
 #: services/js_i18n_strings.py:1420 templates/base.html:642
-#: templates/base.html:723 templates/chd_converter.html:205
+#: templates/base.html:723 templates/chd_converter.html:214
 #: templates/chd_verify.html:217 templates/duplicate_finder.html:394
 #: templates/rom_tools_settings.html:512 templates/screenshot_dedup.html:393
 #: templates/settings.html:1747
@@ -7973,7 +7973,7 @@ msgstr "系列"
 msgid "Bulk Scraping"
 msgstr "批量抓取"
 
-#: templates/_bulk_scrape_modal.html:13 templates/chd_converter.html:163
+#: templates/_bulk_scrape_modal.html:13 templates/chd_converter.html:172
 #: templates/chd_verify.html:136 templates/reports.html:634
 msgid "Preparing..."
 msgstr "准备中……"
@@ -8826,7 +8826,7 @@ msgstr "最大的游戏"
 msgid "Game"
 msgstr "游戏"
 
-#: templates/analytics.html:661 templates/chd_converter.html:210
+#: templates/analytics.html:661 templates/chd_converter.html:219
 #: templates/chd_verify.html:235 templates/settings.html:3019
 msgid "Size"
 msgstr "大小"
@@ -8979,7 +8979,7 @@ msgstr "扫描配置"
 msgid "ROMs Folder Path"
 msgstr "ROM 文件夹路径"
 
-#: templates/archive_scanner.html:536 templates/chd_converter.html:75
+#: templates/archive_scanner.html:536 templates/chd_converter.html:84
 #: templates/chd_verify.html:103 templates/duplicate_finder.html:186
 msgid "subfolder (optional)"
 msgstr "子文件夹（可选）"
@@ -9107,7 +9107,7 @@ msgid "Date & Time"
 msgstr "日期与时间"
 
 #: templates/_settings_tabs/customization.html:50
-#: templates/archive_scanner.html:683 templates/chd_converter.html:211
+#: templates/archive_scanner.html:683 templates/chd_converter.html:220
 #: templates/reports.html:569 templates/settings_emulators.html:201
 #: templates/systems.html:692
 msgid "Type"
@@ -9178,7 +9178,7 @@ msgstr "这些是之前扫描的结果。如果文件已更改，请重新扫描
 msgid "No paths excluded"
 msgstr "未排除任何路径"
 
-#: templates/archive_scanner.html:1029 templates/chd_converter.html:241
+#: templates/archive_scanner.html:1029 templates/chd_converter.html:286
 #: templates/chd_verify.html:192 templates/duplicate_finder.html:328
 msgid "That folder is outside the ROM folder, so it cannot be scanned."
 msgstr "该文件夹不在 ROM 文件夹内，因此无法扫描。"
@@ -9250,7 +9250,7 @@ msgid "View"
 msgstr "查看"
 
 #: templates/archive_scanner.html:1348 templates/archive_scanner.html:1352
-#: templates/chd_converter.html:207 templates/duplicate_finder.html:482
+#: templates/chd_converter.html:216 templates/duplicate_finder.html:482
 #: templates/duplicate_finder.html:486 templates/screenshot_dedup.html:468
 #: templates/screenshot_dedup.html:472
 #, python-brace-format
@@ -9262,12 +9262,12 @@ msgid "Could not read archive"
 msgstr "无法读取压缩包"
 
 #: templates/archive_scanner.html:1352 templates/base.html:645
-#: templates/base.html:726 templates/chd_converter.html:206
+#: templates/base.html:726 templates/chd_converter.html:215
 #: templates/chd_verify.html:220
 msgid "An error occurred"
 msgstr "发生错误"
 
-#: templates/archive_scanner.html:1368 templates/chd_converter.html:438
+#: templates/archive_scanner.html:1368 templates/chd_converter.html:487
 #: templates/chd_verify.html:340 templates/duplicate_finder.html:613
 #: templates/psn_trophies.html:1513
 msgid "No Selection"
@@ -9849,113 +9849,129 @@ msgstr "关于 CHD 格式"
 msgid ""
 "CHD (Compressed Hunks of Data) is a lossless compression format designed "
 "for disc images. It can reduce file sizes by %(saving)s while maintaining"
-" perfect compatibility with emulators like PCSX2, Dolphin, and MAME."
+" perfect compatibility with emulators like PCSX2, DuckStation and MAME."
 msgstr ""
-"CHD（Compressed Hunks of Data）是一种专为光盘映像设计的无损压缩格式。它可将文件大小减少 %(saving)s，同时与 "
-"PCSX2、Dolphin 和 MAME 等模拟器保持完美兼容。"
 
 #: templates/chd_converter.html:67
 msgid "Source Files"
 msgstr "源文件"
 
-#: templates/chd_converter.html:71 templates/chd_verify.html:99
+#: templates/chd_converter.html:71
+msgid "What to do"
+msgstr ""
+
+#: templates/chd_converter.html:73
+msgid "Turn disc files into CHD"
+msgstr ""
+
+#: templates/chd_converter.html:74
+msgid "Turn CHD back into disc files"
+msgstr ""
+
+#: templates/chd_converter.html:76
+msgid ""
+"The disc files are written beside each CHD. The CHD stays, and nothing is"
+" overwritten."
+msgstr ""
+
+#: templates/chd_converter.html:80 templates/chd_verify.html:99
 #: templates/duplicate_finder.html:182
 msgid "Source Folder"
 msgstr "源文件夹"
 
-#: templates/chd_converter.html:78 templates/chd_verify.html:106
+#: templates/chd_converter.html:87 templates/chd_verify.html:106
 #: templates/dashboard.html:264 templates/settings_emulators.html:174
 msgid "Scan"
 msgstr "扫描"
 
-#: templates/chd_converter.html:84
+#: templates/chd_converter.html:93
 msgid "File Types to Convert"
 msgstr "要转换的文件类型"
 
-#: templates/chd_converter.html:88
+#: templates/chd_converter.html:97
 msgid "Convert ISO files"
 msgstr "转换 ISO 文件"
 
-#: templates/chd_converter.html:91
+#: templates/chd_converter.html:100
 msgid "ISO (.iso)"
 msgstr "ISO (.iso)"
 
-#: templates/chd_converter.html:95
+#: templates/chd_converter.html:104
 msgid "Convert BIN/CUE files"
 msgstr "转换 BIN/CUE 文件"
 
-#: templates/chd_converter.html:98
+#: templates/chd_converter.html:107
 msgid "BIN/CUE (.cue)"
 msgstr "BIN/CUE (.cue)"
 
-#: templates/chd_converter.html:102
+#: templates/chd_converter.html:111
 msgid "Convert GDI files"
 msgstr "转换 GDI 文件"
 
-#: templates/chd_converter.html:105
+#: templates/chd_converter.html:114
 msgid "GDI (.gdi)"
 msgstr "GDI (.gdi)"
 
-#: templates/chd_converter.html:113
+#: templates/chd_converter.html:122
 msgid "Click \"Scan for Files\" to find disc images"
 msgstr "点击“扫描文件”以查找光盘镜像"
 
-#: templates/chd_converter.html:120 templates/rom_tools_settings.html:316
+#: templates/chd_converter.html:129 templates/rom_tools_settings.html:316
 msgid "Conversion Options"
 msgstr "转换选项"
 
-#: templates/chd_converter.html:127 templates/chd_converter.html:130
+#: templates/chd_converter.html:136 templates/chd_converter.html:139
 msgid "Verify after conversion"
 msgstr "转换后校验"
 
-#: templates/chd_converter.html:134 templates/chd_converter.html:137
+#: templates/chd_converter.html:143 templates/chd_converter.html:146
 msgid "Delete original files after success"
 msgstr "成功后删除原始文件"
 
-#: templates/chd_converter.html:141 templates/chd_converter.html:144
+#: templates/chd_converter.html:150 templates/chd_converter.html:153
 msgid "Skip existing CHD files"
 msgstr "跳过已有的 CHD 文件"
 
-#: templates/chd_converter.html:151
+#: templates/chd_converter.html:160 templates/chd_converter.html:230
 msgid "Start Conversion"
 msgstr "开始转换"
 
-#: templates/chd_converter.html:172
+#: templates/chd_converter.html:181
 msgid "Conversion Statistics"
 msgstr "转换统计"
 
-#: templates/chd_converter.html:178
+#: templates/chd_converter.html:187
 msgid "Files Converted"
 msgstr "已转换文件"
 
-#: templates/chd_converter.html:182
+#: templates/chd_converter.html:191
 msgid "Original Size"
 msgstr "原始大小"
 
-#: templates/chd_converter.html:186
+#: templates/chd_converter.html:195
 msgid "Compressed Size"
 msgstr "压缩后大小"
 
-#: templates/chd_converter.html:190
+#: templates/chd_converter.html:199
 msgid "Space Saved"
 msgstr "已节省空间"
 
-#: templates/chd_converter.html:202 templates/chd_verify.html:175
+#: templates/chd_converter.html:211 templates/chd_verify.html:175
 #: templates/game_imports.html:232 templates/game_imports.html:286
 #: templates/game_imports.html:347 templates/game_imports.html:409
 msgid "Select all"
 msgstr "全选"
 
-#: templates/chd_converter.html:208
+#: templates/chd_converter.html:217
 msgid "No convertible files found"
 msgstr "未找到可转换的文件"
 
-#: templates/chd_converter.html:209 templates/chd_verify.html:234
+#: templates/chd_converter.html:218 templates/chd_verify.html:234
 #: templates/reports.html:567
 msgid "Filename"
 msgstr "文件名"
 
-#: templates/chd_converter.html:212 templates/chd_verify.html:236
+#: templates/chd_converter.html:221 templates/chd_verify.html:236
 #: templates/dashboard.html:25 templates/dashboard.html:387
 #: templates/dashboard.html:506 templates/game_imports.html:235
 #: templates/game_imports.html:287 templates/game_imports.html:348
@@ -9963,33 +9979,54 @@ msgstr "文件名"
 msgid "Status"
 msgstr "状态"
 
-#: templates/chd_converter.html:213 templates/chd_verify.html:246
+#: templates/chd_converter.html:222 templates/chd_verify.html:246
 msgid "Pending"
 msgstr "待处理"
 
-#: templates/chd_converter.html:214
+#: templates/chd_converter.html:223
 #, python-brace-format
 msgid "Converting: {file}"
 msgstr "正在转换：{file}"
 
-#: templates/chd_converter.html:216
+#: templates/chd_converter.html:225
 msgid "Converting"
 msgstr "正在转换"
 
-#: templates/chd_converter.html:217
+#: templates/chd_converter.html:226
+#, python-brace-format
+msgid "Extracting: {file}"
+msgstr ""
+
+#: templates/chd_converter.html:227
+msgid "Extracting"
+msgstr ""
+
+#: templates/chd_converter.html:228
+msgid "Extracted"
+msgstr ""
+
+#: templates/chd_converter.html:229
+msgid "No CHD files found that still need extracting"
+msgstr ""
+
+#: templates/chd_converter.html:231
+msgid "Start Extraction"
+msgstr ""
+
+#: templates/chd_converter.html:233
 #, python-brace-format
 msgid "Not offered ({count}):"
 msgstr "未提供（{count}）："
 
-#: templates/chd_converter.html:219
+#: templates/chd_converter.html:235
 msgid "Converted"
 msgstr "已转换"
 
-#: templates/chd_converter.html:385
+#: templates/chd_converter.html:430
 msgid "Conversion failed"
 msgstr "转换失败"
 
-#: templates/chd_converter.html:438 templates/chd_verify.html:340
+#: templates/chd_converter.html:487 templates/chd_verify.html:340
 msgid "No files selected"
 msgstr "未选择文件"
 

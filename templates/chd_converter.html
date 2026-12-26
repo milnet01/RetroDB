@@ -58,7 +58,7 @@
     <span class="info-icon">💡</span>
     <div class="info-text">
         <h4>{{ _('About CHD Format') }}</h4>
-        <p>{% trans saving='30-70%' %}CHD (Compressed Hunks of Data) is a lossless compression format designed for disc images. It can reduce file sizes by {{ saving }} while maintaining perfect compatibility with emulators like PCSX2, Dolphin, and MAME.{% endtrans %}</p>
+        <p>{% trans saving='30-70%' %}CHD (Compressed Hunks of Data) is a lossless compression format designed for disc images. It can reduce file sizes by {{ saving }} while maintaining perfect compatibility with emulators like PCSX2, DuckStation and MAME.{% endtrans %}</p>
     </div>
 </div>
 
@@ -67,6 +67,15 @@
         <h2 class="card-title"><span>📁</span> {{ _('Source Files') }}</h2>
     </div>
     <div class="card-body">
+    <div class="form-group">
+        <label for="chdMode">{{ _('What to do') }}</label>
+        <select id="chdMode" data-on-change="modeChanged">
+            <option value="convert">{{ _('Turn disc files into CHD') }}</option>
+            <option value="extract">{{ _('Turn CHD back into disc files') }}</option>
+        </select>
+        <p class="text-muted" id="extractNote" hidden>{{ _('The disc files are written beside each CHD. The CHD stays, and nothing is overwritten.') }}</p>
+    </div>
+
     <div class="form-group">
         <label for="subPath">{{ _('Source Folder') }}</label>
         <div class="path-input-row">
@@ -80,7 +89,7 @@
         <input type="hidden" id="hiddenFullPath" value="{{ rom_path }}">
     </div>
 
-    <div class="form-group">
+    <div class="form-group" data-convert-only>
         <div class="form-label" id="chdFileTypesLabel">{{ _('File Types to Convert') }}</div>
         <div class="toggle-grid" role="group" aria-labelledby="chdFileTypesLabel">
             <div class="toggle-item">
@@ -120,7 +129,7 @@
         <h2 class="card-title"><span>⚙️</span> {{ _('Conversion Options') }}</h2>
     </div>
     <div class="card-body">
-    <div class="form-group">
+    <div class="form-group" data-convert-only>
         <div class="toggle-grid">
             <div class="toggle-item">
                 <label class="toggle-switch">
@@ -148,7 +157,7 @@
 
     <div class="btn-group">
         {% if has_perm('manage_settings') %}
-        <button type="button" class="btn btn-primary" id="convertBtn" data-on-click="startConversion" disabled>🔄 {{ _('Start Conversion') }}</button>
+        <button type="button" class="btn btn-primary" id="convertBtn" data-on-click="startConversion" disabled>🔄 <span id="convertText">{{ _('Start Conversion') }}</span></button>
         {% endif %}
         <button type="button" class="btn btn-warning" id="pauseBtn" data-on-click="toggleTaskPause" disabled>
             <span class="btn-icon" id="pauseIcon">⏸️</span> <span id="pauseText">{{ _('Pause') }}</span>
@@ -214,6 +223,13 @@ const CHD_TEXT = {
     converting: {{ _('Converting: {file}')|tojson }},
     processing: {{ _('Processing...')|tojson }},
     rowConverting: {{ _('Converting')|tojson }},
+    extracting: {{ _('Extracting: {file}')|tojson }},
+    rowExtracting: {{ _('Extracting')|tojson }},
+    rowExtracted: {{ _('Extracted')|tojson }},
+    noChds: {{ _('No CHD files found that still need extracting')|tojson }},
+    startConvert: {{ _('Start Conversion')|tojson }},
+    startExtract: {{ _('Start Extraction')|tojson }},
+    emptyList: document.getElementById('fileList').innerHTML,
     notOffered: {{ _('Not offered ({count}):')|tojson }},
     rowStatus: {
         success: {{ _('Converted')|tojson }},
@@ -224,6 +240,35 @@ const CHD_TEXT = {
 const ROW_STATUS_CLASS = { success: 'text-success', skipped: 'text-muted', failed: 'text-danger' };
 let foundFiles = [];
 const ROM_PATH = {{ rom_path|tojson }};
+// Each file type's switch, by the type a scan reports
+const TYPE_SWITCHES = { ISO: 'typeIso', CUE: 'typeCue', GDI: 'typeGdi' };
+
+// PASS-59-766 — the page converts to CHD, or extracts a CHD to disc files.
+function extracting() {
+    return document.getElementById('chdMode').value === 'extract';
+}
+
+function showMode() {
+    const on = extracting();
+    document.querySelectorAll('[data-convert-only]').forEach(el => { el.hidden = on; });
+    document.getElementById('extractNote').hidden = !on;
+    const label = document.getElementById('convertText');
+    if (label) label.textContent = on ? CHD_TEXT.startExtract : CHD_TEXT.startConvert;
+}
+
+// A list found for one mode means nothing in the other
+function modeChanged() {
+    foundFiles = [];
+    document.getElementById('fileList').innerHTML = CHD_TEXT.emptyList;
+    renderSkipped([]);
+    setConvertDisabled(true);
+    showMode();
+}
+
+function typeWanted(file) {
+    const box = document.getElementById(TYPE_SWITCHES[file.type]);
+    return extracting() || !box || box.checked;
+}
 
 // Path management
 function getFullPath() {
@@ -254,14 +299,14 @@ async function scanFiles() {
         const response = await fetch('/api/rom-tools/chd-converter/scan', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ path: path,
+            body: JSON.stringify({ path: path, mode: document.getElementById('chdMode').value,
                                    skip_existing: document.getElementById('optSkip').checked })
         });
         
         const data = await response.json();
         
         if (data.success) {
-            foundFiles = data.files;
+            foundFiles = data.files.filter(typeWanted);
             renderFileList();
             renderSkipped(data.skipped || []);
         } else {
@@ -290,7 +335,7 @@ function renderSkipped(skipped) {
 
 function renderFileList() {
     if (foundFiles.length === 0) {
-        document.getElementById('fileList').innerHTML = '<div class="empty-state">' + escapeHtml(CHD_TEXT.none) + '</div>';
+        document.getElementById('fileList').innerHTML = '<div class="empty-state">' + escapeHtml(extracting() ? CHD_TEXT.noChds : CHD_TEXT.none) + '</div>';
         setConvertDisabled(true);
         return;
     }
@@ -329,11 +374,11 @@ function markFileRows(task) {
         const status = done.get(row.dataset.path);
         let text = CHD_TEXT.pending, cls = '';
         if (status && CHD_TEXT.rowStatus[status]) {
-            text = CHD_TEXT.rowStatus[status];
+            text = extracting() && status === 'success' ? CHD_TEXT.rowExtracted : CHD_TEXT.rowStatus[status];
             cls = ROW_STATUS_CLASS[status];
         } else if (task.status === 'running' && task.current_file
                    && row.querySelector('.filename').textContent === task.current_file) {
-            text = CHD_TEXT.rowConverting;
+            text = extracting() ? CHD_TEXT.rowExtracting : CHD_TEXT.rowConverting;
             cls = 'text-warning';
         }
         cell.textContent = text;
@@ -372,7 +417,7 @@ const taskCallbacks = {
     onProgress(task) {
         document.getElementById('progressBar').style.width = task.percent + '%';
         document.getElementById('progressBar').textContent = task.percent + '%';
-        document.getElementById('progressStatus').textContent = task.current_file ? CHD_TEXT.converting.replace('{file}', () => task.current_file) : CHD_TEXT.processing;
+        document.getElementById('progressStatus').textContent = task.current_file ? (extracting() ? CHD_TEXT.extracting : CHD_TEXT.converting).replace('{file}', () => task.current_file) : CHD_TEXT.processing;
 
         showResults(task);
 
@@ -394,7 +439,8 @@ let convertTaskId = null;  // the conversion job, not the file scan
 
 function saveSessionState() {
     // PASS-59-618 — the file list comes back with the task after a page change.
-    SessionState.save({ taskId: convertTaskId, files: foundFiles });
+    SessionState.save({ taskId: convertTaskId, files: foundFiles,
+                        mode: document.getElementById('chdMode').value });
 }
 
 function handleTaskNotFound() {
@@ -409,6 +455,9 @@ function restoreTask() {
     const state = SessionState.loadTask();
     if (!state) return;
     convertTaskId = state.taskId;
+    if (state.mode) document.getElementById('chdMode').value = state.mode;
+    showMode();
+    document.getElementById('chdMode').disabled = true;
     if (Array.isArray(state.files)) {
         foundFiles = state.files;
         renderFileList();
@@ -440,6 +489,7 @@ async function startConversion() {
     }
     
     setConvertDisabled(true);
+    document.getElementById('chdMode').disabled = true;
     document.getElementById('cancelBtn').disabled = false;
     document.getElementById('pauseBtn').disabled = false;
     SessionState.clear();
@@ -449,7 +499,8 @@ async function startConversion() {
     document.getElementById('conversionLog').innerHTML = '';
     
     try {
-        const response = await fetch('/api/rom-tools/chd-converter/convert', {
+        const url = extracting() ? '/api/rom-tools/chd-converter/extract' : '/api/rom-tools/chd-converter/convert';
+        const response = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ files: selectedFiles,
@@ -479,6 +530,7 @@ async function cancelConversion() {
 }
 
 function resetUI() {
+    document.getElementById('chdMode').disabled = false;
     setConvertDisabled(foundFiles.length === 0);
     document.getElementById('cancelBtn').disabled = true;
     document.getElementById('pauseBtn').disabled = true;

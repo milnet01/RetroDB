@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 17:09+0200\n"
+"POT-Creation-Date: 2026-12-26 17:13+0200\n"
 "PO-Revision-Date: 2026-06-30 14:26+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -2336,7 +2336,7 @@ msgstr "잘못된 경로입니다"
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s이(가) 이미 있습니다. 먼저 이동하거나 이름을 바꾸세요."
 
-#: routes/reports.py:800 routes/tools.py:1568
+#: routes/reports.py:800 routes/tools.py:1633
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "파일을 찾을 수 없음: %(path)s"
@@ -2634,7 +2634,7 @@ msgstr ""
 msgid "Set the ROM folder in Settings first"
 msgstr "먼저 설정에서 ROM 폴더를 지정하세요"
 
-#: routes/tools.py:462 routes/tools.py:1417
+#: routes/tools.py:462 routes/tools.py:1482
 #, python-format
 msgid "Path does not exist: %(path)s"
 msgstr "경로가 존재하지 않습니다: %(path)s"
@@ -2691,96 +2691,96 @@ msgstr "delete_archives는 true 또는 false여야 합니다"
 msgid "No paths provided"
 msgstr "제공된 경로가 없습니다"
 
-#: routes/tools.py:910
+#: routes/tools.py:917
 msgid "This system's emulator cannot read CHD files"
 msgstr "이 시스템의 에뮬레이터는 CHD 파일을 읽을 수 없습니다"
 
-#: routes/tools.py:912
+#: routes/tools.py:919
 msgid "A .cue or .gdi file lists this as a track; convert that file instead"
 msgstr ".cue 또는 .gdi 파일에 이 파일이 트랙으로 나열되어 있습니다. 대신 해당 파일을 변환하세요"
 
-#: routes/tools.py:913
+#: routes/tools.py:920
 msgid "chdman cannot read .mds files; convert it to .cue or .iso first"
 msgstr "chdman은 .mds 파일을 읽을 수 없습니다. 먼저 .cue 또는 .iso로 변환하세요"
 
-#: routes/tools.py:934
+#: routes/tools.py:941 routes/tools.py:1073
 msgid "chdman not found. Please install MAME tools."
 msgstr "chdman을 찾을 수 없습니다. MAME 도구를 설치하세요."
 
-#: routes/tools.py:1094
+#: routes/tools.py:1159
 msgid "chdman not found"
 msgstr "chdman을 찾을 수 없습니다"
 
-#: routes/tools.py:1411
+#: routes/tools.py:1476
 #, python-format
 msgid "Unknown duplicate method: %(method)s"
 msgstr "알 수 없는 중복 검사 방법: %(method)s"
 
-#: routes/tools.py:1481 routes/tools.py:1541 routes/tools.py:1854
+#: routes/tools.py:1546 routes/tools.py:1606 routes/tools.py:1919
 msgid "These scan results have expired. Scan again, then delete."
 msgstr "이 스캔 결과는 만료되었습니다. 다시 스캔한 후 삭제하세요."
 
-#: routes/tools.py:1490
+#: routes/tools.py:1555
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "각 게임의 사본을 하나 이상 남겨 두세요. 아무것도 삭제되지 않았습니다."
 
-#: routes/tools.py:1500
+#: routes/tools.py:1565
 #, python-format
 msgid "Not in the scan results: %(path)s"
 msgstr "스캔 결과에 없음: %(path)s"
 
-#: routes/tools.py:1504
+#: routes/tools.py:1569
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "잘못된 경로: %(path)s"
 
-#: routes/tools.py:1509 routes/tools.py:1546
+#: routes/tools.py:1574 routes/tools.py:1611
 #, python-format
 msgid "A playlist lists this disc: %(path)s"
 msgstr "재생 목록에 이 디스크가 포함되어 있습니다: %(path)s"
 
-#: routes/tools.py:1521
+#: routes/tools.py:1586
 #, python-format
 msgid "Not deleted, because the copy you are keeping is gone: %(path)s"
 msgstr "남겨 둘 사본이 없어져서 삭제하지 않았습니다: %(path)s"
 
-#: routes/tools.py:1531
+#: routes/tools.py:1596
 #, python-format
 msgid ""
 "Not deleted, because the copy you are keeping is on another system: "
 "%(path)s"
 msgstr "보관하려는 복사본이 다른 시스템에 있어 삭제하지 않았습니다: %(path)s"
 
-#: routes/tools.py:1551
+#: routes/tools.py:1616
 #, python-format
 msgid "Cannot delete (folder is read-only): %(path)s"
 msgstr "삭제할 수 없습니다(폴더가 읽기 전용입니다): %(path)s"
 
-#: routes/tools.py:1572
+#: routes/tools.py:1637
 msgid "An error occurred during processing"
 msgstr "처리 중 오류가 발생했습니다"
 
-#: routes/tools.py:1798
+#: routes/tools.py:1863
 msgid "This system has no screenshot check"
 msgstr "이 시스템은 스크린샷 검사를 지원하지 않습니다"
 
-#: routes/tools.py:1865
+#: routes/tools.py:1930
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "스크린샷마다 사본을 하나 이상 남겨 두세요. 삭제된 항목은 없습니다."
 
-#: routes/tools.py:1877
+#: routes/tools.py:1942
 msgid "Not one of the duplicates the scan found"
 msgstr "스캔에서 찾은 중복 항목이 아닙니다"
 
-#: routes/tools.py:1893
+#: routes/tools.py:1958
 msgid "The game no longer exists"
 msgstr "게임이 더 이상 존재하지 않습니다"
 
-#: routes/tools.py:1906
+#: routes/tools.py:1971
 msgid "Not listed on this game"
 msgstr "이 게임에 등록되어 있지 않습니다"
 
-#: routes/tools.py:1916
+#: routes/tools.py:1981
 msgid "The copy you are keeping is gone"
 msgstr "남겨 둘 사본이 없어졌습니다"
 
@@ -3832,7 +3832,7 @@ msgstr "CRT 화면"
 #: templates/_settings_tabs/account.html:836 templates/archive_scanner.html:618
 #: templates/archive_scanner.html:758 templates/base.html:346
 #: templates/base.html:364 templates/base.html:889
-#: templates/chd_converter.html:156 templates/chd_verify.html:129
+#: templates/chd_converter.html:165 templates/chd_verify.html:129
 #: templates/controllers.html:307 templates/game_detail.html:653
 #: templates/lists.html:83 templates/login.html:252
 #: templates/museum/_parts/browse_head.html:27
@@ -4414,8 +4414,8 @@ msgstr "항목을 병합했습니다."
 #: templates/archive_scanner.html:1140 templates/archive_scanner.html:1412
 #: templates/archive_scanner.html:1415 templates/archive_scanner.html:1439
 #: templates/archive_scanner.html:1442 templates/archive_scanner.html:1500
-#: templates/archive_scanner.html:1503 templates/chd_converter.html:385
-#: templates/chd_converter.html:468 templates/chd_converter.html:472
+#: templates/archive_scanner.html:1503 templates/chd_converter.html:430
+#: templates/chd_converter.html:518 templates/chd_converter.html:522
 #: templates/chd_verify.html:290 templates/chd_verify.html:371
 #: templates/chd_verify.html:375 templates/controllers.html:915
 #: templates/controllers.html:919 templates/controllers.html:962
@@ -4534,7 +4534,7 @@ msgid "Exclusive"
 msgstr "독점"
 
 #: services/js_i18n_strings.py:971 templates/archive_scanner.html:746
-#: templates/chd_converter.html:221 templates/game_imports.html:698
+#: templates/chd_converter.html:237 templates/game_imports.html:698
 #: templates/logs.html:786 templates/reports.html:621
 #: templates/wishlist.html:472
 msgid "Failed"
@@ -5531,7 +5531,7 @@ msgstr "시리즈의 일부"
 #: services/js_i18n_strings.py:1195 templates/_bulk_scrape_modal.html:47
 #: templates/archive_scanner.html:615 templates/archive_scanner.html:755
 #: templates/archive_scanner.html:1641 templates/archive_scanner.html:1672
-#: templates/chd_converter.html:154 templates/chd_verify.html:127
+#: templates/chd_converter.html:163 templates/chd_verify.html:127
 #: templates/duplicate_finder.html:208 templates/multi_disc_organizer.html:157
 #: templates/psn_trophies.html:274 templates/psn_trophies.html:1531
 #: templates/psn_trophies.html:1605 templates/screenshot_dedup.html:273
@@ -5624,7 +5624,7 @@ msgid "Processing images…"
 msgstr "이미지 처리 중…"
 
 #: services/js_i18n_strings.py:1216 templates/archive_scanner.html:1161
-#: templates/chd_converter.html:215 templates/chd_verify.html:262
+#: templates/chd_converter.html:224 templates/chd_verify.html:262
 #: templates/duplicate_finder.html:367 templates/game_imports.html:425
 #: templates/psn_trophies.html:1589 templates/screenshot_dedup.html:366
 msgid "Processing..."
@@ -5920,7 +5920,7 @@ msgstr "스캔 실패: {error}"
 msgid "Scanned {paths} paths · found {found} matches."
 msgstr "경로 {paths}개 스캔 · 일치 항목 {found}개 발견."
 
-#: services/js_i18n_strings.py:1282 templates/chd_converter.html:204
+#: services/js_i18n_strings.py:1282 templates/chd_converter.html:213
 #: templates/chd_verify.html:202 templates/duplicate_finder.html:431
 #: templates/duplicate_finder.html:448 templates/multi_disc_organizer.html:167
 #: templates/multi_disc_organizer.html:225 templates/reports.html:901
@@ -6051,7 +6051,7 @@ msgstr "소스 선택"
 msgid "Select for hybrid scraping"
 msgstr "하이브리드 스크래핑용으로 선택"
 
-#: services/js_i18n_strings.py:1311 templates/chd_converter.html:201
+#: services/js_i18n_strings.py:1311 templates/chd_converter.html:210
 #: templates/chd_verify.html:174 templates/game_imports.html:429
 #: templates/psn_trophies.html:745
 #, python-brace-format
@@ -6167,7 +6167,7 @@ msgstr "로그인 중…"
 msgid "Size: {before} MB → {after} MB"
 msgstr "크기: {before} MB → {after} MB"
 
-#: services/js_i18n_strings.py:1335 templates/chd_converter.html:220
+#: services/js_i18n_strings.py:1335 templates/chd_converter.html:236
 #: templates/logs.html:785
 msgid "Skipped"
 msgstr "건너뜀"
@@ -6592,7 +6592,7 @@ msgid "Unknown System"
 msgstr "알 수 없는 시스템"
 
 #: services/js_i18n_strings.py:1420 templates/base.html:642
-#: templates/base.html:723 templates/chd_converter.html:205
+#: templates/base.html:723 templates/chd_converter.html:214
 #: templates/chd_verify.html:217 templates/duplicate_finder.html:394
 #: templates/rom_tools_settings.html:512 templates/screenshot_dedup.html:393
 #: templates/settings.html:1747
@@ -8008,7 +8008,7 @@ msgstr "프랜차이즈"
 msgid "Bulk Scraping"
 msgstr "대량 스크래핑"
 
-#: templates/_bulk_scrape_modal.html:13 templates/chd_converter.html:163
+#: templates/_bulk_scrape_modal.html:13 templates/chd_converter.html:172
 #: templates/chd_verify.html:136 templates/reports.html:634
 msgid "Preparing..."
 msgstr "준비 중..."
@@ -8868,7 +8868,7 @@ msgstr "용량이 큰 게임"
 msgid "Game"
 msgstr "게임"
 
-#: templates/analytics.html:661 templates/chd_converter.html:210
+#: templates/analytics.html:661 templates/chd_converter.html:219
 #: templates/chd_verify.html:235 templates/settings.html:3019
 msgid "Size"
 msgstr "크기"
@@ -9021,7 +9021,7 @@ msgstr "스캔 구성"
 msgid "ROMs Folder Path"
 msgstr "ROM 폴더 경로"
 
-#: templates/archive_scanner.html:536 templates/chd_converter.html:75
+#: templates/archive_scanner.html:536 templates/chd_converter.html:84
 #: templates/chd_verify.html:103 templates/duplicate_finder.html:186
 msgid "subfolder (optional)"
 msgstr "하위 폴더 (선택 사항)"
@@ -9149,7 +9149,7 @@ msgid "Date & Time"
 msgstr "날짜 및 시간"
 
 #: templates/_settings_tabs/customization.html:50
-#: templates/archive_scanner.html:683 templates/chd_converter.html:211
+#: templates/archive_scanner.html:683 templates/chd_converter.html:220
 #: templates/reports.html:569 templates/settings_emulators.html:201
 #: templates/systems.html:692
 msgid "Type"
@@ -9220,7 +9220,7 @@ msgstr "이전 스캔의 결과입니다. 파일이 변경되었다면 다시 �
 msgid "No paths excluded"
 msgstr "제외된 경로 없음"
 
-#: templates/archive_scanner.html:1029 templates/chd_converter.html:241
+#: templates/archive_scanner.html:1029 templates/chd_converter.html:286
 #: templates/chd_verify.html:192 templates/duplicate_finder.html:328
 msgid "That folder is outside the ROM folder, so it cannot be scanned."
 msgstr "해당 폴더는 ROM 폴더 밖에 있으므로 스캔할 수 없습니다."
@@ -9292,7 +9292,7 @@ msgid "View"
 msgstr "보기"
 
 #: templates/archive_scanner.html:1348 templates/archive_scanner.html:1352
-#: templates/chd_converter.html:207 templates/duplicate_finder.html:482
+#: templates/chd_converter.html:216 templates/duplicate_finder.html:482
 #: templates/duplicate_finder.html:486 templates/screenshot_dedup.html:468
 #: templates/screenshot_dedup.html:472
 #, python-brace-format
@@ -9304,12 +9304,12 @@ msgid "Could not read archive"
 msgstr "압축 파일을 읽을 수 없습니다"
 
 #: templates/archive_scanner.html:1352 templates/base.html:645
-#: templates/base.html:726 templates/chd_converter.html:206
+#: templates/base.html:726 templates/chd_converter.html:215
 #: templates/chd_verify.html:220
 msgid "An error occurred"
 msgstr "오류가 발생했습니다"
 
-#: templates/archive_scanner.html:1368 templates/chd_converter.html:438
+#: templates/archive_scanner.html:1368 templates/chd_converter.html:487
 #: templates/chd_verify.html:340 templates/duplicate_finder.html:613
 #: templates/psn_trophies.html:1513
 msgid "No Selection"
@@ -9891,113 +9891,129 @@ msgstr "CHD 형식 소개"
 msgid ""
 "CHD (Compressed Hunks of Data) is a lossless compression format designed "
 "for disc images. It can reduce file sizes by %(saving)s while maintaining"
-" perfect compatibility with emulators like PCSX2, Dolphin, and MAME."
+" perfect compatibility with emulators like PCSX2, DuckStation and MAME."
 msgstr ""
-"CHD(Compressed Hunks of Data)는 디스크 이미지용으로 설계된 무손실 압축 형식입니다. PCSX2, "
-"Dolphin, MAME 같은 에뮬레이터와의 완벽한 호환성을 유지하면서 파일 크기를 %(saving)s 줄일 수 있습니다."
 
 #: templates/chd_converter.html:67
 msgid "Source Files"
 msgstr "원본 파일"
 
-#: templates/chd_converter.html:71 templates/chd_verify.html:99
+#: templates/chd_converter.html:71
+msgid "What to do"
+msgstr ""
+
+#: templates/chd_converter.html:73
+msgid "Turn disc files into CHD"
+msgstr ""
+
+#: templates/chd_converter.html:74
+msgid "Turn CHD back into disc files"
+msgstr ""
+
+#: templates/chd_converter.html:76
+msgid ""
+"The disc files are written beside each CHD. The CHD stays, and nothing is"
+" overwritten."
+msgstr ""
+
+#: templates/chd_converter.html:80 templates/chd_verify.html:99
 #: templates/duplicate_finder.html:182
 msgid "Source Folder"
 msgstr "원본 폴더"
 
-#: templates/chd_converter.html:78 templates/chd_verify.html:106
+#: templates/chd_converter.html:87 templates/chd_verify.html:106
 #: templates/dashboard.html:264 templates/settings_emulators.html:174
 msgid "Scan"
 msgstr "스캔"
 
-#: templates/chd_converter.html:84
+#: templates/chd_converter.html:93
 msgid "File Types to Convert"
 msgstr "변환할 파일 형식"
 
-#: templates/chd_converter.html:88
+#: templates/chd_converter.html:97
 msgid "Convert ISO files"
 msgstr "ISO 파일 변환"
 
-#: templates/chd_converter.html:91
+#: templates/chd_converter.html:100
 msgid "ISO (.iso)"
 msgstr "ISO (.iso)"
 
-#: templates/chd_converter.html:95
+#: templates/chd_converter.html:104
 msgid "Convert BIN/CUE files"
 msgstr "BIN/CUE 파일 변환"
 
-#: templates/chd_converter.html:98
+#: templates/chd_converter.html:107
 msgid "BIN/CUE (.cue)"
 msgstr "BIN/CUE (.cue)"
 
-#: templates/chd_converter.html:102
+#: templates/chd_converter.html:111
 msgid "Convert GDI files"
 msgstr "GDI 파일 변환"
 
-#: templates/chd_converter.html:105
+#: templates/chd_converter.html:114
 msgid "GDI (.gdi)"
 msgstr "GDI (.gdi)"
 
-#: templates/chd_converter.html:113
+#: templates/chd_converter.html:122
 msgid "Click \"Scan for Files\" to find disc images"
 msgstr "\"파일 스캔\"을 클릭하여 디스크 이미지를 찾으세요"
 
-#: templates/chd_converter.html:120 templates/rom_tools_settings.html:316
+#: templates/chd_converter.html:129 templates/rom_tools_settings.html:316
 msgid "Conversion Options"
 msgstr "변환 옵션"
 
-#: templates/chd_converter.html:127 templates/chd_converter.html:130
+#: templates/chd_converter.html:136 templates/chd_converter.html:139
 msgid "Verify after conversion"
 msgstr "변환 후 검증"
 
-#: templates/chd_converter.html:134 templates/chd_converter.html:137
+#: templates/chd_converter.html:143 templates/chd_converter.html:146
 msgid "Delete original files after success"
 msgstr "성공 후 원본 파일 삭제"
 
-#: templates/chd_converter.html:141 templates/chd_converter.html:144
+#: templates/chd_converter.html:150 templates/chd_converter.html:153
 msgid "Skip existing CHD files"
 msgstr "기존 CHD 파일 건너뛰기"
 
-#: templates/chd_converter.html:151
+#: templates/chd_converter.html:160 templates/chd_converter.html:230
 msgid "Start Conversion"
 msgstr "변환 시작"
 
-#: templates/chd_converter.html:172
+#: templates/chd_converter.html:181
 msgid "Conversion Statistics"
 msgstr "변환 통계"
 
-#: templates/chd_converter.html:178
+#: templates/chd_converter.html:187
 msgid "Files Converted"
 msgstr "변환된 파일"
 
-#: templates/chd_converter.html:182
+#: templates/chd_converter.html:191
 msgid "Original Size"
 msgstr "원본 크기"
 
-#: templates/chd_converter.html:186
+#: templates/chd_converter.html:195
 msgid "Compressed Size"
 msgstr "압축 크기"
 
-#: templates/chd_converter.html:190
+#: templates/chd_converter.html:199
 msgid "Space Saved"
 msgstr "절약된 공간"
 
-#: templates/chd_converter.html:202 templates/chd_verify.html:175
+#: templates/chd_converter.html:211 templates/chd_verify.html:175
 #: templates/game_imports.html:232 templates/game_imports.html:286
 #: templates/game_imports.html:347 templates/game_imports.html:409
 msgid "Select all"
 msgstr "전체 선택"
 
-#: templates/chd_converter.html:208
+#: templates/chd_converter.html:217
 msgid "No convertible files found"
 msgstr "변환할 수 있는 파일이 없습니다"
 
-#: templates/chd_converter.html:209 templates/chd_verify.html:234
+#: templates/chd_converter.html:218 templates/chd_verify.html:234
 #: templates/reports.html:567
 msgid "Filename"
 msgstr "파일 이름"
 
-#: templates/chd_converter.html:212 templates/chd_verify.html:236
+#: templates/chd_converter.html:221 templates/chd_verify.html:236
 #: templates/dashboard.html:25 templates/dashboard.html:387
 #: templates/dashboard.html:506 templates/game_imports.html:235
 #: templates/game_imports.html:287 templates/game_imports.html:348
@@ -10005,33 +10021,54 @@ msgstr "파일 이름"
 msgid "Status"
 msgstr "상태"
 
-#: templates/chd_converter.html:213 templates/chd_verify.html:246
+#: templates/chd_converter.html:222 templates/chd_verify.html:246
 msgid "Pending"
 msgstr "대기 중"
 
-#: templates/chd_converter.html:214
+#: templates/chd_converter.html:223
 #, python-brace-format
 msgid "Converting: {file}"
 msgstr "변환 중: {file}"
 
-#: templates/chd_converter.html:216
+#: templates/chd_converter.html:225
 msgid "Converting"
 msgstr "변환 중"
 
-#: templates/chd_converter.html:217
+#: templates/chd_converter.html:226
+#, python-brace-format
+msgid "Extracting: {file}"
+msgstr ""
+
+#: templates/chd_converter.html:227
+msgid "Extracting"
+msgstr ""
+
+#: templates/chd_converter.html:228
+msgid "Extracted"
+msgstr ""
+
+#: templates/chd_converter.html:229
+msgid "No CHD files found that still need extracting"
+msgstr ""
+
+#: templates/chd_converter.html:231
+msgid "Start Extraction"
+msgstr ""
+
+#: templates/chd_converter.html:233
 #, python-brace-format
 msgid "Not offered ({count}):"
 msgstr "제공되지 않음({count}):"
 
-#: templates/chd_converter.html:219
+#: templates/chd_converter.html:235
 msgid "Converted"
 msgstr "변환됨"
 
-#: templates/chd_converter.html:385
+#: templates/chd_converter.html:430
 msgid "Conversion failed"
 msgstr "변환 실패"
 
-#: templates/chd_converter.html:438 templates/chd_verify.html:340
+#: templates/chd_converter.html:487 templates/chd_verify.html:340
 msgid "No files selected"
 msgstr "선택한 파일이 없습니다"
 

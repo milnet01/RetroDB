@@ -74,8 +74,8 @@ def test_chd_page_presets_from_settings(pages):
 
 
 def _request_body(src, endpoint):
-    """The text of the fetch() call to `endpoint`, up to its closing `});`."""
-    start = src.index(f"fetch('{endpoint}'")
+    """The text from `endpoint` through its fetch() call's closing `});`."""
+    start = src.index(f"'{endpoint}'")
     return src[start:src.index('});', start)]
 
 
