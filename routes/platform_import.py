@@ -759,7 +759,7 @@ def api_psn_import_status():
 @login_required
 def api_psn_fetch_library():
     """Fetch PSN game library from local DB or live API."""
-    from routes.trophies import create_psn_client, extract_psn_platform
+    from services.psn_client import create_psn_client, extract_psn_platform
 
     npsso, _username = _get_psn_settings()
 

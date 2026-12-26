@@ -214,14 +214,13 @@ def _drive_xbox(env):
 
 def _drive_psn(env):
     from services.jobs import psn_refresh as mod
-    import routes.trophies as trophies
     env.patch(mod)
 
     titles = [types.SimpleNamespace(np_communication_id=f"NPWR{g}")
               for g in range(1, TOTAL + 1)]
     client = types.SimpleNamespace(trophy_titles=lambda: iter(titles))
     psnawp = types.SimpleNamespace(me=lambda: client)
-    env.monkeypatch.setattr(trophies, 'create_psn_client', lambda *_a, **_kw: (psnawp, None))
+    env.monkeypatch.setattr('services.psn_client.create_psn_client', lambda *_a, **_kw: (psnawp, None))
 
     def _sync(self, _client, npwr_id, psn_game, _target, _conn):
         env.state['processed'].append(psn_game['title'])

@@ -76,21 +76,21 @@ def test_single_sync_still_writes_real_counts(db, monkeypatch, admin_test_client
 
 
 def test_full_sync_upsert_keeps_counts_when_blocks_missing(db):
-    from routes.trophies import _upsert_psn_title
-    _upsert_psn_title(db, 1, _title(), 'PS4', None, None)
+    from routes.trophies import upsert_psn_title
+    upsert_psn_title(db, 1, _title(), 'PS4', None, None)
     assert _row(db) == STORED
 
 
 def test_full_sync_upsert_refreshes_counts_it_is_given(db):
-    from routes.trophies import _upsert_psn_title
-    _upsert_psn_title(db, 1, _title(_counts(1, 3, 5, 7), _counts(1, 4, 6, 9)), 'PS4', None, None)
+    from routes.trophies import upsert_psn_title
+    upsert_psn_title(db, 1, _title(_counts(1, 3, 5, 7), _counts(1, 4, 6, 9)), 'PS4', None, None)
     row = _row(db)
     assert row['earned_gold'] == 3 and row['earned_trophies'] == 16
     assert row['total_trophies'] == 20 and row['progress'] == 80
 
 
 def test_full_sync_upsert_inserts_zeros_for_a_new_title(db):
-    from routes.trophies import _upsert_psn_title
+    from routes.trophies import upsert_psn_title
     db.execute("DELETE FROM psn_games WHERE npwr_id = ?", (NPWR,))
-    _upsert_psn_title(db, 1, _title(), 'PS4', None, None)
+    upsert_psn_title(db, 1, _title(), 'PS4', None, None)
     assert set(_row(db).values()) == {0}

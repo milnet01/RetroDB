@@ -34,22 +34,22 @@ def test_the_game_list_and_select_all_use_the_same_filters(psn_db, admin_test_cl
 def test_psn_settings_read_from_a_dict_a_row_or_nothing(app_ctx=None):
     import sqlite3
     from flask import Flask, g
-    from routes.trophies import _psn_setting
+    from routes.trophies import psn_setting
     app = Flask(__name__)
     row = sqlite3.connect(':memory:')
     row.row_factory = sqlite3.Row
     row = row.execute("SELECT 'tok' AS psn_npsso").fetchone()
     with app.app_context():
-        assert _psn_setting('psn_npsso') == ''
+        assert psn_setting('psn_npsso') == ''
         g.user_settings = None
-        assert _psn_setting('psn_npsso') == ''
+        assert psn_setting('psn_npsso') == ''
         g.user_settings = {'psn_npsso': 'abc', 'psn_username': None}
-        assert _psn_setting('psn_npsso') == 'abc'
-        assert _psn_setting('psn_username') == ''
-        assert _psn_setting('missing') == ''
+        assert psn_setting('psn_npsso') == 'abc'
+        assert psn_setting('psn_username') == ''
+        assert psn_setting('missing') == ''
         g.user_settings = row
-        assert _psn_setting('psn_npsso') == 'tok'
-        assert _psn_setting('psn_username') == ''
+        assert psn_setting('psn_npsso') == 'tok'
+        assert psn_setting('psn_username') == ''
 
 
 def test_both_title_matchers_run_the_same_passes():

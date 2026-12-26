@@ -7,15 +7,15 @@ import pytest
 @pytest.mark.parametrize('stored_elsewhere', [False, True])
 def test_a_renewed_token_is_saved_unless_the_sign_in_changed(monkeypatch, stored_elsewhere):
     import app  # noqa: F401 — builds the throwaway schema
-    import routes.trophies as trophies
+    import services.psn_client as trophies
     from services.jobs.psn_refresh import PSNRefreshJob
 
     store = {'refresh_token': 'first'}
     authenticator = SimpleNamespace(token_response={'refresh_token': 'first'})
     client = SimpleNamespace(me=lambda: None, authenticator=authenticator)
     monkeypatch.setattr(trophies, 'create_psn_client', lambda *a, **k: (client, None))
-    monkeypatch.setattr(trophies, '_load_psn_tokens', lambda uid=None: dict(store))
-    monkeypatch.setattr(trophies, '_save_psn_tokens',
+    monkeypatch.setattr(trophies, 'load_psn_tokens', lambda uid=None: dict(store))
+    monkeypatch.setattr(trophies, 'save_psn_tokens',
                         lambda tokens, user_id=None: store.update(tokens))
 
     def fetch(*_a):

@@ -119,15 +119,15 @@ def test_the_full_sync_keeps_a_link_set_by_hand(vdb):
     _psn_row(vdb.conn, mine, by_hand=1)
     title = types.SimpleNamespace(np_communication_id='NPWR241', title_name='Doom',
                                   defined_trophies=None, earned_trophies=None)
-    tr._upsert_psn_title(vdb.conn, 1, title, 'ps4', None, other)
+    tr.upsert_psn_title(vdb.conn, 1, title, 'ps4', None, other)
     assert vdb.conn.execute("SELECT linked_game_id FROM psn_games "
                             "WHERE npwr_id = 'NPWR241'").fetchone()[0] == mine
     _psn_row(vdb.conn, None, by_hand=1)        # unlinked by hand stays unlinked
-    tr._upsert_psn_title(vdb.conn, 1, title, 'ps4', None, other)
+    tr.upsert_psn_title(vdb.conn, 1, title, 'ps4', None, other)
     assert vdb.conn.execute("SELECT linked_game_id FROM psn_games "
                             "WHERE npwr_id = 'NPWR241'").fetchone()[0] is None
     _psn_row(vdb.conn, None)
-    tr._upsert_psn_title(vdb.conn, 1, title, 'ps4', None, other)
+    tr.upsert_psn_title(vdb.conn, 1, title, 'ps4', None, other)
     assert vdb.conn.execute("SELECT linked_game_id FROM psn_games "
                             "WHERE npwr_id = 'NPWR241'").fetchone()[0] == other
 
@@ -283,6 +283,6 @@ def test_the_full_sync_corrects_its_own_earlier_link(vdb):
                                   defined_trophies=None, earned_trophies=None)
     for found in (right, None):
         _psn_row(vdb.conn, wrong)
-        tr._upsert_psn_title(vdb.conn, 1, title, 'ps4', None, found)
+        tr.upsert_psn_title(vdb.conn, 1, title, 'ps4', None, found)
         assert vdb.conn.execute("SELECT linked_game_id FROM psn_games "
                                 "WHERE npwr_id = 'NPWR241'").fetchone()[0] == found

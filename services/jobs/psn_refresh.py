@@ -302,11 +302,11 @@ class PSNRefreshJob:
         if not tokens or tokens.get('refresh_token') == self._refresh_token:
             return
         try:
-            from routes.trophies import _load_psn_tokens, _save_psn_tokens
-            stored = _load_psn_tokens(self._user_id) or {}
+            from services.psn_client import load_psn_tokens, save_psn_tokens
+            stored = load_psn_tokens(self._user_id) or {}
             if stored.get('refresh_token') != self._refresh_token:
                 return
-            _save_psn_tokens(tokens, user_id=self._user_id)
+            save_psn_tokens(tokens, user_id=self._user_id)
             self._refresh_token = tokens.get('refresh_token')
         except Exception as e:
             logger.warning(f"PSN refresh: renewed tokens not saved: {redact(str(e))}")
@@ -335,7 +335,7 @@ class PSNRefreshJob:
         try:
             # Authenticate via cached tokens or NPSSO
             try:
-                from routes.trophies import create_psn_client
+                from services.psn_client import create_psn_client
             except ImportError:
                 with self._lock:
                     self.completed = True
@@ -495,7 +495,7 @@ class PSNRefreshJob:
                         # No request was made, so no rate-limit wait (PASS-59-390).
                         continue
 
-                    from routes.trophies import PSNNoPlatformError
+                    from services.psn_titles import PSNNoPlatformError
                     try:
                         # Sync trophies (similar to api_psn_sync_game logic)
                         trophies_synced = self._sync_game_trophies(
@@ -600,6 +600,6 @@ class PSNRefreshJob:
         """Sync one game's counts and trophies on the caller's persistent
         connection. The rules are the single-game sync's: one shared function
         (PASS-59-551)."""
-        from routes.trophies import save_psn_game_trophies
+        from services.psn_titles import save_psn_game_trophies
         return save_psn_game_trophies(client, npwr_id, psn_game, target_title,
                                       conn, self._user_id)

@@ -57,7 +57,7 @@ intent.
 | Source | Pages and API | Upstream | Progress stored in |
 |---|---|---|---|
 | RA | `routes/achievements.py`, `routes/ra_sync.py` | RA Web API (`scraper/retroachievements.py`) | `game_achievement_progress` |
-| PSN | `routes/trophies.py` (`/psn-trophies`, `/api/psn/*`) | `psnawp_api` | `psn_games`, `psn_trophies`, `psn_sync_status` |
+| PSN | `routes/trophies.py` (`/psn-trophies`, `/api/psn/*`), `services/psn_client.py` (sign-in), `services/psn_titles.py` (saving) | `psnawp_api` | `psn_games`, `psn_trophies`, `psn_sync_status` |
 | Steam | `routes/steam_achievements.py` | Steam Web API (`scraper/scrape_steam.py`) | `game_achievement_progress`, `steam_achievements` |
 | Xbox | `routes/xbox_achievements.py` | OpenXBL, with the user's own key (`scraper/scrape_xbox.py`) | `game_achievement_progress`, `xbox_achievements` |
 | RPCS3 | `routes/trophies.py` (`/trophies`) | `TROPCONF.SFM` and `TROPUSR.DAT` files | nothing; the in-process `_trophy_cache` |
@@ -190,7 +190,7 @@ Also:
   (platforms `psn`, `xbox`). Tokens are JSON text, not encrypted; the module
   header records the reason (the database file is mode 0600).
 - Every accessor does nothing without a `user_id`.
-- PSN: `routes/trophies.py::create_psn_client` uses cached tokens while the
+- PSN: `services/psn_client.py::create_psn_client` uses cached tokens while the
   refresh token is unexpired, re-saves them, and otherwise falls back to the
   NPSSO. Sony's refresh token lasts 10 days and renewing it does not move
   that date. When Sony refuses the saved NPSSO, the cache records
@@ -216,7 +216,7 @@ Also:
 - **PSN single-game sync and full sync** (PASS-59-58).
   `_psn_trophy_counts` maps a missing earned or defined block to `None`. The
   single-game UPDATE wraps each count, and `icon_url`, in `COALESCE(?, col)`.
-  The full sync's `_upsert_psn_title` inserts `0` for a new title and keeps
+  The full sync's `upsert_psn_title` inserts `0` for a new title and keeps
   the stored value on conflict.
 - **RA sync.** When the reply lists no achievements but says the game has
   some, the points columns keep their stored values (`skip_points`). The
@@ -322,7 +322,7 @@ when they have none.
 - **INV-16** — PSN bulk-refresh pause, resume and cancel refuse a user who
   did not start the job. *Test:* none. *Breaks when:* `_owns` is bypassed.
 - **INV-17** — A sync keeps a PSN game link set by hand. *Test:* none.
-  *Breaks when:* `_upsert_psn_title` stops guarding `linked_game_id` with `link_set_by_hand`.
+  *Breaks when:* `upsert_psn_title` stops guarding `linked_game_id` with `link_set_by_hand`.
 - **INV-18** — When RA Refresh cannot fetch a console's game list, it
   counts that console's games failed and leaves their RA links as they
   were. *Test:* `tests/test_pass59_trophy_dataloss.py::test_failed_ra_list_fetch_keeps_links`.

@@ -13,7 +13,7 @@ CONTROLS = ('data-on-click="syncTrophies"', 'id="psnBulkModeBtn"', 'id="psnBulkR
 @pytest.fixture
 def psn_row(monkeypatch):
     import app  # noqa: F401 — builds the throwaway schema
-    monkeypatch.setattr(trophies, '_psn_setting', lambda key: 'stub')
+    monkeypatch.setattr(trophies, 'psn_setting', lambda key: 'stub')
     conn = sqlite3.connect(os.environ['RETRODB_DB_PATH'])
     conn.execute("INSERT OR IGNORE INTO users (id, username, password_hash, role) "
                  "VALUES (1, 'admin-stub', 'x', 'admin')")

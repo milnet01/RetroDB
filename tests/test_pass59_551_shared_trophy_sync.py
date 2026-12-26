@@ -30,9 +30,9 @@ def _bulk(conn, client, title):
 
 
 def _quiet_icons(monkeypatch):
-    import routes.trophies as trophies_mod
     import services.jobs.psn_refresh as job_mod
-    for mod, name in ((trophies_mod, 'download_psn_trophy_image'),
+    import services.psn_titles as titles_mod
+    for mod, name in ((titles_mod, 'download_psn_trophy_image'),
                       (job_mod, '_download_psn_trophy_image')):
         monkeypatch.setattr(mod, name, lambda *a, **k: None, raising=False)
 

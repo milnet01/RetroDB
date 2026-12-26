@@ -3,7 +3,6 @@
 No network call is made: RA replies are built by hand.
 """
 import os
-import sqlite3
 
 import pytest
 
@@ -182,7 +181,6 @@ def test_user_rpcs3_path_stores_the_canonical_folder(own_ra_account, admin_test_
 
 def test_psn_bulk_refresh_signs_in_as_its_owner(monkeypatch):
     import app  # noqa: F401 — builds the throwaway schema
-    import routes.trophies as trophies
     from services.jobs.psn_refresh import PSNRefreshJob
     seen = []
 
@@ -190,7 +188,7 @@ def test_psn_bulk_refresh_signs_in_as_its_owner(monkeypatch):
         seen.append(user_id)
         return None, 'stop here'
 
-    monkeypatch.setattr(trophies, 'create_psn_client', fake_client)
+    monkeypatch.setattr('services.psn_client.create_psn_client', fake_client)
     job = PSNRefreshJob()
     job.npwr_ids, job._npsso, job._user_id, job.running = ['NPWR59118_00'], 'npsso', 7, True
     job.return_url = None

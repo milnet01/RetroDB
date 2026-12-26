@@ -248,7 +248,7 @@ def _stored_tokens(uid):
 
 def test_a_network_blip_keeps_the_cached_psn_session(monkeypatch):
     import app as app_module
-    import routes.trophies as trophies
+    import services.psn_client as trophies
     from tests.test_psn_keepalive import _seed_psn
     expiry = time.time() + 5 * 86400
     _seed_psn(7371, 'npsso-blip', expiry)

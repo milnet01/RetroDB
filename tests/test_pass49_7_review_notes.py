@@ -78,7 +78,7 @@ def test_psn_pace_is_psnawps_own_default():
     """PSN requests go at PSNAWP's own pace, one every 3 s (user, 2026-11-24)."""
     # A plain import: a broken routes.trophies must fail here, not skip.
     # Only the optional PSNAWP package may skip the test.
-    import routes.trophies as trophies
+    import services.psn_client as trophies
     if not trophies.PSNAWP_AVAILABLE:
         pytest.skip('PSNAWP not installed')
     assert (trophies._PSN_RATE.limit, trophies._PSN_RATE.interval) == (1, 3000)

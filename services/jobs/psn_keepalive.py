@@ -49,7 +49,7 @@ def run_psn_keepalive(threshold_days=KEEPALIVE_THRESHOLD_DAYS, now=None):
     # PSN/route deps shouldn't load unless the tick actually runs.
     from services.database import query
     from services.platform_tokens import load_tokens
-    from routes.trophies import create_psn_client, PSNAWP_AVAILABLE
+    from services.psn_client import create_psn_client, PSNAWP_AVAILABLE
 
     if not PSNAWP_AVAILABLE:
         return (0, 0, 0, 0)

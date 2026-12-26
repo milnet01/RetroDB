@@ -584,8 +584,8 @@ def api_user_settings():
         execute("INSERT OR IGNORE INTO user_settings (user_id) VALUES (?)", (g.user['id'],))
         execute(f"UPDATE user_settings SET {', '.join(updates)} WHERE user_id = ?", params)
         if npsso_changed:
-            from routes.trophies import _clear_psn_tokens
-            _clear_psn_tokens(g.user['id'])
+            from services.psn_client import clear_psn_tokens
+            clear_psn_tokens(g.user['id'])
         return success(message='Settings updated')
 
     return success(message='No changes made')

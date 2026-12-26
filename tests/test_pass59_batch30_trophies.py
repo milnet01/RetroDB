@@ -85,7 +85,7 @@ def test_single_psn_sync_downloads_trophy_icons_in_parallel(psn_db, monkeypatch,
             state['now'] -= 1
             fetched.append(trophy_id)
         return 'x.png'
-    monkeypatch.setattr(trophies, 'download_psn_trophy_image', download)
+    monkeypatch.setattr('services.psn_titles.download_psn_trophy_image', download)
     client, csrf = admin_test_client()
     resp = client.post(f'/api/psn/sync/{NPWR}', headers={'X-CSRF-Token': csrf})
     assert resp.status_code == 200
@@ -138,7 +138,6 @@ def test_psn_link_keeps_its_matching_order():
 @pytest.fixture
 def refresh(monkeypatch):
     """Runs PSNRefreshJob._run_refresh against a fake PSN client."""
-    import routes.trophies as trophies
     from services.jobs import base, psn_refresh
     done, waits = [], []
     monkeypatch.setattr(psn_refresh, 'persist_job_start', lambda *a: 'pid')
@@ -157,7 +156,7 @@ def refresh(monkeypatch):
         job.npwr_ids = list(npwr_ids)
         job.running = True
         client = SimpleNamespace(trophy_titles=lambda: titles(job))
-        monkeypatch.setattr(trophies, 'create_psn_client',
+        monkeypatch.setattr('services.psn_client.create_psn_client',
                             lambda *a, **k: (SimpleNamespace(me=lambda: client), None))
         job._run_refresh()
         return job

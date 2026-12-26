@@ -59,7 +59,7 @@ def _seed_psn(uid, npsso, refresh_expires_at):
 
 def test_keepalive_only_refreshes_in_window_sessions(monkeypatch):
     from services.jobs import psn_keepalive
-    import routes.trophies as trophies
+    import services.psn_client as trophies
 
     now = 1_000_000.0
     day = 86400
@@ -96,7 +96,7 @@ def test_keepalive_only_refreshes_in_window_sessions(monkeypatch):
 
 def test_keepalive_skips_in_window_user_without_npsso(monkeypatch):
     from services.jobs import psn_keepalive
-    import routes.trophies as trophies
+    import services.psn_client as trophies
 
     now = 2_000_000.0
     _seed_psn(7004, "", now + 1 * 86400)  # in-window but no NPSSO stored
@@ -158,7 +158,7 @@ def test_refused_renewal_says_so_and_marks_the_session_expired(monkeypatch):
     import time
 
     import app as app_module
-    import routes.trophies as trophies
+    import services.psn_client as trophies
     from services.jobs import psn_keepalive
 
     now = time.time()
@@ -192,7 +192,7 @@ def test_a_server_fault_does_not_end_the_session(monkeypatch):
     import time
 
     import app as app_module
-    from routes.trophies import create_psn_client
+    from services.psn_client import create_psn_client
 
     expiry = time.time() + 5 * 86400
     _seed_psn(7006, "npsso-outage", expiry)

@@ -6,7 +6,6 @@
 
 from flask import Blueprint, render_template, request, redirect, url_for, jsonify, flash, g
 from flask_babel import gettext as _
-import json
 import os
 import logging
 import requests
@@ -16,283 +15,22 @@ import config
 from services.database import query, execute, get_db
 from services.game_query import escape_like
 from services.api_helpers import success, error, job_reply, json_body
-from services.auth import login_required, admin_required, editor_required
+from services.auth import login_required, editor_required
 from services.jobs.base import _download_psn_trophy_image as download_psn_trophy_image
 from routes.achievements import game_with_system
-from services.jobs.base import is_valid_npwr_id, _commit_with_retry
-
-# PSN API imports
-try:
-    from psnawp_api import PSNAWP
-    from psnawp_api.core.psnawp_exceptions import (
-        PSNAWPAuthenticationError, PSNAWPBadRequestError, PSNAWPError,
-        PSNAWPNotFoundError, PSNAWPUnauthorizedError,
-    )
-    PSNAWP_AVAILABLE = True
-
-    # Sony's sign-in server answers {"error": "invalid_grant", ...}, a string
-    # where PSNAWP 3.1.0 and earlier expect an object. Their PSNAWPError then
-    # raises AttributeError while being built, which hides Sony's answer and the
-    # exception's type (PASS-59-226).
-    def _psn_error_init(self, response):
-        self.code = self.message = self.reference_id = None
-        try:
-            body = json.loads(response)
-        except ValueError:
-            body = None
-        err = body.get('error') if isinstance(body, dict) else None
-        if isinstance(err, dict):
-            self.reference_id = err.get('referenceId')
-            self.code = err.get('code')
-            self.message = err.get('message')
-        elif isinstance(err, str):
-            self.code = err
-            self.message = body.get('error_description') or err
-        Exception.__init__(self, self.message or response)
-
-    PSNAWPError.__init__ = _psn_error_init
-
-    # PSNAWP paces its own requests with this limit: its own default, one
-    # every 3 s, so no user's PSN account is flagged (user, 2026-11-24).
-    from pyrate_limiter import Duration, Rate
-    _PSN_RATE = Rate(1, Duration.SECOND * 3)
-
-except ImportError:
-    PSNAWP_AVAILABLE = False
-    PSNAWPNotFoundError = Exception  # Fallback for when not installed
-    PSNAWPBadRequestError = PSNAWPUnauthorizedError = Exception
+from services.psn_client import (
+    PSNAWP_AVAILABLE, PSNAWPNotFoundError, create_psn_client, extract_psn_platform,
+    get_psn_client, load_psn_tokens, psn_setting,
+)
+from services.psn_titles import (
+    PSNNoPlatformError, PSNTrophyListError, calculate_rarity_class,
+    psn_trophy_counts, save_psn_game_trophies, upsert_psn_title,
+)
+from services.jobs.base import is_valid_npwr_id
 
 logger = logging.getLogger('scraper')
 
 bp = Blueprint('trophies', __name__)
-
-
-# Pass 27.2 — PSN tokens moved from a single data/psn_tokens.json file (one
-# per install, leaked across users on multi-user installs) to per-user rows
-# in `user_platform_tokens`. The legacy file is ingested into the table for
-# the first admin via migration 006 and then deleted.
-from services.platform_tokens import (
-    load_tokens as _platform_load_tokens,
-    save_tokens as _platform_save_tokens,
-    clear_tokens as _platform_clear_tokens,
-)
-
-
-def _current_user_id():
-    """Resolve the user_id to attach PSN tokens to.
-
-    Most callers run inside a request with `g.user` populated. Code outside a
-    request, such as `run_psn_keepalive`, passes `user_id` to
-    `create_psn_client(npsso, user_id=...)`, so this fallback is only hit by a
-    caller that gives neither a user_id nor a request context — in which case
-    there is nothing to authenticate as.
-    """
-    if g and getattr(g, 'user', None):
-        return g.user['id']
-    return None
-
-
-def _load_psn_tokens(user_id=None):
-    """Load cached PSN OAuth tokens for the given user (defaults to current)."""
-    return _platform_load_tokens(user_id or _current_user_id(), 'psn')
-
-
-def _save_psn_tokens(token_response, user_id=None):
-    """Persist PSN OAuth tokens for the given user."""
-    uid = user_id or _current_user_id()
-    if not uid:
-        logger.warning("PSN token save skipped — no current user")
-        return
-    _platform_save_tokens(uid, 'psn', dict(token_response))
-    logger.debug("PSN token cache saved (user=%d)", uid)
-
-
-def _clear_psn_tokens(user_id=None):
-    """Remove cached PSN tokens for the given user."""
-    uid = user_id or _current_user_id()
-    if not uid:
-        return
-    _platform_clear_tokens(uid, 'psn')
-    logger.debug("PSN token cache cleared (user=%d)", uid)
-
-
-def create_psn_client(npsso, user_id=None, allow_npsso_fallback=True, use_cache=True):
-    """Create an authenticated PSNAWP client with token caching.
-
-    Tries cached refresh tokens first (Sony's refresh token lasts 10 days and
-    renewing it does not move that date). Falls back to NPSSO if cached tokens
-    are expired. Saves tokens after successful authentication. When Sony
-    refuses the saved NPSSO, records `npsso_refused_at` in the cache so the
-    Settings and dashboard banners can ask for a new one (PASS-59-111).
-
-    Args:
-        npsso: The NPSSO cookie string.
-        user_id: Owner of the token cache. Defaults to the current request
-            user; the background keep-alive (Pass 50.1) passes it explicitly so
-            it can refresh a session with no request context.
-        allow_npsso_fallback: When False, ONLY the cached refresh-token path is
-            used — an expired or failed cache returns an error instead of
-            pinging Sony with the (possibly stale) NPSSO. The keep-alive passes
-            False so it never pings an already-expired session.
-        use_cache: When False, sign in with this NPSSO and ignore the cached
-            session, which a successful sign-in then replaces and a failed one
-            leaves alone. Saving a new NPSSO passes False (PASS-59-111).
-
-    Returns:
-        (psnawp, None) on success, (None, error_string) on failure.
-    """
-    if not PSNAWP_AVAILABLE:
-        return None, _('PSNAWP library not installed. Run: pip install psnawp')
-
-    if not npsso:
-        return None, _('PSN NPSSO cookie not configured')
-
-    # Try cached tokens first
-    cached_tokens = _load_psn_tokens(user_id) if use_cache else None
-    if cached_tokens:
-        try:
-            import time as _time
-            refresh_expires = cached_tokens.get('refresh_token_expires_at', 0)
-            if refresh_expires > _time.time():
-                psnawp = PSNAWP(npsso, rate_limit=_PSN_RATE)
-                psnawp.authenticator.token_response = cached_tokens
-                # Validate by making a lightweight call (.online_id access
-                # triggers the auth round-trip; result intentionally unused).
-                _online_id = psnawp.me().online_id
-                # Save refreshed tokens (access token may have been renewed)
-                _save_psn_tokens(psnawp.authenticator.token_response, user_id=user_id)
-                logger.info("PSN authenticated using cached tokens")
-                return psnawp, None
-            else:
-                logger.info("PSN cached refresh token expired, using NPSSO")
-                if not allow_npsso_fallback:
-                    # Keep-alive must not ping with NPSSO; leave the (expired)
-                    # cache in place so token-info still reports `expired:true`.
-                    return None, _('PSN refresh token expired')
-                _clear_psn_tokens(user_id)
-        except Exception as e:
-            logger.info(f"PSN cached tokens invalid ({e})")
-            if not allow_npsso_fallback:
-                if isinstance(e, (PSNAWPBadRequestError, PSNAWPUnauthorizedError)):
-                    # Sony refused it, so it will never work again. Recording it
-                    # as expired brings up the re-link notice and stops the
-                    # keep-alive asking Sony on every server start.
-                    _save_psn_tokens({**cached_tokens, 'refresh_token_expires_at': 0},
-                                     user_id=user_id)
-                return None, _('PSN cached-token refresh failed. Check the log for details.')
-            logger.info("Falling back to NPSSO")
-            if isinstance(e, (PSNAWPBadRequestError, PSNAWPUnauthorizedError)):
-                # Only a session Sony refused is dead; a network blip leaves a
-                # valid one in place (PASS-59-371).
-                _clear_psn_tokens(user_id)
-
-    if not allow_npsso_fallback:
-        # No usable cache and the keep-alive must not ping Sony with the NPSSO.
-        return None, _('PSN refresh token expired')
-
-    # Fresh auth via NPSSO
-    try:
-        psnawp = PSNAWP(npsso, rate_limit=_PSN_RATE)
-        # Force authentication by making a call (.online_id access triggers
-        # the auth round-trip; result intentionally unused).
-        _online_id = psnawp.me().online_id
-        # Cache the tokens for future use
-        if psnawp.authenticator.token_response:
-            _save_psn_tokens(psnawp.authenticator.token_response, user_id=user_id)
-            logger.info("PSN authenticated via NPSSO, tokens cached")
-        return psnawp, None
-    except PSNAWPAuthenticationError as e:
-        logger.error(f"PSN authentication failed: {e}")
-        if use_cache:
-            # The saved NPSSO, not a new one being tried: that one is the
-            # user's to replace. A refused new token changes nothing.
-            import time as _time
-            _save_psn_tokens({'npsso_refused_at': _time.time(),
-                              'refresh_token_expires_at': 0}, user_id=user_id)
-        return None, _('PSN authentication failed. Your NPSSO may have expired.')
-    except Exception as e:
-        logger.error(f"PSN connection error: {e}")
-        return None, _('PSN connection error. Check the log for details.')
-
-
-def _psn_setting(key):
-    """One PSN setting of the signed-in user (`psn_npsso`, `psn_username`),
-    '' when unset. Read from g.user_settings, which load_user() fills for every
-    request, so a change to where the NPSSO is read happens here."""
-    settings = getattr(g, 'user_settings', None)
-    if not settings:
-        return ''
-    try:
-        return settings[key] or ''
-    except (KeyError, IndexError):
-        return ''
-
-
-def get_psn_client():
-    """Get authenticated PSN client using NPSSO from user settings."""
-    npsso = _psn_setting('psn_npsso')
-
-    try:
-        return create_psn_client(npsso)
-    except Exception:
-        # Loading or saving the tokens can fail (a locked database); a caller
-        # expects (client, error), and the full sync must clear its "running".
-        logger.warning("PSN sign-in failed", exc_info=True)
-        return None, _('An internal error occurred')
-
-
-def get_psn_username():
-    """Get configured PSN username from settings"""
-    return _psn_setting('psn_username')
-
-
-def extract_psn_platform(title):
-    """
-    Extract platform string from PSNAWP TrophyTitle object.
-    The title_platform can be a frozenset, enum, or string.
-    """
-    platform = 'PS4'  # Default
-    
-    try:
-        if hasattr(title, 'title_platform') and title.title_platform:
-            tp = title.title_platform
-            # Handle frozenset (contains enum values like PlatformType.PS5)
-            if isinstance(tp, frozenset):
-                for item in tp:
-                    item_str = str(item).upper()
-                    if 'PS5' in item_str:
-                        return 'PS5'
-                    elif 'PS4' in item_str:
-                        return 'PS4'
-                    elif 'PS3' in item_str:
-                        return 'PS3'
-                    elif 'VITA' in item_str:
-                        return 'PSVITA'
-            else:
-                # Single value - convert to string and check
-                tp_str = str(tp).upper()
-                if 'PS5' in tp_str:
-                    return 'PS5'
-                elif 'PS4' in tp_str:
-                    return 'PS4'
-                elif 'PS3' in tp_str:
-                    return 'PS3'
-                elif 'VITA' in tp_str:
-                    return 'PSVITA'
-        
-        # Fallback to np_service_name
-        if hasattr(title, 'np_service_name') and title.np_service_name:
-            service = str(title.np_service_name).lower()
-            if 'ps5' in service:
-                return 'PS5'
-            elif 'ps3' in service:
-                return 'PS3'
-            elif 'vita' in service:
-                return 'PSVITA'
-    except (AttributeError, TypeError, ValueError):
-        pass  # Platform detection from various PSN API attributes may fail
-
-    return platform
 
 
 from services.achievement_linking import (
@@ -359,56 +97,6 @@ def _psn_link_for(trophy_title, folder, index):
         trophy_title,
         (index.own_exact.get((folder, clean)), index.any_exact.get(clean)),
         (index.own_pairs.get(folder, []), index.all_pairs))
-
-
-_ICON_WORKERS = 4
-
-
-def _download_trophy_icons(npwr_id, icons):
-    """Download (icon url, trophy id) pairs a few at a time rather than one
-    after another (PASS-59-389). The downloader keeps its own checks."""
-    if not icons:
-        return
-    from concurrent.futures import ThreadPoolExecutor
-
-    def _one(job):
-        icon_url, trophy_id = job
-        try:
-            download_psn_trophy_image(npwr_id, icon_url, trophy_id=trophy_id)
-        except Exception as e:
-            logger.warning(f"Could not download trophy icon {trophy_id} for {npwr_id}: {e}")
-
-    with ThreadPoolExecutor(max_workers=_ICON_WORKERS) as pool:
-        list(pool.map(_one, icons))
-
-
-def calculate_rarity_class(rarity):
-    """Calculate rarity label and CSS class from percentage"""
-    if rarity is None:
-        return 'common', 'Common'
-    try:
-        rarity = float(rarity)
-    except (ValueError, TypeError):
-        return 'common', 'Common'
-    if rarity <= 5:
-        return 'ultra-rare', 'Ultra Rare'
-    elif rarity <= 15:
-        return 'very-rare', 'Very Rare'
-    elif rarity <= 30:
-        return 'rare', 'Rare'
-    else:
-        return 'common', 'Common'
-
-
-def trophy_type_to_letter(trophy_type):
-    """Convert PSN API trophy type to single letter"""
-    type_map = {
-        'platinum': 'P',
-        'gold': 'G', 
-        'silver': 'S',
-        'bronze': 'B'
-    }
-    return type_map.get(str(trophy_type).lower(), 'B')
 
 
 # Global trophy cache - keyed by trophy_path to support multiple users
@@ -664,8 +352,8 @@ def api_scan_trophies():
 @login_required
 def psn_trophies():
     """PSN Trophy collection page — lightweight metadata only (games loaded via API)"""
-    psn_username = _psn_setting('psn_username')
-    psn_npsso = _psn_setting('psn_npsso')
+    psn_username = psn_setting('psn_username')
+    psn_npsso = psn_setting('psn_npsso')
 
     # Check if PSN is configured
     if not psn_username or not psn_npsso:
@@ -1109,256 +797,6 @@ def _psn_state_for(user_id):
     return _psn_sync_states.setdefault(user_id, _new_psn_sync_state())
 
 
-# PASS-59-58 — the count columns a PSN sync writes. A reply that omits the
-# earned or defined block means "unknown", not zero: writing zeros would wipe
-# the stored counts, so a missing value is None and the SQL keeps the column.
-_PSN_COUNT_KEYS = ('platinum', 'gold', 'silver', 'bronze')
-_PSN_COUNT_COLUMNS = (
-    'progress', 'earned_platinum', 'earned_gold', 'earned_silver', 'earned_bronze',
-    'total_platinum', 'total_gold', 'total_silver', 'total_bronze',
-    'total_trophies', 'earned_trophies',
-)
-
-
-def trophy_group_name(group_id, by_hand, from_api, made_up):
-    """The name a trophy group gets at a sync, shared by the single sync and the
-    bulk refresh (PASS-59-371): a name a person typed, then Base Game for the
-    main set, then Sony's, then one made from the id. `by_hand` maps group id
-    to a typed name (group_name_set_by_hand, PASS-59-678); `made_up` collects
-    names made this sync."""
-    if by_hand.get(group_id):
-        return by_hand[group_id]
-    if group_id == 'default':
-        return 'Base Game'
-    if group_id in from_api:
-        return from_api[group_id]
-    if group_id not in made_up:
-        if group_id.isdigit() and len(group_id) == 3:
-            made_up[group_id] = f"DLC Trophy Pack {int(group_id)}"
-        else:
-            sets = sum(1 for name in made_up.values() if name.startswith('DLC Set '))
-            made_up[group_id] = f"DLC Set {sets + 1}"
-    return made_up[group_id]
-
-
-def _psn_trophy_counts(title):
-    """Map a PSN trophy title to the count columns; None where PSN sent nothing."""
-    earned, defined = title.earned_trophies, title.defined_trophies
-    counts = {}
-    for k in _PSN_COUNT_KEYS:
-        counts[f'earned_{k}'] = getattr(earned, k) if earned else None
-        counts[f'total_{k}'] = getattr(defined, k) if defined else None
-    total_earned = sum(counts[f'earned_{k}'] for k in _PSN_COUNT_KEYS) if earned else None
-    total = sum(counts[f'total_{k}'] for k in _PSN_COUNT_KEYS) if defined else None
-    counts['earned_trophies'] = total_earned
-    counts['total_trophies'] = total
-    if earned and defined:
-        counts['progress'] = int(total_earned / total * 100) if total else 0
-    else:
-        counts['progress'] = None
-    return counts
-
-
-class PSNTrophyListError(Exception):
-    """A game's counts were saved but its trophy list was not."""
-
-
-class PSNNoPlatformError(PSNTrophyListError):
-    """PSN lists no console for this title, so it has no trophy list to
-    fetch; trying again changes nothing."""
-
-
-def _trophy_type_letter(raw):
-    """One letter (P, G, S or B) for a PSN trophy type: an enum, a value or text."""
-    name = 'bronze'
-    if raw is not None:
-        if hasattr(raw, 'name'):
-            name = raw.name.lower()
-        elif hasattr(raw, 'value'):
-            name = str(raw.value).lower()
-        else:
-            name = str(raw).lower().split('.')[-1]
-    return trophy_type_to_letter(name)
-
-
-def _psn_trophy_row(trophy, psn_game_id, user_id, group_names, by_hand, made_up):
-    """One psn_trophies row for a PSN trophy object, or None when it has no id.
-    Returns (row, earned_date, icon_url)."""
-    trophy_id = getattr(trophy, 'trophy_id', None)
-    if trophy_id is None:
-        return None
-    group_id = getattr(trophy, 'trophy_group_id', None) or 'default'
-    group_name = trophy_group_name(group_id, by_hand, group_names, made_up)
-    icon = getattr(trophy, 'trophy_icon_url', None)
-    earned = getattr(trophy, 'earned', None)
-    if earned is None:
-        earned = getattr(trophy, 'is_earned', None)
-    earned_date = None
-    when = getattr(trophy, 'earned_date_time', None)
-    if when:
-        earned_date = when.isoformat()
-        earned = True  # a date means it is earned
-    rarity = getattr(trophy, 'trophy_earn_rate', None)
-    _rarity_class, rarity_label = calculate_rarity_class(rarity)
-    # Pass 31.1 — user_id on psn_trophies is a denormalised lookup aid; the
-    # owner also follows from psn_games.user_id.
-    row = (psn_game_id, user_id, trophy_id, group_id, group_name,
-           getattr(trophy, 'trophy_name', '') or '',
-           getattr(trophy, 'trophy_detail', '') or '',
-           _trophy_type_letter(getattr(trophy, 'trophy_type', None)), icon,
-           rarity, rarity_label, 1 if earned else 0, earned_date)
-    return row, earned_date, icon
-
-
-def _psn_group_names(client, npwr_id, platform_enum, trophies):
-    """Group id to Sony's group name. A game whose trophies all sit in the
-    default group has no DLC to name, so the paced call is skipped
-    (PASS-59-390). A failed call leaves the names made up from the ids."""
-    names = {'default': 'Base Game'}
-    if all((getattr(t, 'trophy_group_id', None) or 'default') == 'default'
-           for t in trophies):
-        return names
-    try:
-        summary = client.trophy_groups_summary(npwr_id, platform=platform_enum)
-        for grp in getattr(summary, 'trophy_groups', None) or ():
-            gid = getattr(grp, 'trophy_group_id', None)
-            gname = getattr(grp, 'trophy_group_name', None)
-            if gid and gname:
-                names[gid] = gname
-    except Exception as ge:
-        logger.warning(f"Could not fetch trophy groups summary: {ge}")
-    return names
-
-
-def save_psn_game_trophies(client, npwr_id, psn_game, target_title, conn, user_id):
-    """Save one PSN game for one user: its title, platform, icon and counts,
-    then its trophies. Shared by the single-game sync and the bulk refresh
-    (PASS-59-551), so both follow one set of rules. Returns the number of
-    trophies saved.
-
-    Network calls come before each write, so the write lock is held only for
-    the brief batch. The counts are committed before the trophy list is
-    fetched; a failure after that raises PSNTrophyListError and leaves the
-    game unmarked, so it is synced again (PASS-59-381). `conn` is the
-    caller's connection and stays open."""
-    counts = _psn_trophy_counts(target_title)
-    icon_url = getattr(target_title, 'title_icon_url', None) or None
-    if icon_url:
-        download_psn_trophy_image(npwr_id, icon_url)
-    count_sets = ',\n            '.join(f'{c} = COALESCE(?, {c})' for c in _PSN_COUNT_COLUMNS)
-    conn.execute(f"""
-        UPDATE psn_games SET
-            title = ?,
-            platform = ?,
-            icon_url = COALESCE(?, icon_url),
-            {count_sets},
-            last_updated = datetime('now')
-        WHERE npwr_id = ? AND user_id = ?
-    """, (target_title.title_name, extract_psn_platform(target_title), icon_url,
-          *(counts[c] for c in _PSN_COUNT_COLUMNS), npwr_id, user_id))
-    _commit_with_retry(conn)
-
-    try:
-        title_platform = target_title.title_platform
-        if not title_platform:
-            raise PSNNoPlatformError("No platform available")
-        platform_enum = next(iter(title_platform))
-        # include_progress is required for earned status and dates; "all"
-        # fetches the base game and every DLC group.
-        trophies = list(client.trophies(
-            np_communication_id=npwr_id, platform=platform_enum,
-            trophy_group_id="all", include_progress=True))
-        group_names = _psn_group_names(client, npwr_id, platform_enum, trophies)
-        # Names a person typed, which a sync keeps.
-        by_hand = {r['group_id']: r['group_name'] for r in conn.execute(
-            "SELECT DISTINCT group_id, group_name FROM psn_trophies "
-            "WHERE psn_game_id = ? AND group_name_set_by_hand = 1", (psn_game['id'],))}
-        made_up = {}
-
-        rows, icon_jobs, dates = [], [], []
-        for trophy in trophies:
-            try:
-                built = _psn_trophy_row(trophy, psn_game['id'], user_id,
-                                        group_names, by_hand, made_up)
-            except Exception as te:
-                logger.warning(f"Error syncing trophy: {te}")
-                continue
-            if built is None:
-                continue
-            row, earned_date, icon = built
-            rows.append(row)
-            if icon:
-                icon_jobs.append((icon, row[2]))
-            if row[11] and earned_date:
-                dates.append(earned_date)
-        _download_trophy_icons(npwr_id, icon_jobs)
-
-        conn.executemany("""
-            INSERT INTO psn_trophies (
-                psn_game_id, user_id, trophy_id, group_id, group_name,
-                name, description, trophy_type, icon_url,
-                rarity, rarity_label, earned, earned_date
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            ON CONFLICT(psn_game_id, trophy_id) DO UPDATE SET
-                group_id = excluded.group_id,
-                group_name = excluded.group_name,
-                name = excluded.name,
-                description = excluded.description,
-                trophy_type = excluded.trophy_type,
-                icon_url = excluded.icon_url,
-                rarity = excluded.rarity,
-                rarity_label = excluded.rarity_label,
-                earned = excluded.earned,
-                earned_date = excluded.earned_date
-        """, rows)
-        # Marked synced only once the trophies are saved (PASS-59-381).
-        conn.execute("""
-            UPDATE psn_games SET
-                trophies_synced = 1,
-                first_trophy_earned = COALESCE(?, first_trophy_earned),
-                last_trophy_earned = COALESCE(?, last_trophy_earned)
-            WHERE npwr_id = ? AND user_id = ?
-        """, (min(dates, default=None), max(dates, default=None), npwr_id, user_id))
-        _commit_with_retry(conn)
-    except PSNTrophyListError:
-        raise
-    except Exception as te:
-        try:
-            conn.rollback()
-        except Exception:
-            pass
-        raise PSNTrophyListError(str(te)) from te
-    return len(rows)
-
-
-def _upsert_psn_title(conn, user_id, title, platform, icon_url, linked_game_id):
-    """Insert or update one psn_games row from the full sync (Pass 31.1 —
-    per-user rows; conflict key is (npwr_id, user_id)). A new row gets 0 for
-    an unknown count; an existing row keeps what it has."""
-    counts = [_psn_trophy_counts(title)[c] for c in _PSN_COUNT_COLUMNS]
-    cols = ', '.join(_PSN_COUNT_COLUMNS)
-    values = ', '.join('COALESCE(?, 0)' for _ in _PSN_COUNT_COLUMNS)
-    updates = ',\n            '.join(
-        f'{c} = COALESCE(?, psn_games.{c})' for c in _PSN_COUNT_COLUMNS)
-    conn.execute(f"""
-        INSERT INTO psn_games (
-            npwr_id, user_id, title, platform, icon_url, {cols},
-            last_updated, linked_game_id
-        ) VALUES (?, ?, ?, ?, ?, {values}, datetime('now'), ?)
-        ON CONFLICT(npwr_id, user_id) DO UPDATE SET
-            title = excluded.title,
-            platform = excluded.platform,
-            icon_url = COALESCE(excluded.icon_url, psn_games.icon_url),
-            {updates},
-            last_updated = datetime('now'),
-            -- A link a person set stays; the sync's own it checks again (PASS-59-260).
-            linked_game_id = CASE WHEN psn_games.link_set_by_hand = 1
-                                  THEN psn_games.linked_game_id
-                                  ELSE excluded.linked_game_id END
-    """, (title.np_communication_id, user_id, title.title_name, platform, icon_url,
-          *counts, linked_game_id, *counts))
-
-
 @bp.route('/api/psn/sync', methods=['POST'])
 @editor_required
 def api_psn_sync_all():
@@ -1500,7 +938,7 @@ def _run_psn_full_sync(psnawp, user_id):
                     linked_game_id = _psn_link_for(
                         title.title_name, platform_map.get(platform, ''), all_ps_games)
 
-                    _upsert_psn_title(conn, user_id, title, platform, icon_url, linked_game_id)
+                    upsert_psn_title(conn, user_id, title, platform, icon_url, linked_game_id)
 
                     # Commit before the icon download: holding the write lock
                     # across downloads made other saves fail with "database
@@ -1594,7 +1032,7 @@ def api_psn_sync_game(npwr_id):
         if not target_title:
             return error(_('Game not found in your PSN trophy list'), 404)
         
-        counts = _psn_trophy_counts(target_title)
+        counts = psn_trophy_counts(target_title)
         # The reply reports what is stored after the write: an unknown count
         # keeps the old value.
         progress, total_earned, total_trophies = (
@@ -1762,8 +1200,8 @@ def api_psn_status():
             'error': _('PSNAWP library not installed. Run: pip install psnawp')
         })
 
-    psn_username = _psn_setting('psn_username')
-    psn_npsso = _psn_setting('psn_npsso')
+    psn_username = psn_setting('psn_username')
+    psn_npsso = psn_setting('psn_npsso')
 
     configured = bool(psn_username and psn_npsso)
 
@@ -1815,7 +1253,7 @@ def api_psn_token_info():
     Only a refused NPSSO needs the user. Sony's 10-day session is not
     reported: when it lapses, the next request signs in again from the NPSSO.
     """
-    cached = _load_psn_tokens()
+    cached = load_psn_tokens()
     if not cached:
         return jsonify({'has_token': False, 'refused': False})
 
@@ -1888,7 +1326,7 @@ def api_psn_bulk_refresh_start():
         return error(_('No games selected'), 400)
 
     # Get user's NPSSO token
-    npsso = _psn_setting('psn_npsso')
+    npsso = psn_setting('psn_npsso')
 
     if not npsso:
         return error(_('PSN NPSSO not configured'), 400)

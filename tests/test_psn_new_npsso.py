@@ -91,7 +91,7 @@ def _stored():
 def fake_sony(monkeypatch):
     """Sony accepts any NPSSO except 'refused'; a fresh sign-in gives a
     session named after the NPSSO it came from."""
-    import routes.trophies as trophies
+    import services.psn_client as trophies
 
     class FakePSN:
         def __init__(self, npsso, rate_limit=None):
@@ -168,7 +168,7 @@ def _token_info(admin_test_client):
 
 def _sign_in_with_saved(npsso):
     import app as app_module
-    import routes.trophies as trophies
+    import services.psn_client as trophies
     with app_module.app.app_context():
         return trophies.create_psn_client(npsso, user_id=UID)
 

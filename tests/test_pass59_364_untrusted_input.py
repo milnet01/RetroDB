@@ -403,29 +403,29 @@ def test_search_title_is_escaped_in_the_log(api, monkeypatch, caplog):
 # --- A12#10: PSN exception text stays in the log ----------------------------
 
 def test_psn_connection_error_is_generic(monkeypatch):
-    import routes.trophies as trophies
+    import services.psn_client as trophies
 
     class Boom:
         def __init__(self, *a, **k):
             raise RuntimeError('secret-detail-123')
     monkeypatch.setattr(trophies, 'PSNAWP', Boom)
     monkeypatch.setattr(trophies, 'PSNAWP_AVAILABLE', True)
-    monkeypatch.setattr(trophies, '_load_psn_tokens', lambda uid=None: None)
+    monkeypatch.setattr(trophies, 'load_psn_tokens', lambda uid=None: None)
     client, err = trophies.create_psn_client('npsso', user_id=1, use_cache=False)
     assert client is None and err and 'secret-detail-123' not in err
 
 
 def test_psn_cached_token_error_is_generic(monkeypatch):
-    import routes.trophies as trophies
+    import services.psn_client as trophies
 
     class Boom:
         def __init__(self, *a, **k):
             raise RuntimeError('secret-detail-456')
     monkeypatch.setattr(trophies, 'PSNAWP', Boom)
     monkeypatch.setattr(trophies, 'PSNAWP_AVAILABLE', True)
-    monkeypatch.setattr(trophies, '_load_psn_tokens',
+    monkeypatch.setattr(trophies, 'load_psn_tokens',
                         lambda uid=None: {'refresh_token_expires_at': time.time() + 999})
-    monkeypatch.setattr(trophies, '_save_psn_tokens', lambda *a, **k: None)
+    monkeypatch.setattr(trophies, 'save_psn_tokens', lambda *a, **k: None)
     client, err = trophies.create_psn_client('npsso', user_id=1, allow_npsso_fallback=False)
     assert client is None and err and 'secret-detail-456' not in err
 
