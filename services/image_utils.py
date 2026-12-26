@@ -811,7 +811,11 @@ def standard_size(image_type):
     return config.IMAGE_TARGET_HEIGHT, image_type == 'boxart_3d'
 
 
-def standardize_downloaded_image(path, image_type, still_wanted=None):
+class SaveFailed(OSError):
+    """The resized picture could not be written; the old file is unchanged."""
+
+
+def standardize_downloaded_image(path, image_type, still_wanted=None, *, raise_errors=False):
     """Convenience wrapper — standardize a freshly-downloaded image.
 
     Args:
@@ -819,6 +823,7 @@ def standardize_downloaded_image(path, image_type, still_wanted=None):
         image_type: One of 'boxart', 'screenshots', 'boxart_3d', 'controllers', 'fanart',
             'game_logo' (left as it is).
         still_wanted: See standardize_image().
+        raise_errors: See resize_to_standard().
     """
     import config
 
@@ -838,7 +843,8 @@ def standardize_downloaded_image(path, image_type, still_wanted=None):
         return
 
     target, preserve_rgba = standard_size(image_type)
-    standardize_image(path, image_type, target, preserve_rgba, still_wanted)
+    resize_to_standard(path, image_type, target, preserve_rgba, still_wanted,
+                       raise_errors=raise_errors)
 
 
 def standardize_image(path, image_type, target, preserve_rgba=False, still_wanted=None):
@@ -947,7 +953,7 @@ def resize_to_standard(path, image_type, target, preserve_rgba=False, still_want
                     or (still_wanted is not None and not still_wanted())):
                 return 'skipped'
             if not _save_image(img, path, still_wanted) and raise_errors:
-                raise OSError(f"could not save {path}")
+                raise SaveFailed(f"could not save {path}")
             return 'cropped'
 
         # _upscale_image / _resize_to_target never close their input, so close
@@ -969,7 +975,7 @@ def resize_to_standard(path, image_type, target, preserve_rgba=False, still_want
                 return 'skipped'
             # PASS-59-238 — a failed save is a failure, not an upscale.
             if not _save_image(img, path, still_wanted) and raise_errors:
-                raise OSError(f"could not save {path}")
+                raise SaveFailed(f"could not save {path}")
         return action
     finally:
         try:

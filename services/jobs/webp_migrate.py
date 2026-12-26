@@ -18,6 +18,7 @@ import logging
 import time
 from datetime import datetime, timezone
 
+from services.log_redactor import redact
 from services.security import safe_path
 from services.jobs.base import (
     _get_conn,
@@ -253,7 +254,7 @@ class WebPMigrateJob:
         except Exception as e:
             logger.error(f"WebP migration worker error: {e}")
             with self._lock:
-                self.error_message = str(e)
+                self.error_message = redact(str(e))
             if persist_id:
                 persist_job_complete(persist_id, status='failed', error=str(e))
                 persist_id = None
@@ -440,9 +441,8 @@ def _migrate_one(item):
         return ('failed', 0)
 
     # DB update is the commit point — only after it lands do we delete the
-    # original. If the UPDATE fails, the new .webp stays as an orphan
-    # (cleanable via media-cleanup), but the DB still references a real
-    # file.
+    # original. If the UPDATE fails, the new .webp is removed again and the
+    # DB still references a real file.
     if not _update_db_filename(item, new_filename):
         try:
             os.remove(new_full_path)

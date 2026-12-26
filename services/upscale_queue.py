@@ -21,6 +21,7 @@ from services.security import safe_path
 from services.image_utils import (
     _make_responsive_variants,
     defer_upscale,
+    SaveFailed,
     standardize_downloaded_image,
 )
 
@@ -171,9 +172,13 @@ def _variants_missing(path, image_type):
 def process_game(game_id, queued_at):
     """Standardize every image `game_id` names, then drop its row unless a
     newer scrape listed the game again meanwhile. An image the game stops
-    naming part-way (a clear) is not saved, so no orphan file is written."""
+    naming part-way (a clear) is not saved, so no orphan file is written.
+
+    The row stays, and False is returned, when a picture could not be saved
+    or the game came to name another file while this ran."""
     started = time.monotonic()
     conn = _connect()
+    done = True
     try:
         files = [(p, t) for p, t in _media_files(conn, game_id) if os.path.exists(p)]
         for path, image_type in files:
@@ -185,22 +190,32 @@ def process_game(game_id, queued_at):
                 return (_identity(path) == seen
                         and _still_named(conn, game_id, path))
             try:
-                standardize_downloaded_image(path, image_type, still_wanted)
+                standardize_downloaded_image(path, image_type, still_wanted,
+                                             raise_errors=True)
                 # Variants follow whatever file is there now, ours or newer.
                 # Rebuilt only when the file changed or a variant is missing
                 # (PASS-59-395): else two resize passes per cover, for nothing.
                 if _still_named(conn, game_id, path) and (
                         _identity(path) != seen or _variants_missing(path, image_type)):
                     _make_responsive_variants(path, image_type)
+            except SaveFailed as e:
+                logger.warning(f"Upscale queue: {path} not saved, to be tried again: {e}")
+                done = False
             except Exception as e:
                 logger.warning(f"Upscale queue: {path} failed: {e}")
-        conn.execute("DELETE FROM pending_upscales WHERE game_id = ? AND queued_at = ?",
-                     (game_id, queued_at))
-        conn.commit()
+        # A file renamed meanwhile (the WebP job) has not been looked at yet.
+        if any(os.path.exists(p) and (p, t) not in files
+               for p, t in _media_files(conn, game_id)):
+            done = False
+        if done:
+            conn.execute("DELETE FROM pending_upscales WHERE game_id = ? AND queued_at = ?",
+                         (game_id, queued_at))
+            conn.commit()
     finally:
         conn.close()
     logger.info(f"Upscale queue: game {game_id}, {len(files)} images, "
                 f"{time.monotonic() - started:.1f}s")
+    return done
 
 
 def forget_cleared():
@@ -220,11 +235,12 @@ def forget_cleared():
         logger.warning(f"Upscale queue: could not drop cleared games: {e}")
 
 
-def _next_row():
+def _next_row(skip=()):
     conn = _connect()
     try:
         return conn.execute(
-            "SELECT game_id, queued_at FROM pending_upscales ORDER BY queued_at LIMIT 1"
+            "SELECT game_id, queued_at FROM pending_upscales WHERE game_id NOT IN "
+            f"({','.join('?' * len(skip))}) ORDER BY queued_at LIMIT 1", tuple(skip)
         ).fetchone()
     finally:
         conn.close()
@@ -233,11 +249,13 @@ def _next_row():
 def run_pending():
     """Process listed games until the table is empty. Returns how many ran."""
     done = 0
+    kept = set()    # still listed after a pass: left for the next wake
     while True:
-        row = _next_row()
+        row = _next_row(kept)
         if row is None:
             return done
-        process_game(row['game_id'], row['queued_at'])
+        if not process_game(row['game_id'], row['queued_at']):
+            kept.add(row['game_id'])
         done += 1
 
 

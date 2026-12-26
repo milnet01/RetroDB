@@ -17,6 +17,7 @@ import threading
 import time
 from functools import partial
 
+from services.log_redactor import redact
 from services.jobs.base import (
     _get_conn, shutdown_requested,
     acquire_job_singleton_lock, release_singleton_fd,
@@ -143,17 +144,19 @@ class MuseumImageFetchJob:
                             # Fill-only: a photo the user set while this one
                             # was fetched is kept, and the file moves into
                             # place only with the row.
-                            _store_controller_photo(
+                            stored = _store_controller_photo(
                                 conn, ctrl['id'], final, only_empty=True,
                                 place=partial(os.replace, fetched, os.path.join(folder, final)))
                         finally:
                             if os.path.exists(fetched):
                                 os.remove(fetched)
                     with self._lock:
-                        if result:
-                            self.success_count += 1
-                        else:
+                        if not result:
                             self.failed_count += 1
+                        elif stored:
+                            self.success_count += 1
+                        else:   # a photo was set while this one was fetched
+                            self.skipped_count += 1
                 except Exception as e:
                     logger.warning(f"museum_images: controller {ctrl['id']} failed: {e}")
                     with self._lock:
@@ -162,7 +165,7 @@ class MuseumImageFetchJob:
         except Exception as e:
             logger.error(f"museum_images worker error: {e}")
             with self._lock:
-                self.error_message = str(e)
+                self.error_message = redact(str(e))
         finally:
             if conn is not None:
                 conn.close()
