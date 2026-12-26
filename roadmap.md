@@ -5221,6 +5221,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   2026-12-26: the 11 photos Commons had refused are in (657c015f), each
   credited; 146 items now have a free photo. About 497 still have none,
   and pass 1 found no free photo for them.
+  Progress (2026-12-27): 53 more credited photos from a walk of the Wikimedia
+  Commons hardware categories (a0760454); 193 of the 642 newer entries now
+  have one. The walk ended early when Commons dropped the connection, after
+  5,882 files. Turned down: wrong model, a remake, or no named photographer.
   **Layman:** More of the museum's controllers and add-ons get a picture, and consoles whose accessories were only half found get the rest.
   Kind: research.
   Source: user-request-2026-11-30.
