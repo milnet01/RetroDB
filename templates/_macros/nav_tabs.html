@@ -63,6 +63,7 @@
     {# Shown on its own page only: its hub card hides when nothing waits for review. #}
     {% if active == 'hltb_review' %}{{ _tab(url_for('games_hltb.hltb_review_page'), '📖', _('Play Time Review'), true) }}{% endif %}
     {{ _tab(url_for('reports.reports'), '📊', _('ROM Reports'), active == 'reports') }}
+    {% if has_perm('system_functions') %}{{ _tab(url_for('tools.recycle_bin'), '♻️', _('Recycle Bin'), active == 'recycle_bin') }}{% endif %}
     {% if has_perm('edit') %}{{ _tab(url_for('tools.rom_tools_settings'), '⚙️', _('Settings'), active == 'rom_tools_settings') }}{% endif %}
 </nav>
 {% endmacro %}

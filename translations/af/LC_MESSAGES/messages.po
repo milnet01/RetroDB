@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 17:29+0200\n"
+"POT-Creation-Date: 2026-12-26 17:40+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: af\n"
@@ -83,7 +83,7 @@ msgid "Alternate titles backfill"
 msgstr "Aanvulling van alternatiewe titels"
 
 #: app.py:1511 templates/_macros/nav_tabs.html:59 templates/mame_names.html:6
-#: templates/mame_names.html:27 templates/rom_tools_hub.html:347
+#: templates/mame_names.html:27 templates/rom_tools_hub.html:362
 msgid "MAME Names"
 msgstr "MAME Names"
 
@@ -176,7 +176,7 @@ msgstr "Geen speletjies in biblioteek nie"
 msgid "Setup has already been completed"
 msgstr "Opstelling is reeds voltooi"
 
-#: app.py:1925 routes/settings.py:562 routes/tools.py:497
+#: app.py:1925 routes/settings.py:562 routes/tools.py:521
 msgid "Permission denied"
 msgstr "Toestemming geweier"
 
@@ -2331,7 +2331,7 @@ msgstr ""
 msgid "This folder has nothing in it"
 msgstr ""
 
-#: routes/reports.py:443
+#: routes/reports.py:443 routes/tools.py:1696
 msgid ""
 "ROM folder not found. Check the drive is connected, or set it in Settings"
 " → Paths."
@@ -2374,8 +2374,8 @@ msgstr ""
 msgid "Missing required parameters"
 msgstr "Vereiste parameters ontbreek"
 
-#: routes/reports.py:795 routes/reports.py:805 routes/tools.py:677
-#: routes/tools.py:741 routes/tools.py:794
+#: routes/reports.py:795 routes/reports.py:805 routes/tools.py:701
+#: routes/tools.py:766 routes/tools.py:819
 msgid "Invalid path"
 msgstr "Ongeldige pad"
 
@@ -2384,7 +2384,7 @@ msgstr "Ongeldige pad"
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s bestaan reeds. Skuif of hernoem dit eers."
 
-#: routes/reports.py:820 routes/tools.py:1633
+#: routes/reports.py:820 routes/tools.py:1659
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "Lêer nie gevind nie: %(path)s"
@@ -2461,7 +2461,7 @@ msgstr "Ongeldige loglêer"
 msgid "The log file could not be read"
 msgstr "Die loglêer kon nie gelees word nie"
 
-#: routes/scrape_logs.py:127 routes/tools.py:680
+#: routes/scrape_logs.py:127 routes/tools.py:704
 msgid "File not found"
 msgstr "Lêer nie gevind nie"
 
@@ -2603,17 +2603,17 @@ msgid "The backup could not be copied in; nothing was changed."
 msgstr "Die rugsteun kon nie ingekopieer word nie; niks is verander nie."
 
 #: routes/settings.py:543 routes/settings.py:620 routes/settings.py:668
-#: routes/tools.py:427 services/js_i18n_strings.py:998
+#: routes/tools.py:451 services/js_i18n_strings.py:998
 #: templates/settings.html:875 templates/settings.html:2674
 msgid "Failed to save settings"
 msgstr "Kon nie instellings stoor nie"
 
-#: routes/settings.py:599 routes/tools.py:419
+#: routes/settings.py:599 routes/tools.py:443
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "Onbekende instellingsleutel: %(key)s"
 
-#: routes/settings.py:605 routes/tools.py:422
+#: routes/settings.py:605 routes/tools.py:446
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "Ongeldige waarde vir '%(key)s': %(reason)s"
@@ -2680,15 +2680,15 @@ msgstr "Stelseltipe opgedateer na %(type)s"
 msgid "Invalid scan path"
 msgstr "Ongeldige skandeerpad"
 
-#: routes/tools.py:405
+#: routes/tools.py:429
 msgid "Administrator privileges required"
 msgstr "Administrateurregte vereis"
 
-#: routes/tools.py:409
+#: routes/tools.py:433
 msgid "Settings payload must be an object"
 msgstr "Instellingslading moet 'n objek wees"
 
-#: routes/tools.py:412
+#: routes/tools.py:436
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was saved. Fix"
 " or remove data/rom_tools_config.json."
@@ -2696,48 +2696,48 @@ msgstr ""
 "Die gestoorde ROM Tools-instellings kon nie gelees word nie, so niks is "
 "gestoor nie. Herstel of verwyder data/rom_tools_config.json."
 
-#: routes/tools.py:446
+#: routes/tools.py:470
 msgid "Set the ROM folder in Settings first"
 msgstr "Stel eers die ROM-gids in Instellings"
 
-#: routes/tools.py:462 routes/tools.py:1482
+#: routes/tools.py:486 routes/tools.py:1510
 #, python-format
 msgid "Path does not exist: %(path)s"
 msgstr "Pad bestaan nie: %(path)s"
 
-#: routes/tools.py:528
+#: routes/tools.py:552
 msgid "Task not found"
 msgstr "Taak nie gevind nie"
 
-#: routes/tools.py:565 routes/tools.py:583 routes/tools.py:605
+#: routes/tools.py:589 routes/tools.py:607 routes/tools.py:629
 msgid "Only an admin or the person who started this task can change it"
 msgstr "Net 'n admin of die persoon wat hierdie taak begin het, kan dit verander"
 
-#: routes/tools.py:575 routes/tools.py:597
+#: routes/tools.py:599 routes/tools.py:621
 msgid "Task not found or not running"
 msgstr "Taak nie gevind nie of loop nie"
 
-#: routes/tools.py:619
+#: routes/tools.py:643
 msgid "Task not found or not paused"
 msgstr "Taak nie gevind nie of is nie gepouseer nie"
 
-#: routes/tools.py:674 routes/tools.py:738 routes/tools.py:791
+#: routes/tools.py:698 routes/tools.py:763 routes/tools.py:816
 msgid "No path provided"
 msgstr "Geen pad verskaf nie"
 
-#: routes/tools.py:709
+#: routes/tools.py:733
 msgid "No archive path provided"
 msgstr "Geen argiefpad verskaf nie"
 
-#: routes/tools.py:712
+#: routes/tools.py:736
 msgid "Invalid archive path"
 msgstr "Ongeldige argiefpad"
 
-#: routes/tools.py:715
+#: routes/tools.py:739
 msgid "No files to remove"
 msgstr "Geen lêers om te verwyder nie"
 
-#: routes/tools.py:746
+#: routes/tools.py:771
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was removed. "
 "Fix or remove data/rom_tools_config.json."
@@ -2745,72 +2745,72 @@ msgstr ""
 "Die gestoorde ROM-nutsinstellings kon nie gelees word nie, dus is niks "
 "verwyder nie. Maak data/rom_tools_config.json reg of verwyder dit."
 
-#: routes/tools.py:788
+#: routes/tools.py:813
 msgid "move_to_staging must be true or false"
 msgstr "move_to_staging moet waar of vals wees"
 
-#: routes/tools.py:825
+#: routes/tools.py:850
 msgid "delete_archives must be true or false"
 msgstr "delete_archives moet waar of vals wees"
 
-#: routes/tools.py:828
+#: routes/tools.py:853
 msgid "No paths provided"
 msgstr "Geen paaie verskaf nie"
 
-#: routes/tools.py:917
+#: routes/tools.py:942
 msgid "This system's emulator cannot read CHD files"
 msgstr "Hierdie stelsel se emulator kan nie CHD-lêers lees nie"
 
-#: routes/tools.py:919
+#: routes/tools.py:944
 msgid "A .cue or .gdi file lists this as a track; convert that file instead"
 msgstr "’n .cue- of .gdi-lêer lys dit as ’n snit; skakel eerder daardie lêer om"
 
-#: routes/tools.py:920
+#: routes/tools.py:945
 msgid "chdman cannot read .mds files; convert it to .cue or .iso first"
 msgstr "chdman kan nie .mds-lêers lees nie; skakel dit eers om na .cue of .iso"
 
-#: routes/tools.py:941 routes/tools.py:1073
+#: routes/tools.py:966 routes/tools.py:1101
 msgid "chdman not found. Please install MAME tools."
 msgstr "chdman nie gevind nie. Installeer asseblief MAME-gereedskap."
 
-#: routes/tools.py:1159
+#: routes/tools.py:1187
 msgid "chdman not found"
 msgstr "chdman nie gevind nie"
 
-#: routes/tools.py:1476
+#: routes/tools.py:1504
 #, python-format
 msgid "Unknown duplicate method: %(method)s"
 msgstr "Onbekende duplikaatmetode: %(method)s"
 
-#: routes/tools.py:1546 routes/tools.py:1606 routes/tools.py:1919
+#: routes/tools.py:1574 routes/tools.py:1635 routes/tools.py:2011
 msgid "These scan results have expired. Scan again, then delete."
 msgstr "Hierdie skanderingsresultate het verval. Skandeer weer en verwyder dan."
 
-#: routes/tools.py:1555
+#: routes/tools.py:1583
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "Hou ten minste een kopie van elke speletjie. Niks is verwyder nie."
 
-#: routes/tools.py:1565
+#: routes/tools.py:1594
 #, python-format
 msgid "Not in the scan results: %(path)s"
 msgstr "Nie in die skanderingsresultate nie: %(path)s"
 
-#: routes/tools.py:1569
+#: routes/tools.py:1598
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "Ongeldige pad: %(path)s"
 
-#: routes/tools.py:1574 routes/tools.py:1611
+#: routes/tools.py:1603 routes/tools.py:1640
 #, python-format
 msgid "A playlist lists this disc: %(path)s"
 msgstr "'n Snitlys bevat hierdie skyf: %(path)s"
 
-#: routes/tools.py:1586
+#: routes/tools.py:1615
 #, python-format
 msgid "Not deleted, because the copy you are keeping is gone: %(path)s"
 msgstr "Nie uitgevee nie, want die kopie wat jy hou, is weg: %(path)s"
 
-#: routes/tools.py:1596
+#: routes/tools.py:1625
 #, python-format
 msgid ""
 "Not deleted, because the copy you are keeping is on another system: "
@@ -2819,36 +2819,54 @@ msgstr ""
 "Nie uitgevee nie, want die kopie wat jy hou, is op ’n ander stelsel: "
 "%(path)s"
 
-#: routes/tools.py:1616
+#: routes/tools.py:1645
 #, python-format
 msgid "Cannot delete (folder is read-only): %(path)s"
 msgstr "Kan nie uitvee nie (gids is leesalleen): %(path)s"
 
-#: routes/tools.py:1637
+#: routes/tools.py:1663
 msgid "An error occurred during processing"
 msgstr "'n Fout het tydens verwerking voorgekom"
 
-#: routes/tools.py:1863
+#: routes/tools.py:1675
+msgid "A file with that name is there again. Move it away first, then restore."
+msgstr ""
+
+#: routes/tools.py:1676
+msgid ""
+"The archive has changed since, so it was not replaced. Move it away "
+"first, then restore."
+msgstr ""
+
+#: routes/tools.py:1678
+msgid "That is no longer in the recycle bin."
+msgstr ""
+
+#: routes/tools.py:1713
+msgid "The files could not be moved back. They are still in the recycle bin."
+msgstr ""
+
+#: routes/tools.py:1955
 msgid "This system has no screenshot check"
 msgstr "Hierdie stelsel het geen skermkiekie-kontrole nie"
 
-#: routes/tools.py:1930
+#: routes/tools.py:2022
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "Hou ten minste een kopie van elke skermkiekie. Niks is verwyder nie."
 
-#: routes/tools.py:1942
+#: routes/tools.py:2034
 msgid "Not one of the duplicates the scan found"
 msgstr "Nie een van die duplikate wat die skandering gevind het nie"
 
-#: routes/tools.py:1958
+#: routes/tools.py:2050
 msgid "The game no longer exists"
 msgstr "Die speletjie bestaan nie meer nie"
 
-#: routes/tools.py:1971
+#: routes/tools.py:2063
 msgid "Not listed on this game"
 msgstr "Nie op hierdie speletjie gelys nie"
 
-#: routes/tools.py:1981
+#: routes/tools.py:2073
 msgid "The copy you are keeping is gone"
 msgstr "Die kopie wat jy hou, is weg"
 
@@ -2973,56 +2991,63 @@ msgstr "Speletjie nie gevind nie of is nie 'n Xbox-speletjie nie"
 msgid "Could not get achievements from Xbox. Try again later."
 msgstr "Kon nie prestasies van Xbox kry nie. Probeer later weer."
 
-#: scraper/rom_tools.py:144
+#: scraper/rom_tools.py:145
 #, python-format
 msgid "the archive unpacks to more than the limit of %(size)s"
 msgstr "die argief pak uit tot meer as die perk van %(size)s"
 
-#: scraper/rom_tools.py:147
+#: scraper/rom_tools.py:148
 #, python-format
 msgid "nothing was unpacked for %(seconds)s seconds"
 msgstr "niks is vir %(seconds)s sekondes uitgepak nie"
 
-#: scraper/rom_tools.py:987 scraper/rom_tools.py:1029 scraper/rom_tools.py:1185
+#: scraper/rom_tools.py:1001 scraper/rom_tools.py:1045
+#: scraper/rom_tools.py:1211
 #, python-format
 msgid "Unsupported archive type: %(type)s"
 msgstr "Nie-ondersteunde argieftipe: %(type)s"
 
-#: scraper/rom_tools.py:991 scraper/rom_tools.py:1194
+#: scraper/rom_tools.py:1005 scraper/rom_tools.py:1220
 msgid "The archive could not be read"
 msgstr "Die argief kon nie gelees word nie"
 
-#: scraper/rom_tools.py:1032
+#: scraper/rom_tools.py:1048
 #, python-format
 msgid "Archive type %(type)s doesn't support file deletion"
 msgstr "Argieftipe %(type)s ondersteun nie die uitvee van lêers nie"
 
-#: scraper/rom_tools.py:1037
+#: scraper/rom_tools.py:1053
 msgid "A name with * or ? cannot be removed from a .7z safely"
 msgstr "'n Naam met * of ? kan nie veilig uit 'n .7z verwyder word nie"
 
-#: scraper/rom_tools.py:1042
+#: scraper/rom_tools.py:1058
 msgid "The archive could not be read; nothing removed"
 msgstr "Die argief kon nie gelees word nie; niks is verwyder nie"
 
-#: scraper/rom_tools.py:1063
+#: scraper/rom_tools.py:1067
+msgid ""
+"The archive could not be copied to the recycle bin, so nothing was "
+"removed. Check the free disk space."
+msgstr ""
+
+#: scraper/rom_tools.py:1087
 msgid "File deletion not supported for this archive type"
 msgstr "Uitvee van lêers word nie vir hierdie argieftipe ondersteun nie"
 
-#: scraper/rom_tools.py:1080
+#: scraper/rom_tools.py:1104
 msgid "The archive could not be read again to check what was removed"
 msgstr "Die argief kon nie weer gelees word om te kontroleer wat verwyder is nie"
 
-#: scraper/rom_tools.py:1093
+#: scraper/rom_tools.py:1117
 #, python-format
 msgid "Also removed: %(files)s"
 msgstr "Ook verwyder: %(files)s"
 
-#: scraper/rom_tools.py:1106
+#: scraper/rom_tools.py:1130
 msgid "No files were removed. The filenames may not match exactly."
 msgstr "Geen lêers is verwyder nie. Die lêername stem dalk nie presies ooreen nie."
 
-#: scraper/rom_tools.py:1112
+#: scraper/rom_tools.py:1136
 #, python-format
 msgid ""
 "The %(tool)s tool could not remove the files from the archive (exit code "
@@ -3031,61 +3056,61 @@ msgstr ""
 "Die %(tool)s-gereedskap kon nie die lêers uit die argief verwyder nie "
 "(uitgangskode %(code)s). Niks is bevestig as verwyder nie."
 
-#: scraper/rom_tools.py:1118
+#: scraper/rom_tools.py:1142
 msgid "Operation timed out after 120 seconds"
 msgstr "Die bewerking het ná 120 sekondes uitgetel"
 
-#: scraper/rom_tools.py:1143
+#: scraper/rom_tools.py:1169
 msgid "No unwanted files found"
 msgstr "Geen ongewenste lêers gevind nie"
 
-#: scraper/rom_tools.py:1149
+#: scraper/rom_tools.py:1175
 msgid "Unwanted patterns match every file in the archive; nothing removed"
 msgstr "Ongewenste patrone pas by elke lêer in die argief; niks is verwyder nie"
 
-#: scraper/rom_tools.py:1181
+#: scraper/rom_tools.py:1207
 #, python-format
 msgid "Archive not found: %(path)s"
 msgstr "Argief nie gevind nie: %(path)s"
 
-#: scraper/rom_tools.py:1201
+#: scraper/rom_tools.py:1227
 msgid "No ROM files found in archive"
 msgstr "Geen ROM-lêers in argief gevind nie"
 
-#: scraper/rom_tools.py:1216 scraper/rom_tools.py:1230
+#: scraper/rom_tools.py:1242 scraper/rom_tools.py:1256
 #, python-format
 msgid "%(name)s already exists; move or rename it first"
 msgstr "%(name)s bestaan reeds; skuif of hernoem dit eers"
 
-#: scraper/rom_tools.py:1245
+#: scraper/rom_tools.py:1271
 #, python-format
 msgid "Extraction not supported for %(type)s"
 msgstr "Uitpak word nie vir %(type)s ondersteun nie"
 
-#: scraper/rom_tools.py:1251
+#: scraper/rom_tools.py:1277
 msgid "Unknown extraction error"
 msgstr "Onbekende uitpakfout"
 
-#: scraper/rom_tools.py:1253
+#: scraper/rom_tools.py:1279
 #, python-format
 msgid "Extraction failed: %(reason)s"
 msgstr "Uitpak het misluk: %(reason)s"
 
-#: scraper/rom_tools.py:1300
+#: scraper/rom_tools.py:1326
 msgid "Extraction succeeded but no ROM files found in extracted folder"
 msgstr ""
 "Uitpak het geslaag, maar geen ROM-lêers is in die uitgepakte vouer gevind"
 " nie"
 
-#: scraper/rom_tools.py:1303
+#: scraper/rom_tools.py:1329
 msgid "Not every disc listed in the archive was found after unpacking"
 msgstr "Nie elke skyf wat in die argief gelys is, is ná uitpak gevind nie"
 
-#: scraper/rom_tools.py:1351
+#: scraper/rom_tools.py:1377
 msgid "Extraction timed out after 5 minutes"
 msgstr "Uitpak het ná 5 minute uitgetel"
 
-#: scraper/rom_tools.py:1394
+#: scraper/rom_tools.py:1420
 #, python-format
 msgid "Failed to create staging folder: %(reason)s"
 msgstr "Kon nie voorbereidingsvouer skep nie: %(reason)s"
@@ -3690,9 +3715,9 @@ msgstr "ALLE STELSELS"
 
 #: services/js_i18n_strings.py:776 templates/_settings_tabs/account.html:736
 #: templates/archive_scanner.html:686 templates/list_detail.html:47
-#: templates/multi_disc_organizer.html:180 templates/reports.html:436
-#: templates/reports.html:519 templates/reports.html:582
-#: templates/settings.html:3020
+#: templates/multi_disc_organizer.html:180 templates/recycle_bin.html:48
+#: templates/reports.html:436 templates/reports.html:519
+#: templates/reports.html:582 templates/settings.html:3020
 msgid "Actions"
 msgstr "Aksies"
 
@@ -3863,8 +3888,8 @@ msgstr "Agtergrond verwyder"
 msgid "Bonus/Extra Disc"
 msgstr "Bonus-/ekstra skyf"
 
-#: services/js_i18n_strings.py:815 templates/rom_tools_hub.html:476
-#: templates/rom_tools_hub.html:683
+#: services/js_i18n_strings.py:815 templates/rom_tools_hub.html:491
+#: templates/rom_tools_hub.html:698
 msgid "Build 3D Boxes"
 msgstr "Bou 3D-bokse"
 
@@ -4522,7 +4547,7 @@ msgstr "Inskrywings saamgevoeg."
 #: templates/controllers.html:1094 templates/controllers.html:1112
 #: templates/controllers.html:1143 templates/controllers.html:1193
 #: templates/controllers.html:1197 templates/dashboard.html:1234
-#: templates/duplicate_finder.html:647 templates/duplicate_finder.html:650
+#: templates/duplicate_finder.html:652 templates/duplicate_finder.html:655
 #: templates/local_trophy_detail.html:342
 #: templates/local_trophy_detail.html:423
 #: templates/local_trophy_detail.html:440
@@ -4532,8 +4557,8 @@ msgstr "Inskrywings saamgevoeg."
 #: templates/multi_disc_organizer.html:351
 #: templates/multi_disc_organizer.html:354 templates/reports.html:1490
 #: templates/reports.html:1493 templates/reports.html:1559
-#: templates/reports.html:1562 templates/rom_tools_settings.html:512
-#: templates/rom_tools_settings.html:515 templates/settings.html:2245
+#: templates/reports.html:1562 templates/rom_tools_settings.html:519
+#: templates/rom_tools_settings.html:522 templates/settings.html:2245
 #: templates/settings.html:2399 templates/settings.html:2821
 #: templates/settings.html:2825 templates/settings.html:2844
 #: templates/settings.html:2848 templates/settings.html:2919
@@ -5173,8 +5198,8 @@ msgstr "Loglêer verwyder"
 msgid "Look Up Play Time"
 msgstr "Soek speeltyd"
 
-#: services/js_i18n_strings.py:1092 templates/rom_tools_hub.html:389
-#: templates/rom_tools_hub.html:636
+#: services/js_i18n_strings.py:1092 templates/rom_tools_hub.html:404
+#: templates/rom_tools_hub.html:651
 msgid "Look Up Play Times"
 msgstr "Soek speeltye"
 
@@ -5360,8 +5385,8 @@ msgstr "Volgende speletjie"
 
 #: services/js_i18n_strings.py:1127 templates/_bulk_edit_modal.html:134
 #: templates/_modals/edit_modal.html:172 templates/compare_games.html:113
-#: templates/compare_games.html:128 templates/duplicate_finder.html:459
-#: templates/duplicate_finder.html:460 templates/game_detail.html:325
+#: templates/compare_games.html:128 templates/duplicate_finder.html:460
+#: templates/duplicate_finder.html:461 templates/game_detail.html:325
 #: templates/game_detail.html:800 templates/game_detail.html:868
 msgid "No"
 msgstr "Nee"
@@ -5754,7 +5779,7 @@ msgstr "Verwerk tans beelde…"
 
 #: services/js_i18n_strings.py:1216 templates/archive_scanner.html:1161
 #: templates/chd_converter.html:224 templates/chd_verify.html:262
-#: templates/duplicate_finder.html:367 templates/game_imports.html:425
+#: templates/duplicate_finder.html:368 templates/game_imports.html:425
 #: templates/psn_trophies.html:1589 templates/screenshot_dedup.html:366
 msgid "Processing..."
 msgstr "Verwerk tans..."
@@ -5841,7 +5866,7 @@ msgstr "Laai bladsy weer"
 #: templates/_settings_tabs/account.html:224
 #: templates/_settings_tabs/library.html:175 templates/archive_scanner.html:994
 #: templates/compare_games.html:24 templates/compare_games.html:40
-#: templates/rom_tools_settings.html:401 templates/rom_tools_settings.html:442
+#: templates/rom_tools_settings.html:407 templates/rom_tools_settings.html:448
 #: templates/screenshot_review.html:223 templates/settings.html:1357
 #: templates/settings.html:1466
 msgid "Remove"
@@ -5877,7 +5902,7 @@ msgstr "Verwyder jou OpenXBL-sleutel? Jou ingevoerde speletjies en prestasies bl
 
 #: services/js_i18n_strings.py:1242 templates/archive_scanner.html:994
 #: templates/controllers.html:415 templates/controllers.html:825
-#: templates/rom_tools_settings.html:401 templates/rom_tools_settings.html:442
+#: templates/rom_tools_settings.html:407 templates/rom_tools_settings.html:448
 #: templates/settings.html:1357
 #, python-brace-format
 msgid "Remove {name}"
@@ -6050,7 +6075,7 @@ msgstr "Stoor tans…"
 msgid "Scan failed (HTTP {status})"
 msgstr "Skandering het misluk (HTTP {status})"
 
-#: services/js_i18n_strings.py:1280 templates/duplicate_finder.html:394
+#: services/js_i18n_strings.py:1280 templates/duplicate_finder.html:395
 #: templates/screenshot_dedup.html:393
 #, python-brace-format
 msgid "Scan failed: {error}"
@@ -6062,8 +6087,8 @@ msgid "Scanned {paths} paths · found {found} matches."
 msgstr "{paths} paaie geskandeer · {found} treffers gevind."
 
 #: services/js_i18n_strings.py:1282 templates/chd_converter.html:213
-#: templates/chd_verify.html:202 templates/duplicate_finder.html:431
-#: templates/duplicate_finder.html:448 templates/multi_disc_organizer.html:167
+#: templates/chd_verify.html:202 templates/duplicate_finder.html:432
+#: templates/duplicate_finder.html:449 templates/multi_disc_organizer.html:167
 #: templates/multi_disc_organizer.html:225 templates/reports.html:975
 #: templates/screenshot_dedup.html:431 templates/settings.html:1588
 msgid "Scanning..."
@@ -6249,7 +6274,7 @@ msgstr ""
 "Stel hierdie een in MAME terwyl jy speel: druk Tab, dan Plugin Options, "
 "dan Cheat."
 
-#: services/js_i18n_strings.py:1322 templates/_macros/nav_tabs.html:66
+#: services/js_i18n_strings.py:1322 templates/_macros/nav_tabs.html:67
 #: templates/base.html:191 templates/rom_tools_hub.html:138
 #: templates/settings.html:5 templates/settings.html:12
 #: templates/settings_emulators.html:4
@@ -6769,8 +6794,8 @@ msgstr "Onbekende stelsel"
 
 #: services/js_i18n_strings.py:1420 templates/base.html:642
 #: templates/base.html:723 templates/chd_converter.html:214
-#: templates/chd_verify.html:217 templates/duplicate_finder.html:394
-#: templates/rom_tools_settings.html:512 templates/screenshot_dedup.html:393
+#: templates/chd_verify.html:217 templates/duplicate_finder.html:395
+#: templates/rom_tools_settings.html:519 templates/screenshot_dedup.html:393
 #: templates/settings.html:1747
 msgid "Unknown error"
 msgstr "Onbekende fout"
@@ -6917,8 +6942,8 @@ msgstr "Jare te koop"
 
 #: services/js_i18n_strings.py:1452 templates/_bulk_edit_modal.html:133
 #: templates/_modals/edit_modal.html:172 templates/compare_games.html:113
-#: templates/compare_games.html:128 templates/duplicate_finder.html:459
-#: templates/duplicate_finder.html:460 templates/game_detail.html:324
+#: templates/compare_games.html:128 templates/duplicate_finder.html:460
+#: templates/duplicate_finder.html:461 templates/game_detail.html:324
 #: templates/game_detail.html:743 templates/game_detail.html:800
 #: templates/game_detail.html:868
 msgid "Yes"
@@ -8754,7 +8779,7 @@ msgstr[0] "<span>%(n)s</span> prestasie"
 msgstr[1] "<span>%(n)s</span> prestasies"
 
 #: templates/_macros/nav_tabs.html:58 templates/ai_fill_bulk.html:5
-#: templates/rom_tools_hub.html:294
+#: templates/rom_tools_hub.html:309
 msgid "Bulk AI Fill"
 msgstr "Massa-AI-vul"
 
@@ -9277,8 +9302,8 @@ msgid "Game"
 msgstr "Speletjie"
 
 #: templates/analytics.html:661 templates/chd_converter.html:219
-#: templates/chd_verify.html:235 templates/reports.html:632
-#: templates/settings.html:3019
+#: templates/chd_verify.html:235 templates/recycle_bin.html:46
+#: templates/reports.html:632 templates/settings.html:3019
 msgid "Size"
 msgstr "Grootte"
 
@@ -9417,7 +9442,8 @@ msgid "CSV data exported."
 msgstr "CSV-data uitgevoer."
 
 #: templates/_macros/nav_tabs.html:51 templates/archive_scanner.html:5
-#: templates/rom_tools_hub.html:151 templates/rom_tools_settings.html:272
+#: templates/recycle_bin.html:61 templates/rom_tools_hub.html:151
+#: templates/rom_tools_settings.html:278
 msgid "Archive Scanner"
 msgstr "Argiefskandeerder"
 
@@ -9441,7 +9467,7 @@ msgstr "subvouer (opsioneel)"
 msgid "Browse"
 msgstr "Blaai"
 
-#: templates/archive_scanner.html:542 templates/rom_tools_settings.html:293
+#: templates/archive_scanner.html:542 templates/rom_tools_settings.html:299
 msgid "Excluded Paths"
 msgstr "Uitgeslote paaie"
 
@@ -9449,7 +9475,7 @@ msgstr "Uitgeslote paaie"
 msgid "(folders to skip)"
 msgstr "(vouers om oor te slaan)"
 
-#: templates/archive_scanner.html:547 templates/rom_tools_settings.html:302
+#: templates/archive_scanner.html:547 templates/rom_tools_settings.html:308
 msgid "Enter folder name to exclude"
 msgstr "Voer vouernaam in om uit te sluit"
 
@@ -9457,8 +9483,8 @@ msgstr "Voer vouernaam in om uit te sluit"
 #: templates/_settings_tabs/data.html:45 templates/_settings_tabs/data.html:55
 #: templates/_settings_tabs/data.html:65 templates/_settings_tabs/data.html:75
 #: templates/_settings_tabs/library.html:181 templates/archive_scanner.html:548
-#: templates/list_detail.html:407 templates/rom_tools_settings.html:284
-#: templates/rom_tools_settings.html:303
+#: templates/list_detail.html:407 templates/rom_tools_settings.html:290
+#: templates/rom_tools_settings.html:309
 msgid "Add"
 msgstr "Voeg by"
 
@@ -9522,7 +9548,7 @@ msgid "Unwanted"
 msgstr "Ongewens"
 
 #: templates/archive_scanner.html:612 templates/duplicate_finder.html:205
-#: templates/duplicate_finder.html:659 templates/screenshot_dedup.html:270
+#: templates/duplicate_finder.html:664 templates/screenshot_dedup.html:270
 #: templates/screenshot_dedup.html:502 templates/screenshot_review.html:77
 msgid "Start Scan"
 msgstr "Begin skandering"
@@ -9565,7 +9591,7 @@ msgid "Type"
 msgstr "Tipe"
 
 #: templates/archive_scanner.html:684 templates/multi_disc_organizer.html:179
-#: templates/reports.html:629
+#: templates/recycle_bin.html:43 templates/reports.html:629
 msgid "Files"
 msgstr "Lêers"
 
@@ -9630,12 +9656,12 @@ msgstr ""
 "Hierdie resultate is van 'n vroeëre skandering. Skandeer weer as jou "
 "lêers verander het."
 
-#: templates/archive_scanner.html:984 templates/rom_tools_settings.html:433
+#: templates/archive_scanner.html:984 templates/rom_tools_settings.html:439
 msgid "No paths excluded"
 msgstr "Geen paaie uitgesluit nie"
 
 #: templates/archive_scanner.html:1029 templates/chd_converter.html:286
-#: templates/chd_verify.html:192 templates/duplicate_finder.html:328
+#: templates/chd_verify.html:192 templates/duplicate_finder.html:329
 msgid "That folder is outside the ROM folder, so it cannot be scanned."
 msgstr "Daardie vouer is buite die ROM-vouer, so dit kan nie geskandeer word nie."
 
@@ -9710,8 +9736,8 @@ msgid "View"
 msgstr "Bekyk"
 
 #: templates/archive_scanner.html:1348 templates/archive_scanner.html:1352
-#: templates/chd_converter.html:216 templates/duplicate_finder.html:482
-#: templates/duplicate_finder.html:486 templates/screenshot_dedup.html:468
+#: templates/chd_converter.html:216 templates/duplicate_finder.html:483
+#: templates/duplicate_finder.html:487 templates/screenshot_dedup.html:468
 #: templates/screenshot_dedup.html:472
 #, python-brace-format
 msgid "Error: {message}"
@@ -9728,7 +9754,7 @@ msgid "An error occurred"
 msgstr "'n Fout het voorgekom"
 
 #: templates/archive_scanner.html:1368 templates/chd_converter.html:487
-#: templates/chd_verify.html:340 templates/duplicate_finder.html:613
+#: templates/chd_verify.html:340 templates/duplicate_finder.html:614
 #: templates/psn_trophies.html:1513
 msgid "No Selection"
 msgstr "Geen keuse"
@@ -10082,7 +10108,7 @@ msgstr "Gereedskap"
 msgid "Game Imports"
 msgstr "Speletjie-invoere"
 
-#: templates/base.html:188 templates/rom_tools_hub.html:254
+#: templates/base.html:188 templates/rom_tools_hub.html:269
 msgid "Configuration"
 msgstr "Konfigurasie"
 
@@ -10300,7 +10326,7 @@ msgid "Failed to load more entries."
 msgstr "Kon nie meer inskrywings laai nie."
 
 #: templates/_macros/nav_tabs.html:52 templates/chd_converter.html:6
-#: templates/rom_tools_hub.html:169
+#: templates/recycle_bin.html:62 templates/rom_tools_hub.html:169
 msgid "CHD Converter"
 msgstr "CHD-omskakelaar"
 
@@ -10380,7 +10406,7 @@ msgstr "GDI (.gdi)"
 msgid "Click \"Scan for Files\" to find disc images"
 msgstr "Klik \"Skandeer vir lêers\" om skyfbeelde te vind"
 
-#: templates/chd_converter.html:129 templates/rom_tools_settings.html:316
+#: templates/chd_converter.html:129 templates/rom_tools_settings.html:322
 msgid "Conversion Options"
 msgstr "Omskep-opsies"
 
@@ -11386,7 +11412,7 @@ msgid "Get a new token"
 msgstr "Kry 'n nuwe token"
 
 #: templates/_macros/nav_tabs.html:57 templates/duplicate_entries.html:5
-#: templates/duplicate_entries.html:15 templates/rom_tools_hub.html:268
+#: templates/duplicate_entries.html:15 templates/rom_tools_hub.html:283
 msgid "Duplicate Entries"
 msgstr "Duplikaat-inskrywings"
 
@@ -11410,7 +11436,7 @@ msgid "Find duplicates"
 msgstr "Vind duplikate"
 
 #: templates/_macros/nav_tabs.html:55 templates/duplicate_finder.html:6
-#: templates/rom_tools_hub.html:204
+#: templates/recycle_bin.html:63 templates/rom_tools_hub.html:204
 msgid "Duplicate Finder"
 msgstr "Duplikaatvinder"
 
@@ -11509,43 +11535,51 @@ msgstr "Behou kleinste"
 msgid "Delete Unselected"
 msgstr "Verwyder ongekose"
 
-#: templates/duplicate_finder.html:386 templates/screenshot_dedup.html:385
+#: templates/duplicate_finder.html:387 templates/screenshot_dedup.html:385
 msgid "Scan completed!"
 msgstr "Skandering voltooi!"
 
-#: templates/duplicate_finder.html:398 templates/screenshot_dedup.html:397
+#: templates/duplicate_finder.html:399 templates/screenshot_dedup.html:397
 msgid "Scan cancelled"
 msgstr "Skandering gekanselleer"
 
-#: templates/duplicate_finder.html:456
+#: templates/duplicate_finder.html:457
 #, python-brace-format
 msgid "Starting scan on: {path}"
 msgstr "Begin skandering op: {path}"
 
-#: templates/duplicate_finder.html:457
+#: templates/duplicate_finder.html:458
 #, python-brace-format
 msgid "Method: {method}, Recursive: {recursive}, Ignore Region: {region}"
 msgstr "Metode: {method}, Rekursief: {recursive}, Ignoreer streek: {region}"
 
-#: templates/duplicate_finder.html:508
+#: templates/duplicate_finder.html:509
 msgid "No duplicates found!"
 msgstr "Geen duplikate gevind nie!"
 
-#: templates/duplicate_finder.html:523
+#: templates/duplicate_finder.html:524
 #, python-brace-format
 msgid "Wasted: {size}"
 msgstr "Vermors: {size}"
 
-#: templates/duplicate_finder.html:534 templates/screenshot_dedup.html:549
+#: templates/duplicate_finder.html:535 templates/screenshot_dedup.html:549
 #, python-brace-format
 msgid "Keep {name}"
 msgstr "Behou {name}"
 
-#: templates/duplicate_finder.html:613 templates/screenshot_dedup.html:633
+#: templates/duplicate_finder.html:614 templates/screenshot_dedup.html:633
 msgid "No files selected for deletion"
 msgstr "Geen lêers gekies vir verwydering nie"
 
-#: templates/duplicate_finder.html:618
+#: templates/duplicate_finder.html:620
+#, python-brace-format
+msgid ""
+"Move these files ({count}) to the recycle bin?\n"
+"\n"
+"You can restore them for this many days: {days}"
+msgstr ""
+
+#: templates/duplicate_finder.html:621
 #, python-brace-format
 msgid ""
 "Are you sure you want to delete these files ({count})?\n"
@@ -11556,7 +11590,7 @@ msgstr ""
 "\n"
 "Hierdie aksie kan nie ongedaan gemaak word nie!"
 
-#: templates/duplicate_finder.html:620
+#: templates/duplicate_finder.html:623
 msgid ""
 "This scan matched files by name only. Files with the same name can have "
 "different contents, so they may not be exact copies."
@@ -11565,20 +11599,27 @@ msgstr ""
 "dieselfde naam kan verskillende inhoud hê, so hulle is dalk nie presiese "
 "kopieë nie."
 
-#: templates/duplicate_finder.html:622
+#: templates/duplicate_finder.html:625
 msgid "Delete Files"
 msgstr "Verwyder lêers"
 
-#: templates/duplicate_finder.html:634
+#: templates/duplicate_finder.html:638
+#, python-brace-format
+msgid ""
+"Files moved to the recycle bin: {deleted}. Space freed once it is "
+"emptied: {size}"
+msgstr ""
+
+#: templates/duplicate_finder.html:639
 #, python-brace-format
 msgid "Files deleted: {deleted}. Space freed: {size}"
 msgstr "Lêers verwyder: {deleted}. Spasie vrygemaak: {size}"
 
-#: templates/duplicate_finder.html:641
+#: templates/duplicate_finder.html:646
 msgid "Files Deleted"
 msgstr "Lêers verwyder"
 
-#: templates/duplicate_finder.html:641
+#: templates/duplicate_finder.html:646
 msgid "No Files Deleted"
 msgstr "Geen Lêers Uitgevee Nie"
 
@@ -12054,7 +12095,7 @@ msgid "Emulator settings"
 msgstr "Emulatorinstellings"
 
 #: templates/_macros/nav_tabs.html:56 templates/game_detail.html:837
-#: templates/rom_tools_hub.html:281 templates/versions_review.html:5
+#: templates/rom_tools_hub.html:296 templates/versions_review.html:5
 #: templates/versions_review.html:15
 msgid "Regional Versions"
 msgstr "Streeksweergawes"
@@ -12572,7 +12613,7 @@ msgid "Search the manual"
 msgstr "Soek in die handleiding"
 
 #: templates/_macros/nav_tabs.html:64 templates/hltb_review.html:6
-#: templates/hltb_review.html:12 templates/rom_tools_hub.html:403
+#: templates/hltb_review.html:12 templates/rom_tools_hub.html:418
 msgid "Play Time Review"
 msgstr "Speeltydnasien"
 
@@ -13675,9 +13716,9 @@ msgstr ""
 msgid "Please select at least one game to refresh."
 msgstr "Kies asseblief ten minste een speletjie om te verfris."
 
-#: templates/psn_trophies.html:1563 templates/rom_tools_hub.html:520
-#: templates/rom_tools_hub.html:650 templates/rom_tools_hub.html:692
-#: templates/rom_tools_hub.html:698 templates/rom_tools_hub.html:719
+#: templates/psn_trophies.html:1563 templates/rom_tools_hub.html:535
+#: templates/rom_tools_hub.html:665 templates/rom_tools_hub.html:707
+#: templates/rom_tools_hub.html:713 templates/rom_tools_hub.html:734
 msgid "Failed to start"
 msgstr "Kon nie begin nie"
 
@@ -13779,6 +13820,105 @@ msgstr "Speletjie ontkoppel"
 #: templates/psn_trophy_detail.html:791
 msgid "Failed to unlink game"
 msgstr "Kon nie speletjie ontkoppel nie"
+
+#: templates/_macros/nav_tabs.html:66 templates/recycle_bin.html:5
+#: templates/rom_tools_hub.html:248
+msgid "Recycle Bin"
+msgstr ""
+
+#: templates/recycle_bin.html:29
+#, python-format
+msgid ""
+"Files ROM Tools deletes wait here for %(count)s day, then they are "
+"deleted for good. They use disk space until then. Files the CHD "
+"Converter, the Duplicate Finder and the Archive Scanner delete come here;"
+" screenshots do not."
+msgid_plural ""
+"Files ROM Tools deletes wait here for %(count)s days, then they are "
+"deleted for good. They use disk space until then. Files the CHD "
+"Converter, the Duplicate Finder and the Archive Scanner delete come here;"
+" screenshots do not."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/recycle_bin.html:31
+msgid "The recycle bin is off, so files ROM Tools deletes are gone at once."
+msgstr ""
+
+#: templates/recycle_bin.html:33
+msgid "Change this in Tool Settings"
+msgstr ""
+
+#: templates/recycle_bin.html:37 templates/recycle_bin.html:139
+msgid "Empty Recycle Bin"
+msgstr ""
+
+#: templates/recycle_bin.html:44
+msgid "Deleted by"
+msgstr ""
+
+#: templates/recycle_bin.html:45
+msgid "Deleted on"
+msgstr ""
+
+#: templates/recycle_bin.html:47
+msgid "Days left"
+msgstr ""
+
+#: templates/recycle_bin.html:76
+#, python-brace-format
+msgid "Disk space in use: {size}"
+msgstr ""
+
+#: templates/recycle_bin.html:78 templates/recycle_bin.html:141
+msgid "The recycle bin is empty."
+msgstr ""
+
+#: templates/recycle_bin.html:86
+msgid "The archive as it was before files were removed from it"
+msgstr ""
+
+#: templates/recycle_bin.html:92
+#, python-brace-format
+msgid "Restore {name}"
+msgstr ""
+
+#: templates/recycle_bin.html:92 templates/settings.html:1886
+msgid "Restore"
+msgstr "Herstel"
+
+#: templates/recycle_bin.html:93
+#, python-brace-format
+msgid "Delete {name} for good"
+msgstr ""
+
+#: templates/recycle_bin.html:93 templates/recycle_bin.html:133
+msgid "Delete for good"
+msgstr ""
+
+#: templates/recycle_bin.html:107
+msgid "The recycle bin could not be read."
+msgstr ""
+
+#: templates/recycle_bin.html:127
+msgid "Restoring..."
+msgstr ""
+
+#: templates/recycle_bin.html:129
+msgid "Restored. Scan your library if the game is not listed."
+msgstr ""
+
+#: templates/recycle_bin.html:134
+msgid "Delete these files for good? This cannot be undone."
+msgstr ""
+
+#: templates/recycle_bin.html:135
+msgid "Deleted for good."
+msgstr ""
+
+#: templates/recycle_bin.html:140
+msgid "Delete everything in the recycle bin for good? This cannot be undone."
+msgstr ""
 
 #: templates/reports.html:12
 msgid "Missing Region"
@@ -14298,12 +14438,13 @@ msgstr ""
 "vermorste berging van streekvariante en oortollige kopieë."
 
 #: templates/rom_tools_hub.html:211 templates/rom_tools_hub.html:226
-#: templates/rom_tools_hub.html:240 templates/rom_tools_hub.html:274
-#: templates/rom_tools_hub.html:287 templates/rom_tools_hub.html:327
-#: templates/rom_tools_hub.html:340 templates/rom_tools_hub.html:366
-#: templates/rom_tools_hub.html:381 templates/rom_tools_hub.html:429
-#: templates/rom_tools_hub.html:442 templates/rom_tools_hub.html:469
-#: templates/rom_tools_hub.html:482 templates/rom_tools_hub.html:495
+#: templates/rom_tools_hub.html:240 templates/rom_tools_hub.html:254
+#: templates/rom_tools_hub.html:289 templates/rom_tools_hub.html:302
+#: templates/rom_tools_hub.html:342 templates/rom_tools_hub.html:355
+#: templates/rom_tools_hub.html:381 templates/rom_tools_hub.html:396
+#: templates/rom_tools_hub.html:444 templates/rom_tools_hub.html:457
+#: templates/rom_tools_hub.html:484 templates/rom_tools_hub.html:497
+#: templates/rom_tools_hub.html:510
 msgid "No dependencies required"
 msgstr "Geen afhanklikhede vereis nie"
 
@@ -14315,11 +14456,17 @@ msgstr ""
 "Organiseer multi-skyf speletjies in behoorlike vouerstrukture en genereer"
 " M3U-speellyste vir naatlose skyfwisseling in emulators."
 
-#: templates/rom_tools_hub.html:248
+#: templates/rom_tools_hub.html:251
+msgid ""
+"Put back ROM files these tools deleted, or delete them for good to free "
+"the disk space."
+msgstr ""
+
+#: templates/rom_tools_hub.html:263
 msgid "Tool Settings"
 msgstr "Nutsprograminstellings"
 
-#: templates/rom_tools_hub.html:251
+#: templates/rom_tools_hub.html:266
 msgid ""
 "Configure paths, external tool locations, archive types, and other "
 "preferences shared across all ROM tools."
@@ -14327,11 +14474,11 @@ msgstr ""
 "Stel paaie, eksterne nutsprogramliggings, argieftipes, en ander voorkeure"
 " op wat oor alle ROM-nutsprogramme gedeel word."
 
-#: templates/rom_tools_hub.html:263
+#: templates/rom_tools_hub.html:278
 msgid "Game information"
 msgstr ""
 
-#: templates/rom_tools_hub.html:271
+#: templates/rom_tools_hub.html:286
 msgid ""
 "Find games listed twice on one system, such as once from CLZ and once "
 "from PlayStation, and merge each pair into one entry that keeps both "
@@ -14342,7 +14489,7 @@ msgstr ""
 "inskrywing wat albei inskrywings se trofeë, speeltyd en besonderhede "
 "behou."
 
-#: templates/rom_tools_hub.html:284
+#: templates/rom_tools_hub.html:299
 msgid ""
 "Link the same game from different regions so the Library shows it once. "
 "Review the groups RetroDB suggests, or link versions by hand on a game "
@@ -14352,7 +14499,7 @@ msgstr ""
 "dit een keer wys. Hersien die groepe wat RetroDB voorstel, of koppel "
 "weergawes self op 'n speletjiebladsy."
 
-#: templates/rom_tools_hub.html:297
+#: templates/rom_tools_hub.html:312
 msgid ""
 "Fill the empty fields of a whole system with AI, choosing which fields, "
 "the game's official name among them."
@@ -14360,15 +14507,15 @@ msgstr ""
 "Vul die leë velde van 'n hele stelsel met KI, en kies watter velde, die "
 "speletjie se amptelike naam ingesluit."
 
-#: templates/rom_tools_hub.html:300
+#: templates/rom_tools_hub.html:315
 msgid "Needs an AI provider (Settings > Scraping)"
 msgstr "Benodig 'n KI-verskaffer (Instellings > Skraap)"
 
-#: templates/rom_tools_hub.html:308 templates/rom_tools_hub.html:506
+#: templates/rom_tools_hub.html:323 templates/rom_tools_hub.html:521
 msgid "Backfill Alternate Titles"
 msgstr "Vul Alternatiewe Titels In"
 
-#: templates/rom_tools_hub.html:311
+#: templates/rom_tools_hub.html:326
 msgid ""
 "Scan your library for regional / alternate game titles (e.g. "
 "&ldquo;Action in New York&rdquo; = &ldquo;S.C.A.T.&rdquo; = &ldquo;Final "
@@ -14382,15 +14529,15 @@ msgstr ""
 "en ScreenScraper-soekresultate wat tydens 'n skraping sou verskyn, en "
 "onttrek net die alternatiewe name."
 
-#: templates/rom_tools_hub.html:314
+#: templates/rom_tools_hub.html:329
 msgid "Metadata only &middot; no media downloads"
 msgstr "Slegs metadata &middot; geen media-aflaaie nie"
 
-#: templates/rom_tools_hub.html:321 templates/rom_tools_hub.html:565
+#: templates/rom_tools_hub.html:336 templates/rom_tools_hub.html:580
 msgid "Fix Regions from File Names"
 msgstr "Herstel streke uit lêernaam"
 
-#: templates/rom_tools_hub.html:324
+#: templates/rom_tools_hub.html:339
 msgid ""
 "The AI used to guess a game's region even when its file name said, so a "
 "(USA) file could be listed as Japan. This gives those games the region in"
@@ -14400,11 +14547,11 @@ msgstr ""
 "gesê het, so 'n (USA)-lêer kon as Japan gelys word. Dit gee daardie "
 "speletjies die streek in hul lêernaam."
 
-#: templates/rom_tools_hub.html:334 templates/rom_tools_hub.html:579
+#: templates/rom_tools_hub.html:349 templates/rom_tools_hub.html:594
 msgid "Tidy Genres, Perspectives and Modes"
 msgstr "Maak Genres, Perspektiewe en Modusse netjies"
 
-#: templates/rom_tools_hub.html:337
+#: templates/rom_tools_hub.html:352
 msgid ""
 "Sources name the same thing differently, so one genre could appear as "
 "both RPG and Role Playing Game, and a filter missed games. This gives "
@@ -14414,7 +14561,7 @@ msgstr ""
 "Role Playing Game verskyn, en 'n filter het speletjies gemis. Dit gee "
 "elke speletjie een stel name."
 
-#: templates/rom_tools_hub.html:350
+#: templates/rom_tools_hub.html:365
 msgid ""
 "Gives MAME games their real names, years and makers from MAME's own list,"
 " and leaves the files alone."
@@ -14422,15 +14569,15 @@ msgstr ""
 "Gee MAME-speletjies hul regte name, jare en makers uit MAME se eie lys, "
 "en los die lêers uit."
 
-#: templates/rom_tools_hub.html:353
+#: templates/rom_tools_hub.html:368
 msgid "Needs a MAME list file"
 msgstr "Vereis 'n MAME-lyslêer"
 
-#: templates/rom_tools_hub.html:360 templates/rom_tools_hub.html:593
+#: templates/rom_tools_hub.html:375 templates/rom_tools_hub.html:608
 msgid "Tidy Release Dates"
 msgstr "Maak Uitreikdatums netjies"
 
-#: templates/rom_tools_hub.html:363
+#: templates/rom_tools_hub.html:378
 msgid ""
 "Older scrapes stored a date known only by its year as 1 January or 31 "
 "December, as if the day were known. This cuts those dates back to the "
@@ -14441,11 +14588,11 @@ msgstr ""
 " datums terug tot die jaar of maand, sodat 'n skraap die regte een kan "
 "invul."
 
-#: templates/rom_tools_hub.html:375 templates/rom_tools_hub.html:607
+#: templates/rom_tools_hub.html:390 templates/rom_tools_hub.html:622
 msgid "Check Saved Play Times"
 msgstr "Gaan gestoorde speeltye na"
 
-#: templates/rom_tools_hub.html:378
+#: templates/rom_tools_hub.html:393
 msgid ""
 "Older lookups could save the play time of a sequel, or of another game "
 "with the same name on another system. This sends those matches to the "
@@ -14455,7 +14602,7 @@ msgstr ""
 "speletjie met dieselfde naam op 'n ander stelsel. Dit stuur daardie "
 "passings na die nasienbladsy, waar jy elkeen hou of skoonmaak."
 
-#: templates/rom_tools_hub.html:392
+#: templates/rom_tools_hub.html:407
 msgid ""
 "Fetch play times (IGDB first, then RAWG) for every game. High-confidence "
 "primary-title matches apply automatically; alt-title matches and low-"
@@ -14467,11 +14614,11 @@ msgstr ""
 "alternatiewe titels en lae-vertroue-treffers word vir hersiening in die "
 "ry geplaas sodat jy hulle in massa kan goedkeur of verwerp."
 
-#: templates/rom_tools_hub.html:395
+#: templates/rom_tools_hub.html:410
 msgid "Uses stored alternate titles"
 msgstr "Gebruik gestoorde alternatiewe titels"
 
-#: templates/rom_tools_hub.html:406
+#: templates/rom_tools_hub.html:421
 msgid ""
 "Review and approve play time matches that were flagged during a bulk "
 "lookup &mdash; alt-title matches and anything below the confidence "
@@ -14481,20 +14628,20 @@ msgstr ""
 "is &mdash; treffers op alternatiewe titels en alles onder die "
 "vertrouensdrempel."
 
-#: templates/rom_tools_hub.html:409
+#: templates/rom_tools_hub.html:424
 msgid "Requires review"
 msgstr "Vereis hersiening"
 
-#: templates/rom_tools_hub.html:418
+#: templates/rom_tools_hub.html:433
 msgid "Pictures"
 msgstr ""
 
-#: templates/_macros/nav_tabs.html:60 templates/rom_tools_hub.html:423
+#: templates/_macros/nav_tabs.html:60 templates/rom_tools_hub.html:438
 #: templates/screenshot_dedup.html:5
 msgid "Screenshot Dedup"
 msgstr "Skermkiekie-deduplisering"
 
-#: templates/rom_tools_hub.html:426
+#: templates/rom_tools_hub.html:441
 msgid ""
 "Find and remove duplicate screenshots per game using exact file hash or "
 "visual similarity matching. Free up storage and clean up your media "
@@ -14504,12 +14651,12 @@ msgstr ""
 "hash of visuele ooreenkomspassing te gebruik. Maak berging vry en maak "
 "jou mediateek skoon."
 
-#: templates/_macros/nav_tabs.html:61 templates/rom_tools_hub.html:436
+#: templates/_macros/nav_tabs.html:61 templates/rom_tools_hub.html:451
 #: templates/screenshot_review.html:5 templates/screenshot_review.html:61
 msgid "Screenshot Review"
 msgstr "Skermkiekie-hersiening"
 
-#: templates/rom_tools_hub.html:439
+#: templates/rom_tools_hub.html:454
 msgid ""
 "Find screenshots that may show another system’s version of a game. ZX "
 "Spectrum, Commodore 64 and Game Boy shots are listed with the most "
@@ -14519,13 +14666,13 @@ msgstr ""
 "wys. ZX Spectrum-, Commodore 64- en Game Boy-kiekies word gelys met die "
 "verdagste eerste, en jy besluit wat om te verwyder."
 
-#: templates/_macros/nav_tabs.html:62 templates/rom_tools_hub.html:449
+#: templates/_macros/nav_tabs.html:62 templates/rom_tools_hub.html:464
 #: templates/ss_region_repair.html:5 templates/ss_region_repair.html:98
 #: templates/ss_region_repair.html:117 templates/ss_region_repair.html:139
 msgid "Fix Box and Manual Regions"
 msgstr "Herstel boks- en handleidingstreke"
 
-#: templates/rom_tools_hub.html:452 templates/ss_region_repair.html:99
+#: templates/rom_tools_hub.html:467 templates/ss_region_repair.html:99
 msgid ""
 "Older ScreenScraper scrapes could give a game another region's box or "
 "manual, such as a European box on a USA game. This looks each one up "
@@ -14537,19 +14684,19 @@ msgstr ""
 "elkeen weer op en ruil dit vir die regte streek. Prente van enige ander "
 "plek word met rus gelaat."
 
-#: templates/rom_tools_hub.html:455
+#: templates/rom_tools_hub.html:470
 msgid "ScreenScraper account found"
 msgstr "ScreenScraper-rekening gevind"
 
-#: templates/rom_tools_hub.html:455 templates/ss_region_repair.html:106
+#: templates/rom_tools_hub.html:470 templates/ss_region_repair.html:106
 msgid "Needs a ScreenScraper account"
 msgstr "Het 'n ScreenScraper-rekening nodig"
 
-#: templates/rom_tools_hub.html:463 templates/rom_tools_hub.html:705
+#: templates/rom_tools_hub.html:478 templates/rom_tools_hub.html:720
 msgid "Image Resizer"
 msgstr "Beeldgrootteveranderaar"
 
-#: templates/rom_tools_hub.html:466
+#: templates/rom_tools_hub.html:481
 msgid ""
 "Standardize all images to consistent sizes using AI upscaling (Real-"
 "ESRGAN) for small images and Lanczos downscaling for large ones. Targets "
@@ -14561,7 +14708,7 @@ msgstr ""
 " gebruik. Mik na 1080px hoogte vir bokskuns/skermkiekies en 1280px "
 "langste rand vir speletjiebeheerders/hardeware."
 
-#: templates/rom_tools_hub.html:479
+#: templates/rom_tools_hub.html:494
 msgid ""
 "Builds a turning 3D box, on the real case for its console, for every "
 "scraped game with a cover. A scrape now does this by itself; this is for "
@@ -14572,11 +14719,11 @@ msgstr ""
 "vir speletjies wat vroeër geskraap is. 'n Boks wat uit Slipcase ingevoer "
 "is, word nooit verander nie."
 
-#: templates/rom_tools_hub.html:489 templates/rom_tools_hub.html:621
+#: templates/rom_tools_hub.html:504 templates/rom_tools_hub.html:636
 msgid "Clear RAWG Pictures from Box Art"
 msgstr "Vee RAWG-prente uit bokskuns"
 
-#: templates/rom_tools_hub.html:492
+#: templates/rom_tools_hub.html:507
 msgid ""
 "RAWG has no box art, so older scrapes saved a background picture or "
 "screenshot as the cover, and that blocks a real cover. This clears those "
@@ -14586,7 +14733,7 @@ msgstr ""
 "skermkiekie as omslag gestoor, en dit blokkeer 'n regte omslag. Dit vee "
 "daardie prente uit sodat 'n skraap regte omslae kan vind."
 
-#: templates/rom_tools_hub.html:507
+#: templates/rom_tools_hub.html:522
 msgid ""
 "Scan every scraped game for alternate / regional titles using IGDB and "
 "ScreenScraper search results.\n"
@@ -14604,55 +14751,55 @@ msgstr ""
 "\n"
 "Dit kan lank neem vir groot biblioteke."
 
-#: templates/rom_tools_hub.html:517
+#: templates/rom_tools_hub.html:532
 msgid "Alt-titles backfill started"
 msgstr "Aanvulling van alternatiewe titels het begin"
 
-#: templates/rom_tools_hub.html:523
+#: templates/rom_tools_hub.html:538
 msgid "Failed to start backfill"
 msgstr "Kon nie aanvulling begin nie"
 
-#: templates/rom_tools_hub.html:568
+#: templates/rom_tools_hub.html:583
 msgid "No game has an AI region that its file name contradicts."
 msgstr "Geen speletjie het 'n AI-streek wat sy lêernaam weerspreek nie."
 
-#: templates/rom_tools_hub.html:571
+#: templates/rom_tools_hub.html:586
 msgid "Could not fix the regions"
 msgstr "Kon nie die streke regmaak nie"
 
-#: templates/rom_tools_hub.html:582
+#: templates/rom_tools_hub.html:597
 msgid "Every game already uses these names."
 msgstr "Elke speletjie gebruik reeds hierdie name."
 
-#: templates/rom_tools_hub.html:585
+#: templates/rom_tools_hub.html:600
 msgid "Could not tidy the names"
 msgstr "Kon nie die name netjies maak nie"
 
-#: templates/rom_tools_hub.html:596
+#: templates/rom_tools_hub.html:611
 msgid "No release dates need tidying."
 msgstr "Geen uitreikdatums hoef netjies gemaak te word nie."
 
-#: templates/rom_tools_hub.html:599
+#: templates/rom_tools_hub.html:614
 msgid "Could not tidy the release dates"
 msgstr "Kon nie die uitreikdatums netjies maak nie"
 
-#: templates/rom_tools_hub.html:610
+#: templates/rom_tools_hub.html:625
 msgid "No saved play time looks wrong."
 msgstr "Geen gestoorde speeltyd lyk verkeerd nie."
 
-#: templates/rom_tools_hub.html:613
+#: templates/rom_tools_hub.html:628
 msgid "Could not check the saved play times"
 msgstr "Kon nie die gestoorde speeltye nagaan nie"
 
-#: templates/rom_tools_hub.html:624
+#: templates/rom_tools_hub.html:639
 msgid "No game uses a RAWG picture as its box art."
 msgstr "Geen speletjie gebruik 'n RAWG-prent as sy bokskuns nie."
 
-#: templates/rom_tools_hub.html:627
+#: templates/rom_tools_hub.html:642
 msgid "Could not clear the pictures"
 msgstr "Kon nie die prente uitvee nie"
 
-#: templates/rom_tools_hub.html:637
+#: templates/rom_tools_hub.html:652
 msgid ""
 "Fetch play times (IGDB first, then RAWG) for every game.\n"
 "\n"
@@ -14674,15 +14821,15 @@ msgstr ""
 "beperk hoe vinnig hulle antwoord, so dit loop stadig op die agtergrond – "
 "jy kan die bladsy verlaat."
 
-#: templates/rom_tools_hub.html:647
+#: templates/rom_tools_hub.html:662
 msgid "Play time lookup started — queued matches will appear on the review page"
 msgstr "Speeltydsoektog begin – treffers in die ry sal op die nasienbladsy verskyn"
 
-#: templates/rom_tools_hub.html:653
+#: templates/rom_tools_hub.html:668
 msgid "Failed to start the play time lookup"
 msgstr "Kon nie die speeltydsoektog begin nie"
 
-#: templates/rom_tools_hub.html:684
+#: templates/rom_tools_hub.html:699
 msgid ""
 "Build a 3D box for every scraped game that has a cover and no box yet.\n"
 "\n"
@@ -14697,11 +14844,11 @@ msgstr ""
 " bly gebruik of die bladsy kan verlaat. Speletjies waarvan die boks reeds"
 " op datum is, word oorgeslaan."
 
-#: templates/rom_tools_hub.html:695
+#: templates/rom_tools_hub.html:710
 msgid "Building 3D boxes started"
 msgstr "Bou van 3D-bokse het begin"
 
-#: templates/rom_tools_hub.html:706
+#: templates/rom_tools_hub.html:721
 msgid ""
 "Standardize all images to consistent sizes:\n"
 "\n"
@@ -14725,11 +14872,11 @@ msgstr ""
 "\n"
 "Dit kan 'n rukkie neem vir groot versamelings."
 
-#: templates/rom_tools_hub.html:716
+#: templates/rom_tools_hub.html:731
 msgid "Image standardization started"
 msgstr "Beeldstandaardisering het begin"
 
-#: templates/rom_tools_hub.html:722
+#: templates/rom_tools_hub.html:737
 msgid "Failed to start image resize"
 msgstr "Kon nie beeldgrootteverandering begin nie"
 
@@ -14802,11 +14949,21 @@ msgstr "chdman-pad"
 msgid "Path to chdman executable (use \"chdman\" if in PATH)"
 msgstr "Pad na die chdman-program (gebruik \"chdman\" as dit in PATH is)"
 
-#: templates/rom_tools_settings.html:265
+#: templates/rom_tools_settings.html:262
+msgid "Keep deleted ROM files (days)"
+msgstr ""
+
+#: templates/rom_tools_settings.html:264
+msgid ""
+"Files the tools delete wait in the Recycle Bin this long and can be "
+"restored. They use disk space until then. 0 deletes them at once."
+msgstr ""
+
+#: templates/rom_tools_settings.html:271
 msgid "Archive Scanner Settings"
 msgstr "Argiefskandeerder-instellings"
 
-#: templates/rom_tools_settings.html:273
+#: templates/rom_tools_settings.html:279
 #, python-format
 msgid ""
 "Archive types and scan options (corruption check, M3U creation, unwanted "
@@ -14816,19 +14973,19 @@ msgstr ""
 "verwydering van ongewenste lêers) word direk op die %(link)s-bladsy "
 "opgestel."
 
-#: templates/rom_tools_settings.html:278
+#: templates/rom_tools_settings.html:284
 msgid "Unwanted File Extensions"
 msgstr "Ongewenste lêeruitbreidings"
 
-#: templates/rom_tools_settings.html:278
+#: templates/rom_tools_settings.html:284
 msgid "(files to flag/remove during scans)"
 msgstr "(lêers om tydens skanderings te merk/verwyder)"
 
-#: templates/rom_tools_settings.html:283
+#: templates/rom_tools_settings.html:289
 msgid "Enter extension (e.g., .txt, .nfo)"
 msgstr "Voer uitbreiding in (bv. .txt, .nfo)"
 
-#: templates/rom_tools_settings.html:286
+#: templates/rom_tools_settings.html:292
 msgid ""
 "Extensions for files to flag as unwanted (e.g., .txt, .nfo, .url). These "
 "are used when scanning archives for unwanted files."
@@ -14837,73 +14994,73 @@ msgstr ""
 ".url). Dit word gebruik wanneer argiewe vir ongewenste lêers geskandeer "
 "word."
 
-#: templates/rom_tools_settings.html:297
+#: templates/rom_tools_settings.html:303
 msgid "Default Excluded Folders"
 msgstr "Verstek-uitgesluit vouers"
 
-#: templates/rom_tools_settings.html:297
+#: templates/rom_tools_settings.html:303
 msgid "(folders to skip during scans)"
 msgstr "(vouers om tydens skanderings oor te slaan)"
 
-#: templates/rom_tools_settings.html:305
+#: templates/rom_tools_settings.html:311
 msgid "Folder names to skip during archive scans (e.g., mame, ps3, xbox360)"
 msgstr ""
 "Vouernaam om tydens argiefskanderings oor te slaan (bv. mame, ps3, "
 "xbox360)"
 
-#: templates/rom_tools_settings.html:312
+#: templates/rom_tools_settings.html:318
 msgid "CHD Converter Settings"
 msgstr "CHD-omskakelaar-instellings"
 
-#: templates/rom_tools_settings.html:322
+#: templates/rom_tools_settings.html:328
 msgid "Verify CHD files after conversion"
 msgstr "Verifieer CHD-lêers na omskakeling"
 
-#: templates/rom_tools_settings.html:329
+#: templates/rom_tools_settings.html:335
 msgid "Delete original files after successful conversion"
 msgstr "Verwyder oorspronklike lêers na suksesvolle omskakeling"
 
-#: templates/rom_tools_settings.html:336
+#: templates/rom_tools_settings.html:342
 msgid "Skip files that already have CHD versions"
 msgstr "Slaan lêers oor wat reeds CHD-weergawes het"
 
-#: templates/rom_tools_settings.html:344
+#: templates/rom_tools_settings.html:350
 msgid "Duplicate Finder Defaults"
 msgstr "Verstekke vir duplikaatvinder"
 
-#: templates/rom_tools_settings.html:348
+#: templates/rom_tools_settings.html:354
 msgid "Default Options"
 msgstr "Verstekopsies"
 
-#: templates/rom_tools_settings.html:354
+#: templates/rom_tools_settings.html:360
 msgid "Ignore region tags (USA, Europe, Japan) when comparing names"
 msgstr "Ignoreer streekmerkers (USA, Europa, Japan) wanneer name vergelyk word"
 
-#: templates/rom_tools_settings.html:361
+#: templates/rom_tools_settings.html:367
 msgid "Include archives (.zip, .7z, .rar) in duplicate scan"
 msgstr "Sluit argiewe (.zip, .7z, .rar) in by duplikaatskandering in"
 
-#: templates/rom_tools_settings.html:364
+#: templates/rom_tools_settings.html:370
 msgid "Detection method can be selected directly on the Duplicate Finder page."
 msgstr "Die opsporingsmetode kan direk op die Duplikaatvinder-bladsy gekies word."
 
-#: templates/rom_tools_settings.html:373
+#: templates/rom_tools_settings.html:379
 msgid "Save Settings"
 msgstr "Stoor Instellings"
 
-#: templates/rom_tools_settings.html:374
+#: templates/rom_tools_settings.html:380
 msgid "Reset to Defaults"
 msgstr "Herstel na verstekke"
 
-#: templates/rom_tools_settings.html:392
+#: templates/rom_tools_settings.html:398
 msgid "No patterns defined"
 msgstr "Geen patrone gedefinieer nie"
 
-#: templates/rom_tools_settings.html:510 templates/settings.html:2670
+#: templates/rom_tools_settings.html:517 templates/settings.html:2670
 msgid "Settings saved successfully!"
 msgstr "Instellings suksesvol gestoor!"
 
-#: templates/rom_tools_settings.html:512 templates/rom_tools_settings.html:515
+#: templates/rom_tools_settings.html:519 templates/rom_tools_settings.html:522
 #: templates/settings.html:1255 templates/settings.html:1301
 #: templates/settings.html:1512 templates/settings.html:1562
 #: templates/settings.html:1968
@@ -14911,11 +15068,11 @@ msgstr "Instellings suksesvol gestoor!"
 msgid "Error saving settings: {error}"
 msgstr "Fout met stoor van instellings: {error}"
 
-#: templates/rom_tools_settings.html:520
+#: templates/rom_tools_settings.html:527
 msgid "Reset Settings"
 msgstr "Stel instellings terug"
 
-#: templates/rom_tools_settings.html:520
+#: templates/rom_tools_settings.html:527
 msgid "Reset all ROM Tools settings to defaults?"
 msgstr "Stel alle ROM Tools-instellings terug na verstekwaardes?"
 
@@ -15429,10 +15586,6 @@ msgstr "Rugsteunfout: {error}"
 #: templates/settings.html:1873
 msgid "No backups found. Create one to get started."
 msgstr "Geen rugsteune gevind nie. Skep een om te begin."
-
-#: templates/settings.html:1886
-msgid "Restore"
-msgstr "Herstel"
 
 #: templates/settings.html:1895
 msgid "Error loading backups"

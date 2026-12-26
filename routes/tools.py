@@ -39,7 +39,7 @@ from scraper.image_dedup import compute_dhash
 from scraper.scan_roms import is_folder_game
 from scraper.rom_tools import (DEFAULT_UNWANTED_PATTERNS, _safe_under_root, _timestamp,
                                chd_system_of, chd_verify_failure)
-from services import screenshot_fit
+from services import rom_recycle, screenshot_fit
 from services.rom_tools_validators import (
     validate_rom_tools_value,
     known_rom_tools_keys,
@@ -210,7 +210,8 @@ def rom_tools_defaults():
         'chd_skip_existing': True,
         'duplicate_method': 'hash',
         'ignore_region_tags': True,
-        'include_archives': False
+        'include_archives': False,
+        'recycle_days': rom_recycle.DEFAULT_DAYS
     }
 
 
@@ -280,6 +281,22 @@ def _rom_tools_config():
     return ROMToolsConfig.from_dict(load_rom_tools_config())
 
 
+def _recycle_days():
+    return load_rom_tools_config().get('recycle_days', rom_recycle.DEFAULT_DAYS)
+
+
+def _discard(tool):
+    """What a tool calls to delete files: into the recycle bin (PASS-59-765)."""
+    root, days = _get_rom_path(), _recycle_days()
+    return lambda paths: rom_recycle.discard(paths, tool, root, days)
+
+
+def _keep_copy(tool):
+    """What a tool calls before it changes a file in place."""
+    root, days = _get_rom_path(), _recycle_days()
+    return lambda path: rom_recycle.keep_copy(path, tool, root, days)
+
+
 def save_rom_tools_config(settings):
     """Save ROM Tools configuration to JSON file"""
     config_path = _rom_tools_config_path()
@@ -336,6 +353,13 @@ def chd_converter():
     """CHD Converter tool page"""
     return render_template('chd_converter.html', rom_path=_get_rom_path(),
                            settings=load_rom_tools_config())
+
+
+@tools_bp.route('/tools/recycle-bin')
+@admin_required
+def recycle_bin():
+    """The files ROM Tools deleted, to put back or delete for good."""
+    return render_template('recycle_bin.html', days=_recycle_days())
 
 
 @tools_bp.route('/tools/chd-verify')
@@ -718,7 +742,8 @@ def api_archive_scanner_remove_files():
     
     rom_config = _rom_tools_config()
     scanner = ArchiveScanner(rom_config)
-    result = scanner.remove_files_from_archive(archive_path, files)
+    result = scanner.remove_files_from_archive(archive_path, files,
+                                               keep_copy=_keep_copy('archive'))
     
     return jsonify(result)
     
@@ -751,7 +776,7 @@ def api_archive_scanner_clean():
 
     rom_config = _rom_tools_config()
     scanner = ArchiveScanner(rom_config)
-    result = scanner.clean_archive(path, unwanted_patterns)
+    result = scanner.clean_archive(path, unwanted_patterns, keep_copy=_keep_copy('archive'))
     
     return jsonify(result)
     
@@ -955,6 +980,8 @@ def api_chd_converter_convert():
     # already exists; replacing it is the user's choice, never the default.
     skip_existing = _run_option(data, 'skip_existing', settings, 'chd_skip_existing', True)
 
+    discard = _discard('chd')
+
     def run_conversion():
         # Pass 42.5 — atomic per-file work delegates to the shared
         # ``convert_one_to_chd`` helper in scraper.rom_tools. This route
@@ -993,6 +1020,7 @@ def api_chd_converter_convert():
                     do_verify=do_verify,
                     delete_original=delete_originals,
                     skip_existing=skip_existing,
+                    discard=discard,
                 )
             status = file_result['status']
             if status == 'success':
@@ -1266,7 +1294,7 @@ def _duplicate_scan_files(path, recursive, extensions, rom_root, task):
     tracks = tracks_in(os.path.dirname(os.path.normpath(path)))
     if recursive:
         for root, dirs, filenames in os.walk(path):
-            dirs[:] = [d for d in dirs if not is_folder_game(d)]
+            dirs[:] = [d for d in dirs if not is_folder_game(d) and d != rom_recycle.BIN_NAME]
             tracks |= tracks_in(root)
             files.extend(fp for fp in (os.path.join(root, n) for n in filenames)
                          if wanted(fp, tracks))
@@ -1557,6 +1585,7 @@ def api_duplicate_finder_delete():
 
     results = {'deleted': 0, 'failed': 0, 'freed_space': 0, 'errors': []}
     playlist_cache = {}  # PASS-59-380 — each folder's playlists read once
+    discard = _discard('duplicate')
 
     with _duplicate_delete_lock:
         for fp in files:
@@ -1617,15 +1646,12 @@ def api_duplicate_finder_delete():
                 continue
             try:
                 if os.path.exists(fp):
-                    size = os.path.getsize(fp)
+                    going = [fp, *(track for track in tracks if os.path.isfile(track))]
+                    size = sum(os.path.getsize(path) for path in going)
                     # The game that was this file is now the copy kept. The record
                     # moves first: a file whose game cannot follow stays.
                     _game_follows(fp, kept)
-                    os.remove(fp)
-                    for track in tracks:
-                        if os.path.isfile(track):
-                            size += os.path.getsize(track)
-                            os.remove(track)
+                    discard(going)
                     results['deleted'] += 1
                     results['freed_space'] += size
                 else:
@@ -1638,6 +1664,72 @@ def api_duplicate_finder_delete():
 
     return success(results=results)
 
+
+
+# =============================================================================
+# ROM TOOLS API - RECYCLE BIN (PASS-59-765)
+# =============================================================================
+
+def _recycle_failure(reason):
+    return {
+        'exists': _('A file with that name is there again. Move it away first, then restore.'),
+        'changed': _('The archive has changed since, so it was not replaced. '
+                     'Move it away first, then restore.'),
+    }.get(reason, _('That is no longer in the recycle bin.'))
+
+
+def purge_recycle_bin():
+    """Delete what has been in the bin too long. Runs as RetroDB starts, in
+    its own thread: the ROM drive may be asleep."""
+    threading.Thread(
+        target=lambda: rom_recycle.purge(_get_rom_path(), _recycle_days()),
+        daemon=True).start()
+
+
+@tools_bp.route('/api/rom-tools/recycle-bin')
+@admin_required
+@handle_api_errors
+def api_recycle_bin():
+    """What the recycle bin holds, newest first."""
+    rom_root = _get_rom_path()
+    if not rom_root or not os.path.isdir(rom_root):
+        return error(_('ROM folder not found. Check the drive is connected, or set it in Settings → Paths.'), 400)
+    days = _recycle_days()
+    rom_recycle.purge(rom_root, days)
+    return success(entries=rom_recycle.listing(rom_root, days or rom_recycle.DEFAULT_DAYS))
+
+
+@tools_bp.route('/api/rom-tools/recycle-bin/restore', methods=['POST'])
+@admin_required
+@handle_api_errors
+def api_recycle_bin_restore():
+    """Put one deletion back where it was."""
+    try:
+        paths = rom_recycle.restore(_get_rom_path(), (request.get_json() or {}).get('id'))
+    except rom_recycle.RecycleError as e:
+        return error(_recycle_failure(str(e)), 409)
+    except OSError as e:
+        logger.error(f"Recycle bin: not restored: {e}")
+        return error(_('The files could not be moved back. They are still in the recycle bin.'), 500)
+    return success(restored=len(paths))
+
+
+@tools_bp.route('/api/rom-tools/recycle-bin/delete', methods=['POST'])
+@admin_required
+@handle_api_errors
+def api_recycle_bin_delete():
+    """Delete one entry for good."""
+    if not rom_recycle.delete(_get_rom_path(), (request.get_json() or {}).get('id')):
+        return error(_recycle_failure('gone'), 409)
+    return success()
+
+
+@tools_bp.route('/api/rom-tools/recycle-bin/empty', methods=['POST'])
+@admin_required
+@handle_api_errors
+def api_recycle_bin_empty():
+    """Delete everything in the bin for good."""
+    return success(deleted=rom_recycle.empty(_get_rom_path()))
 
 
 # =============================================================================

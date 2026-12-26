@@ -2321,6 +2321,10 @@ if __name__ == '__main__':
     # File logging only in the serving process, so it is set up once.
     _prepare_folders(log_to_files=is_serving_child or not config.DEBUG_MODE)
 
+    if is_serving_child or not config.DEBUG_MODE:
+        from routes.tools import purge_recycle_bin
+        purge_recycle_bin()
+
     # Pass 50.1 — start the PSN session keep-alive (a daily check that renews a
     # sign-in near the end of its 10-day refresh token). Only in
     # the serving worker, never the reloader parent (and never on a bare import,

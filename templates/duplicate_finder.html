@@ -310,6 +310,7 @@
 <script nonce="{{ csp_nonce }}">
 const ROM_PATH = {{ rom_path|tojson }};
 let duplicateGroups = [];
+const RECYCLE_DAYS = {{ settings.recycle_days|tojson }};
 let scanTaskId = null;  // PASS-59-119 — the server checks deletes against this scan
 // PASS-59-775 — the folder, method and options the shown groups came from.
 // A re-scan after a delete reuses these, never whatever the form shows now.
@@ -615,7 +616,9 @@ async function deleteUnselected() {
     }
     
     // PASS-59-775 — a filename match is not a byte match: say so before the delete.
-    let confirmText = t({{ _('Are you sure you want to delete these files ({count})?\n\nThis action cannot be undone!')|tojson }}, {count: filesToDelete.length});
+    let confirmText = RECYCLE_DAYS
+        ? t({{ _('Move these files ({count}) to the recycle bin?\n\nYou can restore them for this many days: {days}')|tojson }}, {count: filesToDelete.length, days: RECYCLE_DAYS})
+        : t({{ _('Are you sure you want to delete these files ({count})?\n\nThis action cannot be undone!')|tojson }}, {count: filesToDelete.length});
     if (lastScan && lastScan.method === 'name') {
         confirmText += '\n\n' + {{ _('This scan matched files by name only. Files with the same name can have different contents, so they may not be exact copies.')|tojson }};
     }
@@ -631,7 +634,9 @@ async function deleteUnselected() {
             
             if (data.success) {
                 const results = data.results;
-                let message = t({{ _('Files deleted: {deleted}. Space freed: {size}')|tojson }}, {deleted: results.deleted, size: formatBytes(results.freed_space)});
+                let message = t(RECYCLE_DAYS
+                    ? {{ _('Files moved to the recycle bin: {deleted}. Space freed once it is emptied: {size}')|tojson }}
+                    : {{ _('Files deleted: {deleted}. Space freed: {size}')|tojson }}, {deleted: results.deleted, size: formatBytes(results.freed_space)});
                 // PASS-59-370 — a file that stayed is said, with the server's reasons.
                 if (results.failed > 0) {
                     message += '\n\n' + tn('{count} file could not be deleted.', '{count} files could not be deleted.', results.failed);

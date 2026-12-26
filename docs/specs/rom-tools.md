@@ -81,12 +81,14 @@ The Multi-Disc Organizer page is served from `routes/tools.py`, but its API is
 
 | Operation | Undo? | Protection |
 |---|---|---|
-| Remove files / clean archive | No. Members are gone. | Admin only. `safe_path` on the archive path. Clean refuses when the patterns match every member, and a pattern made only of `*`, `?` and `.` is refused at save. Clean refuses while the saved settings file cannot be read. Success is reported only when a re-listing shows members actually left (`ArchiveScanner.remove_files_from_archive`). Member names follow `--` (zip) or `-i!` (7z), so a name starting with `-` is not read as a switch. |
+| Remove files / clean archive | Yes, from the recycle bin (§4.8). | Admin only. A copy of the archive goes to the bin first; without room for it, nothing is removed. `safe_path` on the archive path. Clean refuses when the patterns match every member, and a pattern made only of `*`, `?` and `.` is refused at save. Clean refuses while the saved settings file cannot be read. Success is reported only when a re-listing shows members actually left (`ArchiveScanner.remove_files_from_archive`). Member names follow `--` (zip) or `-i!` (7z), so a name starting with `-` is not read as a switch. |
 | Create M3U | Partly. The archive is moved, not deleted. | Admin only. `move_to_staging` defaults to true and the page does not send it, so every M3U built from the page moves its archive. `safe_path` on every path. Refuses when the `.m3u` or the game folder already exists (PASS-59-63, see §13). The archive moves only when the caller asks (`move_to_staging`, or `delete_archives` on the batch call). The staging folder is server-side: `ArchiveScanner._staging_folder()`, which is `<temp_path>/m3u_staging`, else `data/m3u_staging` under RetroDB's own folder. The old default `temp_path`, `<system temp>/retrodb_romtools`, counts as empty. A name clash in staging gets a `_N` suffix. Create M3U fails unless every disc the archive lists is found after unpacking. A move that fails leaves the archive in place and the result says why. |
-| CHD convert | Source deletion has no undo. | Admin only. `safe_path` per file, inside the worker. `convert_one_to_chd` writes `<name>.chd.<random>.part`, verifies it when verify is on, and only then, once the file is flushed to disk, renames it to `.chd`. The source is deleted only after the `.chd` is in place and its folder is flushed (a failed flush keeps it), and only when `chd_delete_originals` (or the request's `delete_originals`) is true. A failed run removes the `.part` file. With verify off, the source is kept, and the result says so. A `.cue` or `.gdi` goes with its tracks, except a track another sheet in the folder names (a playlist line naming a deleted track then names the `.chd`, listed once), and never a `.cue`, `.gdi`, `.m3u` or `.chd` a malformed sheet names. A `.chd` source is refused. A file a `.cue` or `.gdi` in its folder names as a track is skipped, and never deleted as a source. A PS2 or PSP `.iso` is made with `createdvd` (PSP with 2048-byte hunks, `chd_command`), everything else with `createcd`. The source's game becomes the `.chd`'s, merged into the game the `.chd` already was. An existing `.chd` is replaced only when Skip existing is off (the request's `skip_existing`, else `chd_skip_existing`). |
+| CHD convert | A deleted source: yes, from the recycle bin (§4.8). | Admin only. `safe_path` per file, inside the worker. `convert_one_to_chd` writes `<name>.chd.<random>.part`, verifies it when verify is on, and only then, once the file is flushed to disk, renames it to `.chd`. The source is deleted only after the `.chd` is in place and its folder is flushed (a failed flush keeps it), and only when `chd_delete_originals` (or the request's `delete_originals`) is true. A failed run removes the `.part` file. With verify off, the source is kept, and the result says so. A `.cue` or `.gdi` goes with its tracks, except a track another sheet in the folder names (a playlist line naming a deleted track then names the `.chd`, listed once), and never a `.cue`, `.gdi`, `.m3u` or `.chd` a malformed sheet names. A `.chd` source is refused. A file a `.cue` or `.gdi` in its folder names as a track is skipped, and never deleted as a source. A PS2 or PSP `.iso` is made with `createdvd` (PSP with 2048-byte hunks, `chd_command`), everything else with `createcd`. The source's game becomes the `.chd`'s, merged into the game the `.chd` already was. An existing `.chd` is replaced only when Skip existing is off (the request's `skip_existing`, else `chd_skip_existing`). |
 | CHD extract | Nothing is removed. | Admin only. `safe_path` per file, inside the worker. `scraper/chd_extract.py` reads the CHD's label with `chdman info` first, because chdman crashes on the wrong command. It writes to a hidden `.<name>.chd.<random>.part` folder beside the CHD, and moves the files to their own names only when all are written and none of the names is taken. A failed move takes the others back. The CHD stays. A disc whose unpacked size does not fit on the drive is refused first. |
-| Duplicate delete | No. `os.remove`. | Admin only. `safe_path` per file. Nothing is staged. The request names its scan (`task_id`); the server refuses the whole request when it would delete every file of a group, refuses it when the scan is gone, and skips any file that scan did not group. A file is skipped when a playlist lists it or a track that would go with it. Name mode groups within one system (the first folder under the ROM root), and a generic name such as `disc.gdi` within its folder's name too. A library game's file is never deleted for a kept copy under another system's folder. The deleted file's game becomes the kept copy's, merged into it when the kept copy is a game too, before the file goes; a file whose game cannot follow (the kept copy is a game on another system) stays. A kept `.cue` or `.gdi` counts as a copy only when it names at least one track and every named track is a file in its folder that this delete does not remove. |
+| Duplicate delete | Yes, from the recycle bin (§4.8). The game record stays with the kept copy. | Admin only. `safe_path` per file. The request names its scan (`task_id`); the server refuses the whole request when it would delete every file of a group, refuses it when the scan is gone, and skips any file that scan did not group. A file is skipped when a playlist lists it or a track that would go with it. Name mode groups within one system (the first folder under the ROM root), and a generic name such as `disc.gdi` within its folder's name too. A library game's file is never deleted for a kept copy under another system's folder. The deleted file's game becomes the kept copy's, merged into it when the kept copy is a game too, before the file goes; a file whose game cannot follow (the kept copy is a game on another system) stays. A kept `.cue` or `.gdi` counts as a copy only when it names at least one track and every named track is a file in its folder that this delete does not remove. |
 | Screenshot delete | No. `os.remove`. | Admin only. A filename containing a path separator or `..` is refused. Files live under `static/images/screenshots/`, not the ROM root. A kept shot that is a link to the deleted one does not count as a copy. A file another game lists, or a link in use points at, leaves this game's list and stays on disk. |
+| Restore from the recycle bin | — | Admin only. Never writes over a file, except the archive its copy was taken from, and only while that file is as the tool left it. |
+| Delete from, or empty, the recycle bin | No. | Admin only. The page asks first. |
 | Save settings | Yes, by saving again. | Admin only (checked inside the handler). Every key goes through `validate_rom_tools_value`; an unknown key is refused. |
 
 The scan endpoints write nothing. They are editor-only and rate-limited to five
@@ -118,7 +120,7 @@ Decorators are from `services/auth.py`.
 |---|---|
 | `login_required` | Every other `/tools/*` page; `/api/rom-tools/status`; `GET /api/rom-tools/task/<id>` |
 | `editor_required` | Task cancel, pause and resume, with the handler refusing an editor who did not start the task; `GET /api/rom-tools/settings`, `/api/rom-tools/browse-folders` and `/api/rom-tools/archive-scanner/contents`; the scan endpoints: archive scanner, CHD converter, CHD verify, duplicate finder, screenshot dedup, screenshot review; the pages `/tools/settings`, `/tools/archive-scanner`, `chd-converter`, `chd-verify`, `duplicate-finder`, `screenshot-dedup` and `screenshot-review` |
-| `admin_required` | Archive `remove-files`, `clean`, `create-m3u`, `batch-create-m3u`; `chd-converter/convert`; `chd-converter/extract`; `chd-verify/verify`; `duplicate-finder/delete`; `screenshot-dedup/delete` |
+| `admin_required` | Archive `remove-files`, `clean`, `create-m3u`, `batch-create-m3u`; `chd-converter/convert`; `chd-converter/extract`; `chd-verify/verify`; `duplicate-finder/delete`; `screenshot-dedup/delete`; the page `/tools/recycle-bin` and its `/api/rom-tools/recycle-bin` list, `restore`, `delete` and `empty` |
 | admin, checked in the handler | `POST /api/rom-tools/settings` |
 
 CHD verify writes nothing, yet is admin-only (Pass 41.10.B). A check passes
@@ -140,6 +142,9 @@ file extensions only, so no name pattern can take a game's own file. Two keys ca
   `_SAFE_BIN_PREFIXES` followed directly by `chdman` or `chdman.exe`.
 - `duplicate_method` must be `hash`, `name` or `both`. The duplicate scan
   checks the request's own `method` against the same list and refuses others.
+
+`recycle_days` (0 to 365) is how long the recycle bin keeps a file; 0 switches
+it off.
 
 A tool run takes each on/off option from the request when it is a real
 boolean, else from the saved setting (`_run_option`, Pass 59.49). Scanners are
@@ -173,6 +178,22 @@ Two separate guards apply.
 with an argument list and a timeout. `check_rom_tools_availability` reports
 which are on `PATH`. CHD convert and verify refuse to start when
 `shutil.which(chdman_path)` finds nothing.
+
+### 4.8 Recycle bin
+
+`services/rom_recycle.py` holds it (PASS-59-765). The bin is
+`<ROM folder>/.retrodb-recycle-bin`, so taking a file away is a rename on its
+own drive, and the library scan passes the hidden folder over. The tools' own
+walks leave it out by name. Each deletion is one folder with the files and an
+`entry.json`, which is written before the first file moves. A sheet and its
+tracks are one entry, put back together or not at all.
+
+Removing files from an archive changes it in place, so the bin holds a copy of
+the whole archive as it was. An archive the tool left unchanged keeps no copy.
+
+An entry past its days is deleted when RetroDB starts and when the page opens.
+With `recycle_days` at 0 a tool deletes at once, and what the bin still holds
+keeps the default days. Screenshots never go to the bin.
 
 ## 5. Invariants
 
@@ -286,6 +307,13 @@ which are on `PATH`. CHD convert and verify refuse to start when
   the system temp dir. *Test:* `tests/test_pass59_119_rom_tools.py` (staging cases). *Breaks when:*
   `_staging_folder` falls back to `tempfile.gettempdir()`.
 
+- **INV-21** — A file the CHD Converter, the Duplicate Finder or the Archive
+  Scanner deletes can be put back until its days are up, and a restore never
+  writes over another file or outside the ROM folder. *Test:*
+  `tests/test_pass59_765_recycle_bin.py`. *Breaks when:* a tool calls
+  `os.remove` on a library file while the bin is on, or `restore` loses its
+  `safe_path` or existing-file check.
+
 ## 6. Failure modes
 
 - **Staging on a cleared disk.** A Temporary Path the user sets inside a
@@ -337,6 +365,7 @@ which are on `PATH`. CHD convert and verify refuse to start when
 | INV-18 | `tests/test_pass59_119_rom_tools.py` |
 | INV-19 | `tests/test_pass59_119_rom_tools.py` |
 | INV-20 | `tests/test_pass59_119_rom_tools.py`; `tests/test_pass59_rom_tools.py::test_m3u_staging_follows_temp_path` |
+| INV-21 | `tests/test_pass59_765_recycle_bin.py` |
 
 `tests/test_pass59_rom_tools_js.py` checks that `rom-tools.js` loads without
 the i18n helpers; it pins no invariant here.
@@ -398,5 +427,3 @@ queued by this document.
   INV-8 and INV-9 describe it: the M3U overwrite refusal, `is not None` for
   the pattern list, the anchored `readme` / `release` globs, and the `hash` /
   `name` / `both` allowlist (formerly `size` in place of `both`).
-- **Duplicate delete has no staging.** Unlike Create M3U, deleted duplicates
-  cannot be recovered.

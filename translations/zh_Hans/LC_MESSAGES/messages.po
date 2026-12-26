@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 17:29+0200\n"
+"POT-Creation-Date: 2026-12-26 17:40+0200\n"
 "PO-Revision-Date: 2026-07-01 09:16+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hans\n"
@@ -81,7 +81,7 @@ msgid "Alternate titles backfill"
 msgstr "别名标题补全"
 
 #: app.py:1511 templates/_macros/nav_tabs.html:59 templates/mame_names.html:6
-#: templates/mame_names.html:27 templates/rom_tools_hub.html:347
+#: templates/mame_names.html:27 templates/rom_tools_hub.html:362
 msgid "MAME Names"
 msgstr "MAME 命名"
 
@@ -173,7 +173,7 @@ msgstr "游戏库中没有游戏"
 msgid "Setup has already been completed"
 msgstr "设置已经完成"
 
-#: app.py:1925 routes/settings.py:562 routes/tools.py:497
+#: app.py:1925 routes/settings.py:562 routes/tools.py:521
 msgid "Permission denied"
 msgstr "权限被拒绝"
 
@@ -2284,7 +2284,7 @@ msgstr ""
 msgid "This folder has nothing in it"
 msgstr ""
 
-#: routes/reports.py:443
+#: routes/reports.py:443 routes/tools.py:1696
 msgid ""
 "ROM folder not found. Check the drive is connected, or set it in Settings"
 " → Paths."
@@ -2321,8 +2321,8 @@ msgstr "%(sheet)s 也使用 %(track)s，移动它会损坏那张光盘。此游�
 msgid "Missing required parameters"
 msgstr "缺少必填参数"
 
-#: routes/reports.py:795 routes/reports.py:805 routes/tools.py:677
-#: routes/tools.py:741 routes/tools.py:794
+#: routes/reports.py:795 routes/reports.py:805 routes/tools.py:701
+#: routes/tools.py:766 routes/tools.py:819
 msgid "Invalid path"
 msgstr "路径无效"
 
@@ -2331,7 +2331,7 @@ msgstr "路径无效"
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s 已存在。请先移动它或重命名。"
 
-#: routes/reports.py:820 routes/tools.py:1633
+#: routes/reports.py:820 routes/tools.py:1659
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "未找到文件:%(path)s"
@@ -2400,7 +2400,7 @@ msgstr "日志文件无效"
 msgid "The log file could not be read"
 msgstr "无法读取日志文件"
 
-#: routes/scrape_logs.py:127 routes/tools.py:680
+#: routes/scrape_logs.py:127 routes/tools.py:704
 msgid "File not found"
 msgstr "未找到文件"
 
@@ -2532,17 +2532,17 @@ msgid "The backup could not be copied in; nothing was changed."
 msgstr "无法导入该备份,未做任何更改。"
 
 #: routes/settings.py:543 routes/settings.py:620 routes/settings.py:668
-#: routes/tools.py:427 services/js_i18n_strings.py:998
+#: routes/tools.py:451 services/js_i18n_strings.py:998
 #: templates/settings.html:875 templates/settings.html:2674
 msgid "Failed to save settings"
 msgstr "保存设置失败"
 
-#: routes/settings.py:599 routes/tools.py:419
+#: routes/settings.py:599 routes/tools.py:443
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "未知的设置键：%(key)s"
 
-#: routes/settings.py:605 routes/tools.py:422
+#: routes/settings.py:605 routes/tools.py:446
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "“%(key)s”的值无效：%(reason)s"
@@ -2607,169 +2607,187 @@ msgstr "系统类型已更新为 %(type)s"
 msgid "Invalid scan path"
 msgstr "扫描路径无效"
 
-#: routes/tools.py:405
+#: routes/tools.py:429
 msgid "Administrator privileges required"
 msgstr "需要管理员权限"
 
-#: routes/tools.py:409
+#: routes/tools.py:433
 msgid "Settings payload must be an object"
 msgstr "设置数据必须为对象"
 
-#: routes/tools.py:412
+#: routes/tools.py:436
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was saved. Fix"
 " or remove data/rom_tools_config.json."
 msgstr "无法读取已保存的 ROM Tools 设置，因此未保存任何内容。请修复或删除 data/rom_tools_config.json。"
 
-#: routes/tools.py:446
+#: routes/tools.py:470
 msgid "Set the ROM folder in Settings first"
 msgstr "请先在设置中指定 ROM 文件夹"
 
-#: routes/tools.py:462 routes/tools.py:1482
+#: routes/tools.py:486 routes/tools.py:1510
 #, python-format
 msgid "Path does not exist: %(path)s"
 msgstr "路径不存在：%(path)s"
 
-#: routes/tools.py:528
+#: routes/tools.py:552
 msgid "Task not found"
 msgstr "未找到任务"
 
-#: routes/tools.py:565 routes/tools.py:583 routes/tools.py:605
+#: routes/tools.py:589 routes/tools.py:607 routes/tools.py:629
 msgid "Only an admin or the person who started this task can change it"
 msgstr "只有管理员或发起此任务的人才能更改"
 
-#: routes/tools.py:575 routes/tools.py:597
+#: routes/tools.py:599 routes/tools.py:621
 msgid "Task not found or not running"
 msgstr "未找到任务或任务未运行"
 
-#: routes/tools.py:619
+#: routes/tools.py:643
 msgid "Task not found or not paused"
 msgstr "未找到任务或任务未暂停"
 
-#: routes/tools.py:674 routes/tools.py:738 routes/tools.py:791
+#: routes/tools.py:698 routes/tools.py:763 routes/tools.py:816
 msgid "No path provided"
 msgstr "未提供路径"
 
-#: routes/tools.py:709
+#: routes/tools.py:733
 msgid "No archive path provided"
 msgstr "未提供归档路径"
 
-#: routes/tools.py:712
+#: routes/tools.py:736
 msgid "Invalid archive path"
 msgstr "压缩包路径无效"
 
-#: routes/tools.py:715
+#: routes/tools.py:739
 msgid "No files to remove"
 msgstr "没有可移除的文件"
 
-#: routes/tools.py:746
+#: routes/tools.py:771
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was removed. "
 "Fix or remove data/rom_tools_config.json."
 msgstr "无法读取已保存的 ROM 工具设置，因此未删除任何内容。请修复或删除 data/rom_tools_config.json。"
 
-#: routes/tools.py:788
+#: routes/tools.py:813
 msgid "move_to_staging must be true or false"
 msgstr "move_to_staging 必须为 true 或 false"
 
-#: routes/tools.py:825
+#: routes/tools.py:850
 msgid "delete_archives must be true or false"
 msgstr "delete_archives 必须为 true 或 false"
 
-#: routes/tools.py:828
+#: routes/tools.py:853
 msgid "No paths provided"
 msgstr "未提供路径"
 
-#: routes/tools.py:917
+#: routes/tools.py:942
 msgid "This system's emulator cannot read CHD files"
 msgstr "此系统的模拟器无法读取 CHD 文件"
 
-#: routes/tools.py:919
+#: routes/tools.py:944
 msgid "A .cue or .gdi file lists this as a track; convert that file instead"
 msgstr "某个 .cue 或 .gdi 文件将此文件列为音轨；请改为转换那个文件"
 
-#: routes/tools.py:920
+#: routes/tools.py:945
 msgid "chdman cannot read .mds files; convert it to .cue or .iso first"
 msgstr "chdman 无法读取 .mds 文件；请先将其转换为 .cue 或 .iso"
 
-#: routes/tools.py:941 routes/tools.py:1073
+#: routes/tools.py:966 routes/tools.py:1101
 msgid "chdman not found. Please install MAME tools."
 msgstr "未找到 chdman。请安装 MAME 工具。"
 
-#: routes/tools.py:1159
+#: routes/tools.py:1187
 msgid "chdman not found"
 msgstr "未找到 chdman"
 
-#: routes/tools.py:1476
+#: routes/tools.py:1504
 #, python-format
 msgid "Unknown duplicate method: %(method)s"
 msgstr "未知的重复检测方式：%(method)s"
 
-#: routes/tools.py:1546 routes/tools.py:1606 routes/tools.py:1919
+#: routes/tools.py:1574 routes/tools.py:1635 routes/tools.py:2011
 msgid "These scan results have expired. Scan again, then delete."
 msgstr "这些扫描结果已过期。请重新扫描后再删除。"
 
-#: routes/tools.py:1555
+#: routes/tools.py:1583
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "每个游戏至少保留一份副本。未删除任何内容。"
 
-#: routes/tools.py:1565
+#: routes/tools.py:1594
 #, python-format
 msgid "Not in the scan results: %(path)s"
 msgstr "不在扫描结果中:%(path)s"
 
-#: routes/tools.py:1569
+#: routes/tools.py:1598
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "路径无效：%(path)s"
 
-#: routes/tools.py:1574 routes/tools.py:1611
+#: routes/tools.py:1603 routes/tools.py:1640
 #, python-format
 msgid "A playlist lists this disc: %(path)s"
 msgstr "播放列表包含此光盘:%(path)s"
 
-#: routes/tools.py:1586
+#: routes/tools.py:1615
 #, python-format
 msgid "Not deleted, because the copy you are keeping is gone: %(path)s"
 msgstr "未删除，因为你要保留的副本已不存在：%(path)s"
 
-#: routes/tools.py:1596
+#: routes/tools.py:1625
 #, python-format
 msgid ""
 "Not deleted, because the copy you are keeping is on another system: "
 "%(path)s"
 msgstr "未删除，因为您保留的副本位于另一个系统上：%(path)s"
 
-#: routes/tools.py:1616
+#: routes/tools.py:1645
 #, python-format
 msgid "Cannot delete (folder is read-only): %(path)s"
 msgstr "无法删除(文件夹为只读):%(path)s"
 
-#: routes/tools.py:1637
+#: routes/tools.py:1663
 msgid "An error occurred during processing"
 msgstr "处理过程中出现错误"
 
-#: routes/tools.py:1863
+#: routes/tools.py:1675
+msgid "A file with that name is there again. Move it away first, then restore."
+msgstr ""
+
+#: routes/tools.py:1676
+msgid ""
+"The archive has changed since, so it was not replaced. Move it away "
+"first, then restore."
+msgstr ""
+
+#: routes/tools.py:1678
+msgid "That is no longer in the recycle bin."
+msgstr ""
+
+#: routes/tools.py:1713
+msgid "The files could not be moved back. They are still in the recycle bin."
+msgstr ""
+
+#: routes/tools.py:1955
 msgid "This system has no screenshot check"
 msgstr "此系统没有截图检查"
 
-#: routes/tools.py:1930
+#: routes/tools.py:2022
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "每张截图至少要保留一份。没有任何内容被删除。"
 
-#: routes/tools.py:1942
+#: routes/tools.py:2034
 msgid "Not one of the duplicates the scan found"
 msgstr "不是扫描发现的重复项之一"
 
-#: routes/tools.py:1958
+#: routes/tools.py:2050
 msgid "The game no longer exists"
 msgstr "该游戏已不存在"
 
-#: routes/tools.py:1971
+#: routes/tools.py:2063
 msgid "Not listed on this game"
 msgstr "此游戏中未列出"
 
-#: routes/tools.py:1981
+#: routes/tools.py:2073
 msgid "The copy you are keeping is gone"
 msgstr "你要保留的副本已不存在"
 
@@ -2888,115 +2906,122 @@ msgstr "未找到该游戏，或它不是 Xbox 游戏"
 msgid "Could not get achievements from Xbox. Try again later."
 msgstr "无法从 Xbox 获取成就。请稍后重试。"
 
-#: scraper/rom_tools.py:144
+#: scraper/rom_tools.py:145
 #, python-format
 msgid "the archive unpacks to more than the limit of %(size)s"
 msgstr "压缩包解压后超过了 %(size)s 的上限"
 
-#: scraper/rom_tools.py:147
+#: scraper/rom_tools.py:148
 #, python-format
 msgid "nothing was unpacked for %(seconds)s seconds"
 msgstr "%(seconds)s 秒内未解压出任何内容"
 
-#: scraper/rom_tools.py:987 scraper/rom_tools.py:1029 scraper/rom_tools.py:1185
+#: scraper/rom_tools.py:1001 scraper/rom_tools.py:1045
+#: scraper/rom_tools.py:1211
 #, python-format
 msgid "Unsupported archive type: %(type)s"
 msgstr "不支持的压缩包类型：%(type)s"
 
-#: scraper/rom_tools.py:991 scraper/rom_tools.py:1194
+#: scraper/rom_tools.py:1005 scraper/rom_tools.py:1220
 msgid "The archive could not be read"
 msgstr "无法读取压缩包"
 
-#: scraper/rom_tools.py:1032
+#: scraper/rom_tools.py:1048
 #, python-format
 msgid "Archive type %(type)s doesn't support file deletion"
 msgstr "压缩包类型 %(type)s 不支持删除文件"
 
-#: scraper/rom_tools.py:1037
+#: scraper/rom_tools.py:1053
 msgid "A name with * or ? cannot be removed from a .7z safely"
 msgstr "无法安全地从 .7z 中移除含有 * 或 ? 的名称"
 
-#: scraper/rom_tools.py:1042
+#: scraper/rom_tools.py:1058
 msgid "The archive could not be read; nothing removed"
 msgstr "无法读取压缩包；未移除任何内容"
 
-#: scraper/rom_tools.py:1063
+#: scraper/rom_tools.py:1067
+msgid ""
+"The archive could not be copied to the recycle bin, so nothing was "
+"removed. Check the free disk space."
+msgstr ""
+
+#: scraper/rom_tools.py:1087
 msgid "File deletion not supported for this archive type"
 msgstr "此压缩包类型不支持删除文件"
 
-#: scraper/rom_tools.py:1080
+#: scraper/rom_tools.py:1104
 msgid "The archive could not be read again to check what was removed"
 msgstr "无法再次读取压缩包以核对已移除的内容"
 
-#: scraper/rom_tools.py:1093
+#: scraper/rom_tools.py:1117
 #, python-format
 msgid "Also removed: %(files)s"
 msgstr "同时移除了：%(files)s"
 
-#: scraper/rom_tools.py:1106
+#: scraper/rom_tools.py:1130
 msgid "No files were removed. The filenames may not match exactly."
 msgstr "未移除任何文件。文件名可能不完全匹配。"
 
-#: scraper/rom_tools.py:1112
+#: scraper/rom_tools.py:1136
 #, python-format
 msgid ""
 "The %(tool)s tool could not remove the files from the archive (exit code "
 "%(code)s). Nothing was confirmed removed."
 msgstr "%(tool)s 工具无法从压缩包中删除这些文件（退出码 %(code)s）。未确认任何文件已被删除。"
 
-#: scraper/rom_tools.py:1118
+#: scraper/rom_tools.py:1142
 msgid "Operation timed out after 120 seconds"
 msgstr "操作在 120 秒后超时"
 
-#: scraper/rom_tools.py:1143
+#: scraper/rom_tools.py:1169
 msgid "No unwanted files found"
 msgstr "未发现多余文件"
 
-#: scraper/rom_tools.py:1149
+#: scraper/rom_tools.py:1175
 msgid "Unwanted patterns match every file in the archive; nothing removed"
 msgstr "多余文件的匹配规则匹配了压缩包中的所有文件；未移除任何内容"
 
-#: scraper/rom_tools.py:1181
+#: scraper/rom_tools.py:1207
 #, python-format
 msgid "Archive not found: %(path)s"
 msgstr "未找到压缩包：%(path)s"
 
-#: scraper/rom_tools.py:1201
+#: scraper/rom_tools.py:1227
 msgid "No ROM files found in archive"
 msgstr "压缩包中未找到 ROM 文件"
 
-#: scraper/rom_tools.py:1216 scraper/rom_tools.py:1230
+#: scraper/rom_tools.py:1242 scraper/rom_tools.py:1256
 #, python-format
 msgid "%(name)s already exists; move or rename it first"
 msgstr "%(name)s 已存在；请先移动或重命名它"
 
-#: scraper/rom_tools.py:1245
+#: scraper/rom_tools.py:1271
 #, python-format
 msgid "Extraction not supported for %(type)s"
 msgstr "不支持解压 %(type)s"
 
-#: scraper/rom_tools.py:1251
+#: scraper/rom_tools.py:1277
 msgid "Unknown extraction error"
 msgstr "未知的解压错误"
 
-#: scraper/rom_tools.py:1253
+#: scraper/rom_tools.py:1279
 #, python-format
 msgid "Extraction failed: %(reason)s"
 msgstr "解压失败：%(reason)s"
 
-#: scraper/rom_tools.py:1300
+#: scraper/rom_tools.py:1326
 msgid "Extraction succeeded but no ROM files found in extracted folder"
 msgstr "解压成功，但在解压出的文件夹中未找到 ROM 文件"
 
-#: scraper/rom_tools.py:1303
+#: scraper/rom_tools.py:1329
 msgid "Not every disc listed in the archive was found after unpacking"
 msgstr "解压后未找到归档中列出的全部光盘"
 
-#: scraper/rom_tools.py:1351
+#: scraper/rom_tools.py:1377
 msgid "Extraction timed out after 5 minutes"
 msgstr "解压在 5 分钟后超时"
 
-#: scraper/rom_tools.py:1394
+#: scraper/rom_tools.py:1420
 #, python-format
 msgid "Failed to create staging folder: %(reason)s"
 msgstr "创建暂存文件夹失败：%(reason)s"
@@ -3597,9 +3622,9 @@ msgstr "所有系统"
 
 #: services/js_i18n_strings.py:776 templates/_settings_tabs/account.html:736
 #: templates/archive_scanner.html:686 templates/list_detail.html:47
-#: templates/multi_disc_organizer.html:180 templates/reports.html:436
-#: templates/reports.html:519 templates/reports.html:582
-#: templates/settings.html:3020
+#: templates/multi_disc_organizer.html:180 templates/recycle_bin.html:48
+#: templates/reports.html:436 templates/reports.html:519
+#: templates/reports.html:582 templates/settings.html:3020
 msgid "Actions"
 msgstr "操作"
 
@@ -3766,8 +3791,8 @@ msgstr "背景已移除"
 msgid "Bonus/Extra Disc"
 msgstr "额外/赠品光盘"
 
-#: services/js_i18n_strings.py:815 templates/rom_tools_hub.html:476
-#: templates/rom_tools_hub.html:683
+#: services/js_i18n_strings.py:815 templates/rom_tools_hub.html:491
+#: templates/rom_tools_hub.html:698
 msgid "Build 3D Boxes"
 msgstr "构建 3D 盒子"
 
@@ -4412,7 +4437,7 @@ msgstr "条目已合并。"
 #: templates/controllers.html:1094 templates/controllers.html:1112
 #: templates/controllers.html:1143 templates/controllers.html:1193
 #: templates/controllers.html:1197 templates/dashboard.html:1234
-#: templates/duplicate_finder.html:647 templates/duplicate_finder.html:650
+#: templates/duplicate_finder.html:652 templates/duplicate_finder.html:655
 #: templates/local_trophy_detail.html:342
 #: templates/local_trophy_detail.html:423
 #: templates/local_trophy_detail.html:440
@@ -4422,8 +4447,8 @@ msgstr "条目已合并。"
 #: templates/multi_disc_organizer.html:351
 #: templates/multi_disc_organizer.html:354 templates/reports.html:1490
 #: templates/reports.html:1493 templates/reports.html:1559
-#: templates/reports.html:1562 templates/rom_tools_settings.html:512
-#: templates/rom_tools_settings.html:515 templates/settings.html:2245
+#: templates/reports.html:1562 templates/rom_tools_settings.html:519
+#: templates/rom_tools_settings.html:522 templates/settings.html:2245
 #: templates/settings.html:2399 templates/settings.html:2821
 #: templates/settings.html:2825 templates/settings.html:2844
 #: templates/settings.html:2848 templates/settings.html:2919
@@ -5057,8 +5082,8 @@ msgstr "日志文件已删除"
 msgid "Look Up Play Time"
 msgstr "查询游玩时长"
 
-#: services/js_i18n_strings.py:1092 templates/rom_tools_hub.html:389
-#: templates/rom_tools_hub.html:636
+#: services/js_i18n_strings.py:1092 templates/rom_tools_hub.html:404
+#: templates/rom_tools_hub.html:651
 msgid "Look Up Play Times"
 msgstr "查询游玩时长"
 
@@ -5230,8 +5255,8 @@ msgstr "下一个游戏"
 
 #: services/js_i18n_strings.py:1127 templates/_bulk_edit_modal.html:134
 #: templates/_modals/edit_modal.html:172 templates/compare_games.html:113
-#: templates/compare_games.html:128 templates/duplicate_finder.html:459
-#: templates/duplicate_finder.html:460 templates/game_detail.html:325
+#: templates/compare_games.html:128 templates/duplicate_finder.html:460
+#: templates/duplicate_finder.html:461 templates/game_detail.html:325
 #: templates/game_detail.html:800 templates/game_detail.html:868
 msgid "No"
 msgstr "否"
@@ -5612,7 +5637,7 @@ msgstr "正在处理图像…"
 
 #: services/js_i18n_strings.py:1216 templates/archive_scanner.html:1161
 #: templates/chd_converter.html:224 templates/chd_verify.html:262
-#: templates/duplicate_finder.html:367 templates/game_imports.html:425
+#: templates/duplicate_finder.html:368 templates/game_imports.html:425
 #: templates/psn_trophies.html:1589 templates/screenshot_dedup.html:366
 msgid "Processing..."
 msgstr "正在处理…"
@@ -5695,7 +5720,7 @@ msgstr "重新加载页面"
 #: templates/_settings_tabs/account.html:224
 #: templates/_settings_tabs/library.html:175 templates/archive_scanner.html:994
 #: templates/compare_games.html:24 templates/compare_games.html:40
-#: templates/rom_tools_settings.html:401 templates/rom_tools_settings.html:442
+#: templates/rom_tools_settings.html:407 templates/rom_tools_settings.html:448
 #: templates/screenshot_review.html:223 templates/settings.html:1357
 #: templates/settings.html:1466
 msgid "Remove"
@@ -5731,7 +5756,7 @@ msgstr "要移除你的 OpenXBL 密钥吗？已导入的游戏和成就会保留
 
 #: services/js_i18n_strings.py:1242 templates/archive_scanner.html:994
 #: templates/controllers.html:415 templates/controllers.html:825
-#: templates/rom_tools_settings.html:401 templates/rom_tools_settings.html:442
+#: templates/rom_tools_settings.html:407 templates/rom_tools_settings.html:448
 #: templates/settings.html:1357
 #, python-brace-format
 msgid "Remove {name}"
@@ -5896,7 +5921,7 @@ msgstr "正在保存…"
 msgid "Scan failed (HTTP {status})"
 msgstr "扫描失败（HTTP {status}）"
 
-#: services/js_i18n_strings.py:1280 templates/duplicate_finder.html:394
+#: services/js_i18n_strings.py:1280 templates/duplicate_finder.html:395
 #: templates/screenshot_dedup.html:393
 #, python-brace-format
 msgid "Scan failed: {error}"
@@ -5908,8 +5933,8 @@ msgid "Scanned {paths} paths · found {found} matches."
 msgstr "已扫描 {paths} 个路径 · 找到 {found} 个匹配项。"
 
 #: services/js_i18n_strings.py:1282 templates/chd_converter.html:213
-#: templates/chd_verify.html:202 templates/duplicate_finder.html:431
-#: templates/duplicate_finder.html:448 templates/multi_disc_organizer.html:167
+#: templates/chd_verify.html:202 templates/duplicate_finder.html:432
+#: templates/duplicate_finder.html:449 templates/multi_disc_organizer.html:167
 #: templates/multi_disc_organizer.html:225 templates/reports.html:975
 #: templates/screenshot_dedup.html:431 templates/settings.html:1588
 msgid "Scanning..."
@@ -6091,7 +6116,7 @@ msgid ""
 " Cheat."
 msgstr "请在游玩时于 MAME 中设置:按 Tab 键,然后选择“插件选项”,再选择“金手指”。"
 
-#: services/js_i18n_strings.py:1322 templates/_macros/nav_tabs.html:66
+#: services/js_i18n_strings.py:1322 templates/_macros/nav_tabs.html:67
 #: templates/base.html:191 templates/rom_tools_hub.html:138
 #: templates/settings.html:5 templates/settings.html:12
 #: templates/settings_emulators.html:4
@@ -6568,8 +6593,8 @@ msgstr "未知系统"
 
 #: services/js_i18n_strings.py:1420 templates/base.html:642
 #: templates/base.html:723 templates/chd_converter.html:214
-#: templates/chd_verify.html:217 templates/duplicate_finder.html:394
-#: templates/rom_tools_settings.html:512 templates/screenshot_dedup.html:393
+#: templates/chd_verify.html:217 templates/duplicate_finder.html:395
+#: templates/rom_tools_settings.html:519 templates/screenshot_dedup.html:393
 #: templates/settings.html:1747
 msgid "Unknown error"
 msgstr "未知错误"
@@ -6714,8 +6739,8 @@ msgstr "在售年份"
 
 #: services/js_i18n_strings.py:1452 templates/_bulk_edit_modal.html:133
 #: templates/_modals/edit_modal.html:172 templates/compare_games.html:113
-#: templates/compare_games.html:128 templates/duplicate_finder.html:459
-#: templates/duplicate_finder.html:460 templates/game_detail.html:324
+#: templates/compare_games.html:128 templates/duplicate_finder.html:460
+#: templates/duplicate_finder.html:461 templates/game_detail.html:324
 #: templates/game_detail.html:743 templates/game_detail.html:800
 #: templates/game_detail.html:868
 msgid "Yes"
@@ -8317,7 +8342,7 @@ msgid_plural "<span>%(n)s</span> achievements"
 msgstr[0] "<span>%(n)s</span> 个成就"
 
 #: templates/_macros/nav_tabs.html:58 templates/ai_fill_bulk.html:5
-#: templates/rom_tools_hub.html:294
+#: templates/rom_tools_hub.html:309
 msgid "Bulk AI Fill"
 msgstr "批量 AI 填充"
 
@@ -8828,8 +8853,8 @@ msgid "Game"
 msgstr "游戏"
 
 #: templates/analytics.html:661 templates/chd_converter.html:219
-#: templates/chd_verify.html:235 templates/reports.html:632
-#: templates/settings.html:3019
+#: templates/chd_verify.html:235 templates/recycle_bin.html:46
+#: templates/reports.html:632 templates/settings.html:3019
 msgid "Size"
 msgstr "大小"
 
@@ -8968,7 +8993,8 @@ msgid "CSV data exported."
 msgstr "CSV 数据已导出。"
 
 #: templates/_macros/nav_tabs.html:51 templates/archive_scanner.html:5
-#: templates/rom_tools_hub.html:151 templates/rom_tools_settings.html:272
+#: templates/recycle_bin.html:61 templates/rom_tools_hub.html:151
+#: templates/rom_tools_settings.html:278
 msgid "Archive Scanner"
 msgstr "压缩包扫描器"
 
@@ -8992,7 +9018,7 @@ msgstr "子文件夹（可选）"
 msgid "Browse"
 msgstr "浏览"
 
-#: templates/archive_scanner.html:542 templates/rom_tools_settings.html:293
+#: templates/archive_scanner.html:542 templates/rom_tools_settings.html:299
 msgid "Excluded Paths"
 msgstr "排除的路径"
 
@@ -9000,7 +9026,7 @@ msgstr "排除的路径"
 msgid "(folders to skip)"
 msgstr "（要跳过的文件夹）"
 
-#: templates/archive_scanner.html:547 templates/rom_tools_settings.html:302
+#: templates/archive_scanner.html:547 templates/rom_tools_settings.html:308
 msgid "Enter folder name to exclude"
 msgstr "输入要排除的文件夹名称"
 
@@ -9008,8 +9034,8 @@ msgstr "输入要排除的文件夹名称"
 #: templates/_settings_tabs/data.html:45 templates/_settings_tabs/data.html:55
 #: templates/_settings_tabs/data.html:65 templates/_settings_tabs/data.html:75
 #: templates/_settings_tabs/library.html:181 templates/archive_scanner.html:548
-#: templates/list_detail.html:407 templates/rom_tools_settings.html:284
-#: templates/rom_tools_settings.html:303
+#: templates/list_detail.html:407 templates/rom_tools_settings.html:290
+#: templates/rom_tools_settings.html:309
 msgid "Add"
 msgstr "添加"
 
@@ -9073,7 +9099,7 @@ msgid "Unwanted"
 msgstr "不需要"
 
 #: templates/archive_scanner.html:612 templates/duplicate_finder.html:205
-#: templates/duplicate_finder.html:659 templates/screenshot_dedup.html:270
+#: templates/duplicate_finder.html:664 templates/screenshot_dedup.html:270
 #: templates/screenshot_dedup.html:502 templates/screenshot_review.html:77
 msgid "Start Scan"
 msgstr "开始扫描"
@@ -9116,7 +9142,7 @@ msgid "Type"
 msgstr "类型"
 
 #: templates/archive_scanner.html:684 templates/multi_disc_organizer.html:179
-#: templates/reports.html:629
+#: templates/recycle_bin.html:43 templates/reports.html:629
 msgid "Files"
 msgstr "文件"
 
@@ -9177,12 +9203,12 @@ msgid ""
 "changed."
 msgstr "这些是之前扫描的结果。如果文件已更改，请重新扫描。"
 
-#: templates/archive_scanner.html:984 templates/rom_tools_settings.html:433
+#: templates/archive_scanner.html:984 templates/rom_tools_settings.html:439
 msgid "No paths excluded"
 msgstr "未排除任何路径"
 
 #: templates/archive_scanner.html:1029 templates/chd_converter.html:286
-#: templates/chd_verify.html:192 templates/duplicate_finder.html:328
+#: templates/chd_verify.html:192 templates/duplicate_finder.html:329
 msgid "That folder is outside the ROM folder, so it cannot be scanned."
 msgstr "该文件夹不在 ROM 文件夹内，因此无法扫描。"
 
@@ -9253,8 +9279,8 @@ msgid "View"
 msgstr "查看"
 
 #: templates/archive_scanner.html:1348 templates/archive_scanner.html:1352
-#: templates/chd_converter.html:216 templates/duplicate_finder.html:482
-#: templates/duplicate_finder.html:486 templates/screenshot_dedup.html:468
+#: templates/chd_converter.html:216 templates/duplicate_finder.html:483
+#: templates/duplicate_finder.html:487 templates/screenshot_dedup.html:468
 #: templates/screenshot_dedup.html:472
 #, python-brace-format
 msgid "Error: {message}"
@@ -9271,7 +9297,7 @@ msgid "An error occurred"
 msgstr "发生错误"
 
 #: templates/archive_scanner.html:1368 templates/chd_converter.html:487
-#: templates/chd_verify.html:340 templates/duplicate_finder.html:613
+#: templates/chd_verify.html:340 templates/duplicate_finder.html:614
 #: templates/psn_trophies.html:1513
 msgid "No Selection"
 msgstr "未选择"
@@ -9621,7 +9647,7 @@ msgstr "工具"
 msgid "Game Imports"
 msgstr "游戏导入"
 
-#: templates/base.html:188 templates/rom_tools_hub.html:254
+#: templates/base.html:188 templates/rom_tools_hub.html:269
 msgid "Configuration"
 msgstr "配置"
 
@@ -9839,7 +9865,7 @@ msgid "Failed to load more entries."
 msgstr "加载更多条目失败。"
 
 #: templates/_macros/nav_tabs.html:52 templates/chd_converter.html:6
-#: templates/rom_tools_hub.html:169
+#: templates/recycle_bin.html:62 templates/rom_tools_hub.html:169
 msgid "CHD Converter"
 msgstr "CHD 转换器"
 
@@ -9919,7 +9945,7 @@ msgstr "GDI (.gdi)"
 msgid "Click \"Scan for Files\" to find disc images"
 msgstr "点击“扫描文件”以查找光盘镜像"
 
-#: templates/chd_converter.html:129 templates/rom_tools_settings.html:316
+#: templates/chd_converter.html:129 templates/rom_tools_settings.html:322
 msgid "Conversion Options"
 msgstr "转换选项"
 
@@ -10896,7 +10922,7 @@ msgid "Get a new token"
 msgstr "获取新令牌"
 
 #: templates/_macros/nav_tabs.html:57 templates/duplicate_entries.html:5
-#: templates/duplicate_entries.html:15 templates/rom_tools_hub.html:268
+#: templates/duplicate_entries.html:15 templates/rom_tools_hub.html:283
 msgid "Duplicate Entries"
 msgstr "重复条目"
 
@@ -10916,7 +10942,7 @@ msgid "Find duplicates"
 msgstr "查找重复项"
 
 #: templates/_macros/nav_tabs.html:55 templates/duplicate_finder.html:6
-#: templates/rom_tools_hub.html:204
+#: templates/recycle_bin.html:63 templates/rom_tools_hub.html:204
 msgid "Duplicate Finder"
 msgstr "重复查找器"
 
@@ -11012,43 +11038,51 @@ msgstr "保留最小的"
 msgid "Delete Unselected"
 msgstr "删除未选项"
 
-#: templates/duplicate_finder.html:386 templates/screenshot_dedup.html:385
+#: templates/duplicate_finder.html:387 templates/screenshot_dedup.html:385
 msgid "Scan completed!"
 msgstr "扫描完成！"
 
-#: templates/duplicate_finder.html:398 templates/screenshot_dedup.html:397
+#: templates/duplicate_finder.html:399 templates/screenshot_dedup.html:397
 msgid "Scan cancelled"
 msgstr "扫描已取消"
 
-#: templates/duplicate_finder.html:456
+#: templates/duplicate_finder.html:457
 #, python-brace-format
 msgid "Starting scan on: {path}"
 msgstr "开始扫描：{path}"
 
-#: templates/duplicate_finder.html:457
+#: templates/duplicate_finder.html:458
 #, python-brace-format
 msgid "Method: {method}, Recursive: {recursive}, Ignore Region: {region}"
 msgstr "方法：{method}，递归：{recursive}，忽略地区：{region}"
 
-#: templates/duplicate_finder.html:508
+#: templates/duplicate_finder.html:509
 msgid "No duplicates found!"
 msgstr "未发现重复项！"
 
-#: templates/duplicate_finder.html:523
+#: templates/duplicate_finder.html:524
 #, python-brace-format
 msgid "Wasted: {size}"
 msgstr "浪费：{size}"
 
-#: templates/duplicate_finder.html:534 templates/screenshot_dedup.html:549
+#: templates/duplicate_finder.html:535 templates/screenshot_dedup.html:549
 #, python-brace-format
 msgid "Keep {name}"
 msgstr "保留 {name}"
 
-#: templates/duplicate_finder.html:613 templates/screenshot_dedup.html:633
+#: templates/duplicate_finder.html:614 templates/screenshot_dedup.html:633
 msgid "No files selected for deletion"
 msgstr "未选择要删除的文件"
 
-#: templates/duplicate_finder.html:618
+#: templates/duplicate_finder.html:620
+#, python-brace-format
+msgid ""
+"Move these files ({count}) to the recycle bin?\n"
+"\n"
+"You can restore them for this many days: {days}"
+msgstr ""
+
+#: templates/duplicate_finder.html:621
 #, python-brace-format
 msgid ""
 "Are you sure you want to delete these files ({count})?\n"
@@ -11059,26 +11093,33 @@ msgstr ""
 "\n"
 "此操作无法撤销!"
 
-#: templates/duplicate_finder.html:620
+#: templates/duplicate_finder.html:623
 msgid ""
 "This scan matched files by name only. Files with the same name can have "
 "different contents, so they may not be exact copies."
 msgstr "此次扫描仅按名称匹配文件。名称相同的文件内容可能不同，因此不一定是完全相同的副本。"
 
-#: templates/duplicate_finder.html:622
+#: templates/duplicate_finder.html:625
 msgid "Delete Files"
 msgstr "删除文件"
 
-#: templates/duplicate_finder.html:634
+#: templates/duplicate_finder.html:638
+#, python-brace-format
+msgid ""
+"Files moved to the recycle bin: {deleted}. Space freed once it is "
+"emptied: {size}"
+msgstr ""
+
+#: templates/duplicate_finder.html:639
 #, python-brace-format
 msgid "Files deleted: {deleted}. Space freed: {size}"
 msgstr "已删除文件:{deleted}。释放空间:{size}"
 
-#: templates/duplicate_finder.html:641
+#: templates/duplicate_finder.html:646
 msgid "Files Deleted"
 msgstr "文件已删除"
 
-#: templates/duplicate_finder.html:641
+#: templates/duplicate_finder.html:646
 msgid "No Files Deleted"
 msgstr "未删除任何文件"
 
@@ -11546,7 +11587,7 @@ msgid "Emulator settings"
 msgstr "模拟器设置"
 
 #: templates/_macros/nav_tabs.html:56 templates/game_detail.html:837
-#: templates/rom_tools_hub.html:281 templates/versions_review.html:5
+#: templates/rom_tools_hub.html:296 templates/versions_review.html:5
 #: templates/versions_review.html:15
 msgid "Regional Versions"
 msgstr "地区版本"
@@ -12051,7 +12092,7 @@ msgid "Search the manual"
 msgstr "搜索手册"
 
 #: templates/_macros/nav_tabs.html:64 templates/hltb_review.html:6
-#: templates/hltb_review.html:12 templates/rom_tools_hub.html:403
+#: templates/hltb_review.html:12 templates/rom_tools_hub.html:418
 msgid "Play Time Review"
 msgstr "游玩时长审核"
 
@@ -13111,9 +13152,9 @@ msgstr "同步已不在运行。请关闭此窗口并重新开始。"
 msgid "Please select at least one game to refresh."
 msgstr "请至少选择一个要刷新的游戏。"
 
-#: templates/psn_trophies.html:1563 templates/rom_tools_hub.html:520
-#: templates/rom_tools_hub.html:650 templates/rom_tools_hub.html:692
-#: templates/rom_tools_hub.html:698 templates/rom_tools_hub.html:719
+#: templates/psn_trophies.html:1563 templates/rom_tools_hub.html:535
+#: templates/rom_tools_hub.html:665 templates/rom_tools_hub.html:707
+#: templates/rom_tools_hub.html:713 templates/rom_tools_hub.html:734
 msgid "Failed to start"
 msgstr "启动失败"
 
@@ -13213,6 +13254,104 @@ msgstr "已取消关联游戏"
 #: templates/psn_trophy_detail.html:791
 msgid "Failed to unlink game"
 msgstr "取消关联游戏失败"
+
+#: templates/_macros/nav_tabs.html:66 templates/recycle_bin.html:5
+#: templates/rom_tools_hub.html:248
+msgid "Recycle Bin"
+msgstr ""
+
+#: templates/recycle_bin.html:29
+#, python-format
+msgid ""
+"Files ROM Tools deletes wait here for %(count)s day, then they are "
+"deleted for good. They use disk space until then. Files the CHD "
+"Converter, the Duplicate Finder and the Archive Scanner delete come here;"
+" screenshots do not."
+msgid_plural ""
+"Files ROM Tools deletes wait here for %(count)s days, then they are "
+"deleted for good. They use disk space until then. Files the CHD "
+"Converter, the Duplicate Finder and the Archive Scanner delete come here;"
+" screenshots do not."
+msgstr[0] ""
+
+#: templates/recycle_bin.html:31
+msgid "The recycle bin is off, so files ROM Tools deletes are gone at once."
+msgstr ""
+
+#: templates/recycle_bin.html:33
+msgid "Change this in Tool Settings"
+msgstr ""
+
+#: templates/recycle_bin.html:37 templates/recycle_bin.html:139
+msgid "Empty Recycle Bin"
+msgstr ""
+
+#: templates/recycle_bin.html:44
+msgid "Deleted by"
+msgstr ""
+
+#: templates/recycle_bin.html:45
+msgid "Deleted on"
+msgstr ""
+
+#: templates/recycle_bin.html:47
+msgid "Days left"
+msgstr ""
+
+#: templates/recycle_bin.html:76
+#, python-brace-format
+msgid "Disk space in use: {size}"
+msgstr ""
+
+#: templates/recycle_bin.html:78 templates/recycle_bin.html:141
+msgid "The recycle bin is empty."
+msgstr ""
+
+#: templates/recycle_bin.html:86
+msgid "The archive as it was before files were removed from it"
+msgstr ""
+
+#: templates/recycle_bin.html:92
+#, python-brace-format
+msgid "Restore {name}"
+msgstr ""
+
+#: templates/recycle_bin.html:92 templates/settings.html:1886
+msgid "Restore"
+msgstr "恢复"
+
+#: templates/recycle_bin.html:93
+#, python-brace-format
+msgid "Delete {name} for good"
+msgstr ""
+
+#: templates/recycle_bin.html:93 templates/recycle_bin.html:133
+msgid "Delete for good"
+msgstr ""
+
+#: templates/recycle_bin.html:107
+msgid "The recycle bin could not be read."
+msgstr ""
+
+#: templates/recycle_bin.html:127
+msgid "Restoring..."
+msgstr ""
+
+#: templates/recycle_bin.html:129
+msgid "Restored. Scan your library if the game is not listed."
+msgstr ""
+
+#: templates/recycle_bin.html:134
+msgid "Delete these files for good? This cannot be undone."
+msgstr ""
+
+#: templates/recycle_bin.html:135
+msgid "Deleted for good."
+msgstr ""
+
+#: templates/recycle_bin.html:140
+msgid "Delete everything in the recycle bin for good? This cannot be undone."
+msgstr ""
 
 #: templates/reports.html:12
 msgid "Missing Region"
@@ -13707,12 +13846,13 @@ msgid ""
 msgstr "按哈希值、文件名或两者查找重复的 ROM。识别地区版本和冗余副本浪费的存储空间。"
 
 #: templates/rom_tools_hub.html:211 templates/rom_tools_hub.html:226
-#: templates/rom_tools_hub.html:240 templates/rom_tools_hub.html:274
-#: templates/rom_tools_hub.html:287 templates/rom_tools_hub.html:327
-#: templates/rom_tools_hub.html:340 templates/rom_tools_hub.html:366
-#: templates/rom_tools_hub.html:381 templates/rom_tools_hub.html:429
-#: templates/rom_tools_hub.html:442 templates/rom_tools_hub.html:469
-#: templates/rom_tools_hub.html:482 templates/rom_tools_hub.html:495
+#: templates/rom_tools_hub.html:240 templates/rom_tools_hub.html:254
+#: templates/rom_tools_hub.html:289 templates/rom_tools_hub.html:302
+#: templates/rom_tools_hub.html:342 templates/rom_tools_hub.html:355
+#: templates/rom_tools_hub.html:381 templates/rom_tools_hub.html:396
+#: templates/rom_tools_hub.html:444 templates/rom_tools_hub.html:457
+#: templates/rom_tools_hub.html:484 templates/rom_tools_hub.html:497
+#: templates/rom_tools_hub.html:510
 msgid "No dependencies required"
 msgstr "无需依赖项"
 
@@ -13722,21 +13862,27 @@ msgid ""
 "playlists for seamless disc-swapping in emulators."
 msgstr "将多光盘游戏整理为规范的文件夹结构，并生成 M3U 播放列表，以便在模拟器中无缝切换光盘。"
 
-#: templates/rom_tools_hub.html:248
+#: templates/rom_tools_hub.html:251
+msgid ""
+"Put back ROM files these tools deleted, or delete them for good to free "
+"the disk space."
+msgstr ""
+
+#: templates/rom_tools_hub.html:263
 msgid "Tool Settings"
 msgstr "工具设置"
 
-#: templates/rom_tools_hub.html:251
+#: templates/rom_tools_hub.html:266
 msgid ""
 "Configure paths, external tool locations, archive types, and other "
 "preferences shared across all ROM tools."
 msgstr "配置所有 ROM 工具共享的路径、外部工具位置、压缩包类型及其他偏好设置。"
 
-#: templates/rom_tools_hub.html:263
+#: templates/rom_tools_hub.html:278
 msgid "Game information"
 msgstr ""
 
-#: templates/rom_tools_hub.html:271
+#: templates/rom_tools_hub.html:286
 msgid ""
 "Find games listed twice on one system, such as once from CLZ and once "
 "from PlayStation, and merge each pair into one entry that keeps both "
@@ -13745,28 +13891,28 @@ msgstr ""
 "查找同一系统上被列出两次的游戏(例如一次来自 CLZ,一次来自 "
 "PlayStation),并将每一对合并为一个条目,同时保留两个条目的奖杯、游戏时间和详情。"
 
-#: templates/rom_tools_hub.html:284
+#: templates/rom_tools_hub.html:299
 msgid ""
 "Link the same game from different regions so the Library shows it once. "
 "Review the groups RetroDB suggests, or link versions by hand on a game "
 "page."
 msgstr "关联不同地区的同一游戏，让游戏库只显示一次。审阅 RetroDB 建议的分组，或在游戏页面手动关联版本。"
 
-#: templates/rom_tools_hub.html:297
+#: templates/rom_tools_hub.html:312
 msgid ""
 "Fill the empty fields of a whole system with AI, choosing which fields, "
 "the game's official name among them."
 msgstr "用 AI 填写整个系统中的空白字段,可选择要填的字段,其中包括游戏的正式名称。"
 
-#: templates/rom_tools_hub.html:300
+#: templates/rom_tools_hub.html:315
 msgid "Needs an AI provider (Settings > Scraping)"
 msgstr "需要 AI 提供方（设置 > 抓取）"
 
-#: templates/rom_tools_hub.html:308 templates/rom_tools_hub.html:506
+#: templates/rom_tools_hub.html:323 templates/rom_tools_hub.html:521
 msgid "Backfill Alternate Titles"
 msgstr "回填别名标题"
 
-#: templates/rom_tools_hub.html:311
+#: templates/rom_tools_hub.html:326
 msgid ""
 "Scan your library for regional / alternate game titles (e.g. "
 "&ldquo;Action in New York&rdquo; = &ldquo;S.C.A.T.&rdquo; = &ldquo;Final "
@@ -13778,26 +13924,26 @@ msgstr ""
 "&ldquo;S.C.A.T.&rdquo; = &ldquo;Final "
 "Mission&rdquo;），无需重新抓取媒体。使用抓取时会触发的相同 IGDB 和 ScreenScraper 搜索结果，仅提取别名。"
 
-#: templates/rom_tools_hub.html:314
+#: templates/rom_tools_hub.html:329
 msgid "Metadata only &middot; no media downloads"
 msgstr "仅元数据 &middot; 不下载媒体"
 
-#: templates/rom_tools_hub.html:321 templates/rom_tools_hub.html:565
+#: templates/rom_tools_hub.html:336 templates/rom_tools_hub.html:580
 msgid "Fix Regions from File Names"
 msgstr "根据文件名修复地区"
 
-#: templates/rom_tools_hub.html:324
+#: templates/rom_tools_hub.html:339
 msgid ""
 "The AI used to guess a game's region even when its file name said, so a "
 "(USA) file could be listed as Japan. This gives those games the region in"
 " their file name."
 msgstr "AI 以前即使文件名已写明,也会猜测游戏的地区,导致 (USA) 文件被列为日本。此功能会为这些游戏设置文件名中的地区。"
 
-#: templates/rom_tools_hub.html:334 templates/rom_tools_hub.html:579
+#: templates/rom_tools_hub.html:349 templates/rom_tools_hub.html:594
 msgid "Tidy Genres, Perspectives and Modes"
 msgstr "整理类型、视角和模式"
 
-#: templates/rom_tools_hub.html:337
+#: templates/rom_tools_hub.html:352
 msgid ""
 "Sources name the same thing differently, so one genre could appear as "
 "both RPG and Role Playing Game, and a filter missed games. This gives "
@@ -13806,21 +13952,21 @@ msgstr ""
 "不同来源对同一事物的叫法不同,所以同一个类型可能同时显示为 RPG 和 Role Playing "
 "Game,导致筛选时漏掉一些游戏。此操作会让每个游戏使用统一的名称。"
 
-#: templates/rom_tools_hub.html:350
+#: templates/rom_tools_hub.html:365
 msgid ""
 "Gives MAME games their real names, years and makers from MAME's own list,"
 " and leaves the files alone."
 msgstr "根据 MAME 自带的列表,为 MAME 游戏填入真实名称、年份和厂商,不改动文件。"
 
-#: templates/rom_tools_hub.html:353
+#: templates/rom_tools_hub.html:368
 msgid "Needs a MAME list file"
 msgstr "需要 MAME 列表文件"
 
-#: templates/rom_tools_hub.html:360 templates/rom_tools_hub.html:593
+#: templates/rom_tools_hub.html:375 templates/rom_tools_hub.html:608
 msgid "Tidy Release Dates"
 msgstr "整理发行日期"
 
-#: templates/rom_tools_hub.html:363
+#: templates/rom_tools_hub.html:378
 msgid ""
 "Older scrapes stored a date known only by its year as 1 January or 31 "
 "December, as if the day were known. This cuts those dates back to the "
@@ -13829,18 +13975,18 @@ msgstr ""
 "旧版抓取会把只知道年份的日期存成 1 月 1 日或 12 月 31 "
 "日,好像具体日期是已知的一样。此操作会把这些日期还原为只保留年份或月份,以便重新抓取时填入真实日期。"
 
-#: templates/rom_tools_hub.html:375 templates/rom_tools_hub.html:607
+#: templates/rom_tools_hub.html:390 templates/rom_tools_hub.html:622
 msgid "Check Saved Play Times"
 msgstr "检查已保存的游玩时间"
 
-#: templates/rom_tools_hub.html:378
+#: templates/rom_tools_hub.html:393
 msgid ""
 "Older lookups could save the play time of a sequel, or of another game "
 "with the same name on another system. This sends those matches to the "
 "review page, where you keep or clear each one."
 msgstr "旧版查询可能会保存续作的游玩时间,或其他系统上同名游戏的游玩时间。此操作会将这些匹配发送到审核页面,由你逐个选择保留或清除。"
 
-#: templates/rom_tools_hub.html:392
+#: templates/rom_tools_hub.html:407
 msgid ""
 "Fetch play times (IGDB first, then RAWG) for every game. High-confidence "
 "primary-title matches apply automatically; alt-title matches and low-"
@@ -13850,43 +13996,43 @@ msgstr ""
 "为每款游戏获取游玩时长（先 IGDB，再 "
 "RAWG）。高置信度的主标题匹配会自动应用；备用标题匹配和低置信度结果会排入审核队列，便于你批量批准或拒绝。"
 
-#: templates/rom_tools_hub.html:395
+#: templates/rom_tools_hub.html:410
 msgid "Uses stored alternate titles"
 msgstr "使用已存储的别名标题"
 
-#: templates/rom_tools_hub.html:406
+#: templates/rom_tools_hub.html:421
 msgid ""
 "Review and approve play time matches that were flagged during a bulk "
 "lookup &mdash; alt-title matches and anything below the confidence "
 "threshold."
 msgstr "审核并批准批量查询中被标记的游玩时长匹配 &mdash; 备用标题匹配以及低于置信度阈值的所有结果。"
 
-#: templates/rom_tools_hub.html:409
+#: templates/rom_tools_hub.html:424
 msgid "Requires review"
 msgstr "需要审核"
 
-#: templates/rom_tools_hub.html:418
+#: templates/rom_tools_hub.html:433
 msgid "Pictures"
 msgstr ""
 
-#: templates/_macros/nav_tabs.html:60 templates/rom_tools_hub.html:423
+#: templates/_macros/nav_tabs.html:60 templates/rom_tools_hub.html:438
 #: templates/screenshot_dedup.html:5
 msgid "Screenshot Dedup"
 msgstr "截图去重"
 
-#: templates/rom_tools_hub.html:426
+#: templates/rom_tools_hub.html:441
 msgid ""
 "Find and remove duplicate screenshots per game using exact file hash or "
 "visual similarity matching. Free up storage and clean up your media "
 "library."
 msgstr "使用精确文件哈希或视觉相似度匹配，查找并删除每个游戏的重复截图。释放存储空间，清理你的媒体库。"
 
-#: templates/_macros/nav_tabs.html:61 templates/rom_tools_hub.html:436
+#: templates/_macros/nav_tabs.html:61 templates/rom_tools_hub.html:451
 #: templates/screenshot_review.html:5 templates/screenshot_review.html:61
 msgid "Screenshot Review"
 msgstr "截图审查"
 
-#: templates/rom_tools_hub.html:439
+#: templates/rom_tools_hub.html:454
 msgid ""
 "Find screenshots that may show another system’s version of a game. ZX "
 "Spectrum, Commodore 64 and Game Boy shots are listed with the most "
@@ -13895,13 +14041,13 @@ msgstr ""
 "查找可能是其他系统版本的游戏截图。ZX Spectrum、Commodore 64 和 Game Boy "
 "的截图会按可疑程度从高到低列出,由你决定是否移除。"
 
-#: templates/_macros/nav_tabs.html:62 templates/rom_tools_hub.html:449
+#: templates/_macros/nav_tabs.html:62 templates/rom_tools_hub.html:464
 #: templates/ss_region_repair.html:5 templates/ss_region_repair.html:98
 #: templates/ss_region_repair.html:117 templates/ss_region_repair.html:139
 msgid "Fix Box and Manual Regions"
 msgstr "修复包装盒和说明书地区"
 
-#: templates/rom_tools_hub.html:452 templates/ss_region_repair.html:99
+#: templates/rom_tools_hub.html:467 templates/ss_region_repair.html:99
 msgid ""
 "Older ScreenScraper scrapes could give a game another region's box or "
 "manual, such as a European box on a USA game. This looks each one up "
@@ -13911,19 +14057,19 @@ msgstr ""
 "旧版 ScreenScraper "
 "抓取可能给游戏配上其他地区的包装盒或说明书,例如美版游戏配了欧版包装盒。此功能会重新查询每一项,并替换为正确地区的版本。来自其他来源的图片不会改动。"
 
-#: templates/rom_tools_hub.html:455
+#: templates/rom_tools_hub.html:470
 msgid "ScreenScraper account found"
 msgstr "已找到 ScreenScraper 账户"
 
-#: templates/rom_tools_hub.html:455 templates/ss_region_repair.html:106
+#: templates/rom_tools_hub.html:470 templates/ss_region_repair.html:106
 msgid "Needs a ScreenScraper account"
 msgstr "需要 ScreenScraper 账户"
 
-#: templates/rom_tools_hub.html:463 templates/rom_tools_hub.html:705
+#: templates/rom_tools_hub.html:478 templates/rom_tools_hub.html:720
 msgid "Image Resizer"
 msgstr "图片尺寸调整"
 
-#: templates/rom_tools_hub.html:466
+#: templates/rom_tools_hub.html:481
 msgid ""
 "Standardize all images to consistent sizes using AI upscaling (Real-"
 "ESRGAN) for small images and Lanczos downscaling for large ones. Targets "
@@ -13933,7 +14079,7 @@ msgstr ""
 "使用 AI 放大（Real-ESRGAN）处理小图、Lanczos 缩小处理大图，将所有图片标准化为一致的尺寸。封面/截图目标高度为 "
 "1080px，手柄/硬件图目标最长边为 1280px。"
 
-#: templates/rom_tools_hub.html:479
+#: templates/rom_tools_hub.html:494
 msgid ""
 "Builds a turning 3D box, on the real case for its console, for every "
 "scraped game with a cover. A scrape now does this by itself; this is for "
@@ -13942,18 +14088,18 @@ msgstr ""
 "为每个有封面的已抓取游戏构建可旋转的 3D 盒子，使用其主机的真实盒型。现在抓取时会自动完成；此功能用于处理之前抓取的游戏。从 Slipcase "
 "导入的盒子不会被更改。"
 
-#: templates/rom_tools_hub.html:489 templates/rom_tools_hub.html:621
+#: templates/rom_tools_hub.html:504 templates/rom_tools_hub.html:636
 msgid "Clear RAWG Pictures from Box Art"
 msgstr "清除包装封面中的 RAWG 图片"
 
-#: templates/rom_tools_hub.html:492
+#: templates/rom_tools_hub.html:507
 msgid ""
 "RAWG has no box art, so older scrapes saved a background picture or "
 "screenshot as the cover, and that blocks a real cover. This clears those "
 "pictures so a scrape can find real covers."
 msgstr "RAWG 没有包装封面,所以旧版抓取把背景图或截图保存成了封面,导致无法使用真正的封面。此功能会清除这些图片,以便抓取时找到真正的封面。"
 
-#: templates/rom_tools_hub.html:507
+#: templates/rom_tools_hub.html:522
 msgid ""
 "Scan every scraped game for alternate / regional titles using IGDB and "
 "ScreenScraper search results.\n"
@@ -13969,55 +14115,55 @@ msgstr ""
 "\n"
 "游戏库较大时可能需要一些时间。"
 
-#: templates/rom_tools_hub.html:517
+#: templates/rom_tools_hub.html:532
 msgid "Alt-titles backfill started"
 msgstr "已开始回填别名标题"
 
-#: templates/rom_tools_hub.html:523
+#: templates/rom_tools_hub.html:538
 msgid "Failed to start backfill"
 msgstr "启动回填失败"
 
-#: templates/rom_tools_hub.html:568
+#: templates/rom_tools_hub.html:583
 msgid "No game has an AI region that its file name contradicts."
 msgstr "没有游戏的 AI 地区与文件名不符。"
 
-#: templates/rom_tools_hub.html:571
+#: templates/rom_tools_hub.html:586
 msgid "Could not fix the regions"
 msgstr "无法修复地区"
 
-#: templates/rom_tools_hub.html:582
+#: templates/rom_tools_hub.html:597
 msgid "Every game already uses these names."
 msgstr "所有游戏都已使用这些名称。"
 
-#: templates/rom_tools_hub.html:585
+#: templates/rom_tools_hub.html:600
 msgid "Could not tidy the names"
 msgstr "无法整理名称"
 
-#: templates/rom_tools_hub.html:596
+#: templates/rom_tools_hub.html:611
 msgid "No release dates need tidying."
 msgstr "没有需要整理的发行日期。"
 
-#: templates/rom_tools_hub.html:599
+#: templates/rom_tools_hub.html:614
 msgid "Could not tidy the release dates"
 msgstr "无法整理发行日期"
 
-#: templates/rom_tools_hub.html:610
+#: templates/rom_tools_hub.html:625
 msgid "No saved play time looks wrong."
 msgstr "没有发现看起来有误的已保存游玩时间。"
 
-#: templates/rom_tools_hub.html:613
+#: templates/rom_tools_hub.html:628
 msgid "Could not check the saved play times"
 msgstr "无法检查已保存的游玩时间"
 
-#: templates/rom_tools_hub.html:624
+#: templates/rom_tools_hub.html:639
 msgid "No game uses a RAWG picture as its box art."
 msgstr "没有游戏使用 RAWG 图片作为包装封面。"
 
-#: templates/rom_tools_hub.html:627
+#: templates/rom_tools_hub.html:642
 msgid "Could not clear the pictures"
 msgstr "无法清除图片"
 
-#: templates/rom_tools_hub.html:637
+#: templates/rom_tools_hub.html:652
 msgid ""
 "Fetch play times (IGDB first, then RAWG) for every game.\n"
 "\n"
@@ -14036,15 +14182,15 @@ msgstr ""
 "\n"
 "默认只处理没有游玩时长的游戏。各来源会限制响应速度，因此这会在后台缓慢运行——你可以离开此页面。"
 
-#: templates/rom_tools_hub.html:647
+#: templates/rom_tools_hub.html:662
 msgid "Play time lookup started — queued matches will appear on the review page"
 msgstr "游玩时长查询已开始——排队的匹配项将显示在审核页面"
 
-#: templates/rom_tools_hub.html:653
+#: templates/rom_tools_hub.html:668
 msgid "Failed to start the play time lookup"
 msgstr "无法开始游玩时长查询"
 
-#: templates/rom_tools_hub.html:684
+#: templates/rom_tools_hub.html:699
 msgid ""
 "Build a 3D box for every scraped game that has a cover and no box yet.\n"
 "\n"
@@ -14056,11 +14202,11 @@ msgstr ""
 "\n"
 "它会在后台逐个处理游戏，因此你可以继续使用 RetroDB，也可以离开此页面。盒子已是最新的游戏会被跳过。"
 
-#: templates/rom_tools_hub.html:695
+#: templates/rom_tools_hub.html:710
 msgid "Building 3D boxes started"
 msgstr "已开始构建 3D 盒子"
 
-#: templates/rom_tools_hub.html:706
+#: templates/rom_tools_hub.html:721
 msgid ""
 "Standardize all images to consistent sizes:\n"
 "\n"
@@ -14083,11 +14229,11 @@ msgstr ""
 "\n"
 "对于大型收藏,这可能需要一段时间。"
 
-#: templates/rom_tools_hub.html:716
+#: templates/rom_tools_hub.html:731
 msgid "Image standardization started"
 msgstr "图片标准化已开始"
 
-#: templates/rom_tools_hub.html:722
+#: templates/rom_tools_hub.html:737
 msgid "Failed to start image resize"
 msgstr "启动图片调整失败"
 
@@ -14154,100 +14300,110 @@ msgstr "chdman 路径"
 msgid "Path to chdman executable (use \"chdman\" if in PATH)"
 msgstr "chdman 可执行文件的路径(如已在 PATH 中,请填写 \"chdman\")"
 
-#: templates/rom_tools_settings.html:265
+#: templates/rom_tools_settings.html:262
+msgid "Keep deleted ROM files (days)"
+msgstr ""
+
+#: templates/rom_tools_settings.html:264
+msgid ""
+"Files the tools delete wait in the Recycle Bin this long and can be "
+"restored. They use disk space until then. 0 deletes them at once."
+msgstr ""
+
+#: templates/rom_tools_settings.html:271
 msgid "Archive Scanner Settings"
 msgstr "压缩包扫描设置"
 
-#: templates/rom_tools_settings.html:273
+#: templates/rom_tools_settings.html:279
 #, python-format
 msgid ""
 "Archive types and scan options (corruption check, M3U creation, unwanted "
 "file removal) are configured directly on the %(link)s page."
 msgstr "压缩包类型和扫描选项(损坏检查、创建 M3U、移除多余文件)可直接在 %(link)s 页面中配置。"
 
-#: templates/rom_tools_settings.html:278
+#: templates/rom_tools_settings.html:284
 msgid "Unwanted File Extensions"
 msgstr "多余文件扩展名"
 
-#: templates/rom_tools_settings.html:278
+#: templates/rom_tools_settings.html:284
 msgid "(files to flag/remove during scans)"
 msgstr "(扫描时要标记/移除的文件)"
 
-#: templates/rom_tools_settings.html:283
+#: templates/rom_tools_settings.html:289
 msgid "Enter extension (e.g., .txt, .nfo)"
 msgstr "输入扩展名(例如 .txt、.nfo)"
 
-#: templates/rom_tools_settings.html:286
+#: templates/rom_tools_settings.html:292
 msgid ""
 "Extensions for files to flag as unwanted (e.g., .txt, .nfo, .url). These "
 "are used when scanning archives for unwanted files."
 msgstr "要标记为多余文件的扩展名(例如 .txt、.nfo、.url)。扫描压缩包中的多余文件时会用到。"
 
-#: templates/rom_tools_settings.html:297
+#: templates/rom_tools_settings.html:303
 msgid "Default Excluded Folders"
 msgstr "默认排除的文件夹"
 
-#: templates/rom_tools_settings.html:297
+#: templates/rom_tools_settings.html:303
 msgid "(folders to skip during scans)"
 msgstr "(扫描时跳过的文件夹)"
 
-#: templates/rom_tools_settings.html:305
+#: templates/rom_tools_settings.html:311
 msgid "Folder names to skip during archive scans (e.g., mame, ps3, xbox360)"
 msgstr "扫描压缩包时要跳过的文件夹名称(例如 mame、ps3、xbox360)"
 
-#: templates/rom_tools_settings.html:312
+#: templates/rom_tools_settings.html:318
 msgid "CHD Converter Settings"
 msgstr "CHD 转换器设置"
 
-#: templates/rom_tools_settings.html:322
+#: templates/rom_tools_settings.html:328
 msgid "Verify CHD files after conversion"
 msgstr "转换后验证 CHD 文件"
 
-#: templates/rom_tools_settings.html:329
+#: templates/rom_tools_settings.html:335
 msgid "Delete original files after successful conversion"
 msgstr "转换成功后删除原始文件"
 
-#: templates/rom_tools_settings.html:336
+#: templates/rom_tools_settings.html:342
 msgid "Skip files that already have CHD versions"
 msgstr "跳过已有 CHD 版本的文件"
 
-#: templates/rom_tools_settings.html:344
+#: templates/rom_tools_settings.html:350
 msgid "Duplicate Finder Defaults"
 msgstr "重复项查找器默认设置"
 
-#: templates/rom_tools_settings.html:348
+#: templates/rom_tools_settings.html:354
 msgid "Default Options"
 msgstr "默认选项"
 
-#: templates/rom_tools_settings.html:354
+#: templates/rom_tools_settings.html:360
 msgid "Ignore region tags (USA, Europe, Japan) when comparing names"
 msgstr "比较名称时忽略地区标签(USA、Europe、Japan)"
 
-#: templates/rom_tools_settings.html:361
+#: templates/rom_tools_settings.html:367
 msgid "Include archives (.zip, .7z, .rar) in duplicate scan"
 msgstr "重复项扫描时包含压缩包(.zip、.7z、.rar)"
 
-#: templates/rom_tools_settings.html:364
+#: templates/rom_tools_settings.html:370
 msgid "Detection method can be selected directly on the Duplicate Finder page."
 msgstr "检测方式可直接在重复项查找器页面中选择。"
 
-#: templates/rom_tools_settings.html:373
+#: templates/rom_tools_settings.html:379
 msgid "Save Settings"
 msgstr "保存设置"
 
-#: templates/rom_tools_settings.html:374
+#: templates/rom_tools_settings.html:380
 msgid "Reset to Defaults"
 msgstr "恢复默认设置"
 
-#: templates/rom_tools_settings.html:392
+#: templates/rom_tools_settings.html:398
 msgid "No patterns defined"
 msgstr "未定义任何规则"
 
-#: templates/rom_tools_settings.html:510 templates/settings.html:2670
+#: templates/rom_tools_settings.html:517 templates/settings.html:2670
 msgid "Settings saved successfully!"
 msgstr "设置已成功保存!"
 
-#: templates/rom_tools_settings.html:512 templates/rom_tools_settings.html:515
+#: templates/rom_tools_settings.html:519 templates/rom_tools_settings.html:522
 #: templates/settings.html:1255 templates/settings.html:1301
 #: templates/settings.html:1512 templates/settings.html:1562
 #: templates/settings.html:1968
@@ -14255,11 +14411,11 @@ msgstr "设置已成功保存!"
 msgid "Error saving settings: {error}"
 msgstr "保存设置出错:{error}"
 
-#: templates/rom_tools_settings.html:520
+#: templates/rom_tools_settings.html:527
 msgid "Reset Settings"
 msgstr "重置设置"
 
-#: templates/rom_tools_settings.html:520
+#: templates/rom_tools_settings.html:527
 msgid "Reset all ROM Tools settings to defaults?"
 msgstr "要将所有 ROM 工具设置重置为默认值吗?"
 
@@ -14755,10 +14911,6 @@ msgstr "备份出错:{error}"
 #: templates/settings.html:1873
 msgid "No backups found. Create one to get started."
 msgstr "未找到备份。请先创建一个。"
-
-#: templates/settings.html:1886
-msgid "Restore"
-msgstr "恢复"
 
 #: templates/settings.html:1895
 msgid "Error loading backups"

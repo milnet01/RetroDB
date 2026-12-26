@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 17:29+0200\n"
+"POT-Creation-Date: 2026-12-26 17:40+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -83,7 +83,7 @@ msgid "Alternate titles backfill"
 msgstr "Recupero dei titoli alternativi"
 
 #: app.py:1511 templates/_macros/nav_tabs.html:59 templates/mame_names.html:6
-#: templates/mame_names.html:27 templates/rom_tools_hub.html:347
+#: templates/mame_names.html:27 templates/rom_tools_hub.html:362
 msgid "MAME Names"
 msgstr "MAME Names"
 
@@ -178,7 +178,7 @@ msgstr "Nessun gioco nella libreria"
 msgid "Setup has already been completed"
 msgstr "La configurazione è già stata completata"
 
-#: app.py:1925 routes/settings.py:562 routes/tools.py:497
+#: app.py:1925 routes/settings.py:562 routes/tools.py:521
 msgid "Permission denied"
 msgstr "Autorizzazione negata"
 
@@ -2337,7 +2337,7 @@ msgstr ""
 msgid "This folder has nothing in it"
 msgstr ""
 
-#: routes/reports.py:443
+#: routes/reports.py:443 routes/tools.py:1696
 msgid ""
 "ROM folder not found. Check the drive is connected, or set it in Settings"
 " → Paths."
@@ -2382,8 +2382,8 @@ msgstr ""
 msgid "Missing required parameters"
 msgstr "Parametri obbligatori mancanti"
 
-#: routes/reports.py:795 routes/reports.py:805 routes/tools.py:677
-#: routes/tools.py:741 routes/tools.py:794
+#: routes/reports.py:795 routes/reports.py:805 routes/tools.py:701
+#: routes/tools.py:766 routes/tools.py:819
 msgid "Invalid path"
 msgstr "Percorso non valido"
 
@@ -2392,7 +2392,7 @@ msgstr "Percorso non valido"
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s esiste già. Spostalo o rinominalo prima."
 
-#: routes/reports.py:820 routes/tools.py:1633
+#: routes/reports.py:820 routes/tools.py:1659
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "File non trovato: %(path)s"
@@ -2470,7 +2470,7 @@ msgstr "File di log non valido"
 msgid "The log file could not be read"
 msgstr "Impossibile leggere il file di log"
 
-#: routes/scrape_logs.py:127 routes/tools.py:680
+#: routes/scrape_logs.py:127 routes/tools.py:704
 msgid "File not found"
 msgstr "File non trovato"
 
@@ -2614,17 +2614,17 @@ msgid "The backup could not be copied in; nothing was changed."
 msgstr "Non è stato possibile copiare il Backup; non è stato modificato nulla."
 
 #: routes/settings.py:543 routes/settings.py:620 routes/settings.py:668
-#: routes/tools.py:427 services/js_i18n_strings.py:998
+#: routes/tools.py:451 services/js_i18n_strings.py:998
 #: templates/settings.html:875 templates/settings.html:2674
 msgid "Failed to save settings"
 msgstr "Impossibile salvare le impostazioni"
 
-#: routes/settings.py:599 routes/tools.py:419
+#: routes/settings.py:599 routes/tools.py:443
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "Chiave di impostazione sconosciuta: %(key)s"
 
-#: routes/settings.py:605 routes/tools.py:422
+#: routes/settings.py:605 routes/tools.py:446
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "Valore non valido per '%(key)s': %(reason)s"
@@ -2691,15 +2691,15 @@ msgstr "Tipo di sistema aggiornato a %(type)s"
 msgid "Invalid scan path"
 msgstr "Percorso di scansione non valido"
 
-#: routes/tools.py:405
+#: routes/tools.py:429
 msgid "Administrator privileges required"
 msgstr "Privilegi di amministratore richiesti"
 
-#: routes/tools.py:409
+#: routes/tools.py:433
 msgid "Settings payload must be an object"
 msgstr "Il payload delle impostazioni deve essere un oggetto"
 
-#: routes/tools.py:412
+#: routes/tools.py:436
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was saved. Fix"
 " or remove data/rom_tools_config.json."
@@ -2707,50 +2707,50 @@ msgstr ""
 "Le impostazioni salvate di ROM Tools non possono essere lette, quindi non"
 " è stato salvato nulla. Correggi o rimuovi data/rom_tools_config.json."
 
-#: routes/tools.py:446
+#: routes/tools.py:470
 msgid "Set the ROM folder in Settings first"
 msgstr "Imposta prima la cartella delle ROM nelle Impostazioni"
 
-#: routes/tools.py:462 routes/tools.py:1482
+#: routes/tools.py:486 routes/tools.py:1510
 #, python-format
 msgid "Path does not exist: %(path)s"
 msgstr "Il percorso non esiste: %(path)s"
 
-#: routes/tools.py:528
+#: routes/tools.py:552
 msgid "Task not found"
 msgstr "Attività non trovata"
 
-#: routes/tools.py:565 routes/tools.py:583 routes/tools.py:605
+#: routes/tools.py:589 routes/tools.py:607 routes/tools.py:629
 msgid "Only an admin or the person who started this task can change it"
 msgstr ""
 "Solo un amministratore o la persona che ha avviato questa attività può "
 "modificarla"
 
-#: routes/tools.py:575 routes/tools.py:597
+#: routes/tools.py:599 routes/tools.py:621
 msgid "Task not found or not running"
 msgstr "Attività non trovata o non in esecuzione"
 
-#: routes/tools.py:619
+#: routes/tools.py:643
 msgid "Task not found or not paused"
 msgstr "Attività non trovata o non in pausa"
 
-#: routes/tools.py:674 routes/tools.py:738 routes/tools.py:791
+#: routes/tools.py:698 routes/tools.py:763 routes/tools.py:816
 msgid "No path provided"
 msgstr "Nessun percorso fornito"
 
-#: routes/tools.py:709
+#: routes/tools.py:733
 msgid "No archive path provided"
 msgstr "Nessun percorso di archivio fornito"
 
-#: routes/tools.py:712
+#: routes/tools.py:736
 msgid "Invalid archive path"
 msgstr "Percorso di archivio non valido"
 
-#: routes/tools.py:715
+#: routes/tools.py:739
 msgid "No files to remove"
 msgstr "Nessun file da rimuovere"
 
-#: routes/tools.py:746
+#: routes/tools.py:771
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was removed. "
 "Fix or remove data/rom_tools_config.json."
@@ -2758,74 +2758,74 @@ msgstr ""
 "Impossibile leggere le impostazioni salvate di Strumenti ROM, quindi non "
 "è stato rimosso nulla. Correggi o rimuovi data/rom_tools_config.json."
 
-#: routes/tools.py:788
+#: routes/tools.py:813
 msgid "move_to_staging must be true or false"
 msgstr "move_to_staging deve essere vero o falso"
 
-#: routes/tools.py:825
+#: routes/tools.py:850
 msgid "delete_archives must be true or false"
 msgstr "delete_archives deve essere vero o falso"
 
-#: routes/tools.py:828
+#: routes/tools.py:853
 msgid "No paths provided"
 msgstr "Nessun percorso fornito"
 
-#: routes/tools.py:917
+#: routes/tools.py:942
 msgid "This system's emulator cannot read CHD files"
 msgstr "L'emulatore di questo sistema non può leggere i file CHD"
 
-#: routes/tools.py:919
+#: routes/tools.py:944
 msgid "A .cue or .gdi file lists this as a track; convert that file instead"
 msgstr "Un file .cue o .gdi lo elenca come traccia; converti invece quel file"
 
-#: routes/tools.py:920
+#: routes/tools.py:945
 msgid "chdman cannot read .mds files; convert it to .cue or .iso first"
 msgstr "chdman non può leggere i file .mds; convertilo prima in .cue o .iso"
 
-#: routes/tools.py:941 routes/tools.py:1073
+#: routes/tools.py:966 routes/tools.py:1101
 msgid "chdman not found. Please install MAME tools."
 msgstr "chdman non trovato. Installa gli strumenti MAME."
 
-#: routes/tools.py:1159
+#: routes/tools.py:1187
 msgid "chdman not found"
 msgstr "chdman non trovato"
 
-#: routes/tools.py:1476
+#: routes/tools.py:1504
 #, python-format
 msgid "Unknown duplicate method: %(method)s"
 msgstr "Metodo duplicati sconosciuto: %(method)s"
 
-#: routes/tools.py:1546 routes/tools.py:1606 routes/tools.py:1919
+#: routes/tools.py:1574 routes/tools.py:1635 routes/tools.py:2011
 msgid "These scan results have expired. Scan again, then delete."
 msgstr ""
 "Questi risultati della scansione sono scaduti. Esegui di nuovo la "
 "scansione, poi elimina."
 
-#: routes/tools.py:1555
+#: routes/tools.py:1583
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "Conserva almeno una copia di ogni gioco. Non è stato eliminato nulla."
 
-#: routes/tools.py:1565
+#: routes/tools.py:1594
 #, python-format
 msgid "Not in the scan results: %(path)s"
 msgstr "Non presente nei risultati della scansione: %(path)s"
 
-#: routes/tools.py:1569
+#: routes/tools.py:1598
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "Percorso non valido: %(path)s"
 
-#: routes/tools.py:1574 routes/tools.py:1611
+#: routes/tools.py:1603 routes/tools.py:1640
 #, python-format
 msgid "A playlist lists this disc: %(path)s"
 msgstr "Una playlist include questo disco: %(path)s"
 
-#: routes/tools.py:1586
+#: routes/tools.py:1615
 #, python-format
 msgid "Not deleted, because the copy you are keeping is gone: %(path)s"
 msgstr "Non eliminato, perché la copia che stai conservando non c'è più: %(path)s"
 
-#: routes/tools.py:1596
+#: routes/tools.py:1625
 #, python-format
 msgid ""
 "Not deleted, because the copy you are keeping is on another system: "
@@ -2834,36 +2834,54 @@ msgstr ""
 "Non eliminato, perché la copia che stai conservando è su un altro "
 "sistema: %(path)s"
 
-#: routes/tools.py:1616
+#: routes/tools.py:1645
 #, python-format
 msgid "Cannot delete (folder is read-only): %(path)s"
 msgstr "Impossibile eliminare (la cartella è di sola lettura): %(path)s"
 
-#: routes/tools.py:1637
+#: routes/tools.py:1663
 msgid "An error occurred during processing"
 msgstr "Si è verificato un errore durante l'elaborazione"
 
-#: routes/tools.py:1863
+#: routes/tools.py:1675
+msgid "A file with that name is there again. Move it away first, then restore."
+msgstr ""
+
+#: routes/tools.py:1676
+msgid ""
+"The archive has changed since, so it was not replaced. Move it away "
+"first, then restore."
+msgstr ""
+
+#: routes/tools.py:1678
+msgid "That is no longer in the recycle bin."
+msgstr ""
+
+#: routes/tools.py:1713
+msgid "The files could not be moved back. They are still in the recycle bin."
+msgstr ""
+
+#: routes/tools.py:1955
 msgid "This system has no screenshot check"
 msgstr "Questo sistema non ha il controllo degli screenshot"
 
-#: routes/tools.py:1930
+#: routes/tools.py:2022
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "Conserva almeno una copia di ogni screenshot. Non è stato eliminato nulla."
 
-#: routes/tools.py:1942
+#: routes/tools.py:2034
 msgid "Not one of the duplicates the scan found"
 msgstr "Non è uno dei duplicati trovati dalla scansione"
 
-#: routes/tools.py:1958
+#: routes/tools.py:2050
 msgid "The game no longer exists"
 msgstr "Il gioco non esiste più"
 
-#: routes/tools.py:1971
+#: routes/tools.py:2063
 msgid "Not listed on this game"
 msgstr "Non elencato in questo gioco"
 
-#: routes/tools.py:1981
+#: routes/tools.py:2073
 msgid "The copy you are keeping is gone"
 msgstr "La copia che stai conservando non c'è più"
 
@@ -2989,58 +3007,65 @@ msgstr "Gioco non trovato o non è un gioco Xbox"
 msgid "Could not get achievements from Xbox. Try again later."
 msgstr "Impossibile ottenere gli obiettivi da Xbox. Riprova più tardi."
 
-#: scraper/rom_tools.py:144
+#: scraper/rom_tools.py:145
 #, python-format
 msgid "the archive unpacks to more than the limit of %(size)s"
 msgstr "l'archivio decompresso supera il limite di %(size)s"
 
-#: scraper/rom_tools.py:147
+#: scraper/rom_tools.py:148
 #, python-format
 msgid "nothing was unpacked for %(seconds)s seconds"
 msgstr "non è stato decompresso nulla per %(seconds)s secondi"
 
-#: scraper/rom_tools.py:987 scraper/rom_tools.py:1029 scraper/rom_tools.py:1185
+#: scraper/rom_tools.py:1001 scraper/rom_tools.py:1045
+#: scraper/rom_tools.py:1211
 #, python-format
 msgid "Unsupported archive type: %(type)s"
 msgstr "Tipo di archivio non supportato: %(type)s"
 
-#: scraper/rom_tools.py:991 scraper/rom_tools.py:1194
+#: scraper/rom_tools.py:1005 scraper/rom_tools.py:1220
 msgid "The archive could not be read"
 msgstr "Impossibile leggere l'archivio"
 
-#: scraper/rom_tools.py:1032
+#: scraper/rom_tools.py:1048
 #, python-format
 msgid "Archive type %(type)s doesn't support file deletion"
 msgstr "Il tipo di archivio %(type)s non supporta l'eliminazione dei file"
 
-#: scraper/rom_tools.py:1037
+#: scraper/rom_tools.py:1053
 msgid "A name with * or ? cannot be removed from a .7z safely"
 msgstr "Un nome con * o ? non può essere rimosso in sicurezza da un .7z"
 
-#: scraper/rom_tools.py:1042
+#: scraper/rom_tools.py:1058
 msgid "The archive could not be read; nothing removed"
 msgstr "Impossibile leggere l'archivio; non è stato rimosso nulla"
 
-#: scraper/rom_tools.py:1063
+#: scraper/rom_tools.py:1067
+msgid ""
+"The archive could not be copied to the recycle bin, so nothing was "
+"removed. Check the free disk space."
+msgstr ""
+
+#: scraper/rom_tools.py:1087
 msgid "File deletion not supported for this archive type"
 msgstr "L'eliminazione dei file non è supportata per questo tipo di archivio"
 
-#: scraper/rom_tools.py:1080
+#: scraper/rom_tools.py:1104
 msgid "The archive could not be read again to check what was removed"
 msgstr "Impossibile rileggere l'archivio per controllare cosa è stato rimosso"
 
-#: scraper/rom_tools.py:1093
+#: scraper/rom_tools.py:1117
 #, python-format
 msgid "Also removed: %(files)s"
 msgstr "Rimossi anche: %(files)s"
 
-#: scraper/rom_tools.py:1106
+#: scraper/rom_tools.py:1130
 msgid "No files were removed. The filenames may not match exactly."
 msgstr ""
 "Nessun file è stato rimosso. I nomi dei file potrebbero non corrispondere"
 " esattamente."
 
-#: scraper/rom_tools.py:1112
+#: scraper/rom_tools.py:1136
 #, python-format
 msgid ""
 "The %(tool)s tool could not remove the files from the archive (exit code "
@@ -3050,65 +3075,65 @@ msgstr ""
 "(codice di uscita %(code)s). Non è stata confermata la rimozione di "
 "nulla."
 
-#: scraper/rom_tools.py:1118
+#: scraper/rom_tools.py:1142
 msgid "Operation timed out after 120 seconds"
 msgstr "Operazione scaduta dopo 120 secondi"
 
-#: scraper/rom_tools.py:1143
+#: scraper/rom_tools.py:1169
 msgid "No unwanted files found"
 msgstr "Nessun file indesiderato trovato"
 
-#: scraper/rom_tools.py:1149
+#: scraper/rom_tools.py:1175
 msgid "Unwanted patterns match every file in the archive; nothing removed"
 msgstr ""
 "I modelli dei file indesiderati corrispondono a tutti i file "
 "dell'archivio; non è stato rimosso nulla"
 
-#: scraper/rom_tools.py:1181
+#: scraper/rom_tools.py:1207
 #, python-format
 msgid "Archive not found: %(path)s"
 msgstr "Archivio non trovato: %(path)s"
 
-#: scraper/rom_tools.py:1201
+#: scraper/rom_tools.py:1227
 msgid "No ROM files found in archive"
 msgstr "Nessun file ROM trovato nell'archivio"
 
-#: scraper/rom_tools.py:1216 scraper/rom_tools.py:1230
+#: scraper/rom_tools.py:1242 scraper/rom_tools.py:1256
 #, python-format
 msgid "%(name)s already exists; move or rename it first"
 msgstr "%(name)s esiste già; spostalo o rinominalo prima"
 
-#: scraper/rom_tools.py:1245
+#: scraper/rom_tools.py:1271
 #, python-format
 msgid "Extraction not supported for %(type)s"
 msgstr "Estrazione non supportata per %(type)s"
 
-#: scraper/rom_tools.py:1251
+#: scraper/rom_tools.py:1277
 msgid "Unknown extraction error"
 msgstr "Errore di estrazione sconosciuto"
 
-#: scraper/rom_tools.py:1253
+#: scraper/rom_tools.py:1279
 #, python-format
 msgid "Extraction failed: %(reason)s"
 msgstr "Estrazione non riuscita: %(reason)s"
 
-#: scraper/rom_tools.py:1300
+#: scraper/rom_tools.py:1326
 msgid "Extraction succeeded but no ROM files found in extracted folder"
 msgstr ""
 "Estrazione riuscita, ma nella cartella estratta non è stato trovato alcun"
 " file ROM"
 
-#: scraper/rom_tools.py:1303
+#: scraper/rom_tools.py:1329
 msgid "Not every disc listed in the archive was found after unpacking"
 msgstr ""
 "Dopo l'estrazione non sono stati trovati tutti i dischi elencati "
 "nell'archivio"
 
-#: scraper/rom_tools.py:1351
+#: scraper/rom_tools.py:1377
 msgid "Extraction timed out after 5 minutes"
 msgstr "Estrazione scaduta dopo 5 minuti"
 
-#: scraper/rom_tools.py:1394
+#: scraper/rom_tools.py:1420
 #, python-format
 msgid "Failed to create staging folder: %(reason)s"
 msgstr "Impossibile creare la cartella di appoggio: %(reason)s"
@@ -3715,9 +3740,9 @@ msgstr "TUTTI I SISTEMI"
 
 #: services/js_i18n_strings.py:776 templates/_settings_tabs/account.html:736
 #: templates/archive_scanner.html:686 templates/list_detail.html:47
-#: templates/multi_disc_organizer.html:180 templates/reports.html:436
-#: templates/reports.html:519 templates/reports.html:582
-#: templates/settings.html:3020
+#: templates/multi_disc_organizer.html:180 templates/recycle_bin.html:48
+#: templates/reports.html:436 templates/reports.html:519
+#: templates/reports.html:582 templates/settings.html:3020
 msgid "Actions"
 msgstr "Azioni"
 
@@ -3888,8 +3913,8 @@ msgstr "Sfondo rimosso"
 msgid "Bonus/Extra Disc"
 msgstr "Disco bonus/extra"
 
-#: services/js_i18n_strings.py:815 templates/rom_tools_hub.html:476
-#: templates/rom_tools_hub.html:683
+#: services/js_i18n_strings.py:815 templates/rom_tools_hub.html:491
+#: templates/rom_tools_hub.html:698
 msgid "Build 3D Boxes"
 msgstr "Crea scatole 3D"
 
@@ -4546,7 +4571,7 @@ msgstr "Voci unite."
 #: templates/controllers.html:1094 templates/controllers.html:1112
 #: templates/controllers.html:1143 templates/controllers.html:1193
 #: templates/controllers.html:1197 templates/dashboard.html:1234
-#: templates/duplicate_finder.html:647 templates/duplicate_finder.html:650
+#: templates/duplicate_finder.html:652 templates/duplicate_finder.html:655
 #: templates/local_trophy_detail.html:342
 #: templates/local_trophy_detail.html:423
 #: templates/local_trophy_detail.html:440
@@ -4556,8 +4581,8 @@ msgstr "Voci unite."
 #: templates/multi_disc_organizer.html:351
 #: templates/multi_disc_organizer.html:354 templates/reports.html:1490
 #: templates/reports.html:1493 templates/reports.html:1559
-#: templates/reports.html:1562 templates/rom_tools_settings.html:512
-#: templates/rom_tools_settings.html:515 templates/settings.html:2245
+#: templates/reports.html:1562 templates/rom_tools_settings.html:519
+#: templates/rom_tools_settings.html:522 templates/settings.html:2245
 #: templates/settings.html:2399 templates/settings.html:2821
 #: templates/settings.html:2825 templates/settings.html:2844
 #: templates/settings.html:2848 templates/settings.html:2919
@@ -5203,8 +5228,8 @@ msgstr "File di log eliminato"
 msgid "Look Up Play Time"
 msgstr "Cerca il tempo di gioco"
 
-#: services/js_i18n_strings.py:1092 templates/rom_tools_hub.html:389
-#: templates/rom_tools_hub.html:636
+#: services/js_i18n_strings.py:1092 templates/rom_tools_hub.html:404
+#: templates/rom_tools_hub.html:651
 msgid "Look Up Play Times"
 msgstr "Cerca i tempi di gioco"
 
@@ -5390,8 +5415,8 @@ msgstr "Gioco successivo"
 
 #: services/js_i18n_strings.py:1127 templates/_bulk_edit_modal.html:134
 #: templates/_modals/edit_modal.html:172 templates/compare_games.html:113
-#: templates/compare_games.html:128 templates/duplicate_finder.html:459
-#: templates/duplicate_finder.html:460 templates/game_detail.html:325
+#: templates/compare_games.html:128 templates/duplicate_finder.html:460
+#: templates/duplicate_finder.html:461 templates/game_detail.html:325
 #: templates/game_detail.html:800 templates/game_detail.html:868
 msgid "No"
 msgstr "No"
@@ -5790,7 +5815,7 @@ msgstr "Elaborazione delle immagini…"
 
 #: services/js_i18n_strings.py:1216 templates/archive_scanner.html:1161
 #: templates/chd_converter.html:224 templates/chd_verify.html:262
-#: templates/duplicate_finder.html:367 templates/game_imports.html:425
+#: templates/duplicate_finder.html:368 templates/game_imports.html:425
 #: templates/psn_trophies.html:1589 templates/screenshot_dedup.html:366
 msgid "Processing..."
 msgstr "Elaborazione in corso..."
@@ -5877,7 +5902,7 @@ msgstr "Ricarica la pagina"
 #: templates/_settings_tabs/account.html:224
 #: templates/_settings_tabs/library.html:175 templates/archive_scanner.html:994
 #: templates/compare_games.html:24 templates/compare_games.html:40
-#: templates/rom_tools_settings.html:401 templates/rom_tools_settings.html:442
+#: templates/rom_tools_settings.html:407 templates/rom_tools_settings.html:448
 #: templates/screenshot_review.html:223 templates/settings.html:1357
 #: templates/settings.html:1466
 msgid "Remove"
@@ -5915,7 +5940,7 @@ msgstr ""
 
 #: services/js_i18n_strings.py:1242 templates/archive_scanner.html:994
 #: templates/controllers.html:415 templates/controllers.html:825
-#: templates/rom_tools_settings.html:401 templates/rom_tools_settings.html:442
+#: templates/rom_tools_settings.html:407 templates/rom_tools_settings.html:448
 #: templates/settings.html:1357
 #, python-brace-format
 msgid "Remove {name}"
@@ -6088,7 +6113,7 @@ msgstr "Salvataggio in corso…"
 msgid "Scan failed (HTTP {status})"
 msgstr "Scansione non riuscita (HTTP {status})"
 
-#: services/js_i18n_strings.py:1280 templates/duplicate_finder.html:394
+#: services/js_i18n_strings.py:1280 templates/duplicate_finder.html:395
 #: templates/screenshot_dedup.html:393
 #, python-brace-format
 msgid "Scan failed: {error}"
@@ -6100,8 +6125,8 @@ msgid "Scanned {paths} paths · found {found} matches."
 msgstr "{paths} percorsi scansionati · {found} corrispondenze trovate."
 
 #: services/js_i18n_strings.py:1282 templates/chd_converter.html:213
-#: templates/chd_verify.html:202 templates/duplicate_finder.html:431
-#: templates/duplicate_finder.html:448 templates/multi_disc_organizer.html:167
+#: templates/chd_verify.html:202 templates/duplicate_finder.html:432
+#: templates/duplicate_finder.html:449 templates/multi_disc_organizer.html:167
 #: templates/multi_disc_organizer.html:225 templates/reports.html:975
 #: templates/screenshot_dedup.html:431 templates/settings.html:1588
 msgid "Scanning..."
@@ -6287,7 +6312,7 @@ msgstr ""
 "Impostalo in MAME mentre giochi: premi Tab, poi Opzioni plugin, quindi "
 "Trucchi."
 
-#: services/js_i18n_strings.py:1322 templates/_macros/nav_tabs.html:66
+#: services/js_i18n_strings.py:1322 templates/_macros/nav_tabs.html:67
 #: templates/base.html:191 templates/rom_tools_hub.html:138
 #: templates/settings.html:5 templates/settings.html:12
 #: templates/settings_emulators.html:4
@@ -6806,8 +6831,8 @@ msgstr "Sistema sconosciuto"
 
 #: services/js_i18n_strings.py:1420 templates/base.html:642
 #: templates/base.html:723 templates/chd_converter.html:214
-#: templates/chd_verify.html:217 templates/duplicate_finder.html:394
-#: templates/rom_tools_settings.html:512 templates/screenshot_dedup.html:393
+#: templates/chd_verify.html:217 templates/duplicate_finder.html:395
+#: templates/rom_tools_settings.html:519 templates/screenshot_dedup.html:393
 #: templates/settings.html:1747
 msgid "Unknown error"
 msgstr "Errore sconosciuto"
@@ -6954,8 +6979,8 @@ msgstr "Anni di vendita"
 
 #: services/js_i18n_strings.py:1452 templates/_bulk_edit_modal.html:133
 #: templates/_modals/edit_modal.html:172 templates/compare_games.html:113
-#: templates/compare_games.html:128 templates/duplicate_finder.html:459
-#: templates/duplicate_finder.html:460 templates/game_detail.html:324
+#: templates/compare_games.html:128 templates/duplicate_finder.html:460
+#: templates/duplicate_finder.html:461 templates/game_detail.html:324
 #: templates/game_detail.html:743 templates/game_detail.html:800
 #: templates/game_detail.html:868
 msgid "Yes"
@@ -8802,7 +8827,7 @@ msgstr[0] "<span>%(n)s</span> obiettivo"
 msgstr[1] "<span>%(n)s</span> obiettivi"
 
 #: templates/_macros/nav_tabs.html:58 templates/ai_fill_bulk.html:5
-#: templates/rom_tools_hub.html:294
+#: templates/rom_tools_hub.html:309
 msgid "Bulk AI Fill"
 msgstr "Riempimento AI in blocco"
 
@@ -9326,8 +9351,8 @@ msgid "Game"
 msgstr "Gioco"
 
 #: templates/analytics.html:661 templates/chd_converter.html:219
-#: templates/chd_verify.html:235 templates/reports.html:632
-#: templates/settings.html:3019
+#: templates/chd_verify.html:235 templates/recycle_bin.html:46
+#: templates/reports.html:632 templates/settings.html:3019
 msgid "Size"
 msgstr "Dimensione"
 
@@ -9466,7 +9491,8 @@ msgid "CSV data exported."
 msgstr "Dati CSV esportati."
 
 #: templates/_macros/nav_tabs.html:51 templates/archive_scanner.html:5
-#: templates/rom_tools_hub.html:151 templates/rom_tools_settings.html:272
+#: templates/recycle_bin.html:61 templates/rom_tools_hub.html:151
+#: templates/rom_tools_settings.html:278
 msgid "Archive Scanner"
 msgstr "Scanner di archivi"
 
@@ -9490,7 +9516,7 @@ msgstr "sottocartella (opzionale)"
 msgid "Browse"
 msgstr "Sfoglia"
 
-#: templates/archive_scanner.html:542 templates/rom_tools_settings.html:293
+#: templates/archive_scanner.html:542 templates/rom_tools_settings.html:299
 msgid "Excluded Paths"
 msgstr "Percorsi esclusi"
 
@@ -9498,7 +9524,7 @@ msgstr "Percorsi esclusi"
 msgid "(folders to skip)"
 msgstr "(cartelle da saltare)"
 
-#: templates/archive_scanner.html:547 templates/rom_tools_settings.html:302
+#: templates/archive_scanner.html:547 templates/rom_tools_settings.html:308
 msgid "Enter folder name to exclude"
 msgstr "Inserisci il nome della cartella da escludere"
 
@@ -9506,8 +9532,8 @@ msgstr "Inserisci il nome della cartella da escludere"
 #: templates/_settings_tabs/data.html:45 templates/_settings_tabs/data.html:55
 #: templates/_settings_tabs/data.html:65 templates/_settings_tabs/data.html:75
 #: templates/_settings_tabs/library.html:181 templates/archive_scanner.html:548
-#: templates/list_detail.html:407 templates/rom_tools_settings.html:284
-#: templates/rom_tools_settings.html:303
+#: templates/list_detail.html:407 templates/rom_tools_settings.html:290
+#: templates/rom_tools_settings.html:309
 msgid "Add"
 msgstr "Aggiungi"
 
@@ -9571,7 +9597,7 @@ msgid "Unwanted"
 msgstr "Indesiderati"
 
 #: templates/archive_scanner.html:612 templates/duplicate_finder.html:205
-#: templates/duplicate_finder.html:659 templates/screenshot_dedup.html:270
+#: templates/duplicate_finder.html:664 templates/screenshot_dedup.html:270
 #: templates/screenshot_dedup.html:502 templates/screenshot_review.html:77
 msgid "Start Scan"
 msgstr "Avvia scansione"
@@ -9614,7 +9640,7 @@ msgid "Type"
 msgstr "Tipo"
 
 #: templates/archive_scanner.html:684 templates/multi_disc_organizer.html:179
-#: templates/reports.html:629
+#: templates/recycle_bin.html:43 templates/reports.html:629
 msgid "Files"
 msgstr "File"
 
@@ -9679,12 +9705,12 @@ msgstr ""
 "Questi risultati provengono da una scansione precedente. Esegui di nuovo "
 "la scansione se i tuoi file sono cambiati."
 
-#: templates/archive_scanner.html:984 templates/rom_tools_settings.html:433
+#: templates/archive_scanner.html:984 templates/rom_tools_settings.html:439
 msgid "No paths excluded"
 msgstr "Nessun percorso escluso"
 
 #: templates/archive_scanner.html:1029 templates/chd_converter.html:286
-#: templates/chd_verify.html:192 templates/duplicate_finder.html:328
+#: templates/chd_verify.html:192 templates/duplicate_finder.html:329
 msgid "That folder is outside the ROM folder, so it cannot be scanned."
 msgstr ""
 "Questa cartella è fuori dalla cartella ROM, quindi non può essere "
@@ -9761,8 +9787,8 @@ msgid "View"
 msgstr "Visualizza"
 
 #: templates/archive_scanner.html:1348 templates/archive_scanner.html:1352
-#: templates/chd_converter.html:216 templates/duplicate_finder.html:482
-#: templates/duplicate_finder.html:486 templates/screenshot_dedup.html:468
+#: templates/chd_converter.html:216 templates/duplicate_finder.html:483
+#: templates/duplicate_finder.html:487 templates/screenshot_dedup.html:468
 #: templates/screenshot_dedup.html:472
 #, python-brace-format
 msgid "Error: {message}"
@@ -9779,7 +9805,7 @@ msgid "An error occurred"
 msgstr "Si è verificato un errore"
 
 #: templates/archive_scanner.html:1368 templates/chd_converter.html:487
-#: templates/chd_verify.html:340 templates/duplicate_finder.html:613
+#: templates/chd_verify.html:340 templates/duplicate_finder.html:614
 #: templates/psn_trophies.html:1513
 msgid "No Selection"
 msgstr "Nessuna selezione"
@@ -10135,7 +10161,7 @@ msgstr "Strumenti"
 msgid "Game Imports"
 msgstr "Importazioni giochi"
 
-#: templates/base.html:188 templates/rom_tools_hub.html:254
+#: templates/base.html:188 templates/rom_tools_hub.html:269
 msgid "Configuration"
 msgstr "Configurazione"
 
@@ -10353,7 +10379,7 @@ msgid "Failed to load more entries."
 msgstr "Impossibile caricare altre voci."
 
 #: templates/_macros/nav_tabs.html:52 templates/chd_converter.html:6
-#: templates/rom_tools_hub.html:169
+#: templates/recycle_bin.html:62 templates/rom_tools_hub.html:169
 msgid "CHD Converter"
 msgstr "Convertitore CHD"
 
@@ -10433,7 +10459,7 @@ msgstr "GDI (.gdi)"
 msgid "Click \"Scan for Files\" to find disc images"
 msgstr "Fai clic su \"Cerca file\" per trovare le immagini disco"
 
-#: templates/chd_converter.html:129 templates/rom_tools_settings.html:316
+#: templates/chd_converter.html:129 templates/rom_tools_settings.html:322
 msgid "Conversion Options"
 msgstr "Opzioni di conversione"
 
@@ -11444,7 +11470,7 @@ msgid "Get a new token"
 msgstr "Ottieni un nuovo token"
 
 #: templates/_macros/nav_tabs.html:57 templates/duplicate_entries.html:5
-#: templates/duplicate_entries.html:15 templates/rom_tools_hub.html:268
+#: templates/duplicate_entries.html:15 templates/rom_tools_hub.html:283
 msgid "Duplicate Entries"
 msgstr "Voci duplicate"
 
@@ -11468,7 +11494,7 @@ msgid "Find duplicates"
 msgstr "Trova duplicati"
 
 #: templates/_macros/nav_tabs.html:55 templates/duplicate_finder.html:6
-#: templates/rom_tools_hub.html:204
+#: templates/recycle_bin.html:63 templates/rom_tools_hub.html:204
 msgid "Duplicate Finder"
 msgstr "Cerca duplicati"
 
@@ -11567,43 +11593,51 @@ msgstr "Conserva il più piccolo"
 msgid "Delete Unselected"
 msgstr "Elimina i non selezionati"
 
-#: templates/duplicate_finder.html:386 templates/screenshot_dedup.html:385
+#: templates/duplicate_finder.html:387 templates/screenshot_dedup.html:385
 msgid "Scan completed!"
 msgstr "Scansione completata!"
 
-#: templates/duplicate_finder.html:398 templates/screenshot_dedup.html:397
+#: templates/duplicate_finder.html:399 templates/screenshot_dedup.html:397
 msgid "Scan cancelled"
 msgstr "Scansione annullata"
 
-#: templates/duplicate_finder.html:456
+#: templates/duplicate_finder.html:457
 #, python-brace-format
 msgid "Starting scan on: {path}"
 msgstr "Avvio della scansione su: {path}"
 
-#: templates/duplicate_finder.html:457
+#: templates/duplicate_finder.html:458
 #, python-brace-format
 msgid "Method: {method}, Recursive: {recursive}, Ignore Region: {region}"
 msgstr "Metodo: {method}, Ricorsivo: {recursive}, Ignora regione: {region}"
 
-#: templates/duplicate_finder.html:508
+#: templates/duplicate_finder.html:509
 msgid "No duplicates found!"
 msgstr "Nessun duplicato trovato!"
 
-#: templates/duplicate_finder.html:523
+#: templates/duplicate_finder.html:524
 #, python-brace-format
 msgid "Wasted: {size}"
 msgstr "Sprecato: {size}"
 
-#: templates/duplicate_finder.html:534 templates/screenshot_dedup.html:549
+#: templates/duplicate_finder.html:535 templates/screenshot_dedup.html:549
 #, python-brace-format
 msgid "Keep {name}"
 msgstr "Mantieni {name}"
 
-#: templates/duplicate_finder.html:613 templates/screenshot_dedup.html:633
+#: templates/duplicate_finder.html:614 templates/screenshot_dedup.html:633
 msgid "No files selected for deletion"
 msgstr "Nessun file selezionato per l'eliminazione"
 
-#: templates/duplicate_finder.html:618
+#: templates/duplicate_finder.html:620
+#, python-brace-format
+msgid ""
+"Move these files ({count}) to the recycle bin?\n"
+"\n"
+"You can restore them for this many days: {days}"
+msgstr ""
+
+#: templates/duplicate_finder.html:621
 #, python-brace-format
 msgid ""
 "Are you sure you want to delete these files ({count})?\n"
@@ -11614,7 +11648,7 @@ msgstr ""
 "\n"
 "Questa azione non può essere annullata!"
 
-#: templates/duplicate_finder.html:620
+#: templates/duplicate_finder.html:623
 msgid ""
 "This scan matched files by name only. Files with the same name can have "
 "different contents, so they may not be exact copies."
@@ -11623,20 +11657,27 @@ msgstr ""
 "nome possono avere contenuti diversi, quindi potrebbero non essere copie "
 "esatte."
 
-#: templates/duplicate_finder.html:622
+#: templates/duplicate_finder.html:625
 msgid "Delete Files"
 msgstr "Elimina file"
 
-#: templates/duplicate_finder.html:634
+#: templates/duplicate_finder.html:638
+#, python-brace-format
+msgid ""
+"Files moved to the recycle bin: {deleted}. Space freed once it is "
+"emptied: {size}"
+msgstr ""
+
+#: templates/duplicate_finder.html:639
 #, python-brace-format
 msgid "Files deleted: {deleted}. Space freed: {size}"
 msgstr "File eliminati: {deleted}. Spazio liberato: {size}"
 
-#: templates/duplicate_finder.html:641
+#: templates/duplicate_finder.html:646
 msgid "Files Deleted"
 msgstr "File eliminati"
 
-#: templates/duplicate_finder.html:641
+#: templates/duplicate_finder.html:646
 msgid "No Files Deleted"
 msgstr "Nessun file eliminato"
 
@@ -12115,7 +12156,7 @@ msgid "Emulator settings"
 msgstr "Impostazioni emulatore"
 
 #: templates/_macros/nav_tabs.html:56 templates/game_detail.html:837
-#: templates/rom_tools_hub.html:281 templates/versions_review.html:5
+#: templates/rom_tools_hub.html:296 templates/versions_review.html:5
 #: templates/versions_review.html:15
 msgid "Regional Versions"
 msgstr "Versioni regionali"
@@ -12634,7 +12675,7 @@ msgid "Search the manual"
 msgstr "Cerca nel manuale"
 
 #: templates/_macros/nav_tabs.html:64 templates/hltb_review.html:6
-#: templates/hltb_review.html:12 templates/rom_tools_hub.html:403
+#: templates/hltb_review.html:12 templates/rom_tools_hub.html:418
 msgid "Play Time Review"
 msgstr "Revisione dei tempi di gioco"
 
@@ -13739,9 +13780,9 @@ msgstr ""
 msgid "Please select at least one game to refresh."
 msgstr "Seleziona almeno un gioco da aggiornare."
 
-#: templates/psn_trophies.html:1563 templates/rom_tools_hub.html:520
-#: templates/rom_tools_hub.html:650 templates/rom_tools_hub.html:692
-#: templates/rom_tools_hub.html:698 templates/rom_tools_hub.html:719
+#: templates/psn_trophies.html:1563 templates/rom_tools_hub.html:535
+#: templates/rom_tools_hub.html:665 templates/rom_tools_hub.html:707
+#: templates/rom_tools_hub.html:713 templates/rom_tools_hub.html:734
 msgid "Failed to start"
 msgstr "Avvio non riuscito"
 
@@ -13843,6 +13884,105 @@ msgstr "Gioco scollegato"
 #: templates/psn_trophy_detail.html:791
 msgid "Failed to unlink game"
 msgstr "Impossibile scollegare il gioco"
+
+#: templates/_macros/nav_tabs.html:66 templates/recycle_bin.html:5
+#: templates/rom_tools_hub.html:248
+msgid "Recycle Bin"
+msgstr ""
+
+#: templates/recycle_bin.html:29
+#, python-format
+msgid ""
+"Files ROM Tools deletes wait here for %(count)s day, then they are "
+"deleted for good. They use disk space until then. Files the CHD "
+"Converter, the Duplicate Finder and the Archive Scanner delete come here;"
+" screenshots do not."
+msgid_plural ""
+"Files ROM Tools deletes wait here for %(count)s days, then they are "
+"deleted for good. They use disk space until then. Files the CHD "
+"Converter, the Duplicate Finder and the Archive Scanner delete come here;"
+" screenshots do not."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/recycle_bin.html:31
+msgid "The recycle bin is off, so files ROM Tools deletes are gone at once."
+msgstr ""
+
+#: templates/recycle_bin.html:33
+msgid "Change this in Tool Settings"
+msgstr ""
+
+#: templates/recycle_bin.html:37 templates/recycle_bin.html:139
+msgid "Empty Recycle Bin"
+msgstr ""
+
+#: templates/recycle_bin.html:44
+msgid "Deleted by"
+msgstr ""
+
+#: templates/recycle_bin.html:45
+msgid "Deleted on"
+msgstr ""
+
+#: templates/recycle_bin.html:47
+msgid "Days left"
+msgstr ""
+
+#: templates/recycle_bin.html:76
+#, python-brace-format
+msgid "Disk space in use: {size}"
+msgstr ""
+
+#: templates/recycle_bin.html:78 templates/recycle_bin.html:141
+msgid "The recycle bin is empty."
+msgstr ""
+
+#: templates/recycle_bin.html:86
+msgid "The archive as it was before files were removed from it"
+msgstr ""
+
+#: templates/recycle_bin.html:92
+#, python-brace-format
+msgid "Restore {name}"
+msgstr ""
+
+#: templates/recycle_bin.html:92 templates/settings.html:1886
+msgid "Restore"
+msgstr "Ripristina"
+
+#: templates/recycle_bin.html:93
+#, python-brace-format
+msgid "Delete {name} for good"
+msgstr ""
+
+#: templates/recycle_bin.html:93 templates/recycle_bin.html:133
+msgid "Delete for good"
+msgstr ""
+
+#: templates/recycle_bin.html:107
+msgid "The recycle bin could not be read."
+msgstr ""
+
+#: templates/recycle_bin.html:127
+msgid "Restoring..."
+msgstr ""
+
+#: templates/recycle_bin.html:129
+msgid "Restored. Scan your library if the game is not listed."
+msgstr ""
+
+#: templates/recycle_bin.html:134
+msgid "Delete these files for good? This cannot be undone."
+msgstr ""
+
+#: templates/recycle_bin.html:135
+msgid "Deleted for good."
+msgstr ""
+
+#: templates/recycle_bin.html:140
+msgid "Delete everything in the recycle bin for good? This cannot be undone."
+msgstr ""
 
 #: templates/reports.html:12
 msgid "Missing Region"
@@ -14363,12 +14503,13 @@ msgstr ""
 "ridondanti."
 
 #: templates/rom_tools_hub.html:211 templates/rom_tools_hub.html:226
-#: templates/rom_tools_hub.html:240 templates/rom_tools_hub.html:274
-#: templates/rom_tools_hub.html:287 templates/rom_tools_hub.html:327
-#: templates/rom_tools_hub.html:340 templates/rom_tools_hub.html:366
-#: templates/rom_tools_hub.html:381 templates/rom_tools_hub.html:429
-#: templates/rom_tools_hub.html:442 templates/rom_tools_hub.html:469
-#: templates/rom_tools_hub.html:482 templates/rom_tools_hub.html:495
+#: templates/rom_tools_hub.html:240 templates/rom_tools_hub.html:254
+#: templates/rom_tools_hub.html:289 templates/rom_tools_hub.html:302
+#: templates/rom_tools_hub.html:342 templates/rom_tools_hub.html:355
+#: templates/rom_tools_hub.html:381 templates/rom_tools_hub.html:396
+#: templates/rom_tools_hub.html:444 templates/rom_tools_hub.html:457
+#: templates/rom_tools_hub.html:484 templates/rom_tools_hub.html:497
+#: templates/rom_tools_hub.html:510
 msgid "No dependencies required"
 msgstr "Nessuna dipendenza richiesta"
 
@@ -14380,11 +14521,17 @@ msgstr ""
 "Organizza i giochi multi-disco in strutture di cartelle adeguate e genera"
 " playlist M3U per un cambio disco senza interruzioni negli emulatori."
 
-#: templates/rom_tools_hub.html:248
+#: templates/rom_tools_hub.html:251
+msgid ""
+"Put back ROM files these tools deleted, or delete them for good to free "
+"the disk space."
+msgstr ""
+
+#: templates/rom_tools_hub.html:263
 msgid "Tool Settings"
 msgstr "Impostazioni degli strumenti"
 
-#: templates/rom_tools_hub.html:251
+#: templates/rom_tools_hub.html:266
 msgid ""
 "Configure paths, external tool locations, archive types, and other "
 "preferences shared across all ROM tools."
@@ -14392,11 +14539,11 @@ msgstr ""
 "Configura percorsi, posizioni degli strumenti esterni, tipi di archivio e"
 " altre preferenze condivise tra tutti gli strumenti ROM."
 
-#: templates/rom_tools_hub.html:263
+#: templates/rom_tools_hub.html:278
 msgid "Game information"
 msgstr ""
 
-#: templates/rom_tools_hub.html:271
+#: templates/rom_tools_hub.html:286
 msgid ""
 "Find games listed twice on one system, such as once from CLZ and once "
 "from PlayStation, and merge each pair into one entry that keeps both "
@@ -14406,7 +14553,7 @@ msgstr ""
 "CLZ e una da PlayStation, e unisci ogni coppia in un'unica voce che "
 "mantiene trofei, tempo di gioco e dettagli di entrambe le voci."
 
-#: templates/rom_tools_hub.html:284
+#: templates/rom_tools_hub.html:299
 msgid ""
 "Link the same game from different regions so the Library shows it once. "
 "Review the groups RetroDB suggests, or link versions by hand on a game "
@@ -14416,7 +14563,7 @@ msgstr ""
 " una sola volta. Controlla i gruppi suggeriti da RetroDB o collega le "
 "versioni a mano dalla pagina di un gioco."
 
-#: templates/rom_tools_hub.html:297
+#: templates/rom_tools_hub.html:312
 msgid ""
 "Fill the empty fields of a whole system with AI, choosing which fields, "
 "the game's official name among them."
@@ -14424,15 +14571,15 @@ msgstr ""
 "Riempi con l'IA i campi vuoti di un intero sistema, scegliendo quali "
 "campi, tra cui il nome ufficiale del gioco."
 
-#: templates/rom_tools_hub.html:300
+#: templates/rom_tools_hub.html:315
 msgid "Needs an AI provider (Settings > Scraping)"
 msgstr "Serve un fornitore AI (Impostazioni > Scansione)"
 
-#: templates/rom_tools_hub.html:308 templates/rom_tools_hub.html:506
+#: templates/rom_tools_hub.html:323 templates/rom_tools_hub.html:521
 msgid "Backfill Alternate Titles"
 msgstr "Recupera titoli alternativi"
 
-#: templates/rom_tools_hub.html:311
+#: templates/rom_tools_hub.html:326
 msgid ""
 "Scan your library for regional / alternate game titles (e.g. "
 "&ldquo;Action in New York&rdquo; = &ldquo;S.C.A.T.&rdquo; = &ldquo;Final "
@@ -14446,15 +14593,15 @@ msgstr ""
 " i media. Usa gli stessi risultati di ricerca IGDB e ScreenScraper che si"
 " attiverebbero durante una scansione, estraendo solo i nomi alternativi."
 
-#: templates/rom_tools_hub.html:314
+#: templates/rom_tools_hub.html:329
 msgid "Metadata only &middot; no media downloads"
 msgstr "Solo metadati &middot; nessun download di media"
 
-#: templates/rom_tools_hub.html:321 templates/rom_tools_hub.html:565
+#: templates/rom_tools_hub.html:336 templates/rom_tools_hub.html:580
 msgid "Fix Regions from File Names"
 msgstr "Correggi le regioni dai nomi dei file"
 
-#: templates/rom_tools_hub.html:324
+#: templates/rom_tools_hub.html:339
 msgid ""
 "The AI used to guess a game's region even when its file name said, so a "
 "(USA) file could be listed as Japan. This gives those games the region in"
@@ -14464,11 +14611,11 @@ msgstr ""
 "indicava, quindi un file (USA) poteva risultare Giappone. Questa funzione"
 " assegna a quei giochi la regione indicata nel nome del file."
 
-#: templates/rom_tools_hub.html:334 templates/rom_tools_hub.html:579
+#: templates/rom_tools_hub.html:349 templates/rom_tools_hub.html:594
 msgid "Tidy Genres, Perspectives and Modes"
 msgstr "Riordina generi, prospettive e modalità"
 
-#: templates/rom_tools_hub.html:337
+#: templates/rom_tools_hub.html:352
 msgid ""
 "Sources name the same thing differently, so one genre could appear as "
 "both RPG and Role Playing Game, and a filter missed games. This gives "
@@ -14478,7 +14625,7 @@ msgstr ""
 " comparire sia come RPG sia come Gioco di ruolo, e un filtro poteva non "
 "trovare dei giochi. Così ogni gioco ha un solo insieme di nomi."
 
-#: templates/rom_tools_hub.html:350
+#: templates/rom_tools_hub.html:365
 msgid ""
 "Gives MAME games their real names, years and makers from MAME's own list,"
 " and leaves the files alone."
@@ -14486,15 +14633,15 @@ msgstr ""
 "Dà ai giochi MAME nomi veri, anni e produttori dalla lista di MAME, senza"
 " toccare i file."
 
-#: templates/rom_tools_hub.html:353
+#: templates/rom_tools_hub.html:368
 msgid "Needs a MAME list file"
 msgstr "Serve un file con la lista MAME"
 
-#: templates/rom_tools_hub.html:360 templates/rom_tools_hub.html:593
+#: templates/rom_tools_hub.html:375 templates/rom_tools_hub.html:608
 msgid "Tidy Release Dates"
 msgstr "Riordina le date di uscita"
 
-#: templates/rom_tools_hub.html:363
+#: templates/rom_tools_hub.html:378
 msgid ""
 "Older scrapes stored a date known only by its year as 1 January or 31 "
 "December, as if the day were known. This cuts those dates back to the "
@@ -14505,11 +14652,11 @@ msgstr ""
 "riduce quelle date all'anno o al mese, così una scansione può inserire "
 "quella reale."
 
-#: templates/rom_tools_hub.html:375 templates/rom_tools_hub.html:607
+#: templates/rom_tools_hub.html:390 templates/rom_tools_hub.html:622
 msgid "Check Saved Play Times"
 msgstr "Controlla i tempi di gioco salvati"
 
-#: templates/rom_tools_hub.html:378
+#: templates/rom_tools_hub.html:393
 msgid ""
 "Older lookups could save the play time of a sequel, or of another game "
 "with the same name on another system. This sends those matches to the "
@@ -14520,7 +14667,7 @@ msgstr ""
 "quegli abbinamenti alla pagina di revisione, dove puoi mantenere o "
 "cancellare ciascuno."
 
-#: templates/rom_tools_hub.html:392
+#: templates/rom_tools_hub.html:407
 msgid ""
 "Fetch play times (IGDB first, then RAWG) for every game. High-confidence "
 "primary-title matches apply automatically; alt-title matches and low-"
@@ -14533,11 +14680,11 @@ msgstr ""
 "risultati a bassa affidabilità vengono messi in coda per la revisione "
 "così puoi approvarli o rifiutarli in blocco."
 
-#: templates/rom_tools_hub.html:395
+#: templates/rom_tools_hub.html:410
 msgid "Uses stored alternate titles"
 msgstr "Usa i titoli alternativi memorizzati"
 
-#: templates/rom_tools_hub.html:406
+#: templates/rom_tools_hub.html:421
 msgid ""
 "Review and approve play time matches that were flagged during a bulk "
 "lookup &mdash; alt-title matches and anything below the confidence "
@@ -14547,20 +14694,20 @@ msgstr ""
 "durante una ricerca in blocco &mdash; corrispondenze per titolo "
 "alternativo e qualsiasi cosa al di sotto della soglia di affidabilità."
 
-#: templates/rom_tools_hub.html:409
+#: templates/rom_tools_hub.html:424
 msgid "Requires review"
 msgstr "Richiede revisione"
 
-#: templates/rom_tools_hub.html:418
+#: templates/rom_tools_hub.html:433
 msgid "Pictures"
 msgstr ""
 
-#: templates/_macros/nav_tabs.html:60 templates/rom_tools_hub.html:423
+#: templates/_macros/nav_tabs.html:60 templates/rom_tools_hub.html:438
 #: templates/screenshot_dedup.html:5
 msgid "Screenshot Dedup"
 msgstr "Deduplicazione screenshot"
 
-#: templates/rom_tools_hub.html:426
+#: templates/rom_tools_hub.html:441
 msgid ""
 "Find and remove duplicate screenshots per game using exact file hash or "
 "visual similarity matching. Free up storage and clean up your media "
@@ -14570,12 +14717,12 @@ msgstr ""
 "l'hash esatto del file o la corrispondenza per similarità visiva. Libera "
 "spazio di archiviazione e ripulisci la tua libreria multimediale."
 
-#: templates/_macros/nav_tabs.html:61 templates/rom_tools_hub.html:436
+#: templates/_macros/nav_tabs.html:61 templates/rom_tools_hub.html:451
 #: templates/screenshot_review.html:5 templates/screenshot_review.html:61
 msgid "Screenshot Review"
 msgstr "Revisione degli screenshot"
 
-#: templates/rom_tools_hub.html:439
+#: templates/rom_tools_hub.html:454
 msgid ""
 "Find screenshots that may show another system’s version of a game. ZX "
 "Spectrum, Commodore 64 and Game Boy shots are listed with the most "
@@ -14586,13 +14733,13 @@ msgstr ""
 "sono elencati partendo dai più sospetti, e sei tu a decidere cosa "
 "rimuovere."
 
-#: templates/_macros/nav_tabs.html:62 templates/rom_tools_hub.html:449
+#: templates/_macros/nav_tabs.html:62 templates/rom_tools_hub.html:464
 #: templates/ss_region_repair.html:5 templates/ss_region_repair.html:98
 #: templates/ss_region_repair.html:117 templates/ss_region_repair.html:139
 msgid "Fix Box and Manual Regions"
 msgstr "Correggi le regioni di copertine e manuali"
 
-#: templates/rom_tools_hub.html:452 templates/ss_region_repair.html:99
+#: templates/rom_tools_hub.html:467 templates/ss_region_repair.html:99
 msgid ""
 "Older ScreenScraper scrapes could give a game another region's box or "
 "manual, such as a European box on a USA game. This looks each one up "
@@ -14605,19 +14752,19 @@ msgstr ""
 "quelli della regione giusta. Le immagini di altre fonti non vengono "
 "toccate."
 
-#: templates/rom_tools_hub.html:455
+#: templates/rom_tools_hub.html:470
 msgid "ScreenScraper account found"
 msgstr "Account ScreenScraper trovato"
 
-#: templates/rom_tools_hub.html:455 templates/ss_region_repair.html:106
+#: templates/rom_tools_hub.html:470 templates/ss_region_repair.html:106
 msgid "Needs a ScreenScraper account"
 msgstr "Serve un account ScreenScraper"
 
-#: templates/rom_tools_hub.html:463 templates/rom_tools_hub.html:705
+#: templates/rom_tools_hub.html:478 templates/rom_tools_hub.html:720
 msgid "Image Resizer"
 msgstr "Ridimensionatore di immagini"
 
-#: templates/rom_tools_hub.html:466
+#: templates/rom_tools_hub.html:481
 msgid ""
 "Standardize all images to consistent sizes using AI upscaling (Real-"
 "ESRGAN) for small images and Lanczos downscaling for large ones. Targets "
@@ -14629,7 +14776,7 @@ msgstr ""
 "Lanczos per quelle grandi. Punta a 1080px di altezza per "
 "copertine/screenshot e 1280px sul lato più lungo per controller/hardware."
 
-#: templates/rom_tools_hub.html:479
+#: templates/rom_tools_hub.html:494
 msgid ""
 "Builds a turning 3D box, on the real case for its console, for every "
 "scraped game with a cover. A scrape now does this by itself; this is for "
@@ -14640,11 +14787,11 @@ msgstr ""
 "lo fa da solo; questo serve per i giochi analizzati prima. Una scatola "
 "importata da Slipcase non viene mai modificata."
 
-#: templates/rom_tools_hub.html:489 templates/rom_tools_hub.html:621
+#: templates/rom_tools_hub.html:504 templates/rom_tools_hub.html:636
 msgid "Clear RAWG Pictures from Box Art"
 msgstr "Elimina le immagini RAWG dalle copertine"
 
-#: templates/rom_tools_hub.html:492
+#: templates/rom_tools_hub.html:507
 msgid ""
 "RAWG has no box art, so older scrapes saved a background picture or "
 "screenshot as the cover, and that blocks a real cover. This clears those "
@@ -14655,7 +14802,7 @@ msgstr ""
 "copertina vera. Questa funzione elimina quelle immagini così una "
 "scansione può trovare le copertine vere."
 
-#: templates/rom_tools_hub.html:507
+#: templates/rom_tools_hub.html:522
 msgid ""
 "Scan every scraped game for alternate / regional titles using IGDB and "
 "ScreenScraper search results.\n"
@@ -14674,55 +14821,55 @@ msgstr ""
 "\n"
 "Potrebbe richiedere del tempo per le raccolte grandi."
 
-#: templates/rom_tools_hub.html:517
+#: templates/rom_tools_hub.html:532
 msgid "Alt-titles backfill started"
 msgstr "Recupero dei titoli alternativi avviato"
 
-#: templates/rom_tools_hub.html:523
+#: templates/rom_tools_hub.html:538
 msgid "Failed to start backfill"
 msgstr "Avvio del backfill non riuscito"
 
-#: templates/rom_tools_hub.html:568
+#: templates/rom_tools_hub.html:583
 msgid "No game has an AI region that its file name contradicts."
 msgstr "Nessun gioco ha una regione AI contraddetta dal nome del file."
 
-#: templates/rom_tools_hub.html:571
+#: templates/rom_tools_hub.html:586
 msgid "Could not fix the regions"
 msgstr "Impossibile correggere le regioni"
 
-#: templates/rom_tools_hub.html:582
+#: templates/rom_tools_hub.html:597
 msgid "Every game already uses these names."
 msgstr "Tutti i giochi usano già questi nomi."
 
-#: templates/rom_tools_hub.html:585
+#: templates/rom_tools_hub.html:600
 msgid "Could not tidy the names"
 msgstr "Impossibile riordinare i nomi"
 
-#: templates/rom_tools_hub.html:596
+#: templates/rom_tools_hub.html:611
 msgid "No release dates need tidying."
 msgstr "Nessuna data di uscita da riordinare."
 
-#: templates/rom_tools_hub.html:599
+#: templates/rom_tools_hub.html:614
 msgid "Could not tidy the release dates"
 msgstr "Impossibile riordinare le date di uscita"
 
-#: templates/rom_tools_hub.html:610
+#: templates/rom_tools_hub.html:625
 msgid "No saved play time looks wrong."
 msgstr "Nessun tempo di gioco salvato sembra sbagliato."
 
-#: templates/rom_tools_hub.html:613
+#: templates/rom_tools_hub.html:628
 msgid "Could not check the saved play times"
 msgstr "Impossibile controllare i tempi di gioco salvati"
 
-#: templates/rom_tools_hub.html:624
+#: templates/rom_tools_hub.html:639
 msgid "No game uses a RAWG picture as its box art."
 msgstr "Nessun gioco usa un'immagine RAWG come copertina."
 
-#: templates/rom_tools_hub.html:627
+#: templates/rom_tools_hub.html:642
 msgid "Could not clear the pictures"
 msgstr "Impossibile eliminare le immagini"
 
-#: templates/rom_tools_hub.html:637
+#: templates/rom_tools_hub.html:652
 msgid ""
 "Fetch play times (IGDB first, then RAWG) for every game.\n"
 "\n"
@@ -14746,17 +14893,17 @@ msgstr ""
 "tempo di gioco. Le fonti limitano la velocità delle risposte, quindi "
 "l'operazione è lenta e prosegue in background: puoi lasciare la pagina."
 
-#: templates/rom_tools_hub.html:647
+#: templates/rom_tools_hub.html:662
 msgid "Play time lookup started — queued matches will appear on the review page"
 msgstr ""
 "Ricerca dei tempi di gioco avviata: le corrispondenze in coda appariranno"
 " nella pagina di revisione"
 
-#: templates/rom_tools_hub.html:653
+#: templates/rom_tools_hub.html:668
 msgid "Failed to start the play time lookup"
 msgstr "Impossibile avviare la ricerca dei tempi di gioco"
 
-#: templates/rom_tools_hub.html:684
+#: templates/rom_tools_hub.html:699
 msgid ""
 "Build a 3D box for every scraped game that has a cover and no box yet.\n"
 "\n"
@@ -14771,11 +14918,11 @@ msgstr ""
 "RetroDB o lasciare la pagina. I giochi la cui scatola è già aggiornata "
 "vengono saltati."
 
-#: templates/rom_tools_hub.html:695
+#: templates/rom_tools_hub.html:710
 msgid "Building 3D boxes started"
 msgstr "Creazione delle scatole 3D avviata"
 
-#: templates/rom_tools_hub.html:706
+#: templates/rom_tools_hub.html:721
 msgid ""
 "Standardize all images to consistent sizes:\n"
 "\n"
@@ -14799,11 +14946,11 @@ msgstr ""
 "\n"
 "Potrebbe volerci un po' per le collezioni grandi."
 
-#: templates/rom_tools_hub.html:716
+#: templates/rom_tools_hub.html:731
 msgid "Image standardization started"
 msgstr "Standardizzazione delle immagini avviata"
 
-#: templates/rom_tools_hub.html:722
+#: templates/rom_tools_hub.html:737
 msgid "Failed to start image resize"
 msgstr "Avvio del ridimensionamento delle immagini non riuscito"
 
@@ -14876,11 +15023,21 @@ msgstr "Percorso di chdman"
 msgid "Path to chdman executable (use \"chdman\" if in PATH)"
 msgstr "Percorso dell'eseguibile chdman (usa \"chdman\" se è nel PATH)"
 
-#: templates/rom_tools_settings.html:265
+#: templates/rom_tools_settings.html:262
+msgid "Keep deleted ROM files (days)"
+msgstr ""
+
+#: templates/rom_tools_settings.html:264
+msgid ""
+"Files the tools delete wait in the Recycle Bin this long and can be "
+"restored. They use disk space until then. 0 deletes them at once."
+msgstr ""
+
+#: templates/rom_tools_settings.html:271
 msgid "Archive Scanner Settings"
 msgstr "Impostazioni scansione archivi"
 
-#: templates/rom_tools_settings.html:273
+#: templates/rom_tools_settings.html:279
 #, python-format
 msgid ""
 "Archive types and scan options (corruption check, M3U creation, unwanted "
@@ -14890,19 +15047,19 @@ msgstr ""
 "creazione M3U, rimozione dei file indesiderati) si configurano "
 "direttamente nella pagina %(link)s."
 
-#: templates/rom_tools_settings.html:278
+#: templates/rom_tools_settings.html:284
 msgid "Unwanted File Extensions"
 msgstr "Estensioni dei file indesiderati"
 
-#: templates/rom_tools_settings.html:278
+#: templates/rom_tools_settings.html:284
 msgid "(files to flag/remove during scans)"
 msgstr "(file da segnalare/rimuovere durante le scansioni)"
 
-#: templates/rom_tools_settings.html:283
+#: templates/rom_tools_settings.html:289
 msgid "Enter extension (e.g., .txt, .nfo)"
 msgstr "Inserisci l'estensione (es. .txt, .nfo)"
 
-#: templates/rom_tools_settings.html:286
+#: templates/rom_tools_settings.html:292
 msgid ""
 "Extensions for files to flag as unwanted (e.g., .txt, .nfo, .url). These "
 "are used when scanning archives for unwanted files."
@@ -14911,75 +15068,75 @@ msgstr ""
 ".url). Vengono usate durante la scansione degli archivi per trovare file "
 "indesiderati."
 
-#: templates/rom_tools_settings.html:297
+#: templates/rom_tools_settings.html:303
 msgid "Default Excluded Folders"
 msgstr "Cartelle escluse predefinite"
 
-#: templates/rom_tools_settings.html:297
+#: templates/rom_tools_settings.html:303
 msgid "(folders to skip during scans)"
 msgstr "(cartelle da saltare durante le scansioni)"
 
-#: templates/rom_tools_settings.html:305
+#: templates/rom_tools_settings.html:311
 msgid "Folder names to skip during archive scans (e.g., mame, ps3, xbox360)"
 msgstr ""
 "Nomi delle cartelle da saltare durante le scansioni degli archivi (es. "
 "mame, ps3, xbox360)"
 
-#: templates/rom_tools_settings.html:312
+#: templates/rom_tools_settings.html:318
 msgid "CHD Converter Settings"
 msgstr "Impostazioni convertitore CHD"
 
-#: templates/rom_tools_settings.html:322
+#: templates/rom_tools_settings.html:328
 msgid "Verify CHD files after conversion"
 msgstr "Verifica i file CHD dopo la conversione"
 
-#: templates/rom_tools_settings.html:329
+#: templates/rom_tools_settings.html:335
 msgid "Delete original files after successful conversion"
 msgstr "Elimina i file originali dopo una conversione riuscita"
 
-#: templates/rom_tools_settings.html:336
+#: templates/rom_tools_settings.html:342
 msgid "Skip files that already have CHD versions"
 msgstr "Salta i file che hanno già una versione CHD"
 
-#: templates/rom_tools_settings.html:344
+#: templates/rom_tools_settings.html:350
 msgid "Duplicate Finder Defaults"
 msgstr "Impostazioni predefinite ricerca duplicati"
 
-#: templates/rom_tools_settings.html:348
+#: templates/rom_tools_settings.html:354
 msgid "Default Options"
 msgstr "Opzioni predefinite"
 
-#: templates/rom_tools_settings.html:354
+#: templates/rom_tools_settings.html:360
 msgid "Ignore region tags (USA, Europe, Japan) when comparing names"
 msgstr "Ignora i tag di regione (USA, Europe, Japan) nel confronto dei nomi"
 
-#: templates/rom_tools_settings.html:361
+#: templates/rom_tools_settings.html:367
 msgid "Include archives (.zip, .7z, .rar) in duplicate scan"
 msgstr "Includi gli archivi (.zip, .7z, .rar) nella ricerca dei duplicati"
 
-#: templates/rom_tools_settings.html:364
+#: templates/rom_tools_settings.html:370
 msgid "Detection method can be selected directly on the Duplicate Finder page."
 msgstr ""
 "Il metodo di rilevamento si può scegliere direttamente nella pagina "
 "Ricerca duplicati."
 
-#: templates/rom_tools_settings.html:373
+#: templates/rom_tools_settings.html:379
 msgid "Save Settings"
 msgstr "Salva impostazioni"
 
-#: templates/rom_tools_settings.html:374
+#: templates/rom_tools_settings.html:380
 msgid "Reset to Defaults"
 msgstr "Ripristina predefiniti"
 
-#: templates/rom_tools_settings.html:392
+#: templates/rom_tools_settings.html:398
 msgid "No patterns defined"
 msgstr "Nessun pattern definito"
 
-#: templates/rom_tools_settings.html:510 templates/settings.html:2670
+#: templates/rom_tools_settings.html:517 templates/settings.html:2670
 msgid "Settings saved successfully!"
 msgstr "Impostazioni salvate con successo!"
 
-#: templates/rom_tools_settings.html:512 templates/rom_tools_settings.html:515
+#: templates/rom_tools_settings.html:519 templates/rom_tools_settings.html:522
 #: templates/settings.html:1255 templates/settings.html:1301
 #: templates/settings.html:1512 templates/settings.html:1562
 #: templates/settings.html:1968
@@ -14987,11 +15144,11 @@ msgstr "Impostazioni salvate con successo!"
 msgid "Error saving settings: {error}"
 msgstr "Errore nel salvataggio delle impostazioni: {error}"
 
-#: templates/rom_tools_settings.html:520
+#: templates/rom_tools_settings.html:527
 msgid "Reset Settings"
 msgstr "Reimposta Impostazioni"
 
-#: templates/rom_tools_settings.html:520
+#: templates/rom_tools_settings.html:527
 msgid "Reset all ROM Tools settings to defaults?"
 msgstr "Ripristinare i valori predefiniti di tutte le impostazioni di ROM Tools?"
 
@@ -15506,10 +15663,6 @@ msgstr "Errore del backup: {error}"
 #: templates/settings.html:1873
 msgid "No backups found. Create one to get started."
 msgstr "Nessun backup trovato. Creane uno per iniziare."
-
-#: templates/settings.html:1886
-msgid "Restore"
-msgstr "Ripristina"
 
 #: templates/settings.html:1895
 msgid "Error loading backups"

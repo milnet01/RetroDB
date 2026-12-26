@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% set adaptive_layout = true %}
+{% from "_macros/nav_tabs.html" import rom_tool_header, rom_tool_tabs %}
+
+{% block title %}{{ _('Recycle Bin') }} - RetroDB{% endblock %}
+
+{% block styles %}
+<style>
+.bin-files { overflow-wrap: anywhere; }
+.bin-files div + div { margin-top: 0.25rem; color: var(--text-muted); }
+.bin-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+#panel-bin > p { margin-bottom: 1rem; }
+#panel-bin > p a { color: var(--primary-cyan); text-decoration: underline; }
+@media (max-width: 768px) {
+    .bin-files { min-width: 14rem; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-box">
+{{ rom_tool_header() }}
+
+{{ rom_tool_tabs('recycle_bin') }}
+
+<div id="panel-bin">
+    <p class="text-muted">
+        {% if days %}
+        {% trans count=days %}Files ROM Tools deletes wait here for {{ count }} day, then they are deleted for good. They use disk space until then. Files the CHD Converter, the Duplicate Finder and the Archive Scanner delete come here; screenshots do not.{% pluralize %}Files ROM Tools deletes wait here for {{ count }} days, then they are deleted for good. They use disk space until then. Files the CHD Converter, the Duplicate Finder and the Archive Scanner delete come here; screenshots do not.{% endtrans %}
+        {% else %}
+        {{ _('The recycle bin is off, so files ROM Tools deletes are gone at once.') }}
+        {% endif %}
+        <a href="{{ url_for('tools.rom_tools_settings') }}">{{ _('Change this in Tool Settings') }}</a>
+    </p>
+    <p id="binTotal" role="status"></p>
+    <div class="bin-actions" style="margin-bottom: 1rem;">
+        <button type="button" class="btn btn-danger" id="emptyBtn" data-on-click="emptyBin" hidden>🗑️ {{ _('Empty Recycle Bin') }}</button>
+    </div>
+    <div class="results-table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th scope="col">{{ _('Files') }}</th>
+                    <th scope="col">{{ _('Deleted by') }}</th>
+                    <th scope="col">{{ _('Deleted on') }}</th>
+                    <th scope="col">{{ _('Size') }}</th>
+                    <th scope="col">{{ _('Days left') }}</th>
+                    <th scope="col">{{ _('Actions') }}</th>
+                </tr>
+            </thead>
+            <tbody id="binRows"></tbody>
+        </table>
+    </div>
+</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script nonce="{{ csp_nonce }}">
+const TOOL_NAMES = {
+    archive: {{ _('Archive Scanner')|tojson }},
+    chd: {{ _('CHD Converter')|tojson }},
+    duplicate: {{ _('Duplicate Finder')|tojson }},
+};
+let entries = [];
+
+function binMessage(text) {
+    document.getElementById('binRows').innerHTML =
+        `<tr><td colspan="6"><div class="empty-state"><div class="icon">♻️</div><p>${escapeHtml(text)}</p></div></td></tr>`;
+}
+
+function renderBin() {
+    const total = entries.reduce((sum, entry) => sum + entry.size, 0);
+    document.getElementById('emptyBtn').hidden = entries.length === 0;
+    document.getElementById('binTotal').textContent = entries.length
+        ? t({{ _('Disk space in use: {size}')|tojson }}, {size: formatBytes(total)}) : '';
+    if (entries.length === 0) {
+        binMessage({{ _('The recycle bin is empty.')|tojson }});
+        return;
+    }
+    const when = new Intl.DateTimeFormat(document.documentElement.lang || undefined, {dateStyle: 'medium', timeStyle: 'short'});
+    document.getElementById('binRows').innerHTML = entries.map(entry => {
+        const name = entry.files[0].split(/[\\/]/).pop();
+        const label = text => escapeHtml(text.replace('{name}', () => name));
+        return `<tr>
+            <td class="bin-files">${entry.files.map(file => `<div>${escapeHtml(file)}</div>`).join('')}${entry.changed ? `<div>${escapeHtml({{ _('The archive as it was before files were removed from it')|tojson }})}</div>` : ''}</td>
+            <td>${escapeHtml(TOOL_NAMES[entry.tool] || entry.tool)}</td>
+            <td>${escapeHtml(when.format(new Date(entry.deleted_at * 1000)))}</td>
+            <td>${escapeHtml(formatBytes(entry.size))}</td>
+            <td>${formatNumber(entry.days_left)}</td>
+            <td><div class="bin-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-on-click="restoreEntry" data-args="${actionArgs(entry.id, '$this')}" aria-label="${label({{ _('Restore {name}')|tojson }})}">${escapeHtml({{ _('Restore')|tojson }})}</button>
+                <button type="button" class="btn btn-danger btn-sm" data-on-click="deleteEntry" data-args="${actionArgs(entry.id)}" aria-label="${label({{ _('Delete {name} for good')|tojson }})}">${escapeHtml({{ _('Delete for good')|tojson }})}</button>
+            </div></td>
+        </tr>`;
+    }).join('');
+}
+
+async function loadBin() {
+    try {
+        const response = await fetch('/api/rom-tools/recycle-bin');
+        const data = await response.json();
+        if (!data.success) throw new Error(data.error);
+        entries = data.entries;
+        renderBin();
+    } catch (e) {
+        binMessage(e.message || {{ _('The recycle bin could not be read.')|tojson }});
+    }
+}
+
+async function sendBin(request, done) {
+    try {
+        const data = await (await request).json();
+        if (!data.success) throw new Error(data.error);
+        showNotification(done, 'success');
+    } catch (e) {
+        showNotification(e.message, 'error');
+    }
+    await loadBin();
+}
+
+function post(id) {
+    return {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({id: id})};
+}
+
+function restoreEntry(id, button) {
+    setButtonBusy(button, {{ _('Restoring...')|tojson }});
+    return sendBin(fetch('/api/rom-tools/recycle-bin/restore', post(id)),
+        {{ _('Restored. Scan your library if the game is not listed.')|tojson }});
+}
+
+function deleteEntry(id) {
+    showConfirm('🗑️ ' + {{ _('Delete for good')|tojson }},
+        {{ _('Delete these files for good? This cannot be undone.')|tojson }}, () =>
+            sendBin(fetch('/api/rom-tools/recycle-bin/delete', post(id)), {{ _('Deleted for good.')|tojson }}));
+}
+
+function emptyBin() {
+    showConfirm('🗑️ ' + {{ _('Empty Recycle Bin')|tojson }},
+        {{ _('Delete everything in the recycle bin for good? This cannot be undone.')|tojson }}, () =>
+            sendBin(fetch('/api/rom-tools/recycle-bin/empty', post()), {{ _('The recycle bin is empty.')|tojson }}));
+}
+
+document.addEventListener('DOMContentLoaded', loadBin);
+</script>
+{% endblock %}

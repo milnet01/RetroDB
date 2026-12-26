@@ -72,7 +72,7 @@ def test_clean_still_removes_the_unwanted_members(monkeypatch):
     monkeypatch.setattr(scanner, 'get_archive_contents_detailed', lambda _p: {
         'success': True, 'files': [{'name': 'Game.bin'}, {'name': 'readme.txt'}]})
     monkeypatch.setattr(scanner, 'remove_files_from_archive',
-                        lambda _p, files: removed.extend(files) or {'success': True})
+                        lambda _p, files, **_k: removed.extend(files) or {'success': True})
     scanner.clean_archive('/roms/Game.zip', ['.txt'])
     assert removed == ['readme.txt']
 

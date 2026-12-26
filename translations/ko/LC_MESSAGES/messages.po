@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 17:29+0200\n"
+"POT-Creation-Date: 2026-12-26 17:40+0200\n"
 "PO-Revision-Date: 2026-06-30 14:26+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -82,7 +82,7 @@ msgid "Alternate titles backfill"
 msgstr "대체 제목 채우기"
 
 #: app.py:1511 templates/_macros/nav_tabs.html:59 templates/mame_names.html:6
-#: templates/mame_names.html:27 templates/rom_tools_hub.html:347
+#: templates/mame_names.html:27 templates/rom_tools_hub.html:362
 msgid "MAME Names"
 msgstr "MAME 이름"
 
@@ -174,7 +174,7 @@ msgstr "라이브러리에 게임이 없습니다"
 msgid "Setup has already been completed"
 msgstr "설정이 이미 완료되었습니다"
 
-#: app.py:1925 routes/settings.py:562 routes/tools.py:497
+#: app.py:1925 routes/settings.py:562 routes/tools.py:521
 msgid "Permission denied"
 msgstr "권한이 거부되었습니다"
 
@@ -2289,7 +2289,7 @@ msgstr ""
 msgid "This folder has nothing in it"
 msgstr ""
 
-#: routes/reports.py:443
+#: routes/reports.py:443 routes/tools.py:1696
 msgid ""
 "ROM folder not found. Check the drive is connected, or set it in Settings"
 " → Paths."
@@ -2326,8 +2326,8 @@ msgstr "%(sheet)s은(는) %(track)s도 사용하므로 옮기면 해당 디스�
 msgid "Missing required parameters"
 msgstr "필수 매개변수가 누락되었습니다"
 
-#: routes/reports.py:795 routes/reports.py:805 routes/tools.py:677
-#: routes/tools.py:741 routes/tools.py:794
+#: routes/reports.py:795 routes/reports.py:805 routes/tools.py:701
+#: routes/tools.py:766 routes/tools.py:819
 msgid "Invalid path"
 msgstr "잘못된 경로입니다"
 
@@ -2336,7 +2336,7 @@ msgstr "잘못된 경로입니다"
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s이(가) 이미 있습니다. 먼저 이동하거나 이름을 바꾸세요."
 
-#: routes/reports.py:820 routes/tools.py:1633
+#: routes/reports.py:820 routes/tools.py:1659
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "파일을 찾을 수 없음: %(path)s"
@@ -2407,7 +2407,7 @@ msgstr "잘못된 로그 파일입니다"
 msgid "The log file could not be read"
 msgstr "로그 파일을 읽을 수 없습니다"
 
-#: routes/scrape_logs.py:127 routes/tools.py:680
+#: routes/scrape_logs.py:127 routes/tools.py:704
 msgid "File not found"
 msgstr "파일을 찾을 수 없습니다"
 
@@ -2539,17 +2539,17 @@ msgid "The backup could not be copied in; nothing was changed."
 msgstr "백업을 복사해 넣지 못했습니다. 변경된 내용은 없습니다."
 
 #: routes/settings.py:543 routes/settings.py:620 routes/settings.py:668
-#: routes/tools.py:427 services/js_i18n_strings.py:998
+#: routes/tools.py:451 services/js_i18n_strings.py:998
 #: templates/settings.html:875 templates/settings.html:2674
 msgid "Failed to save settings"
 msgstr "설정 저장에 실패했습니다"
 
-#: routes/settings.py:599 routes/tools.py:419
+#: routes/settings.py:599 routes/tools.py:443
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "알 수 없는 설정 키: %(key)s"
 
-#: routes/settings.py:605 routes/tools.py:422
+#: routes/settings.py:605 routes/tools.py:446
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "'%(key)s'에 대한 잘못된 값: %(reason)s"
@@ -2614,15 +2614,15 @@ msgstr "시스템 유형을 %(type)s(으)로 업데이트했습니다"
 msgid "Invalid scan path"
 msgstr "잘못된 스캔 경로입니다"
 
-#: routes/tools.py:405
+#: routes/tools.py:429
 msgid "Administrator privileges required"
 msgstr "관리자 권한이 필요합니다"
 
-#: routes/tools.py:409
+#: routes/tools.py:433
 msgid "Settings payload must be an object"
 msgstr "설정 페이로드는 객체여야 합니다"
 
-#: routes/tools.py:412
+#: routes/tools.py:436
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was saved. Fix"
 " or remove data/rom_tools_config.json."
@@ -2630,48 +2630,48 @@ msgstr ""
 "저장된 ROM Tools 설정을 읽을 수 없어 아무것도 저장되지 않았습니다. data/rom_tools_config.json을 "
 "고치거나 삭제하세요."
 
-#: routes/tools.py:446
+#: routes/tools.py:470
 msgid "Set the ROM folder in Settings first"
 msgstr "먼저 설정에서 ROM 폴더를 지정하세요"
 
-#: routes/tools.py:462 routes/tools.py:1482
+#: routes/tools.py:486 routes/tools.py:1510
 #, python-format
 msgid "Path does not exist: %(path)s"
 msgstr "경로가 존재하지 않습니다: %(path)s"
 
-#: routes/tools.py:528
+#: routes/tools.py:552
 msgid "Task not found"
 msgstr "작업을 찾을 수 없습니다"
 
-#: routes/tools.py:565 routes/tools.py:583 routes/tools.py:605
+#: routes/tools.py:589 routes/tools.py:607 routes/tools.py:629
 msgid "Only an admin or the person who started this task can change it"
 msgstr "관리자 또는 이 작업을 시작한 사람만 변경할 수 있습니다"
 
-#: routes/tools.py:575 routes/tools.py:597
+#: routes/tools.py:599 routes/tools.py:621
 msgid "Task not found or not running"
 msgstr "작업을 찾을 수 없거나 실행 중이 아닙니다"
 
-#: routes/tools.py:619
+#: routes/tools.py:643
 msgid "Task not found or not paused"
 msgstr "작업을 찾을 수 없거나 일시정지되어 있지 않습니다"
 
-#: routes/tools.py:674 routes/tools.py:738 routes/tools.py:791
+#: routes/tools.py:698 routes/tools.py:763 routes/tools.py:816
 msgid "No path provided"
 msgstr "제공된 경로가 없습니다"
 
-#: routes/tools.py:709
+#: routes/tools.py:733
 msgid "No archive path provided"
 msgstr "제공된 아카이브 경로가 없습니다"
 
-#: routes/tools.py:712
+#: routes/tools.py:736
 msgid "Invalid archive path"
 msgstr "잘못된 아카이브 경로입니다"
 
-#: routes/tools.py:715
+#: routes/tools.py:739
 msgid "No files to remove"
 msgstr "제거할 파일이 없습니다"
 
-#: routes/tools.py:746
+#: routes/tools.py:771
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was removed. "
 "Fix or remove data/rom_tools_config.json."
@@ -2679,108 +2679,126 @@ msgstr ""
 "저장된 ROM 도구 설정을 읽을 수 없어 아무것도 삭제하지 않았습니다. data/rom_tools_config.json을 수정하거나"
 " 삭제하세요."
 
-#: routes/tools.py:788
+#: routes/tools.py:813
 msgid "move_to_staging must be true or false"
 msgstr "move_to_staging은 true 또는 false여야 합니다"
 
-#: routes/tools.py:825
+#: routes/tools.py:850
 msgid "delete_archives must be true or false"
 msgstr "delete_archives는 true 또는 false여야 합니다"
 
-#: routes/tools.py:828
+#: routes/tools.py:853
 msgid "No paths provided"
 msgstr "제공된 경로가 없습니다"
 
-#: routes/tools.py:917
+#: routes/tools.py:942
 msgid "This system's emulator cannot read CHD files"
 msgstr "이 시스템의 에뮬레이터는 CHD 파일을 읽을 수 없습니다"
 
-#: routes/tools.py:919
+#: routes/tools.py:944
 msgid "A .cue or .gdi file lists this as a track; convert that file instead"
 msgstr ".cue 또는 .gdi 파일에 이 파일이 트랙으로 나열되어 있습니다. 대신 해당 파일을 변환하세요"
 
-#: routes/tools.py:920
+#: routes/tools.py:945
 msgid "chdman cannot read .mds files; convert it to .cue or .iso first"
 msgstr "chdman은 .mds 파일을 읽을 수 없습니다. 먼저 .cue 또는 .iso로 변환하세요"
 
-#: routes/tools.py:941 routes/tools.py:1073
+#: routes/tools.py:966 routes/tools.py:1101
 msgid "chdman not found. Please install MAME tools."
 msgstr "chdman을 찾을 수 없습니다. MAME 도구를 설치하세요."
 
-#: routes/tools.py:1159
+#: routes/tools.py:1187
 msgid "chdman not found"
 msgstr "chdman을 찾을 수 없습니다"
 
-#: routes/tools.py:1476
+#: routes/tools.py:1504
 #, python-format
 msgid "Unknown duplicate method: %(method)s"
 msgstr "알 수 없는 중복 검사 방법: %(method)s"
 
-#: routes/tools.py:1546 routes/tools.py:1606 routes/tools.py:1919
+#: routes/tools.py:1574 routes/tools.py:1635 routes/tools.py:2011
 msgid "These scan results have expired. Scan again, then delete."
 msgstr "이 스캔 결과는 만료되었습니다. 다시 스캔한 후 삭제하세요."
 
-#: routes/tools.py:1555
+#: routes/tools.py:1583
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "각 게임의 사본을 하나 이상 남겨 두세요. 아무것도 삭제되지 않았습니다."
 
-#: routes/tools.py:1565
+#: routes/tools.py:1594
 #, python-format
 msgid "Not in the scan results: %(path)s"
 msgstr "스캔 결과에 없음: %(path)s"
 
-#: routes/tools.py:1569
+#: routes/tools.py:1598
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "잘못된 경로: %(path)s"
 
-#: routes/tools.py:1574 routes/tools.py:1611
+#: routes/tools.py:1603 routes/tools.py:1640
 #, python-format
 msgid "A playlist lists this disc: %(path)s"
 msgstr "재생 목록에 이 디스크가 포함되어 있습니다: %(path)s"
 
-#: routes/tools.py:1586
+#: routes/tools.py:1615
 #, python-format
 msgid "Not deleted, because the copy you are keeping is gone: %(path)s"
 msgstr "남겨 둘 사본이 없어져서 삭제하지 않았습니다: %(path)s"
 
-#: routes/tools.py:1596
+#: routes/tools.py:1625
 #, python-format
 msgid ""
 "Not deleted, because the copy you are keeping is on another system: "
 "%(path)s"
 msgstr "보관하려는 복사본이 다른 시스템에 있어 삭제하지 않았습니다: %(path)s"
 
-#: routes/tools.py:1616
+#: routes/tools.py:1645
 #, python-format
 msgid "Cannot delete (folder is read-only): %(path)s"
 msgstr "삭제할 수 없습니다(폴더가 읽기 전용입니다): %(path)s"
 
-#: routes/tools.py:1637
+#: routes/tools.py:1663
 msgid "An error occurred during processing"
 msgstr "처리 중 오류가 발생했습니다"
 
-#: routes/tools.py:1863
+#: routes/tools.py:1675
+msgid "A file with that name is there again. Move it away first, then restore."
+msgstr ""
+
+#: routes/tools.py:1676
+msgid ""
+"The archive has changed since, so it was not replaced. Move it away "
+"first, then restore."
+msgstr ""
+
+#: routes/tools.py:1678
+msgid "That is no longer in the recycle bin."
+msgstr ""
+
+#: routes/tools.py:1713
+msgid "The files could not be moved back. They are still in the recycle bin."
+msgstr ""
+
+#: routes/tools.py:1955
 msgid "This system has no screenshot check"
 msgstr "이 시스템은 스크린샷 검사를 지원하지 않습니다"
 
-#: routes/tools.py:1930
+#: routes/tools.py:2022
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "스크린샷마다 사본을 하나 이상 남겨 두세요. 삭제된 항목은 없습니다."
 
-#: routes/tools.py:1942
+#: routes/tools.py:2034
 msgid "Not one of the duplicates the scan found"
 msgstr "스캔에서 찾은 중복 항목이 아닙니다"
 
-#: routes/tools.py:1958
+#: routes/tools.py:2050
 msgid "The game no longer exists"
 msgstr "게임이 더 이상 존재하지 않습니다"
 
-#: routes/tools.py:1971
+#: routes/tools.py:2063
 msgid "Not listed on this game"
 msgstr "이 게임에 등록되어 있지 않습니다"
 
-#: routes/tools.py:1981
+#: routes/tools.py:2073
 msgid "The copy you are keeping is gone"
 msgstr "남겨 둘 사본이 없어졌습니다"
 
@@ -2899,115 +2917,122 @@ msgstr "게임을 찾을 수 없거나 Xbox 게임이 아닙니다"
 msgid "Could not get achievements from Xbox. Try again later."
 msgstr "Xbox에서 업적을 가져오지 못했습니다. 나중에 다시 시도하세요."
 
-#: scraper/rom_tools.py:144
+#: scraper/rom_tools.py:145
 #, python-format
 msgid "the archive unpacks to more than the limit of %(size)s"
 msgstr "압축을 풀면 제한 크기 %(size)s을(를) 초과합니다"
 
-#: scraper/rom_tools.py:147
+#: scraper/rom_tools.py:148
 #, python-format
 msgid "nothing was unpacked for %(seconds)s seconds"
 msgstr "%(seconds)s초 동안 아무것도 압축 해제되지 않았습니다"
 
-#: scraper/rom_tools.py:987 scraper/rom_tools.py:1029 scraper/rom_tools.py:1185
+#: scraper/rom_tools.py:1001 scraper/rom_tools.py:1045
+#: scraper/rom_tools.py:1211
 #, python-format
 msgid "Unsupported archive type: %(type)s"
 msgstr "지원하지 않는 압축 형식: %(type)s"
 
-#: scraper/rom_tools.py:991 scraper/rom_tools.py:1194
+#: scraper/rom_tools.py:1005 scraper/rom_tools.py:1220
 msgid "The archive could not be read"
 msgstr "압축 파일을 읽을 수 없습니다"
 
-#: scraper/rom_tools.py:1032
+#: scraper/rom_tools.py:1048
 #, python-format
 msgid "Archive type %(type)s doesn't support file deletion"
 msgstr "압축 형식 %(type)s은(는) 파일 삭제를 지원하지 않습니다"
 
-#: scraper/rom_tools.py:1037
+#: scraper/rom_tools.py:1053
 msgid "A name with * or ? cannot be removed from a .7z safely"
 msgstr "* 또는 ?가 포함된 이름은 .7z에서 안전하게 제거할 수 없습니다"
 
-#: scraper/rom_tools.py:1042
+#: scraper/rom_tools.py:1058
 msgid "The archive could not be read; nothing removed"
 msgstr "압축 파일을 읽을 수 없어 아무것도 제거하지 않았습니다"
 
-#: scraper/rom_tools.py:1063
+#: scraper/rom_tools.py:1067
+msgid ""
+"The archive could not be copied to the recycle bin, so nothing was "
+"removed. Check the free disk space."
+msgstr ""
+
+#: scraper/rom_tools.py:1087
 msgid "File deletion not supported for this archive type"
 msgstr "이 압축 형식은 파일 삭제를 지원하지 않습니다"
 
-#: scraper/rom_tools.py:1080
+#: scraper/rom_tools.py:1104
 msgid "The archive could not be read again to check what was removed"
 msgstr "제거된 항목을 확인하기 위해 압축 파일을 다시 읽을 수 없었습니다"
 
-#: scraper/rom_tools.py:1093
+#: scraper/rom_tools.py:1117
 #, python-format
 msgid "Also removed: %(files)s"
 msgstr "함께 제거됨: %(files)s"
 
-#: scraper/rom_tools.py:1106
+#: scraper/rom_tools.py:1130
 msgid "No files were removed. The filenames may not match exactly."
 msgstr "제거된 파일이 없습니다. 파일 이름이 정확히 일치하지 않을 수 있습니다."
 
-#: scraper/rom_tools.py:1112
+#: scraper/rom_tools.py:1136
 #, python-format
 msgid ""
 "The %(tool)s tool could not remove the files from the archive (exit code "
 "%(code)s). Nothing was confirmed removed."
 msgstr "%(tool)s 도구가 아카이브에서 파일을 제거하지 못했습니다(종료 코드 %(code)s). 제거가 확인된 것은 없습니다."
 
-#: scraper/rom_tools.py:1118
+#: scraper/rom_tools.py:1142
 msgid "Operation timed out after 120 seconds"
 msgstr "120초가 지나 작업 시간이 초과되었습니다"
 
-#: scraper/rom_tools.py:1143
+#: scraper/rom_tools.py:1169
 msgid "No unwanted files found"
 msgstr "불필요한 파일이 없습니다"
 
-#: scraper/rom_tools.py:1149
+#: scraper/rom_tools.py:1175
 msgid "Unwanted patterns match every file in the archive; nothing removed"
 msgstr "불필요한 파일 패턴이 압축 파일의 모든 파일과 일치하여 아무것도 제거하지 않았습니다"
 
-#: scraper/rom_tools.py:1181
+#: scraper/rom_tools.py:1207
 #, python-format
 msgid "Archive not found: %(path)s"
 msgstr "압축 파일을 찾을 수 없습니다: %(path)s"
 
-#: scraper/rom_tools.py:1201
+#: scraper/rom_tools.py:1227
 msgid "No ROM files found in archive"
 msgstr "압축 파일에서 ROM 파일을 찾을 수 없습니다"
 
-#: scraper/rom_tools.py:1216 scraper/rom_tools.py:1230
+#: scraper/rom_tools.py:1242 scraper/rom_tools.py:1256
 #, python-format
 msgid "%(name)s already exists; move or rename it first"
 msgstr "%(name)s이(가) 이미 있습니다. 먼저 옮기거나 이름을 바꾸세요"
 
-#: scraper/rom_tools.py:1245
+#: scraper/rom_tools.py:1271
 #, python-format
 msgid "Extraction not supported for %(type)s"
 msgstr "%(type)s은(는) 압축 해제를 지원하지 않습니다"
 
-#: scraper/rom_tools.py:1251
+#: scraper/rom_tools.py:1277
 msgid "Unknown extraction error"
 msgstr "알 수 없는 압축 해제 오류"
 
-#: scraper/rom_tools.py:1253
+#: scraper/rom_tools.py:1279
 #, python-format
 msgid "Extraction failed: %(reason)s"
 msgstr "압축 해제 실패: %(reason)s"
 
-#: scraper/rom_tools.py:1300
+#: scraper/rom_tools.py:1326
 msgid "Extraction succeeded but no ROM files found in extracted folder"
 msgstr "압축 해제에 성공했지만 해제된 폴더에서 ROM 파일을 찾을 수 없습니다"
 
-#: scraper/rom_tools.py:1303
+#: scraper/rom_tools.py:1329
 msgid "Not every disc listed in the archive was found after unpacking"
 msgstr "압축을 푼 후 아카이브에 명시된 디스크 일부를 찾지 못했습니다"
 
-#: scraper/rom_tools.py:1351
+#: scraper/rom_tools.py:1377
 msgid "Extraction timed out after 5 minutes"
 msgstr "5분이 지나 압축 해제 시간이 초과되었습니다"
 
-#: scraper/rom_tools.py:1394
+#: scraper/rom_tools.py:1420
 #, python-format
 msgid "Failed to create staging folder: %(reason)s"
 msgstr "임시 작업 폴더를 만들지 못했습니다: %(reason)s"
@@ -3608,9 +3633,9 @@ msgstr "모든 시스템"
 
 #: services/js_i18n_strings.py:776 templates/_settings_tabs/account.html:736
 #: templates/archive_scanner.html:686 templates/list_detail.html:47
-#: templates/multi_disc_organizer.html:180 templates/reports.html:436
-#: templates/reports.html:519 templates/reports.html:582
-#: templates/settings.html:3020
+#: templates/multi_disc_organizer.html:180 templates/recycle_bin.html:48
+#: templates/reports.html:436 templates/reports.html:519
+#: templates/reports.html:582 templates/settings.html:3020
 msgid "Actions"
 msgstr "작업"
 
@@ -3777,8 +3802,8 @@ msgstr "배경이 제거되었습니다"
 msgid "Bonus/Extra Disc"
 msgstr "보너스/추가 디스크"
 
-#: services/js_i18n_strings.py:815 templates/rom_tools_hub.html:476
-#: templates/rom_tools_hub.html:683
+#: services/js_i18n_strings.py:815 templates/rom_tools_hub.html:491
+#: templates/rom_tools_hub.html:698
 msgid "Build 3D Boxes"
 msgstr "3D 박스 만들기"
 
@@ -4425,7 +4450,7 @@ msgstr "항목을 병합했습니다."
 #: templates/controllers.html:1094 templates/controllers.html:1112
 #: templates/controllers.html:1143 templates/controllers.html:1193
 #: templates/controllers.html:1197 templates/dashboard.html:1234
-#: templates/duplicate_finder.html:647 templates/duplicate_finder.html:650
+#: templates/duplicate_finder.html:652 templates/duplicate_finder.html:655
 #: templates/local_trophy_detail.html:342
 #: templates/local_trophy_detail.html:423
 #: templates/local_trophy_detail.html:440
@@ -4435,8 +4460,8 @@ msgstr "항목을 병합했습니다."
 #: templates/multi_disc_organizer.html:351
 #: templates/multi_disc_organizer.html:354 templates/reports.html:1490
 #: templates/reports.html:1493 templates/reports.html:1559
-#: templates/reports.html:1562 templates/rom_tools_settings.html:512
-#: templates/rom_tools_settings.html:515 templates/settings.html:2245
+#: templates/reports.html:1562 templates/rom_tools_settings.html:519
+#: templates/rom_tools_settings.html:522 templates/settings.html:2245
 #: templates/settings.html:2399 templates/settings.html:2821
 #: templates/settings.html:2825 templates/settings.html:2844
 #: templates/settings.html:2848 templates/settings.html:2919
@@ -5070,8 +5095,8 @@ msgstr "로그 파일이 삭제되었습니다"
 msgid "Look Up Play Time"
 msgstr "플레이 시간 조회"
 
-#: services/js_i18n_strings.py:1092 templates/rom_tools_hub.html:389
-#: templates/rom_tools_hub.html:636
+#: services/js_i18n_strings.py:1092 templates/rom_tools_hub.html:404
+#: templates/rom_tools_hub.html:651
 msgid "Look Up Play Times"
 msgstr "플레이 시간 조회"
 
@@ -5243,8 +5268,8 @@ msgstr "다음 게임"
 
 #: services/js_i18n_strings.py:1127 templates/_bulk_edit_modal.html:134
 #: templates/_modals/edit_modal.html:172 templates/compare_games.html:113
-#: templates/compare_games.html:128 templates/duplicate_finder.html:459
-#: templates/duplicate_finder.html:460 templates/game_detail.html:325
+#: templates/compare_games.html:128 templates/duplicate_finder.html:460
+#: templates/duplicate_finder.html:461 templates/game_detail.html:325
 #: templates/game_detail.html:800 templates/game_detail.html:868
 msgid "No"
 msgstr "아니요"
@@ -5625,7 +5650,7 @@ msgstr "이미지 처리 중…"
 
 #: services/js_i18n_strings.py:1216 templates/archive_scanner.html:1161
 #: templates/chd_converter.html:224 templates/chd_verify.html:262
-#: templates/duplicate_finder.html:367 templates/game_imports.html:425
+#: templates/duplicate_finder.html:368 templates/game_imports.html:425
 #: templates/psn_trophies.html:1589 templates/screenshot_dedup.html:366
 msgid "Processing..."
 msgstr "처리 중..."
@@ -5708,7 +5733,7 @@ msgstr "페이지 새로고침"
 #: templates/_settings_tabs/account.html:224
 #: templates/_settings_tabs/library.html:175 templates/archive_scanner.html:994
 #: templates/compare_games.html:24 templates/compare_games.html:40
-#: templates/rom_tools_settings.html:401 templates/rom_tools_settings.html:442
+#: templates/rom_tools_settings.html:407 templates/rom_tools_settings.html:448
 #: templates/screenshot_review.html:223 templates/settings.html:1357
 #: templates/settings.html:1466
 msgid "Remove"
@@ -5744,7 +5769,7 @@ msgstr "OpenXBL 키를 제거할까요? 가져온 게임과 업적은 그대로 
 
 #: services/js_i18n_strings.py:1242 templates/archive_scanner.html:994
 #: templates/controllers.html:415 templates/controllers.html:825
-#: templates/rom_tools_settings.html:401 templates/rom_tools_settings.html:442
+#: templates/rom_tools_settings.html:407 templates/rom_tools_settings.html:448
 #: templates/settings.html:1357
 #, python-brace-format
 msgid "Remove {name}"
@@ -5909,7 +5934,7 @@ msgstr "저장 중…"
 msgid "Scan failed (HTTP {status})"
 msgstr "스캔 실패 (HTTP {status})"
 
-#: services/js_i18n_strings.py:1280 templates/duplicate_finder.html:394
+#: services/js_i18n_strings.py:1280 templates/duplicate_finder.html:395
 #: templates/screenshot_dedup.html:393
 #, python-brace-format
 msgid "Scan failed: {error}"
@@ -5921,8 +5946,8 @@ msgid "Scanned {paths} paths · found {found} matches."
 msgstr "경로 {paths}개 스캔 · 일치 항목 {found}개 발견."
 
 #: services/js_i18n_strings.py:1282 templates/chd_converter.html:213
-#: templates/chd_verify.html:202 templates/duplicate_finder.html:431
-#: templates/duplicate_finder.html:448 templates/multi_disc_organizer.html:167
+#: templates/chd_verify.html:202 templates/duplicate_finder.html:432
+#: templates/duplicate_finder.html:449 templates/multi_disc_organizer.html:167
 #: templates/multi_disc_organizer.html:225 templates/reports.html:975
 #: templates/screenshot_dedup.html:431 templates/settings.html:1588
 msgid "Scanning..."
@@ -6104,7 +6129,7 @@ msgid ""
 " Cheat."
 msgstr "이 항목은 MAME에서 게임을 실행하는 중에 설정하세요. Tab 키를 누른 뒤 플러그인 옵션, 치트를 차례로 선택하세요."
 
-#: services/js_i18n_strings.py:1322 templates/_macros/nav_tabs.html:66
+#: services/js_i18n_strings.py:1322 templates/_macros/nav_tabs.html:67
 #: templates/base.html:191 templates/rom_tools_hub.html:138
 #: templates/settings.html:5 templates/settings.html:12
 #: templates/settings_emulators.html:4
@@ -6594,8 +6619,8 @@ msgstr "알 수 없는 시스템"
 
 #: services/js_i18n_strings.py:1420 templates/base.html:642
 #: templates/base.html:723 templates/chd_converter.html:214
-#: templates/chd_verify.html:217 templates/duplicate_finder.html:394
-#: templates/rom_tools_settings.html:512 templates/screenshot_dedup.html:393
+#: templates/chd_verify.html:217 templates/duplicate_finder.html:395
+#: templates/rom_tools_settings.html:519 templates/screenshot_dedup.html:393
 #: templates/settings.html:1747
 msgid "Unknown error"
 msgstr "알 수 없는 오류"
@@ -6740,8 +6765,8 @@ msgstr "판매 기간"
 
 #: services/js_i18n_strings.py:1452 templates/_bulk_edit_modal.html:133
 #: templates/_modals/edit_modal.html:172 templates/compare_games.html:113
-#: templates/compare_games.html:128 templates/duplicate_finder.html:459
-#: templates/duplicate_finder.html:460 templates/game_detail.html:324
+#: templates/compare_games.html:128 templates/duplicate_finder.html:460
+#: templates/duplicate_finder.html:461 templates/game_detail.html:324
 #: templates/game_detail.html:743 templates/game_detail.html:800
 #: templates/game_detail.html:868
 msgid "Yes"
@@ -8356,7 +8381,7 @@ msgid_plural "<span>%(n)s</span> achievements"
 msgstr[0] "<span>%(n)s</span>개 업적"
 
 #: templates/_macros/nav_tabs.html:58 templates/ai_fill_bulk.html:5
-#: templates/rom_tools_hub.html:294
+#: templates/rom_tools_hub.html:309
 msgid "Bulk AI Fill"
 msgstr "대량 AI 채우기"
 
@@ -8870,8 +8895,8 @@ msgid "Game"
 msgstr "게임"
 
 #: templates/analytics.html:661 templates/chd_converter.html:219
-#: templates/chd_verify.html:235 templates/reports.html:632
-#: templates/settings.html:3019
+#: templates/chd_verify.html:235 templates/recycle_bin.html:46
+#: templates/reports.html:632 templates/settings.html:3019
 msgid "Size"
 msgstr "크기"
 
@@ -9010,7 +9035,8 @@ msgid "CSV data exported."
 msgstr "CSV 데이터를 내보냈습니다."
 
 #: templates/_macros/nav_tabs.html:51 templates/archive_scanner.html:5
-#: templates/rom_tools_hub.html:151 templates/rom_tools_settings.html:272
+#: templates/recycle_bin.html:61 templates/rom_tools_hub.html:151
+#: templates/rom_tools_settings.html:278
 msgid "Archive Scanner"
 msgstr "아카이브 스캐너"
 
@@ -9034,7 +9060,7 @@ msgstr "하위 폴더 (선택 사항)"
 msgid "Browse"
 msgstr "찾아보기"
 
-#: templates/archive_scanner.html:542 templates/rom_tools_settings.html:293
+#: templates/archive_scanner.html:542 templates/rom_tools_settings.html:299
 msgid "Excluded Paths"
 msgstr "제외 경로"
 
@@ -9042,7 +9068,7 @@ msgstr "제외 경로"
 msgid "(folders to skip)"
 msgstr "(건너뛸 폴더)"
 
-#: templates/archive_scanner.html:547 templates/rom_tools_settings.html:302
+#: templates/archive_scanner.html:547 templates/rom_tools_settings.html:308
 msgid "Enter folder name to exclude"
 msgstr "제외할 폴더 이름 입력"
 
@@ -9050,8 +9076,8 @@ msgstr "제외할 폴더 이름 입력"
 #: templates/_settings_tabs/data.html:45 templates/_settings_tabs/data.html:55
 #: templates/_settings_tabs/data.html:65 templates/_settings_tabs/data.html:75
 #: templates/_settings_tabs/library.html:181 templates/archive_scanner.html:548
-#: templates/list_detail.html:407 templates/rom_tools_settings.html:284
-#: templates/rom_tools_settings.html:303
+#: templates/list_detail.html:407 templates/rom_tools_settings.html:290
+#: templates/rom_tools_settings.html:309
 msgid "Add"
 msgstr "추가"
 
@@ -9115,7 +9141,7 @@ msgid "Unwanted"
 msgstr "불필요"
 
 #: templates/archive_scanner.html:612 templates/duplicate_finder.html:205
-#: templates/duplicate_finder.html:659 templates/screenshot_dedup.html:270
+#: templates/duplicate_finder.html:664 templates/screenshot_dedup.html:270
 #: templates/screenshot_dedup.html:502 templates/screenshot_review.html:77
 msgid "Start Scan"
 msgstr "스캔 시작"
@@ -9158,7 +9184,7 @@ msgid "Type"
 msgstr "유형"
 
 #: templates/archive_scanner.html:684 templates/multi_disc_organizer.html:179
-#: templates/reports.html:629
+#: templates/recycle_bin.html:43 templates/reports.html:629
 msgid "Files"
 msgstr "파일"
 
@@ -9219,12 +9245,12 @@ msgid ""
 "changed."
 msgstr "이전 스캔의 결과입니다. 파일이 변경되었다면 다시 스캔하세요."
 
-#: templates/archive_scanner.html:984 templates/rom_tools_settings.html:433
+#: templates/archive_scanner.html:984 templates/rom_tools_settings.html:439
 msgid "No paths excluded"
 msgstr "제외된 경로 없음"
 
 #: templates/archive_scanner.html:1029 templates/chd_converter.html:286
-#: templates/chd_verify.html:192 templates/duplicate_finder.html:328
+#: templates/chd_verify.html:192 templates/duplicate_finder.html:329
 msgid "That folder is outside the ROM folder, so it cannot be scanned."
 msgstr "해당 폴더는 ROM 폴더 밖에 있으므로 스캔할 수 없습니다."
 
@@ -9295,8 +9321,8 @@ msgid "View"
 msgstr "보기"
 
 #: templates/archive_scanner.html:1348 templates/archive_scanner.html:1352
-#: templates/chd_converter.html:216 templates/duplicate_finder.html:482
-#: templates/duplicate_finder.html:486 templates/screenshot_dedup.html:468
+#: templates/chd_converter.html:216 templates/duplicate_finder.html:483
+#: templates/duplicate_finder.html:487 templates/screenshot_dedup.html:468
 #: templates/screenshot_dedup.html:472
 #, python-brace-format
 msgid "Error: {message}"
@@ -9313,7 +9339,7 @@ msgid "An error occurred"
 msgstr "오류가 발생했습니다"
 
 #: templates/archive_scanner.html:1368 templates/chd_converter.html:487
-#: templates/chd_verify.html:340 templates/duplicate_finder.html:613
+#: templates/chd_verify.html:340 templates/duplicate_finder.html:614
 #: templates/psn_trophies.html:1513
 msgid "No Selection"
 msgstr "선택 없음"
@@ -9663,7 +9689,7 @@ msgstr "도구"
 msgid "Game Imports"
 msgstr "게임 가져오기"
 
-#: templates/base.html:188 templates/rom_tools_hub.html:254
+#: templates/base.html:188 templates/rom_tools_hub.html:269
 msgid "Configuration"
 msgstr "구성"
 
@@ -9881,7 +9907,7 @@ msgid "Failed to load more entries."
 msgstr "추가 항목을 불러오지 못했습니다."
 
 #: templates/_macros/nav_tabs.html:52 templates/chd_converter.html:6
-#: templates/rom_tools_hub.html:169
+#: templates/recycle_bin.html:62 templates/rom_tools_hub.html:169
 msgid "CHD Converter"
 msgstr "CHD 변환기"
 
@@ -9961,7 +9987,7 @@ msgstr "GDI (.gdi)"
 msgid "Click \"Scan for Files\" to find disc images"
 msgstr "\"파일 스캔\"을 클릭하여 디스크 이미지를 찾으세요"
 
-#: templates/chd_converter.html:129 templates/rom_tools_settings.html:316
+#: templates/chd_converter.html:129 templates/rom_tools_settings.html:322
 msgid "Conversion Options"
 msgstr "변환 옵션"
 
@@ -10944,7 +10970,7 @@ msgid "Get a new token"
 msgstr "새 토큰 받기"
 
 #: templates/_macros/nav_tabs.html:57 templates/duplicate_entries.html:5
-#: templates/duplicate_entries.html:15 templates/rom_tools_hub.html:268
+#: templates/duplicate_entries.html:15 templates/rom_tools_hub.html:283
 msgid "Duplicate Entries"
 msgstr "중복 항목"
 
@@ -10965,7 +10991,7 @@ msgid "Find duplicates"
 msgstr "중복 찾기"
 
 #: templates/_macros/nav_tabs.html:55 templates/duplicate_finder.html:6
-#: templates/rom_tools_hub.html:204
+#: templates/recycle_bin.html:63 templates/rom_tools_hub.html:204
 msgid "Duplicate Finder"
 msgstr "중복 찾기"
 
@@ -11061,43 +11087,51 @@ msgstr "최소 항목 유지"
 msgid "Delete Unselected"
 msgstr "선택되지 않은 항목 삭제"
 
-#: templates/duplicate_finder.html:386 templates/screenshot_dedup.html:385
+#: templates/duplicate_finder.html:387 templates/screenshot_dedup.html:385
 msgid "Scan completed!"
 msgstr "스캔이 완료되었습니다!"
 
-#: templates/duplicate_finder.html:398 templates/screenshot_dedup.html:397
+#: templates/duplicate_finder.html:399 templates/screenshot_dedup.html:397
 msgid "Scan cancelled"
 msgstr "스캔이 취소되었습니다"
 
-#: templates/duplicate_finder.html:456
+#: templates/duplicate_finder.html:457
 #, python-brace-format
 msgid "Starting scan on: {path}"
 msgstr "스캔 시작: {path}"
 
-#: templates/duplicate_finder.html:457
+#: templates/duplicate_finder.html:458
 #, python-brace-format
 msgid "Method: {method}, Recursive: {recursive}, Ignore Region: {region}"
 msgstr "방법: {method}, 재귀: {recursive}, 지역 무시: {region}"
 
-#: templates/duplicate_finder.html:508
+#: templates/duplicate_finder.html:509
 msgid "No duplicates found!"
 msgstr "중복을 찾지 못했습니다!"
 
-#: templates/duplicate_finder.html:523
+#: templates/duplicate_finder.html:524
 #, python-brace-format
 msgid "Wasted: {size}"
 msgstr "낭비: {size}"
 
-#: templates/duplicate_finder.html:534 templates/screenshot_dedup.html:549
+#: templates/duplicate_finder.html:535 templates/screenshot_dedup.html:549
 #, python-brace-format
 msgid "Keep {name}"
 msgstr "{name} 유지"
 
-#: templates/duplicate_finder.html:613 templates/screenshot_dedup.html:633
+#: templates/duplicate_finder.html:614 templates/screenshot_dedup.html:633
 msgid "No files selected for deletion"
 msgstr "삭제할 파일을 선택하지 않았습니다"
 
-#: templates/duplicate_finder.html:618
+#: templates/duplicate_finder.html:620
+#, python-brace-format
+msgid ""
+"Move these files ({count}) to the recycle bin?\n"
+"\n"
+"You can restore them for this many days: {days}"
+msgstr ""
+
+#: templates/duplicate_finder.html:621
 #, python-brace-format
 msgid ""
 "Are you sure you want to delete these files ({count})?\n"
@@ -11108,26 +11142,33 @@ msgstr ""
 "\n"
 "이 작업은 되돌릴 수 없습니다!"
 
-#: templates/duplicate_finder.html:620
+#: templates/duplicate_finder.html:623
 msgid ""
 "This scan matched files by name only. Files with the same name can have "
 "different contents, so they may not be exact copies."
 msgstr "이 스캔은 이름만으로 파일을 일치시켰습니다. 이름이 같아도 내용이 다를 수 있으므로 완전히 같은 사본이 아닐 수 있습니다."
 
-#: templates/duplicate_finder.html:622
+#: templates/duplicate_finder.html:625
 msgid "Delete Files"
 msgstr "파일 삭제"
 
-#: templates/duplicate_finder.html:634
+#: templates/duplicate_finder.html:638
+#, python-brace-format
+msgid ""
+"Files moved to the recycle bin: {deleted}. Space freed once it is "
+"emptied: {size}"
+msgstr ""
+
+#: templates/duplicate_finder.html:639
 #, python-brace-format
 msgid "Files deleted: {deleted}. Space freed: {size}"
 msgstr "삭제된 파일: {deleted}. 확보된 공간: {size}"
 
-#: templates/duplicate_finder.html:641
+#: templates/duplicate_finder.html:646
 msgid "Files Deleted"
 msgstr "파일 삭제됨"
 
-#: templates/duplicate_finder.html:641
+#: templates/duplicate_finder.html:646
 msgid "No Files Deleted"
 msgstr "삭제된 파일 없음"
 
@@ -11595,7 +11636,7 @@ msgid "Emulator settings"
 msgstr "에뮬레이터 설정"
 
 #: templates/_macros/nav_tabs.html:56 templates/game_detail.html:837
-#: templates/rom_tools_hub.html:281 templates/versions_review.html:5
+#: templates/rom_tools_hub.html:296 templates/versions_review.html:5
 #: templates/versions_review.html:15
 msgid "Regional Versions"
 msgstr "지역별 버전"
@@ -12102,7 +12143,7 @@ msgid "Search the manual"
 msgstr "설명서 검색"
 
 #: templates/_macros/nav_tabs.html:64 templates/hltb_review.html:6
-#: templates/hltb_review.html:12 templates/rom_tools_hub.html:403
+#: templates/hltb_review.html:12 templates/rom_tools_hub.html:418
 msgid "Play Time Review"
 msgstr "플레이 시간 검토"
 
@@ -13167,9 +13208,9 @@ msgstr "동기화가 더 이상 실행되고 있지 않습니다. 이 창을 닫
 msgid "Please select at least one game to refresh."
 msgstr "새로고침할 게임을 하나 이상 선택해 주세요."
 
-#: templates/psn_trophies.html:1563 templates/rom_tools_hub.html:520
-#: templates/rom_tools_hub.html:650 templates/rom_tools_hub.html:692
-#: templates/rom_tools_hub.html:698 templates/rom_tools_hub.html:719
+#: templates/psn_trophies.html:1563 templates/rom_tools_hub.html:535
+#: templates/rom_tools_hub.html:665 templates/rom_tools_hub.html:707
+#: templates/rom_tools_hub.html:713 templates/rom_tools_hub.html:734
 msgid "Failed to start"
 msgstr "시작하지 못했습니다"
 
@@ -13269,6 +13310,104 @@ msgstr "게임 연결이 해제되었습니다"
 #: templates/psn_trophy_detail.html:791
 msgid "Failed to unlink game"
 msgstr "게임 연결을 해제하지 못했습니다"
+
+#: templates/_macros/nav_tabs.html:66 templates/recycle_bin.html:5
+#: templates/rom_tools_hub.html:248
+msgid "Recycle Bin"
+msgstr ""
+
+#: templates/recycle_bin.html:29
+#, python-format
+msgid ""
+"Files ROM Tools deletes wait here for %(count)s day, then they are "
+"deleted for good. They use disk space until then. Files the CHD "
+"Converter, the Duplicate Finder and the Archive Scanner delete come here;"
+" screenshots do not."
+msgid_plural ""
+"Files ROM Tools deletes wait here for %(count)s days, then they are "
+"deleted for good. They use disk space until then. Files the CHD "
+"Converter, the Duplicate Finder and the Archive Scanner delete come here;"
+" screenshots do not."
+msgstr[0] ""
+
+#: templates/recycle_bin.html:31
+msgid "The recycle bin is off, so files ROM Tools deletes are gone at once."
+msgstr ""
+
+#: templates/recycle_bin.html:33
+msgid "Change this in Tool Settings"
+msgstr ""
+
+#: templates/recycle_bin.html:37 templates/recycle_bin.html:139
+msgid "Empty Recycle Bin"
+msgstr ""
+
+#: templates/recycle_bin.html:44
+msgid "Deleted by"
+msgstr ""
+
+#: templates/recycle_bin.html:45
+msgid "Deleted on"
+msgstr ""
+
+#: templates/recycle_bin.html:47
+msgid "Days left"
+msgstr ""
+
+#: templates/recycle_bin.html:76
+#, python-brace-format
+msgid "Disk space in use: {size}"
+msgstr ""
+
+#: templates/recycle_bin.html:78 templates/recycle_bin.html:141
+msgid "The recycle bin is empty."
+msgstr ""
+
+#: templates/recycle_bin.html:86
+msgid "The archive as it was before files were removed from it"
+msgstr ""
+
+#: templates/recycle_bin.html:92
+#, python-brace-format
+msgid "Restore {name}"
+msgstr ""
+
+#: templates/recycle_bin.html:92 templates/settings.html:1886
+msgid "Restore"
+msgstr "복원"
+
+#: templates/recycle_bin.html:93
+#, python-brace-format
+msgid "Delete {name} for good"
+msgstr ""
+
+#: templates/recycle_bin.html:93 templates/recycle_bin.html:133
+msgid "Delete for good"
+msgstr ""
+
+#: templates/recycle_bin.html:107
+msgid "The recycle bin could not be read."
+msgstr ""
+
+#: templates/recycle_bin.html:127
+msgid "Restoring..."
+msgstr ""
+
+#: templates/recycle_bin.html:129
+msgid "Restored. Scan your library if the game is not listed."
+msgstr ""
+
+#: templates/recycle_bin.html:134
+msgid "Delete these files for good? This cannot be undone."
+msgstr ""
+
+#: templates/recycle_bin.html:135
+msgid "Deleted for good."
+msgstr ""
+
+#: templates/recycle_bin.html:140
+msgid "Delete everything in the recycle bin for good? This cannot be undone."
+msgstr ""
 
 #: templates/reports.html:12
 msgid "Missing Region"
@@ -13765,12 +13904,13 @@ msgid ""
 msgstr "해시, 파일명 또는 둘 다로 중복 ROM을 찾습니다. 지역 변형 및 중복 사본으로 인한 낭비되는 저장 공간을 식별하세요."
 
 #: templates/rom_tools_hub.html:211 templates/rom_tools_hub.html:226
-#: templates/rom_tools_hub.html:240 templates/rom_tools_hub.html:274
-#: templates/rom_tools_hub.html:287 templates/rom_tools_hub.html:327
-#: templates/rom_tools_hub.html:340 templates/rom_tools_hub.html:366
-#: templates/rom_tools_hub.html:381 templates/rom_tools_hub.html:429
-#: templates/rom_tools_hub.html:442 templates/rom_tools_hub.html:469
-#: templates/rom_tools_hub.html:482 templates/rom_tools_hub.html:495
+#: templates/rom_tools_hub.html:240 templates/rom_tools_hub.html:254
+#: templates/rom_tools_hub.html:289 templates/rom_tools_hub.html:302
+#: templates/rom_tools_hub.html:342 templates/rom_tools_hub.html:355
+#: templates/rom_tools_hub.html:381 templates/rom_tools_hub.html:396
+#: templates/rom_tools_hub.html:444 templates/rom_tools_hub.html:457
+#: templates/rom_tools_hub.html:484 templates/rom_tools_hub.html:497
+#: templates/rom_tools_hub.html:510
 msgid "No dependencies required"
 msgstr "필요한 의존성 없음"
 
@@ -13780,21 +13920,27 @@ msgid ""
 "playlists for seamless disc-swapping in emulators."
 msgstr "다중 디스크 게임을 적절한 폴더 구조로 정리하고 에뮬레이터에서 원활한 디스크 교체를 위한 M3U 재생 목록을 생성합니다."
 
-#: templates/rom_tools_hub.html:248
+#: templates/rom_tools_hub.html:251
+msgid ""
+"Put back ROM files these tools deleted, or delete them for good to free "
+"the disk space."
+msgstr ""
+
+#: templates/rom_tools_hub.html:263
 msgid "Tool Settings"
 msgstr "도구 설정"
 
-#: templates/rom_tools_hub.html:251
+#: templates/rom_tools_hub.html:266
 msgid ""
 "Configure paths, external tool locations, archive types, and other "
 "preferences shared across all ROM tools."
 msgstr "모든 ROM 도구에서 공유되는 경로, 외부 도구 위치, 아카이브 유형 및 기타 환경설정을 구성합니다."
 
-#: templates/rom_tools_hub.html:263
+#: templates/rom_tools_hub.html:278
 msgid "Game information"
 msgstr ""
 
-#: templates/rom_tools_hub.html:271
+#: templates/rom_tools_hub.html:286
 msgid ""
 "Find games listed twice on one system, such as once from CLZ and once "
 "from PlayStation, and merge each pair into one entry that keeps both "
@@ -13803,7 +13949,7 @@ msgstr ""
 "한 시스템에 두 번 등록된 게임(예: CLZ와 PlayStation에서 각각 한 번)을 찾아, 두 항목의 트로피, 플레이 시간, "
 "상세 정보를 모두 유지한 채 각 쌍을 하나의 항목으로 병합합니다."
 
-#: templates/rom_tools_hub.html:284
+#: templates/rom_tools_hub.html:299
 msgid ""
 "Link the same game from different regions so the Library shows it once. "
 "Review the groups RetroDB suggests, or link versions by hand on a game "
@@ -13812,21 +13958,21 @@ msgstr ""
 "여러 지역의 같은 게임을 연결하면 라이브러리에 하나로 표시됩니다. RetroDB가 추천하는 그룹을 검토하거나 게임 페이지에서 직접 "
 "버전을 연결하세요."
 
-#: templates/rom_tools_hub.html:297
+#: templates/rom_tools_hub.html:312
 msgid ""
 "Fill the empty fields of a whole system with AI, choosing which fields, "
 "the game's official name among them."
 msgstr "AI로 시스템 전체의 빈 필드를 채웁니다. 게임의 공식 이름을 포함해 채울 필드를 선택할 수 있습니다."
 
-#: templates/rom_tools_hub.html:300
+#: templates/rom_tools_hub.html:315
 msgid "Needs an AI provider (Settings > Scraping)"
 msgstr "AI 공급자가 필요합니다 (설정 > 스크래핑)"
 
-#: templates/rom_tools_hub.html:308 templates/rom_tools_hub.html:506
+#: templates/rom_tools_hub.html:323 templates/rom_tools_hub.html:521
 msgid "Backfill Alternate Titles"
 msgstr "대체 제목 백필"
 
-#: templates/rom_tools_hub.html:311
+#: templates/rom_tools_hub.html:326
 msgid ""
 "Scan your library for regional / alternate game titles (e.g. "
 "&ldquo;Action in New York&rdquo; = &ldquo;S.C.A.T.&rdquo; = &ldquo;Final "
@@ -13838,15 +13984,15 @@ msgstr ""
 "York&rdquo; = &ldquo;S.C.A.T.&rdquo; = &ldquo;Final Mission&rdquo;)을 "
 "스캔합니다. 스크래핑 시 사용되는 동일한 IGDB 및 ScreenScraper 검색 결과를 사용하여 대체 이름만 추출합니다."
 
-#: templates/rom_tools_hub.html:314
+#: templates/rom_tools_hub.html:329
 msgid "Metadata only &middot; no media downloads"
 msgstr "메타데이터만 &middot; 미디어 다운로드 없음"
 
-#: templates/rom_tools_hub.html:321 templates/rom_tools_hub.html:565
+#: templates/rom_tools_hub.html:336 templates/rom_tools_hub.html:580
 msgid "Fix Regions from File Names"
 msgstr "파일 이름으로 지역 수정"
 
-#: templates/rom_tools_hub.html:324
+#: templates/rom_tools_hub.html:339
 msgid ""
 "The AI used to guess a game's region even when its file name said, so a "
 "(USA) file could be listed as Japan. This gives those games the region in"
@@ -13855,11 +14001,11 @@ msgstr ""
 "예전에는 파일 이름에 지역이 있어도 AI가 게임의 지역을 추측해서, (USA) 파일이 일본으로 표시될 수 있었습니다. 이 기능은 "
 "해당 게임에 파일 이름에 적힌 지역을 적용합니다."
 
-#: templates/rom_tools_hub.html:334 templates/rom_tools_hub.html:579
+#: templates/rom_tools_hub.html:349 templates/rom_tools_hub.html:594
 msgid "Tidy Genres, Perspectives and Modes"
 msgstr "장르, 시점, 모드 정리"
 
-#: templates/rom_tools_hub.html:337
+#: templates/rom_tools_hub.html:352
 msgid ""
 "Sources name the same thing differently, so one genre could appear as "
 "both RPG and Role Playing Game, and a filter missed games. This gives "
@@ -13868,21 +14014,21 @@ msgstr ""
 "출처마다 같은 항목을 다르게 부르기 때문에 한 장르가 RPG와 Role Playing Game으로 따로 나타나 필터에서 게임이 빠질"
 " 수 있습니다. 모든 게임에 하나로 통일된 이름을 적용합니다."
 
-#: templates/rom_tools_hub.html:350
+#: templates/rom_tools_hub.html:365
 msgid ""
 "Gives MAME games their real names, years and makers from MAME's own list,"
 " and leaves the files alone."
 msgstr "MAME 자체 목록에서 MAME 게임의 실제 이름, 연도, 제작사를 가져오며 파일은 그대로 둡니다."
 
-#: templates/rom_tools_hub.html:353
+#: templates/rom_tools_hub.html:368
 msgid "Needs a MAME list file"
 msgstr "MAME 목록 파일이 필요합니다"
 
-#: templates/rom_tools_hub.html:360 templates/rom_tools_hub.html:593
+#: templates/rom_tools_hub.html:375 templates/rom_tools_hub.html:608
 msgid "Tidy Release Dates"
 msgstr "출시일 정리"
 
-#: templates/rom_tools_hub.html:363
+#: templates/rom_tools_hub.html:378
 msgid ""
 "Older scrapes stored a date known only by its year as 1 January or 31 "
 "December, as if the day were known. This cuts those dates back to the "
@@ -13891,11 +14037,11 @@ msgstr ""
 "예전 스크래핑에서는 연도만 알려진 날짜를 마치 날짜를 아는 것처럼 1월 1일이나 12월 31일로 저장했습니다. 이런 날짜를 연도나 "
 "월까지만 남겨, 스크래핑으로 실제 날짜를 채울 수 있게 합니다."
 
-#: templates/rom_tools_hub.html:375 templates/rom_tools_hub.html:607
+#: templates/rom_tools_hub.html:390 templates/rom_tools_hub.html:622
 msgid "Check Saved Play Times"
 msgstr "저장된 플레이 시간 확인"
 
-#: templates/rom_tools_hub.html:378
+#: templates/rom_tools_hub.html:393
 msgid ""
 "Older lookups could save the play time of a sequel, or of another game "
 "with the same name on another system. This sends those matches to the "
@@ -13904,7 +14050,7 @@ msgstr ""
 "이전 조회에서는 속편이나 다른 시스템의 같은 이름 게임의 플레이 시간이 저장될 수 있었습니다. 이런 일치 항목을 검토 페이지로 "
 "보내, 각각 유지할지 삭제할지 정할 수 있습니다."
 
-#: templates/rom_tools_hub.html:392
+#: templates/rom_tools_hub.html:407
 msgid ""
 "Fetch play times (IGDB first, then RAWG) for every game. High-confidence "
 "primary-title matches apply automatically; alt-title matches and low-"
@@ -13914,31 +14060,31 @@ msgstr ""
 "모든 게임의 플레이 시간을 가져옵니다(먼저 IGDB, 그다음 RAWG). 신뢰도가 높은 기본 제목 일치는 자동으로 적용되고, 대체 "
 "제목 일치와 신뢰도가 낮은 결과는 검토 대기열에 들어가 한꺼번에 승인하거나 거부할 수 있습니다."
 
-#: templates/rom_tools_hub.html:395
+#: templates/rom_tools_hub.html:410
 msgid "Uses stored alternate titles"
 msgstr "저장된 대체 제목 사용"
 
-#: templates/rom_tools_hub.html:406
+#: templates/rom_tools_hub.html:421
 msgid ""
 "Review and approve play time matches that were flagged during a bulk "
 "lookup &mdash; alt-title matches and anything below the confidence "
 "threshold."
 msgstr "일괄 조회 중 표시된 플레이 시간 일치 항목을 검토하고 승인합니다 &mdash; 대체 제목 일치와 신뢰도 기준 미만의 항목."
 
-#: templates/rom_tools_hub.html:409
+#: templates/rom_tools_hub.html:424
 msgid "Requires review"
 msgstr "검토 필요"
 
-#: templates/rom_tools_hub.html:418
+#: templates/rom_tools_hub.html:433
 msgid "Pictures"
 msgstr ""
 
-#: templates/_macros/nav_tabs.html:60 templates/rom_tools_hub.html:423
+#: templates/_macros/nav_tabs.html:60 templates/rom_tools_hub.html:438
 #: templates/screenshot_dedup.html:5
 msgid "Screenshot Dedup"
 msgstr "스크린샷 중복 제거"
 
-#: templates/rom_tools_hub.html:426
+#: templates/rom_tools_hub.html:441
 msgid ""
 "Find and remove duplicate screenshots per game using exact file hash or "
 "visual similarity matching. Free up storage and clean up your media "
@@ -13947,12 +14093,12 @@ msgstr ""
 "정확한 파일 해시 또는 시각적 유사성 매칭을 사용하여 게임별 중복 스크린샷을 찾아 제거합니다. 저장 공간을 확보하고 미디어 "
 "라이브러리를 정리하세요."
 
-#: templates/_macros/nav_tabs.html:61 templates/rom_tools_hub.html:436
+#: templates/_macros/nav_tabs.html:61 templates/rom_tools_hub.html:451
 #: templates/screenshot_review.html:5 templates/screenshot_review.html:61
 msgid "Screenshot Review"
 msgstr "스크린샷 검토"
 
-#: templates/rom_tools_hub.html:439
+#: templates/rom_tools_hub.html:454
 msgid ""
 "Find screenshots that may show another system’s version of a game. ZX "
 "Spectrum, Commodore 64 and Game Boy shots are listed with the most "
@@ -13961,13 +14107,13 @@ msgstr ""
 "다른 시스템 버전의 게임을 보여 주는 듯한 스크린샷을 찾습니다. ZX Spectrum, Commodore 64, Game Boy "
 "스크린샷은 의심스러운 순서대로 표시되며, 삭제할 항목은 직접 선택합니다."
 
-#: templates/_macros/nav_tabs.html:62 templates/rom_tools_hub.html:449
+#: templates/_macros/nav_tabs.html:62 templates/rom_tools_hub.html:464
 #: templates/ss_region_repair.html:5 templates/ss_region_repair.html:98
 #: templates/ss_region_repair.html:117 templates/ss_region_repair.html:139
 msgid "Fix Box and Manual Regions"
 msgstr "박스와 설명서 지역 수정"
 
-#: templates/rom_tools_hub.html:452 templates/ss_region_repair.html:99
+#: templates/rom_tools_hub.html:467 templates/ss_region_repair.html:99
 msgid ""
 "Older ScreenScraper scrapes could give a game another region's box or "
 "manual, such as a European box on a USA game. This looks each one up "
@@ -13977,19 +14123,19 @@ msgstr ""
 "이전 ScreenScraper 스크래핑에서는 미국 게임에 유럽 박스가 붙는 것처럼 게임에 다른 지역의 박스나 설명서가 들어갈 수 "
 "있었습니다. 각 항목을 다시 조회해 올바른 지역의 것으로 바꿉니다. 다른 출처의 이미지는 그대로 둡니다."
 
-#: templates/rom_tools_hub.html:455
+#: templates/rom_tools_hub.html:470
 msgid "ScreenScraper account found"
 msgstr "ScreenScraper 계정을 찾았습니다"
 
-#: templates/rom_tools_hub.html:455 templates/ss_region_repair.html:106
+#: templates/rom_tools_hub.html:470 templates/ss_region_repair.html:106
 msgid "Needs a ScreenScraper account"
 msgstr "ScreenScraper 계정 필요"
 
-#: templates/rom_tools_hub.html:463 templates/rom_tools_hub.html:705
+#: templates/rom_tools_hub.html:478 templates/rom_tools_hub.html:720
 msgid "Image Resizer"
 msgstr "이미지 크기 조정"
 
-#: templates/rom_tools_hub.html:466
+#: templates/rom_tools_hub.html:481
 msgid ""
 "Standardize all images to consistent sizes using AI upscaling (Real-"
 "ESRGAN) for small images and Lanczos downscaling for large ones. Targets "
@@ -13999,7 +14145,7 @@ msgstr ""
 "AI 업스케일링(Real-ESRGAN)으로 작은 이미지를, Lanczos 다운스케일링으로 큰 이미지를 처리하여 모든 이미지를 일관된"
 " 크기로 표준화합니다. 박스아트/스크린샷은 높이 1080px, 컨트롤러/하드웨어는 긴 변 1280px를 목표로 합니다."
 
-#: templates/rom_tools_hub.html:479
+#: templates/rom_tools_hub.html:494
 msgid ""
 "Builds a turning 3D box, on the real case for its console, for every "
 "scraped game with a cover. A scrape now does this by itself; this is for "
@@ -14008,11 +14154,11 @@ msgstr ""
 "커버가 있는 스크래핑된 모든 게임에 해당 콘솔의 실제 케이스를 입힌 회전하는 3D 박스를 만듭니다. 이제 스크래핑할 때 자동으로 "
 "만들어지므로, 이 기능은 예전에 스크래핑한 게임용입니다. Slipcase에서 가져온 박스는 바뀌지 않습니다."
 
-#: templates/rom_tools_hub.html:489 templates/rom_tools_hub.html:621
+#: templates/rom_tools_hub.html:504 templates/rom_tools_hub.html:636
 msgid "Clear RAWG Pictures from Box Art"
 msgstr "박스 아트의 RAWG 이미지 지우기"
 
-#: templates/rom_tools_hub.html:492
+#: templates/rom_tools_hub.html:507
 msgid ""
 "RAWG has no box art, so older scrapes saved a background picture or "
 "screenshot as the cover, and that blocks a real cover. This clears those "
@@ -14021,7 +14167,7 @@ msgstr ""
 "RAWG에는 박스 아트가 없어서 이전 스크래핑이 배경 이미지나 스크린샷을 표지로 저장했고, 그 때문에 진짜 표지를 가져오지 "
 "못합니다. 이 이미지를 지워 스크래핑으로 진짜 표지를 찾을 수 있게 합니다."
 
-#: templates/rom_tools_hub.html:507
+#: templates/rom_tools_hub.html:522
 msgid ""
 "Scan every scraped game for alternate / regional titles using IGDB and "
 "ScreenScraper search results.\n"
@@ -14037,55 +14183,55 @@ msgstr ""
 "\n"
 "라이브러리가 크면 시간이 오래 걸릴 수 있습니다."
 
-#: templates/rom_tools_hub.html:517
+#: templates/rom_tools_hub.html:532
 msgid "Alt-titles backfill started"
 msgstr "대체 제목 보충을 시작했습니다"
 
-#: templates/rom_tools_hub.html:523
+#: templates/rom_tools_hub.html:538
 msgid "Failed to start backfill"
 msgstr "백필을 시작하지 못했습니다"
 
-#: templates/rom_tools_hub.html:568
+#: templates/rom_tools_hub.html:583
 msgid "No game has an AI region that its file name contradicts."
 msgstr "파일 이름과 맞지 않는 AI 지역을 가진 게임이 없습니다."
 
-#: templates/rom_tools_hub.html:571
+#: templates/rom_tools_hub.html:586
 msgid "Could not fix the regions"
 msgstr "지역을 수정할 수 없습니다"
 
-#: templates/rom_tools_hub.html:582
+#: templates/rom_tools_hub.html:597
 msgid "Every game already uses these names."
 msgstr "모든 게임이 이미 이 이름을 사용하고 있습니다."
 
-#: templates/rom_tools_hub.html:585
+#: templates/rom_tools_hub.html:600
 msgid "Could not tidy the names"
 msgstr "이름을 정리할 수 없습니다"
 
-#: templates/rom_tools_hub.html:596
+#: templates/rom_tools_hub.html:611
 msgid "No release dates need tidying."
 msgstr "정리할 출시일이 없습니다."
 
-#: templates/rom_tools_hub.html:599
+#: templates/rom_tools_hub.html:614
 msgid "Could not tidy the release dates"
 msgstr "출시일을 정리할 수 없습니다"
 
-#: templates/rom_tools_hub.html:610
+#: templates/rom_tools_hub.html:625
 msgid "No saved play time looks wrong."
 msgstr "잘못된 것으로 보이는 저장된 플레이 시간이 없습니다."
 
-#: templates/rom_tools_hub.html:613
+#: templates/rom_tools_hub.html:628
 msgid "Could not check the saved play times"
 msgstr "저장된 플레이 시간을 확인하지 못했습니다"
 
-#: templates/rom_tools_hub.html:624
+#: templates/rom_tools_hub.html:639
 msgid "No game uses a RAWG picture as its box art."
 msgstr "RAWG 이미지를 박스 아트로 사용하는 게임이 없습니다."
 
-#: templates/rom_tools_hub.html:627
+#: templates/rom_tools_hub.html:642
 msgid "Could not clear the pictures"
 msgstr "이미지를 지울 수 없습니다"
 
-#: templates/rom_tools_hub.html:637
+#: templates/rom_tools_hub.html:652
 msgid ""
 "Fetch play times (IGDB first, then RAWG) for every game.\n"
 "\n"
@@ -14105,15 +14251,15 @@ msgstr ""
 "기본적으로 플레이 시간이 없는 게임만 처리됩니다. 출처가 응답 속도를 제한하므로 백그라운드에서 천천히 실행되며, 페이지를 떠나도 "
 "됩니다."
 
-#: templates/rom_tools_hub.html:647
+#: templates/rom_tools_hub.html:662
 msgid "Play time lookup started — queued matches will appear on the review page"
 msgstr "플레이 시간 조회를 시작했습니다. 대기열의 일치 항목이 검토 페이지에 표시됩니다"
 
-#: templates/rom_tools_hub.html:653
+#: templates/rom_tools_hub.html:668
 msgid "Failed to start the play time lookup"
 msgstr "플레이 시간 조회를 시작하지 못했습니다"
 
-#: templates/rom_tools_hub.html:684
+#: templates/rom_tools_hub.html:699
 msgid ""
 "Build a 3D box for every scraped game that has a cover and no box yet.\n"
 "\n"
@@ -14126,11 +14272,11 @@ msgstr ""
 "백그라운드에서 게임을 하나씩 처리하므로 RetroDB를 계속 사용하거나 페이지를 떠나도 됩니다. 박스가 이미 최신인 게임은 "
 "건너뜁니다."
 
-#: templates/rom_tools_hub.html:695
+#: templates/rom_tools_hub.html:710
 msgid "Building 3D boxes started"
 msgstr "3D 박스 만들기를 시작했습니다"
 
-#: templates/rom_tools_hub.html:706
+#: templates/rom_tools_hub.html:721
 msgid ""
 "Standardize all images to consistent sizes:\n"
 "\n"
@@ -14153,11 +14299,11 @@ msgstr ""
 "\n"
 "컬렉션이 크면 시간이 오래 걸릴 수 있습니다."
 
-#: templates/rom_tools_hub.html:716
+#: templates/rom_tools_hub.html:731
 msgid "Image standardization started"
 msgstr "이미지 표준화를 시작했습니다"
 
-#: templates/rom_tools_hub.html:722
+#: templates/rom_tools_hub.html:737
 msgid "Failed to start image resize"
 msgstr "이미지 크기 조정을 시작하지 못했습니다"
 
@@ -14224,100 +14370,110 @@ msgstr "chdman 경로"
 msgid "Path to chdman executable (use \"chdman\" if in PATH)"
 msgstr "chdman 실행 파일 경로 (PATH에 있으면 \"chdman\"을 입력)"
 
-#: templates/rom_tools_settings.html:265
+#: templates/rom_tools_settings.html:262
+msgid "Keep deleted ROM files (days)"
+msgstr ""
+
+#: templates/rom_tools_settings.html:264
+msgid ""
+"Files the tools delete wait in the Recycle Bin this long and can be "
+"restored. They use disk space until then. 0 deletes them at once."
+msgstr ""
+
+#: templates/rom_tools_settings.html:271
 msgid "Archive Scanner Settings"
 msgstr "압축 파일 검사 설정"
 
-#: templates/rom_tools_settings.html:273
+#: templates/rom_tools_settings.html:279
 #, python-format
 msgid ""
 "Archive types and scan options (corruption check, M3U creation, unwanted "
 "file removal) are configured directly on the %(link)s page."
 msgstr "압축 파일 유형과 검사 옵션(손상 확인, M3U 생성, 불필요한 파일 제거)은 %(link)s 페이지에서 직접 설정합니다."
 
-#: templates/rom_tools_settings.html:278
+#: templates/rom_tools_settings.html:284
 msgid "Unwanted File Extensions"
 msgstr "불필요한 파일 확장자"
 
-#: templates/rom_tools_settings.html:278
+#: templates/rom_tools_settings.html:284
 msgid "(files to flag/remove during scans)"
 msgstr "(검사 중 표시/제거할 파일)"
 
-#: templates/rom_tools_settings.html:283
+#: templates/rom_tools_settings.html:289
 msgid "Enter extension (e.g., .txt, .nfo)"
 msgstr "확장자 입력 (예: .txt, .nfo)"
 
-#: templates/rom_tools_settings.html:286
+#: templates/rom_tools_settings.html:292
 msgid ""
 "Extensions for files to flag as unwanted (e.g., .txt, .nfo, .url). These "
 "are used when scanning archives for unwanted files."
 msgstr "불필요한 파일로 표시할 확장자입니다 (예: .txt, .nfo, .url). 압축 파일에서 불필요한 파일을 검사할 때 사용됩니다."
 
-#: templates/rom_tools_settings.html:297
+#: templates/rom_tools_settings.html:303
 msgid "Default Excluded Folders"
 msgstr "기본 제외 폴더"
 
-#: templates/rom_tools_settings.html:297
+#: templates/rom_tools_settings.html:303
 msgid "(folders to skip during scans)"
 msgstr "(검사 중 건너뛸 폴더)"
 
-#: templates/rom_tools_settings.html:305
+#: templates/rom_tools_settings.html:311
 msgid "Folder names to skip during archive scans (e.g., mame, ps3, xbox360)"
 msgstr "압축 파일 검사 시 건너뛸 폴더 이름 (예: mame, ps3, xbox360)"
 
-#: templates/rom_tools_settings.html:312
+#: templates/rom_tools_settings.html:318
 msgid "CHD Converter Settings"
 msgstr "CHD 변환기 설정"
 
-#: templates/rom_tools_settings.html:322
+#: templates/rom_tools_settings.html:328
 msgid "Verify CHD files after conversion"
 msgstr "변환 후 CHD 파일 확인"
 
-#: templates/rom_tools_settings.html:329
+#: templates/rom_tools_settings.html:335
 msgid "Delete original files after successful conversion"
 msgstr "변환 성공 후 원본 파일 삭제"
 
-#: templates/rom_tools_settings.html:336
+#: templates/rom_tools_settings.html:342
 msgid "Skip files that already have CHD versions"
 msgstr "이미 CHD 버전이 있는 파일 건너뛰기"
 
-#: templates/rom_tools_settings.html:344
+#: templates/rom_tools_settings.html:350
 msgid "Duplicate Finder Defaults"
 msgstr "중복 찾기 기본값"
 
-#: templates/rom_tools_settings.html:348
+#: templates/rom_tools_settings.html:354
 msgid "Default Options"
 msgstr "기본 옵션"
 
-#: templates/rom_tools_settings.html:354
+#: templates/rom_tools_settings.html:360
 msgid "Ignore region tags (USA, Europe, Japan) when comparing names"
 msgstr "이름을 비교할 때 지역 태그(USA, Europe, Japan) 무시"
 
-#: templates/rom_tools_settings.html:361
+#: templates/rom_tools_settings.html:367
 msgid "Include archives (.zip, .7z, .rar) in duplicate scan"
 msgstr "중복 검사에 압축 파일(.zip, .7z, .rar) 포함"
 
-#: templates/rom_tools_settings.html:364
+#: templates/rom_tools_settings.html:370
 msgid "Detection method can be selected directly on the Duplicate Finder page."
 msgstr "검색 방식은 중복 찾기 페이지에서 직접 선택할 수 있습니다."
 
-#: templates/rom_tools_settings.html:373
+#: templates/rom_tools_settings.html:379
 msgid "Save Settings"
 msgstr "설정 저장"
 
-#: templates/rom_tools_settings.html:374
+#: templates/rom_tools_settings.html:380
 msgid "Reset to Defaults"
 msgstr "기본값으로 재설정"
 
-#: templates/rom_tools_settings.html:392
+#: templates/rom_tools_settings.html:398
 msgid "No patterns defined"
 msgstr "정의된 패턴 없음"
 
-#: templates/rom_tools_settings.html:510 templates/settings.html:2670
+#: templates/rom_tools_settings.html:517 templates/settings.html:2670
 msgid "Settings saved successfully!"
 msgstr "설정을 저장했습니다!"
 
-#: templates/rom_tools_settings.html:512 templates/rom_tools_settings.html:515
+#: templates/rom_tools_settings.html:519 templates/rom_tools_settings.html:522
 #: templates/settings.html:1255 templates/settings.html:1301
 #: templates/settings.html:1512 templates/settings.html:1562
 #: templates/settings.html:1968
@@ -14325,11 +14481,11 @@ msgstr "설정을 저장했습니다!"
 msgid "Error saving settings: {error}"
 msgstr "설정 저장 중 오류: {error}"
 
-#: templates/rom_tools_settings.html:520
+#: templates/rom_tools_settings.html:527
 msgid "Reset Settings"
 msgstr "설정 초기화"
 
-#: templates/rom_tools_settings.html:520
+#: templates/rom_tools_settings.html:527
 msgid "Reset all ROM Tools settings to defaults?"
 msgstr "모든 ROM 도구 설정을 기본값으로 초기화할까요?"
 
@@ -14828,10 +14984,6 @@ msgstr "백업 오류: {error}"
 #: templates/settings.html:1873
 msgid "No backups found. Create one to get started."
 msgstr "백업이 없습니다. 하나 만들어서 시작해 보세요."
-
-#: templates/settings.html:1886
-msgid "Restore"
-msgstr "복원"
 
 #: templates/settings.html:1895
 msgid "Error loading backups"

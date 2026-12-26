@@ -14,7 +14,7 @@ def _groups(make_client, role='admin'):
 def test_an_admin_sees_three_groups_in_order_with_no_card_lost(admin_test_client):
     groups = _groups(admin_test_client)
     assert list(groups) == GROUPS
-    assert sum(part.count('class="tool-card"') for part in groups.values()) == 24
+    assert sum(part.count('class="tool-card"') for part in groups.values()) == 25
     assert 'Duplicate Finder' in groups['romFilesHeading']
     assert 'MAME Names' in groups['gameInfoHeading']
     assert 'Image Resizer' in groups['picturesHeading']

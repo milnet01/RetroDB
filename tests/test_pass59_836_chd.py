@@ -23,7 +23,7 @@ def disc(tmp_path, monkeypatch):
     src.write_bytes(b'disc')
     events = []
     fail = {}
-    real_fsync, real_replace, real_unlink = os.fsync, os.replace, Path.unlink
+    real_fsync, real_replace, real_remove = os.fsync, os.replace, os.remove
 
     def fsync(fd):
         kind = 'folder' if stat.S_ISDIR(os.fstat(fd).st_mode) else 'file'
@@ -36,14 +36,14 @@ def disc(tmp_path, monkeypatch):
         events.append('rename')
         real_replace(a, b)
 
-    def unlink(self, *a, **k):
-        if self == src:
+    def remove(path):
+        if Path(path) == src:
             events.append('delete source')
-        real_unlink(self, *a, **k)
+        real_remove(path)
 
     monkeypatch.setattr(os, 'fsync', fsync)
     monkeypatch.setattr(os, 'replace', replace)
-    monkeypatch.setattr(Path, 'unlink', unlink)
+    monkeypatch.setattr(os, 'remove', remove)
     return type('D', (), {'src': src, 'chd': tmp_path / 'Game.chd',
                           'events': events, 'fail': fail})
 

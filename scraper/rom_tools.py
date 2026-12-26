@@ -22,6 +22,7 @@ import uuid
 
 from services.atomic_io import flush_to_disk
 from services.child_env import host_env
+from services.rom_recycle import BIN_NAME
 from services.disc_files import (
     SHEETS, disc_order, repoint_playlists, sheet_tracks, sheets_naming, track_names, write_new_playlist,
 )
@@ -295,6 +296,7 @@ def convert_one_to_chd(
     do_verify: bool = True,
     delete_original: bool = False,
     skip_existing: bool = True,
+    discard=None,
     convert_timeout: int = 3600,
     verify_timeout: int = 600,
 ) -> dict[str, Any]:
@@ -302,7 +304,8 @@ def convert_one_to_chd(
 
     Pure per-file helper used by ``routes/tools.py:api_chd_converter_convert``.
     No task-state bookkeeping; the caller owns logs, progress, and registry
-    updates.
+    updates. `discard(paths)` takes the converted source away (default: it
+    is deleted at once).
 
     Pass 40.11 atomic-write contract: chdman writes to a sibling
     ``.chd.part`` tempfile, optional ``chdman verify`` runs against the
@@ -403,7 +406,7 @@ def convert_one_to_chd(
         elif delete_original:
             try:
                 flush_to_disk(str(dst.parent))  # the rename itself
-                _delete_converted_source(src, dst)
+                _delete_converted_source(src, dst, discard)
             except OSError as e:
                 # Conversion succeeded; surface the delete failure but
                 # don't flip status — the .chd is good.
@@ -429,7 +432,18 @@ def convert_one_to_chd(
 _NOT_TRACKS = ('.cue', '.gdi', '.m3u', '.chd')
 
 
-def _delete_converted_source(src: Path, chd: Path) -> None:
+def _remove_all(paths):
+    for path in paths:
+        os.remove(path)
+
+
+def _same_name(a, b):
+    """Whether two paths are one name in one folder, links not followed."""
+    return (os.path.basename(a) == os.path.basename(b)
+            and os.path.realpath(os.path.dirname(a)) == os.path.realpath(os.path.dirname(b)))
+
+
+def _delete_converted_source(src: Path, chd: Path, discard=None) -> None:
     """PASS-59-237 — a .cue or .gdi is the whole disc with its tracks, so
     they go too, except a track another sheet in the folder still names.
     A playlist that listed the source lists the .chd instead. A sheet that
@@ -439,14 +453,14 @@ def _delete_converted_source(src: Path, chd: Path) -> None:
     if _is_sheet_track(str(src)):
         raise OSError(f"{src.name} is a track of a .cue or .gdi file")
     tracks = sheet_tracks(str(src))
-    repoint_playlists(str(src), str(chd))
-    src.unlink()
+    going = [str(src)]
     for track in tracks:
-        if os.path.splitext(track)[1].lower() in _NOT_TRACKS:
-            continue
-        if os.path.isfile(track) and not sheets_naming(track):
-            repoint_playlists(track, str(chd))
-            os.remove(track)
+        if (os.path.splitext(track)[1].lower() not in _NOT_TRACKS and os.path.isfile(track)
+                and all(_same_name(sheet, str(src)) for sheet in sheets_naming(track))):
+            going.append(track)
+    for path in going:
+        repoint_playlists(path, str(chd))
+    (discard or _remove_all)(going)
 
 
 # PASS-59-119 — the Temporary Path default before it became empty.
@@ -566,7 +580,7 @@ def find_files_by_suffix(root, suffixes, recursive=True) -> list[Path]:
     wanted = tuple({s.lower() for s in suffixes})
     found = root.rglob('*') if recursive else root.glob('*')
     return sorted(p for p in found
-                  if p.name.lower().endswith(wanted)
+                  if p.name.lower().endswith(wanted) and BIN_NAME not in p.parts
                   and _safe_under_root(p, root_resolved) and p.is_file())
 
 
@@ -1016,8 +1030,10 @@ class ArchiveScanner:
             logger.error(f"Error listing archive contents: {e}")
             return None
 
-    def remove_files_from_archive(self, archive_path: str, files_to_remove: list[str]) -> dict[str, Any]:
-        """Remove specific files from an archive"""
+    def remove_files_from_archive(self, archive_path: str, files_to_remove: list[str],
+                                  keep_copy=None) -> dict[str, Any]:
+        """Remove specific files from an archive. `keep_copy(path)` keeps the
+        archive as it was, and returns what to call when the change is over."""
         path = Path(archive_path)
         ext = self._get_extension(path)
         
@@ -1043,6 +1059,14 @@ class ArchiveScanner:
         contents_before = set(listed)
         logger.debug(f"Archive contains {len(contents_before)} files before deletion")
         
+        try:
+            settle = keep_copy(str(path)) if keep_copy else (lambda: None)
+        except OSError as e:
+            logger.error(f"No copy of {archive_path} for the recycle bin: {e}")
+            return {"success": False,
+                    "error": _("The archive could not be copied to the recycle bin, "
+                               "so nothing was removed. Check the free disk space.")}
+
         work = None
         try:
             # The tool builds the new archive here, so one stopped at the time
@@ -1120,10 +1144,12 @@ class ArchiveScanner:
             logger.error(f"Exception removing files: {e}")
             return {"success": False, "error": str(e)}
         finally:
+            settle()
             if work:
                 shutil.rmtree(work, ignore_errors=True)
     
-    def clean_archive(self, archive_path: str, unwanted_patterns: list[str] = None) -> dict[str, Any]:
+    def clean_archive(self, archive_path: str, unwanted_patterns: list[str] = None,
+                      keep_copy=None) -> dict[str, Any]:
         """Remove unwanted files from an archive
         
         Args:
@@ -1153,7 +1179,7 @@ class ArchiveScanner:
             logger.debug(f"  - {f}")
         
         # Remove them
-        return self.remove_files_from_archive(archive_path, unwanted)
+        return self.remove_files_from_archive(archive_path, unwanted, keep_copy=keep_copy)
     
     def create_m3u_playlist(self, archive_path: str, move_to_staging: bool = True,
                               staging_folder: str = None) -> dict[str, Any]:

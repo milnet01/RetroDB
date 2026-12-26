@@ -166,6 +166,13 @@ def _temp_path_validator(value):
     return True, None, cleaned
 
 
+def _recycle_days_validator(value):
+    """Days a deleted file waits in the recycle bin; 0 deletes at once."""
+    if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= 365:
+        return False, 'must be a whole number from 0 to 365', None
+    return True, None, value
+
+
 _VALIDATORS = {
     'roms_path':                _path_string_validator(allow_empty=True),
     'temp_path':                _temp_path_validator,
@@ -179,6 +186,7 @@ _VALIDATORS = {
     'duplicate_method':         _enum_validator(_ALLOWED_DUPLICATE_METHODS),
     'ignore_region_tags':       _bool_validator,
     'include_archives':         _bool_validator,
+    'recycle_days':             _recycle_days_validator,
     'scanner_types':            _bool_dict_validator(_SCANNER_TYPE_KEYS),
     'scanner_modes':            _bool_dict_validator(_SCANNER_MODE_KEYS),
 }

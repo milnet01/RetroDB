@@ -257,6 +257,12 @@
             </div>
             <p class="form-help">{{ _('Path to chdman executable (use "chdman" if in PATH)') }}</p>
         </div>
+
+        <div class="form-group">
+            <label for="recycleDays">{{ _('Keep deleted ROM files (days)') }}</label>
+            <input type="number" class="form-input" id="recycleDays" value="{{ settings.recycle_days }}" min="0" max="365" step="1" required aria-describedby="recycleDaysHelp">
+            <p class="form-help" id="recycleDaysHelp">{{ _('Files the tools delete wait in the Recycle Bin this long and can be restored. They use disk space until then. 0 deletes them at once.') }}</p>
+        </div>
         </div>
     </div>
 
@@ -494,7 +500,8 @@ document.getElementById('settingsForm').addEventListener('submit', async functio
         chd_delete_originals: document.getElementById('chdDeleteOriginals').checked,
         chd_skip_existing: document.getElementById('chdSkipExisting').checked,
         ignore_region_tags: document.getElementById('ignoreRegionTags').checked,
-        include_archives: document.getElementById('includeArchives').checked
+        include_archives: document.getElementById('includeArchives').checked,
+        recycle_days: Number(document.getElementById('recycleDays').value)
     };
     
     try {
@@ -533,6 +540,7 @@ function resetDefaults() {
         document.getElementById('chdSkipExisting').checked = d.chd_skip_existing;
         document.getElementById('ignoreRegionTags').checked = d.ignore_region_tags;
         document.getElementById('includeArchives').checked = d.include_archives;
+        document.getElementById('recycleDays').value = d.recycle_days;
     });
 }
 </script>
