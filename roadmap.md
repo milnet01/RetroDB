@@ -445,6 +445,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Achievement text in the user's language and covered hidden achievements:
   5231ebc4 and 35bcb979 (2026-12-24). Two new words wait for the
   translation batch.
+  Only Steam's review summary is left, and Steam blocks it (checked
+  2026-12-26).
   **Layman:** Steam and Xbox imports keep the extra details those services already send.
   Kind: implement.
 
@@ -4297,11 +4299,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: user-request-2026-11-25.
 
-- 📋 [PASS-59-344] **Sales figures from Wikipedia's best-selling games lists, one page per console (feature, M).**
+- ✅ [PASS-59-344] **Sales figures from Wikipedia's best-selling games lists, one page per console (feature, M).**
   User agreed 2026-11-25. One 'List of best-selling <console> video
   games' page per system, matched to games by title; fill-only, credited
   Wikipedia. Sends only console page names, never the library. Runs
   before the AI so the AI is asked only for the rest.
+  scraper/wikipedia_sales.py; 25 list pages, fill-only, credited
+  Wikipedia.
   **Layman:** RetroDB reads Wikipedia's free best-seller list for each console and fills in sales without any AI cost.
   Kind: feature.
   Source: user-request-2026-11-25.
@@ -12926,7 +12930,7 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Source: review-code 2026-12-23, checked against the code 2026-12-24.
   Priority: 3.
 
-- 📋 [PASS-59-845] **Work through the medium and low findings of the December code review.**
+- ✅ [PASS-59-845] **Work through the medium and low findings of the December code review.**
   - The findings are in `.review-reports/2026-12-23/review-code.md`
     (on this machine only), medium ones first. Check each against the code
     before fixing.
@@ -12960,6 +12964,7 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   once, only where the stored pad belongs to another console.
   Checked 2026-12-24: the library holds no wrong default controller, so the
   question about clearing them is withdrawn. Nothing waits on the user here.
+  All nine batches merged; G9 pages walked at 1440 and 375 px.
   **Layman:** The review also listed smaller problems, which need checking and fixing in batches.
   Kind: review-fix.
   Source: review-code 2026-12-23, checked against the code 2026-12-24.
