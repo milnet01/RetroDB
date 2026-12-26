@@ -19,7 +19,11 @@ extend-exclude = [
 [tool.ruff.lint]
 # Audit-friendly default: bug-class rules, skip cosmetic style.
 # E = pycodestyle errors, F = pyflakes, B = flake8-bugbear, S = bandit-lite.
-select = ["E", "F", "B", "S"]
+# PLW1514 = a text file opened with no encoding=, which Windows reads in the
+# PC's own code page. It is a preview rule, and the only one switched on.
+select = ["E", "F", "B", "S", "PLW1514"]
+preview = true
+explicit-preview-rules = true
 ignore = [
     # --- cleanup-class rules (not bugs, just tidiness) ---
     "F401",    # unused import — cleanup pass, separate from audit
@@ -54,7 +58,8 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["S", "B"]
+"tests/*" = ["S", "B", "PLW1514"]
+"scripts/*" = ["PLW1514"]
 "scraper/*" = ["B904"]  # re-raise chaining not needed when logging the original error
 
 [tool.mypy]

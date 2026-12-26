@@ -161,7 +161,7 @@ def _load_scraper_settings_locked():
 
     try:
         if os.path.exists(SCRAPER_SETTINGS_FILE):
-            with open(SCRAPER_SETTINGS_FILE, 'r') as f:
+            with open(SCRAPER_SETTINGS_FILE, 'r', encoding='utf-8') as f:
                 saved = json.load(f)
                 # Merge saved settings with defaults
                 if 'priority' in saved:

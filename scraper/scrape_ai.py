@@ -108,7 +108,7 @@ def get_active_provider():
         if not os.path.exists(SCRAPER_SETTINGS_FILE):
             return None
 
-        with open(SCRAPER_SETTINGS_FILE, 'r') as f:
+        with open(SCRAPER_SETTINGS_FILE, 'r', encoding='utf-8') as f:
             settings = json.load(f)
 
         api_keys = settings.get('api_keys', {})

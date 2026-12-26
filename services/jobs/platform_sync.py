@@ -49,7 +49,7 @@ def _shared_steam_credentials():
         config.BASE_DIR, 'data', 'scraper_settings.json')
     try:
         if os.path.exists(settings_file):
-            with open(settings_file, 'r') as f:
+            with open(settings_file, 'r', encoding='utf-8') as f:
                 keys = json.load(f).get('api_keys', {})
                 return keys.get('steam_api_key', ''), keys.get('steam_id', '')
     except Exception as e:

@@ -231,7 +231,7 @@ def rom_tools_config_unreadable():
     if not os.path.exists(path):
         return False
     try:
-        with open(path, 'r') as f:
+        with open(path, 'r', encoding='utf-8') as f:
             return not isinstance(json.load(f), dict)
     except (OSError, ValueError):
         return True
@@ -244,7 +244,7 @@ def load_rom_tools_config():
 
     try:
         if os.path.exists(config_path):
-            with open(config_path, 'r') as f:
+            with open(config_path, 'r', encoding='utf-8') as f:
                 saved = json.load(f)
             # PASS-59-405 — a value saved before a check existed (a
             # chdman_path, say) is checked again; one that fails keeps the

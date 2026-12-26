@@ -275,7 +275,7 @@ def api_save_scraper_settings():
     # Load existing settings to preserve API keys
     existing = {}
     if os.path.exists(SCRAPER_SETTINGS_FILE):
-        with open(SCRAPER_SETTINGS_FILE, 'r') as f:
+        with open(SCRAPER_SETTINGS_FILE, 'r', encoding='utf-8') as f:
             existing = json.load(f)
 
     # Keys are kept from disk: this route never writes them (A14#3).
@@ -312,7 +312,7 @@ def api_save_api_keys():
     # Load existing settings
     existing = {}
     if os.path.exists(SCRAPER_SETTINGS_FILE):
-        with open(SCRAPER_SETTINGS_FILE, 'r') as f:
+        with open(SCRAPER_SETTINGS_FILE, 'r', encoding='utf-8') as f:
             existing = json.load(f)
 
     # Pass 26.5 — for every secret field, treat `***<anything>` as "unchanged"

@@ -118,7 +118,7 @@ def _reserve_name(folder, stem, ext):
     counter = 1
     while True:
         try:
-            open(path, 'x').close()
+            open(path, 'x', encoding='utf-8').close()
             return path
         except FileExistsError:
             path = folder / f"{stem}_{counter}{ext}"

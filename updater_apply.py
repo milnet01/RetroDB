@@ -735,7 +735,7 @@ def recover_misplaced(base_dir, bundle_dir, log):
         ok = carry_out(bundle, base_dir, log, []) and ok
     if ok:
         try:
-            open(done, 'w').close()
+            open(done, 'w', encoding='utf-8').close()
         except OSError as e:
             log(f'could not write {done}: {e}')
 

@@ -870,7 +870,7 @@ def api_reports_organize_multidisc():
         # Create noload.txt if it doesn't exist
         noload_path = os.path.join(folder_path, 'noload.txt')
         if not os.path.exists(noload_path):
-            with open(noload_path, 'w') as f:
+            with open(noload_path, 'w', encoding='utf-8'):
                 pass  # Empty file
 
         _write_playlist(m3u_path, name, folder_path, files)
@@ -911,7 +911,7 @@ def api_reports_organize_multidisc():
                 half_done = None
 
         if new_noload:
-            with open(noload_path, 'w'):
+            with open(noload_path, 'w', encoding='utf-8'):
                 pass  # Empty file
 
         _write_playlist(m3u_path, name, folder_path, moved_files)

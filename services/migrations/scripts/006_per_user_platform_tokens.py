@@ -85,7 +85,7 @@ def apply(conn):
             if not os.path.exists(path):
                 continue
             try:
-                with open(path, 'r') as f:
+                with open(path, 'r', encoding='utf-8') as f:
                     raw = f.read()
                 # Validate JSON structure but store the original text — the
                 # caller reads `tokens` back through json.loads, so identical
