@@ -324,14 +324,15 @@ def multiplayer_for_platform(multiplayer_modes, platform_id):
 def modes_from_igdb(mode_names, multiplayer_modes, platform_id=None):
     """Canonical modes from IGDB's game_modes names and multiplayer_modes details.
 
-    IGDB's bare "Multiplayer" says nothing of where people play, and its details
-    do: an online-only game is not couch multiplayer. With no details, the bare
-    name maps to Local Multiplayer as before. With details only for other
-    consoles, multiplayer may not be on this one, so the name is dropped.
+    IGDB's bare "Multiplayer", "Co-operative" and "Split screen" say nothing of
+    where people play, and its details do: an online-only game is not couch
+    multiplayer. With no details, each maps to its local mode. With details only
+    for other consoles, it may not be on this one, so the name is dropped.
     """
     details = multiplayer_for_platform(multiplayer_modes, platform_id)
+    refined = ('multiplayer', 'co-operative', 'split screen')
     if multiplayer_modes and not details:
-        mode_names = [n for n in mode_names if n.strip().lower() != 'multiplayer']
+        mode_names = [n for n in mode_names if n.strip().lower() not in refined]
     found = []
     if any(m.get('offlinemax') for m in details):
         found.append('Local Multiplayer')
@@ -346,7 +347,7 @@ def modes_from_igdb(mode_names, multiplayer_modes, platform_id=None):
 
     names = []
     for name in mode_names:
-        if name.strip().lower() == 'multiplayer' and found:
+        if name.strip().lower() in refined and found:
             names.extend(found)
         else:
             names.append(name)
@@ -384,12 +385,22 @@ def _canonical_values(field):
                      (_LABEL_CATEGORIES[field],))
         for row in rows:
             values.setdefault(row['value'].lower(), row['value'])
-    except Exception:
-        pass  # Table may not exist yet during startup
+    except Exception as e:
+        if not _table_missing(e):
+            return values  # not cached, so the next call reads again
 
     _canonical_cache[field] = values
     _canonical_cache_time[field] = now
     return values
+
+
+def _table_missing(error):
+    """True for the one expected database error here: a table not created yet
+    at startup. Any other is logged."""
+    if 'no such table' in str(error):
+        return True
+    logger.warning(f"Could not read normalization settings: {error}")
+    return False
 
 
 def _get_combined_map(field):
@@ -423,11 +434,13 @@ def _get_combined_map(field):
             targets = [t.strip().lower() for t in rule['to_value'].split(',')]
             if all(t in canonical for t in targets):
                 base_map[rule['from_value'].lower()] = rule['to_value']
-    except Exception:
-        pass  # Table may not exist yet during startup
+    except Exception as e:
+        if not _table_missing(e):
+            return base_map
 
-    _combined_map_cache[field] = base_map
-    _combined_map_cache_time[field] = now
+    if field in _canonical_cache:  # not when the dropdown read failed
+        _combined_map_cache[field] = base_map
+        _combined_map_cache_time[field] = now
     return base_map
 
 
@@ -467,7 +480,11 @@ def split_labels(field, text):
 
     kept = []
     moved = {}
-    for word in re.split(r'[,/|]', text or ''):
+    words = []
+    for part in (text or '').split(','):
+        # A value added to the dropdown may itself hold "/" or "|".
+        words += [part] if part.strip().lower() in canonical else re.split(r'[/|]', part)
+    for word in words:
         key = word.strip().lower()
         if not key:
             continue
@@ -606,8 +623,10 @@ def company_aliases():
         for row in query("SELECT from_value, to_value FROM normalization_rules WHERE category = ?",
                          (COMPANY_RULES,)):
             aliases[row['from_value']] = row['to_value']
-    except Exception:
-        pass  # Table may not exist yet during startup
+    except Exception as e:
+        cache = _table_missing(e)
+    else:
+        cache = True
     resolved = {}
     for key, name in aliases.items():
         seen = {key}
@@ -615,7 +634,8 @@ def company_aliases():
             seen.add(name.casefold())
             name = aliases[name.casefold()]
         resolved[key] = name
-    _company_alias_cache.update(map=resolved, time=now)
+    if cache:
+        _company_alias_cache.update(map=resolved, time=now)
     return resolved
 
 
