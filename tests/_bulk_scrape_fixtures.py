@@ -17,7 +17,9 @@ from unittest.mock import patch
 
 def make_memory_db():
     """Build a minimal in-memory DB the job's `start()` can query for
-    system/game titles. Shared fixture content."""
+    system/game titles. A new one per call, as the app's `_get_conn` opens a
+    connection per thread: three games at once on one connection can freeze or
+    crash Python."""
     conn = sqlite3.connect(':memory:', check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.executescript("""
@@ -33,7 +35,7 @@ def make_memory_db():
 
 
 @contextlib.contextmanager
-def bulk_scrape_persistence_patches(mem_db):
+def bulk_scrape_persistence_patches():
     """Yield with every bulk_scrape persistence helper + the singleton lock
     stubbed to a no-op. The sentinel `acquire_job_singleton_lock=0`
     matches the documented "acquired, no real lock" path so the matching
@@ -45,7 +47,7 @@ def bulk_scrape_persistence_patches(mem_db):
     persistence helper rather than editing two call sites.
     """
     from services.jobs import bulk_scrape as bulk_scrape_mod
-    with patch.object(bulk_scrape_mod, '_get_conn', return_value=mem_db), \
+    with patch.object(bulk_scrape_mod, '_get_conn', side_effect=make_memory_db), \
          patch.object(bulk_scrape_mod, 'persist_job_start', return_value=None), \
          patch.object(bulk_scrape_mod, 'persist_job_progress', return_value=None), \
          patch.object(bulk_scrape_mod, 'persist_job_complete', return_value=None), \

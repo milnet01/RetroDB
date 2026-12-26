@@ -7,14 +7,14 @@ import pytest
 
 from services.jobs.bulk_scrape import BulkScrapeJob
 from tests._bulk_scrape_fixtures import (
-    bulk_scrape_persistence_patches, make_memory_db,
+    bulk_scrape_persistence_patches,
 )
 
 
 @pytest.fixture
 def bulk():
     jobs = []
-    with bulk_scrape_persistence_patches(make_memory_db()) as mod:
+    with bulk_scrape_persistence_patches() as mod:
         yield mod, jobs
     for job in jobs:
         with job._lock:

@@ -52,14 +52,14 @@ import pytest  # noqa: E402
 
 from services.jobs.bulk_scrape import BulkScrapeJob  # noqa: E402
 from tests._bulk_scrape_fixtures import (  # noqa: E402
-    bulk_scrape_persistence_patches, make_memory_db,
+    bulk_scrape_persistence_patches,
 )
 
 
 @pytest.fixture
 def bulk():
     jobs = []
-    with bulk_scrape_persistence_patches(make_memory_db()) as mod:
+    with bulk_scrape_persistence_patches() as mod:
         yield mod, jobs
     from services.jobs.base import release_job_singleton_lock
     for job in jobs:

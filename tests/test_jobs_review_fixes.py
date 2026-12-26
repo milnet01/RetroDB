@@ -18,7 +18,6 @@ import pytest
 from services.jobs.bulk_scrape import BulkScrapeJob
 from tests._bulk_scrape_fixtures import (
     bulk_scrape_persistence_patches,
-    make_memory_db,
 )
 
 
@@ -44,7 +43,7 @@ def test_promoted_job_queue_row_removed(action):
                     return
             stop.wait(0.02)
 
-    with bulk_scrape_persistence_patches(make_memory_db()) as mod, \
+    with bulk_scrape_persistence_patches() as mod, \
          patch.object(BulkScrapeJob, '_run_scrape', worker), \
          patch.object(mod, 'remove_queued_job') as remove:
         job = BulkScrapeJob()
