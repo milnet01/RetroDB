@@ -176,7 +176,7 @@ def test_not_answering(db, monkeypatch):
 def test_no_credentials_for_either_source_is_not_answering(monkeypatch):
     from scraper import playtime_sources
     monkeypatch.setattr(scrape_igdb, 'igdb_auth',
-                        lambda: (_ for _ in ()).throw(ValueError('no credentials')))
+                        lambda: (_ for _ in ()).throw(scrape_igdb.IGDBNotConfigured('no credentials')))
     monkeypatch.setattr(scrape_rawg, '_get_api_key', lambda: '')
     with pytest.raises(playtime_sources.HLTBUnavailable):
         playtime_sources.lookup_playtime('X', 'snes', igdb_id=5, raise_unavailable=True)
@@ -185,7 +185,7 @@ def test_no_credentials_for_either_source_is_not_answering(monkeypatch):
 def test_missing_igdb_credentials_go_on_to_rawg(monkeypatch):
     from scraper import playtime_sources
     monkeypatch.setattr(scrape_igdb, 'igdb_auth',
-                        lambda: (_ for _ in ()).throw(ValueError('no credentials')))
+                        lambda: (_ for _ in ()).throw(scrape_igdb.IGDBNotConfigured('no credentials')))
     _rawg(monkeypatch, [_rawg_hit()])
     found = playtime_sources.lookup_playtime('Super Metroid', 'snes', igdb_id=5)
     assert found['source'] == 'rawg'

@@ -56,7 +56,9 @@ def find(found: dict, wanted: str) -> Optional[Path]:
     file is the same size (copies of one file). None when it is not there,
     or when two different files share the name."""
     parts = [p.lower() for p in Path(wanted).parts]
-    candidates = sorted(found.get(parts[-1], []), key=lambda p: (len(p.parts), str(p)))
+    # A dangling link has no file to read or size.
+    candidates = sorted((p for p in found.get(parts[-1], []) if p.exists()),
+                        key=lambda p: (len(p.parts), str(p)))
     if not candidates:
         return None
     if len(parts) > 1:

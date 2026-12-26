@@ -48,6 +48,10 @@ _igdb_token_cache = {'token': None, 'expires_at': 0}
 _igdb_token_cache_lock = threading.Lock()
 
 
+class IGDBNotConfigured(ValueError):
+    """No IGDB client id or secret is set."""
+
+
 def igdb_auth():
     """Authenticate with IGDB via Twitch, with token caching."""
     import time
@@ -61,7 +65,7 @@ def igdb_auth():
 
         client_id, client_secret = _get_igdb_credentials()
         if not client_id or not client_secret:
-            raise ValueError("IGDB credentials not configured. Set them in Settings → Scrapers.")
+            raise IGDBNotConfigured("IGDB credentials not configured. Set them in Settings → Scrapers.")
         try:
             r = http_post(
                 "https://id.twitch.tv/oauth2/token",

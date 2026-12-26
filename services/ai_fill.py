@@ -364,7 +364,9 @@ def _apply_fixups(sets, filled_fields, game, ai_data, answered, ai_fields,
         if 'franchise' in filled_fields:
             filled_fields.remove('franchise')
 
-    other_plats = answered.get('other_platforms') or (game.get('other_platforms', '') or '').strip()
+    other_plats = answered.get('other_platforms') or (
+        '' if 'other_platforms' in hand_edited
+        else (game.get('other_platforms', '') or '').strip())
     if other_plats and other_plats.lower() != 'exclusive':
         parts = [p.strip() for p in other_plats.split(',') if p.strip()]
         seen = set()
@@ -400,6 +402,12 @@ def _drop_changed_meanwhile(sets, filled_fields, replaced, before, now):
         replaced.pop(col, None)
         if col in filled_fields:
             filled_fields.remove(col)
+    # A count is written only beside its own score.
+    for count_col, score_col in _COUNT_OF.items():
+        if count_col in sets and str(now.get(score_col) or '') != str(before.get(score_col) or ''):
+            del sets[count_col]
+            if count_col in filled_fields:
+                filled_fields.remove(count_col)
 
 
 def _history_json(game, filled_fields, replaced, answered, partial=False):
@@ -407,12 +415,15 @@ def _history_json(game, filled_fields, replaced, answered, partial=False):
     it cannot be built. The still-missing list holds _TRACKED_AS_MISSING."""
     try:
         existing_history = []
+        unreadable = None
         hist_raw = game.get('scrape_history')
         if hist_raw:
             try:
                 existing_history = json_lib.loads(hist_raw)
             except (ValueError, TypeError):
-                existing_history = []
+                unreadable = hist_raw
+            if not isinstance(existing_history, list):
+                existing_history, unreadable = [], hist_raw
         still_missing = [
             f for f in _TRACKED_AS_MISSING
             if not (answered.get(f) or str(game.get(f, '') or '').strip())
@@ -429,6 +440,9 @@ def _history_json(game, filled_fields, replaced, answered, partial=False):
         }
         if replaced:
             history_entry['replaced'] = replaced
+        if unreadable:
+            # Kept as written: it may hold hand-edit credits worth recovering.
+            history_entry['unreadable_history'] = unreadable
         existing_history.append(history_entry)
         return json_lib.dumps(existing_history)
     except Exception as e:

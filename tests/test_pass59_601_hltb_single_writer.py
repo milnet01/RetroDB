@@ -116,7 +116,8 @@ def test_applying_a_queued_row_keeps_the_stored_id_and_player_count(monkeypatch)
     monkeypatch.setattr(hltb_service, '_drop_listing_caches', lambda: None)
     hltb_service.HLTBPendingQueue()._apply({
         'id': 5, 'game_id': 1, 'playtime': 'Main: 1 hrs', 'match_name': 'G',
-        'match_platform': 'NES', 'confidence': 80, 'hltb_id': None, 'players': None})
+        'match_platform': 'NES', 'confidence': 80, 'hltb_id': None, 'players': None,
+            'reason': 'stored_title'})
     row = _row(conn)
     assert (row['hltb_id'], row['hltb_players'], row['hltb_match_reviewed']) == (3, 4, 1)
 

@@ -339,6 +339,8 @@ def get_user_game_progress_custom(game_id, username, api_key, timeout=30, retrie
             'g': game_id,
         }
 
+        if not service_limits.wait_for_turn(RETROACHIEVEMENTS):
+            return None
         response = http_get(url, params=params, timeout=timeout, retries=retries, max_bytes=getattr(config, "MAX_API_RESPONSE_BYTES", 10 * 1024 * 1024))
 
         # Pass 41.7.C — explicit 401 log (see GetGameList for context).

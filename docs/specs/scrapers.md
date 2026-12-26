@@ -229,7 +229,7 @@ Selection thresholds:
 
 1. **IGDB by id.** A game with `games.igdb_id` asks IGDB's `game_time_to_beats` for that id alone, at confidence 1.0. `hastily`, `normally` and `completely` (seconds) are stored as Main, Main+Extras and 100%, in hours. IGDB's figures are kept as reported, even when 100% is less than Main+Extras; the number of reports (`count`) is stored beside them.
 2. **IGDB by title**, when the game has no IGDB id: a platform-filtered IGDB search, scored as below, then one `game_time_to_beats` request for the candidates.
-3. **RAWG by title**, when IGDB has no time: RAWG's `playtime` is one average over its users, in hours, stored as `Average`, never as Main. A `playtime` of 0 is no answer. RAWG's credit link shows wherever the figure does.
+3. **RAWG by title**, when IGDB has no time: RAWG's `playtime` is one average over its users, in hours, stored as `Average`, never as Main. A `playtime` of 0 is no answer. RAWG's credit link shows wherever the figure does. In steps 2 and 3, a near-exact title, when one is found, shuts out the lesser ones, so their times are never lent to it.
 4. **Hand entry.** The two edit windows take the three times by hand, stored with source `manual` (`services/hltb_service.py::save_manual_times`).
 
 HowLongToBeat is not asked. It answers every request with a JavaScript "Client Challenge" page (checked 2026-12-21), and getting past a control the site put there on purpose is not attempted. `scraper/hltb_lookup.py` stays in the tree, used by nothing; recheck is roadmap PASS-59-790.
