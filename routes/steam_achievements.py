@@ -156,7 +156,8 @@ def api_steam_sync_single(game_id):
 def api_steam_sync_status():
     """Get bulk Steam achievement sync status."""
     from services.jobs import steam_sync_job
-    return jsonify(steam_sync_job.get_status())
+    from services.jobs.base import status_for_viewer
+    return jsonify(status_for_viewer(steam_sync_job, g.user['id']))
 
 
 @bp.route('/api/steam-achievements/sync-all', methods=['POST'])

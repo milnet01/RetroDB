@@ -114,11 +114,13 @@
         <h1 class="page-title">{{ _('ROM Tools') }}</h1>
         <p class="page-subtitle">{{ _('Utilities for managing, converting, and organizing your ROM collection') }}</p>
     </div>
+    {% if has_perm('edit') %}
     <div class="page-actions">
         <a href="{{ url_for('tools.rom_tools_settings') }}" class="btn btn-secondary">
             <span class="btn-icon">⚙️</span> {{ _('Settings') }}
         </a>
     </div>
+    {% endif %}
 </div>
 
 <div class="tools-grid">
@@ -468,6 +470,7 @@
     </a>
     {% endif %}
 
+    {% if has_perm('edit') %}
     <a href="{{ url_for('tools.rom_tools_settings') }}" class="tool-card">
         <div class="tool-card-header">
             <div class="tool-card-icon">⚙️</div>
@@ -480,6 +483,7 @@
             <span class="status-dot no-deps"></span> {{ _('Configuration') }}
         </div>
     </a>
+    {% endif %}
 </div>
 
 <script nonce="{{ csp_nonce }}">

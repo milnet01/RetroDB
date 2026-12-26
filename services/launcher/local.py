@@ -197,7 +197,8 @@ class LocalLauncher:
         rc = entry.proc.poll()
         runtime = time.time() - entry.handle.started_at
         if rc is None:
-            return LaunchStatus(state='running', exit_code=None, runtime_s=runtime)
+            return LaunchStatus(state='running', exit_code=None, runtime_s=runtime,
+                                user_id=entry.user_id)
         # The reader may still be on the last of stderr when the process is
         # already gone; give it a moment so the first status read carries
         # the error text. Bounded, because a grandchild that inherited
@@ -209,7 +210,7 @@ class LocalLauncher:
         if entry.exit_time:
             runtime = entry.exit_time - entry.handle.started_at
         return LaunchStatus(state='exited', exit_code=rc, runtime_s=runtime,
-                            stderr_tail=entry.stderr_tail)
+                            stderr_tail=entry.stderr_tail, user_id=entry.user_id)
 
     def _drain_stderr(self, token: str, proc):
         """Background thread: read stderr in chunks, retain last 4KB; then,

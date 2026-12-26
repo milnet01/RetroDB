@@ -364,7 +364,7 @@ def multi_disc_organizer():
 
 
 @tools_bp.route('/tools/settings')
-@login_required
+@editor_required
 def rom_tools_settings():
     """ROM Tools Settings page"""
     settings = load_rom_tools_config()
@@ -382,7 +382,7 @@ _rom_tools_settings_lock = threading.Lock()
 
 
 @tools_bp.route('/api/rom-tools/settings', methods=['GET', 'POST'])
-@login_required
+@editor_required
 @handle_api_errors
 @holding(_rom_tools_settings_lock)
 def api_rom_tools_settings():
@@ -393,9 +393,8 @@ def api_rom_tools_settings():
     subprocess.run() argv[0], so writing it without a per-key allowlist is
     a CWE-78 RCE primitive for any logged-in user.
 
-    GET stays accessible to every logged-in user because the archive
-    scanner page reads roms_path / excluded_paths / unwanted_patterns to
-    populate its scan UI.
+    GET needs an editor: it holds server paths, and the pages that read it
+    are editor pages.
     """
     if request.method == 'GET':
         return jsonify(load_rom_tools_config())
@@ -434,7 +433,7 @@ def api_rom_tools_status():
 
 
 @tools_bp.route('/api/rom-tools/browse-folders', methods=['POST'])
-@login_required
+@editor_required
 @handle_api_errors
 def api_rom_tools_browse_folders():
     """Browse folders within the ROMs directory"""
@@ -660,7 +659,7 @@ def api_archive_scanner_scan():
 
 
 @tools_bp.route('/api/rom-tools/archive-scanner/contents', methods=['POST'])
-@login_required
+@editor_required
 @handle_api_errors
 def api_archive_scanner_contents():
     """Get contents of an archive file"""

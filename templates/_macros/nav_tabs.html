@@ -45,7 +45,7 @@
 
 {# A tab is shown only to roles whose scan route allows them (editor_required
    in routes/tools.py and routes/maintenance.py: edit permission). A viewer keeps
-   the read-only pages: Multi-Disc Organizer, ROM Reports and Settings. #}
+   the read-only pages: Multi-Disc Organizer and ROM Reports. #}
 {% macro rom_tool_tabs(active) %}
 <nav class="tool-tabs" aria-label="{{ _('ROM Tools') }}">
     {% if has_perm('edit') %}{{ _tab(url_for('tools.archive_scanner'), '📦', _('Archive Scanner'), active == 'archive_scanner') }}{% endif %}
@@ -63,6 +63,6 @@
     {# Shown on its own page only: its hub card hides when nothing waits for review. #}
     {% if active == 'hltb_review' %}{{ _tab(url_for('games_hltb.hltb_review_page'), '📖', _('Play Time Review'), true) }}{% endif %}
     {{ _tab(url_for('reports.reports'), '📊', _('ROM Reports'), active == 'reports') }}
-    {{ _tab(url_for('tools.rom_tools_settings'), '⚙️', _('Settings'), active == 'rom_tools_settings') }}
+    {% if has_perm('edit') %}{{ _tab(url_for('tools.rom_tools_settings'), '⚙️', _('Settings'), active == 'rom_tools_settings') }}{% endif %}
 </nav>
 {% endmacro %}

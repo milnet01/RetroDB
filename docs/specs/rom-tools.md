@@ -115,8 +115,8 @@ Decorators are from `services/auth.py`.
 
 | Role | Endpoints |
 |---|---|
-| `login_required` | Every other `/tools/*` page; `GET /api/rom-tools/settings`; `/api/rom-tools/status`; `/api/rom-tools/browse-folders`; `GET /api/rom-tools/task/<id>`; `/api/rom-tools/archive-scanner/contents` |
-| `editor_required` | Task cancel, pause and resume, with the handler refusing an editor who did not start the task; the scan endpoints: archive scanner, CHD converter, CHD verify, duplicate finder, screenshot dedup, screenshot review; the pages `/tools/archive-scanner`, `chd-converter`, `chd-verify`, `duplicate-finder`, `screenshot-dedup` and `screenshot-review` |
+| `login_required` | Every other `/tools/*` page; `/api/rom-tools/status`; `GET /api/rom-tools/task/<id>` |
+| `editor_required` | Task cancel, pause and resume, with the handler refusing an editor who did not start the task; `GET /api/rom-tools/settings`, `/api/rom-tools/browse-folders` and `/api/rom-tools/archive-scanner/contents`; the scan endpoints: archive scanner, CHD converter, CHD verify, duplicate finder, screenshot dedup, screenshot review; the pages `/tools/settings`, `/tools/archive-scanner`, `chd-converter`, `chd-verify`, `duplicate-finder`, `screenshot-dedup` and `screenshot-review` |
 | `admin_required` | Archive `remove-files`, `clean`, `create-m3u`, `batch-create-m3u`; `chd-converter/convert`; `chd-verify/verify`; `duplicate-finder/delete`; `screenshot-dedup/delete` |
 | admin, checked in the handler | `POST /api/rom-tools/settings` |
 

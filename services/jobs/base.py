@@ -158,6 +158,27 @@ def may_control(owner_id, user):
     return owner_id is None or user['role'] == 'admin' or owner_id == user['id']
 
 
+# Status fields that name what the owner is doing, or quote what their own
+# account's service answered.
+_OWNER_FIELDS = ('current_game', 'current_npwr', 'current_system', 'error', 'note', 'notice')
+
+
+def status_for_viewer(job, viewer_id):
+    """A per-user job's status as `viewer_id` may see it: that it is running
+    and how far it is, with the owner's fields blanked for anyone else."""
+    status = job.get_status()
+    owner = getattr(job, '_user_id', None)
+    if owner is not None and owner != viewer_id:
+        status.update({key: None for key in _OWNER_FIELDS if key in status})
+    return status
+
+
+def queue_for_viewer(items, viewer_id):
+    """Waiting RA jobs, without the id of anyone but `viewer_id`."""
+    return [{**item, 'user_id': item['user_id'] if item['user_id'] == viewer_id else None}
+            for item in items]
+
+
 def _get_ra_credentials(user_id=None):
     """Get RA credentials: `user_id`'s own account when set, else the global
     one via scraper_manager (falling back to config.py).

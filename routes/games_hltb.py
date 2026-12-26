@@ -62,7 +62,7 @@ def api_hltb_clear(game_id):
 
 
 @bp.route('/api/hltb/search', methods=['POST'])
-@login_required
+@permission_required('scrape')
 @handle_api_errors
 def api_hltb_search():
     """Generic HLTB search by title (game detail, PSN trophies, achievements)."""

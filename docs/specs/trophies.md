@@ -163,8 +163,11 @@ Also:
   waits at most 8 s for RetroAchievements, with no retry.
 - **Ownership of the PSN bulk refresh.** Its pause, resume and cancel routes
   need an editor. Pause, resume and cancel refuse a
-  caller who did not start it (`PSNRefreshJob._owns`). Its status blanks the
-  current game for other users.
+  caller who did not start it (`PSNRefreshJob._owns`).
+- **Job status for other users.** The PSN, RA, Steam and Xbox status routes
+  blank the current game and the error text for anyone but the user who
+  started the job, and the RA routes also blank other users' ids in the queue
+  (`services.jobs.base.status_for_viewer`, `queue_for_viewer`).
 - **PSN keep-alive** (`services/jobs/psn_keepalive.py`) refreshes a user's
   PSN session once a day when it expires within 2 days, below the refresh
   token's 10-day life (PASS-59-243). It never falls back

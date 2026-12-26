@@ -74,6 +74,7 @@ class LaunchStatus:
     exit_code: Optional[int]
     runtime_s: float
     stderr_tail: str = ''   # last 4KB on exit, '' while running
+    user_id: Optional[int] = None   # LaunchContext.user_id
 
 
 # -----------------------------------------------------------------------------
