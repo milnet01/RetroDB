@@ -22,8 +22,12 @@ import re
 
 
 # Key names redacted in the JSON and repr() dict patterns below. One list, so
-# a name added here is covered in both forms.
-_DICT_FIELD_NAMES = "access_token|refresh_token|id_token|api_key|apiKey|authorization|authKey|authz_c|session_token|secret|password|devpassword|npsso|token"
+# a name added here is covered in both forms. A name may carry a prefix ending
+# in "_", as the app's own keys do (ra_api_key, psn_npsso, igdb_client_secret).
+# "has_password" and its like are yes/no flags.
+_DICT_FIELD_NAMES = ("(?!has_)(?:[A-Za-z0-9]*_)*(?:access_token|refresh_token|id_token|api_key|apiKey|apikey|"
+                     "rawg_key|authorization|authKey|authz_c|session_token|secret|password|"
+                     "devpassword|npsso|token)")
 
 # Ordered: most specific first so they win over the generic fallbacks.
 _PATTERNS = [
@@ -36,6 +40,12 @@ _PATTERNS = [
     # cheevos_password = "..." (the RetroAchievements sign-in). The JSON key
     # lists above carry a bare `token` for RA's login reply ("Token": "...").
     (re.compile(r'(cheevos_(?:token|password)\s*=\s*")([^"]*)(")', re.IGNORECASE), r'\1<redacted>\3'),
+    # Key shapes recognisable on their own: OpenAI/Anthropic, GitHub, AWS, PEM.
+    (re.compile(r'\bsk-[A-Za-z0-9_\-]{20,}'), '<redacted-key>'),
+    (re.compile(r'\bgh[pousr]_[A-Za-z0-9]{36,}'), '<redacted-key>'),
+    (re.compile(r'\bAKIA[0-9A-Z]{16}\b'), '<redacted-key>'),
+    (re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY-----.*?(?:-----END [A-Z ]*PRIVATE KEY-----|\Z)',
+                re.DOTALL), '<redacted-private-key>'),
     # JWT triples (header.payload.signature), 3 base64url segments separated by dots
     (re.compile(r'\beyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\b'), '<redacted-jwt>'),
     # Authorization header values: "Authorization: Bearer ..." / "Authorization: Basic ..."

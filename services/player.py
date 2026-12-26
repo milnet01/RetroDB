@@ -61,6 +61,10 @@ _BASE_KEYS = {
 # drops the mapping when a core asks for analog input, so a game that uses the
 # stick keeps it, and no system needs listing.
 _BASE_KEYS.update({f'input_player{port}_analog_dpad_mode': '1' for port in range(1, 9)})
+# A menu's Save Current Configuration can write the session's sign-in into the
+# base cfg; it belongs in the run layer only (PASS-59-240), so these clear it
+# before each launch and after each session.
+_NO_SIGN_IN = {'cheevos_username': '', 'cheevos_password': '', 'cheevos_token': ''}
 # Keys a menu save may never bring back into a game's settings (§4.5).
 _PROTECTED_KEYS = set(_BASE_KEYS) | {
     'rgui_config_directory', 'savefile_directory', 'savestate_directory',
@@ -351,10 +355,7 @@ def launch_args(game: dict, sys_emu: Optional[dict], core_path: str,
                 libretro_directory=str(profile / 'cores'),
                 system_directory=_system_dir(core_path),
                 cheat_database_path=str(profile / 'cheats'),
-                # A menu's Save Current Configuration can write the session's
-                # sign-in into the base cfg; it belongs in the run layer only
-                # (PASS-59-240).
-                cheevos_username='', cheevos_password='', cheevos_token='')
+                **_NO_SIGN_IN)
     port = _free_port() if needs_commands(rom_path) else None
     rec_values = recommended or {}
     try:
@@ -449,6 +450,16 @@ def after_session(game_id: int, rom_path: Path, token: str) -> None:
         _keep_session_changes(game_id, rom_path, token)
     finally:
         (profile_dir() / 'run' / f'{token}.cfg').unlink(missing_ok=True)
+        _clear_saved_sign_in()
+
+
+def _clear_saved_sign_in() -> None:
+    base = profile_dir() / 'retroarch.cfg'
+    try:
+        if base.is_file():
+            _set_keys(base, _NO_SIGN_IN)
+    except (OSError, UnicodeError) as e:
+        logger.warning("Could not clear the sign-in from %s: %s", base, e)
 
 
 def _keep_session_changes(game_id: int, rom_path: Path, token: str) -> None:

@@ -21,6 +21,7 @@ from services.jobs.base import (
 )
 from services.jobs.platform_sync import _upsert_ra_progress
 from services.jobs.ra_queue import RA_BUSY_CODE
+from services.log_redactor import redact
 
 logger = logging.getLogger(__name__)
 
@@ -409,7 +410,7 @@ class RASyncJob:
             with self._lock:
                 self.completed = True
                 self.running = False
-                self.error_message = str(e)
+                self.error_message = redact(str(e))
             release_singleton_fd(self)
             if persist_id:
                 persist_job_complete(persist_id, status='failed', error=str(e))

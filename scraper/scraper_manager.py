@@ -537,12 +537,7 @@ class ScraperManager:
                     ss_devid = api_keys.get('screenscraper_devid', '')
                     ss_devpassword = api_keys.get('screenscraper_devpassword', '')
 
-                    # Pass 33.11: username and devid are credentials when paired
-                    # with the password/devpassword, so don't write them at INFO.
-                    logger.debug(
-                        f"ScreenScraper credentials: username={ss_username}, "
-                        f"has_password={bool(ss_password)}, devid={ss_devid}"
-                    )
+                    # Booleans only: the username and developer id are credentials.
                     logger.info(
                         f"ScreenScraper configured: has_username={bool(ss_username)}, "
                         f"has_password={bool(ss_password)}, has_devid={bool(ss_devid)}"

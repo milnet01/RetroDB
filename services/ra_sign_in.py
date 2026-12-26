@@ -9,6 +9,7 @@
 # =============================================================================
 
 import logging
+import unicodedata
 
 import requests
 from flask_babel import gettext as _
@@ -60,7 +61,12 @@ def _ask_for_token(username, password):
         body = {}
     token = body.get('Token')
     if reply.status_code == 200 and body.get('Success') and token and isinstance(token, str):
-        return str(body.get('User') or username), token
+        name = str(body.get('User') or username)
+        # Both become `key = "value"` lines in emulator config files, where a
+        # newline would add a setting of its own.
+        if any(unicodedata.category(c) == 'Cc' for c in name + token):
+            raise SignInError(_('RetroAchievements did not sign you in.'))
+        return name, token
     reason = body.get('Error')
     if isinstance(reason, str) and reason:
         # RetroAchievements' own words, in English, inside a translated sentence.
