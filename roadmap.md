@@ -13055,7 +13055,7 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** Faster title search on very large libraries.
   Kind: implement.
 
-- 📋 [PASS-14-2] **— Gradual type hints on high-risk modules (LOW, L)**
+- ✅ [PASS-14-2] **— Gradual type hints on high-risk modules (LOW, L)**
   - **Target**: `scraper/metadata_merger.py`, `services/game_query.py`,
     `routes/games.py`.
   - **Why**: largest / most-called modules in the codebase. Type hints on
@@ -13074,6 +13074,10 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   three target files, none has a return type today. It helps the web code
   only; the Rust app would not use it.
   Moved to 4.0.x (user, 2026-12-26).
+  Shipped 2026-12-26: scraper/metadata_merger.py, services/game_query.py
+  and routes/games.py are fully typed, and mypy checks them in CI and
+  the pre-push gate ([tool.mypy] in pyproject.toml). No bug surfaced.
+  Add a module to that list to extend it.
   **Layman:** Add type labels to the biggest code files so mistakes show up sooner.
   Kind: implement.
 
