@@ -221,3 +221,54 @@ def test_clean_is_refused_while_the_saved_settings_cannot_be_read(
     assert reply.status_code == 409
     with zipfile.ZipFile(archive) as zf:
         assert len(zf.namelist()) == 2
+
+
+# --- renames ------------------------------------------------------------------
+
+def test_a_rename_never_overwrites_a_file_that_appeared_since_the_check(db, tmp_path):
+    old, taken = tmp_path / 'a.chd', tmp_path / 'b.chd'
+    old.write_bytes(b'a')
+    taken.write_bytes(b'b')
+    db.add(1, str(old))
+
+    with pytest.raises(rom_rename.RenameRefused):
+        rom_rename.rename_game_file(1, str(old), str(taken))
+
+    assert taken.read_bytes() == b'b' and old.read_bytes() == b'a'
+
+
+def _m3u_game(db, tmp_path):
+    (tmp_path / 'Old').mkdir()
+    (tmp_path / 'Old' / 'd1.chd').write_bytes(b'1')
+    (tmp_path / 'Old.m3u').write_text('Old/d1.chd\n')
+    (tmp_path / 'Other.m3u').write_text('Old/d1.chd\n')
+    db.add(1, str(tmp_path / 'Old.m3u'))
+
+
+def test_a_folder_rename_repoints_every_playlist_naming_it(db, tmp_path):
+    _m3u_game(db, tmp_path)
+
+    rom_rename.rename_game_file(1, str(tmp_path / 'Old.m3u'), str(tmp_path / 'New.m3u'))
+
+    assert (tmp_path / 'New.m3u').read_text() == 'New/d1.chd\n'
+    assert (tmp_path / 'Other.m3u').read_text() == 'New/d1.chd\n'
+
+
+def test_a_refused_rename_puts_every_playlist_back_by_replacing_it(db, tmp_path, monkeypatch):
+    _m3u_game(db, tmp_path)
+    monkeypatch.setattr(rom_rename, '_record', lambda *_a: False)
+    written_in_place = []
+    real_open = open
+
+    def watch(path, mode='r', *args, **kwargs):
+        if 'w' in mode and str(path).endswith('.m3u'):
+            written_in_place.append(path)
+        return real_open(path, mode, *args, **kwargs)
+    monkeypatch.setattr('builtins.open', watch)
+
+    with pytest.raises(rom_rename.RenameRefused):
+        rom_rename.rename_game_file(1, str(tmp_path / 'Old.m3u'), str(tmp_path / 'New.m3u'))
+
+    assert written_in_place == []
+    assert (tmp_path / 'Old.m3u').read_text() == 'Old/d1.chd\n'
+    assert (tmp_path / 'Other.m3u').read_text() == 'Old/d1.chd\n'
