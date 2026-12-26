@@ -83,7 +83,7 @@ def test_stored_media_stays_and_screenshots_are_added(tgdb_downloads, merge, ans
     (metadata_merger.apply_tgdb_to_metadata, TGDB_MEDIA),
 ])
 def test_empty_media_is_filled(tgdb_downloads, merge, answer):
-    metadata = _metadata(title='Blank Game', game_logo=None)
+    metadata = _metadata(title='Blank Game', boxart=None, fanart=None, game_logo=None)
     merge(metadata, answer, 1, {'filled_fields': []})
     assert metadata['boxart']
     assert metadata['fanart']

@@ -9,7 +9,7 @@ import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MODALS = (ROOT / 'static/js/game-modals.js').read_text(encoding='utf-8')
-PAGE = (ROOT / 'templates/game_detail.html').read_text(encoding='utf-8')
+PAGE = (ROOT / 'static/js/game-detail.js').read_text(encoding='utf-8')
 
 
 def _confirm_body():

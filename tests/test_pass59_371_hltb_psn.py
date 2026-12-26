@@ -312,7 +312,7 @@ def test_a_failed_avatar_download_keeps_the_old_avatar_whole(monkeypatch):
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, 'wb') as f:
         f.write(b'old-avatar-bytes')
-    monkeypatch.setattr(ssrf, 'validate_and_pin_url', lambda _r, url: (url, '203.0.113.9', None))
+    monkeypatch.setattr(ssrf, 'validate_outbound_url', lambda url, **_k: (True, url, ['203.0.113.9']))
     monkeypatch.setattr(ssrf, 'pin_host_ip', lambda *_a: contextlib.nullcontext())
     monkeypatch.setattr(base.requests, 'get', lambda *_a, **_k: _CutShort())
     try:

@@ -354,16 +354,10 @@ class TestPass40_15DownloadImageAtomic:
         from scraper import base_scraper as mod
         from services import ssrf as ssrf_mod
 
-        # Bypass the SSRF gate + redirect-walk for the test (these are
-        # imported lazily inside the function — patch on the source module).
-        # Pass 45.2: validate_and_pin_url calls validate_outbound_url(...,
-        # require_https=...) and consumes the third tuple element (resolved
-        # IPs) to pin against rebinding, so the stub must accept kwargs and
-        # return at least one IP.
+        # Pass the SSRF gate without DNS. pinned_get pins the first IP the
+        # stub returns, so it must return one.
         monkeypatch.setattr(ssrf_mod, 'validate_outbound_url',
                             lambda url, **kw: (True, url, ['203.0.113.1']))
-        monkeypatch.setattr(ssrf_mod, 'validate_redirect_chain',
-                            lambda *a, **kw: ('http://example.test/img.png', None))
 
         # Stub _download_session.get to return a fake streaming response.
         class _Resp:

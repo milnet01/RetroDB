@@ -1139,24 +1139,17 @@ class TestPass41_14BEsrganSsrfGate:
     primitive — but if the URL becomes settings-editable in the future
     (the way ROM_PATH did in Pass 32.1) the helper would be a wide-open
     fetcher. Pass 41.14.B routes every URL through
-    `services.ssrf.validate_outbound_url(require_https=True)` first."""
+    `services.ssrf.pinned_get(require_https=True)`."""
 
-    def test_validate_outbound_url_imported_in_helper(self):
-        """Codebase invariant — kept as source-grep. Functional alternative
-        is brittle: _download_model imports validate_outbound_url inside the
-        function (lazy import for cycle avoidance), so monkeypatching the
-        module-level binding doesn't intercept it. The literal call shape
-        `validate_outbound_url(try_url, require_https=True)` IS the contract
-        — both that the gate is invoked AND that it requires HTTPS."""
-        body = read_source('services/image_utils.py')
-        assert 'validate_outbound_url' in body, (
-            "services/image_utils.py must call validate_outbound_url "
-            "before urlopen (Pass 41.14.B)"
-        )
-        assert 'validate_outbound_url(try_url, require_https=True)' in body, (
-            "ESRGAN download must call validate_outbound_url(..., "
-            "require_https=True) (Pass 41.14.B)"
-        )
+    def test_a_plain_http_model_address_is_refused(self, tmp_path, monkeypatch):
+        """A plain-http model address is refused before any request."""
+        import requests
+        from services import image_utils
+        asked = []
+        monkeypatch.setattr(requests, 'get', lambda *a, **k: asked.append(a))
+        with pytest.raises(RuntimeError):
+            image_utils._download_model('http://93.184.216.34/m.onnx', str(tmp_path / 'm.onnx'))
+        assert asked == []
 
 
 # -----------------------------------------------------------------------------
@@ -1875,7 +1868,7 @@ class TestPass41_13cDivAsButton:
         assert 'id="scrapeHistoryContent" class="scrape-history-content" style="display: none;"' in body, (
             "PASS-59-104 — the folded state must match aria-expanded=\"false\""
         )
-        assert "btn.setAttribute('aria-expanded'" in body, (
+        assert "btn.setAttribute('aria-expanded'" in read_source('static/js/game-detail.js'), (
             "Pass 41.13c — toggleScrapeHistory must flip aria-expanded on "
             "the disclosure button"
         )

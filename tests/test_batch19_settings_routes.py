@@ -177,15 +177,26 @@ def test_redirect_chain_refuses_a_plain_http_middle_hop(monkeypatch):
             self.status_code = 302 if url in hops else 200
             self.headers = {'Location': hops.get(url)}
 
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_exc):
+            return False
+
+    asked = []
+
     class Session:
-        def head(self, url, **_):
+        def get(self, url, **_):
+            asked.append(url)
             return Reply(url)
 
-    safe, _ip, err = ssrf.validate_and_pin_url(Session(), 'https://a.example/',
-                                               require_https=True)
-    assert safe is None and err
-    safe, _ip, err = ssrf.validate_and_pin_url(Session(), 'https://a.example/')
-    assert safe == 'https://c.example/' and err is None
+    with pytest.raises(ssrf.BlockedURL):
+        with ssrf.pinned_get(Session(), 'https://a.example/', require_https=True):
+            pass
+    assert asked == ['https://a.example/']
+    with ssrf.pinned_get(Session(), 'https://a.example/') as reply:
+        assert reply.status_code == 200
+    assert asked[-1] == 'https://c.example/'
 
 
 # --- L09-C02: the museum log names the system --------------------------------

@@ -261,22 +261,15 @@ def _fetch_psn_image(url, dest_path, headers=None):
     """Download one PSN image to `dest_path`; True when a non-empty file landed.
 
     The URL comes from Sony's reply, so it goes through the SSRF gate (public
-    hosts only, the address pinned), redirects are not followed, and the body
-    stops at MAX_MEDIA_DOWNLOAD_BYTES. A refused or oversize download leaves
-    no file behind (PASS-59-364).
+    hosts only, the address pinned, on every redirect), and the body stops at
+    MAX_MEDIA_DOWNLOAD_BYTES. A refused or oversize download leaves no file
+    behind (PASS-59-364).
     """
-    from services.ssrf import validate_and_pin_url, pin_host_ip
-    from urllib.parse import urlparse
+    from services.ssrf import BlockedURL, pinned_get
     max_bytes = getattr(config, 'MAX_MEDIA_DOWNLOAD_BYTES', 50 * 1024 * 1024)
-    safe_url, pinned_ip, err = validate_and_pin_url(requests, url)
-    if err:
-        logger.warning(f"PSN image URL refused ({err})")
-        return False
     tmp_path = dest_path + '.part'
     try:
-        with pin_host_ip(urlparse(safe_url).hostname, pinned_ip), requests.get(
-            safe_url, timeout=15, stream=True, allow_redirects=False, headers=headers,
-        ) as resp:
+        with pinned_get(requests, url, timeout=15, headers=headers) as resp:
             if resp.status_code != 200:
                 return False
             try:
@@ -300,6 +293,9 @@ def _fetch_psn_image(url, dest_path, headers=None):
                 return False
         os.replace(tmp_path, dest_path)
         return True
+    except BlockedURL as e:
+        logger.warning(f"PSN image URL refused ({e})")
+        return False
     finally:
         if os.path.exists(tmp_path):
             os.remove(tmp_path)

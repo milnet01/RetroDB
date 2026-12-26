@@ -95,7 +95,6 @@ def test_screenscraper_downloads_and_calls_share_the_thread_limit(tmp_path, monk
     monkeypatch.setattr(ss, 'account_max_threads', 1)
     monkeypatch.setattr(ss, '_ss_request', api_reply)
     monkeypatch.setattr(ssrf, 'validate_outbound_url', lambda url, **k: (True, url, ['93.184.216.34']))
-    monkeypatch.setattr(ssrf, 'validate_and_pin_url', lambda s, url, **k: (url, '93.184.216.34', None))
     monkeypatch.setattr(base_scraper._download_session, 'get', lambda *a, **k: Reply())
 
     url = 'https://neoclone.screenscraper.fr/api2/mediaJeu.php'

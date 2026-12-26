@@ -28,9 +28,9 @@ def _exported():
 def _reachable():
     """Exported on window, or declared at top level of a script no bundle wraps."""
     loose = [s for name, s in SCRIPTS.items() if name not in build_js.JS_ORDER]
-    # A page's own <script> indents its top-level functions.
+    # A page's own <script> indents its top-level names.
     pages = {name for s in TEMPLATES
-             for name in re.findall(r'^ {0,4}(?:async )?function ([A-Za-z_$][\w$]*)', s, re.M)}
+             for name in re.findall(r'^ {0,4}(?:(?:async )?function|const) ([A-Za-z_$][\w$]*)', s, re.M)}
     return _exported().union(pages, *(_declared(s) for s in loose))
 
 

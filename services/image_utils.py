@@ -149,21 +149,11 @@ def _download_model(url, dest):
     by hand is not swapped for another (PASS-59-625), so the caller resizes
     plainly until that address works.
 
-    Pass 41.14.B — every URL is run through `services.ssrf.validate_
-    outbound_url(require_https=True)` before dereference. `_MODEL_URLS` is
-    a hardcoded HuggingFace allowlist today, so the gate currently never
-    rejects anything; it's defensive against any future code path that
-    surfaces the URL via settings (a primitive that landed for `ROM_PATH`
-    in Pass 32.1) and bypasses outbound-URL hygiene.
-
-    Pass 45.2 — switched from urllib (which auto-follows redirects through
-    real DNS) to requests + validate_and_pin_url + pin_host_ip so the GET
-    connects to the same IP that the SSRF gate just verified, defeating
-    DNS rebinding between validate and dereference.
+    `services.ssrf.pinned_get` fetches it, over https on every redirect hop,
+    from the address it checked. A refused address moves on to the next one.
     """
     import requests
-    from services.ssrf import validate_outbound_url, validate_and_pin_url, pin_host_ip
-    from urllib.parse import urlparse as _urlparse
+    from services.ssrf import pinned_get
     os.makedirs(os.path.dirname(dest), exist_ok=True)
 
     urls_to_try = [url] + ([u for u in _MODEL_URLS if u != url] if url in _MODEL_URLS else [])
@@ -171,19 +161,6 @@ def _download_model(url, dest):
     dest_dir = os.path.dirname(dest) or '.'
 
     for try_url in urls_to_try:
-        ok, reason, _ = validate_outbound_url(try_url, require_https=True)
-        if not ok:
-            last_err = RuntimeError(f"SSRF guard rejected {try_url}: {reason}")
-            logger.warning(f"Skipping model URL (SSRF): {try_url} — {reason}")
-            continue
-        safe_url, pinned_ip, err = validate_and_pin_url(
-            requests, try_url, max_redirects=3, timeout=10, require_https=True,
-        )
-        if err:
-            last_err = RuntimeError(f"SSRF guard rejected redirect chain for {try_url}: {err}")
-            logger.warning(f"Skipping model URL (SSRF redirect): {try_url} — {err}")
-            continue
-        pinned_host = _urlparse(safe_url).hostname
         # Pass 45.5 — mkstemp gives every download attempt its own tmp
         # path; the previous static suffix raced with concurrent
         # processes and could clobber an in-flight download from another
@@ -191,12 +168,10 @@ def _download_model(url, dest):
         tmp_fd, tmp = tempfile.mkstemp(prefix='.model_', suffix='.tmp', dir=dest_dir)
         os.close(tmp_fd)
         try:
-            logger.info(f"Downloading Real-ESRGAN ONNX model from {safe_url} …")
+            logger.info(f"Downloading Real-ESRGAN ONNX model from {try_url} …")
             headers = {'User-Agent': 'RetroDB/1.0 (ONNX model downloader)'}
-            with pin_host_ip(pinned_host, pinned_ip), requests.get(
-                safe_url, headers=headers, timeout=120,
-                stream=True, allow_redirects=False,
-            ) as resp:
+            with pinned_get(requests, try_url, max_redirects=3, timeout=(10, 120),
+                            headers=headers, require_https=True) as resp:
                 resp.raise_for_status()
                 digest = hashlib.sha256()
                 with open(tmp, 'wb') as f:

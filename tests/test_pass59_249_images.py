@@ -41,11 +41,12 @@ def test_a_small_gif_is_not_sent_to_the_upscaler(tmp_path, monkeypatch):
 def _fake_model_site(monkeypatch, body):
     import requests
     from services import ssrf
-    monkeypatch.setattr(ssrf, 'validate_outbound_url', lambda *a, **k: (True, '', None))
-    monkeypatch.setattr(ssrf, 'validate_and_pin_url', lambda _r, url, **k: (url, '203.0.113.1', None))
+    monkeypatch.setattr(ssrf, 'validate_outbound_url', lambda url, **k: (True, url, ['203.0.113.1']))
     monkeypatch.setattr(ssrf, 'pin_host_ip', lambda *a: contextlib.nullcontext())
 
     class _Resp:
+        status_code = 200
+
         def __enter__(self):
             return self
 

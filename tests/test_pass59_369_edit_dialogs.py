@@ -59,7 +59,7 @@ def test_blank_other_platforms_stays_blank_until_the_switch_is_flipped():
 
 
 def test_game_page_edit_leaves_a_blank_platform_list_blank():
-    src = read_source('templates/game_detail.html')
+    src = read_source('static/js/game-detail.js')
     assert 'if (isExclusive && currentValue) input.value = \'Exclusive\';' in src
 
 
@@ -86,7 +86,7 @@ def test_bulk_scrape_refresh_drops_the_edit_cache():
 
 
 def test_saved_emulator_override_survives_a_failed_list():
-    src = read_source('templates/game_detail.html')
+    src = read_source('static/js/game-detail.js')
     body = src[src.index('async function populateEmulatorOverrides()'):]
     body = body[:body.index('\n}\n')]
     assert 'placeholder = new Option(' in body
@@ -94,12 +94,12 @@ def test_saved_emulator_override_survives_a_failed_list():
 
 
 def test_delete_never_returns_to_the_deleted_game():
-    src = read_source('templates/game_detail.html')
+    src = read_source('static/js/game-detail.js')
     assert "'^/game/' + gameId" in src
 
 
 def test_filter_replies_are_numbered():
-    src = read_source('templates/game_detail.html')
+    src = read_source('static/js/game-detail.js')
     assert src.count('if (seq !== filterRequestSeq) return;') == 2
 
 

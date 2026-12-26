@@ -207,7 +207,8 @@ def _scrape_wishlist_item(item_id):
 
     # 1. Search across enabled scrapers
     try:
-        results = scraper_manager.search_games(title, system_name, system_folder, limit=10)
+        results = scraper_manager.search_games(title, system_name, system_folder, limit=10,
+                                               sources=list(_SUPPORTED_SCRAPERS))
     except Exception as e:
         logger.error(f"Wishlist scrape: search failed: {e}")
         _set_status(item_id, 'failed')
