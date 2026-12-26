@@ -70,6 +70,13 @@
 .stat-box.success { border-left: 3px solid var(--neon-green); }
 .stat-value { font-family: var(--font-display); font-size: 2rem; }
 
+/* Its figures are too wide for two boxes side by side on a phone. */
+@media (max-width: 768px) {
+    #panel-storage .stats-summary { grid-template-columns: 1fr; }
+}
+
+#panel-storage > .text-muted { margin-bottom: 1rem; }
+
 /* Filter Bar */
 .filter-bar {
     display: flex;
@@ -362,6 +369,10 @@
         <span class="tab-count" id="count-{{ tab }}">-</span>
     </button>
     {% endfor %}
+    <button type="button" class="report-tab" aria-pressed="false" data-on-click="switchTab" data-args='["storage"]' id="tab-storage">
+        <span class="tab-icon">💾</span>
+        <span class="tab-label">{{ _('Storage') }}</span>
+    </button>
 </div>
 
 <!-- Non-Standard Names Panel -->
@@ -589,6 +600,59 @@
 </div>
 {% endfor %}
 
+<!-- Storage Panel (PASS-59-769) -->
+<div class="report-panel" id="panel-storage">
+    <div class="stats-summary">
+        <div class="stat-box">
+            <div class="stat-value" id="stat-storage-bytes">-</div>
+            <div class="stat-label">{{ _('ROM files') }}</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value" id="stat-storage-free">-</div>
+            <div class="stat-label">{{ _('Free disk space') }}</div>
+        </div>
+        <div class="stat-box success">
+            <div class="stat-value" id="stat-storage-saving">-</div>
+            <div class="stat-label">{{ _('Could be saved with CHD') }}</div>
+        </div>
+    </div>
+    <p class="text-muted">{{ _('The CHD saving is an estimate: it uses what your own CHD files saved on the same system, or %(pct)s where there are none. Only discs the CHD Converter can convert are counted.', pct='30%') }}</p>
+
+    <div class="results-table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th class="sortable" data-sort="system" data-tab="storage" aria-sort="none">
+                        <button type="button" class="sort-btn" data-on-click="sortColumn" data-args='["storage", "system", "$event"]'>{{ _('System') }} <span class="sort-indicator" aria-hidden="true"></span></button>
+                    </th>
+                    <th class="sortable" data-sort="files" data-tab="storage" aria-sort="none">
+                        <button type="button" class="sort-btn" data-on-click="sortColumn" data-args='["storage", "files", "$event"]'>{{ _('Files') }} <span class="sort-indicator" aria-hidden="true"></span></button>
+                    </th>
+                    <th class="sortable" data-sort="bytes" data-tab="storage" aria-sort="none">
+                        <button type="button" class="sort-btn" data-on-click="sortColumn" data-args='["storage", "bytes", "$event"]'>{{ _('Size') }} <span class="sort-indicator" aria-hidden="true"></span></button>
+                    </th>
+                    <th class="sortable" data-sort="compressed" data-tab="storage" aria-sort="none">
+                        <button type="button" class="sort-btn" data-on-click="sortColumn" data-args='["storage", "compressed", "$event"]'>{{ _('Already compressed') }} <span class="sort-indicator" aria-hidden="true"></span></button>
+                    </th>
+                    <th class="sortable" data-sort="saving" data-tab="storage" aria-sort="none">
+                        <button type="button" class="sort-btn" data-on-click="sortColumn" data-args='["storage", "saving", "$event"]'>{{ _('Possible CHD saving') }} <span class="sort-indicator" aria-hidden="true"></span></button>
+                    </th>
+                </tr>
+            </thead>
+            <tbody id="storage-results">
+                <tr>
+                    <td colspan="5">
+                        <div class="empty-state">
+                            <div class="icon">💾</div>
+                            <p>{{ _('Click "Scan All ROMs" to see how much disk space each system takes.') }}</p>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
 <!-- Batch Rename Modal -->
 <div class="modal-overlay" id="batchRenameModal" data-focus-trap data-focus-trap-onescape="closeBatchModal">
     <div class="modal-content" style="max-width: 600px;" role="dialog" aria-modal="true" aria-labelledby="batchModalTitle">
@@ -695,6 +759,10 @@ function defaultSort() {
 }
 let sortState = { naming: defaultSort(), mismatch: defaultSort() };
 LIST_TABS.forEach(tab => { sortState[tab] = defaultSort(); });
+// The storage report, biggest system first: {systems, drives}, or null
+let storage = null;
+const STORAGE_SORT = { column: 'bytes', direction: 'desc' };
+sortState.storage = [STORAGE_SORT];
 
 const STORAGE_KEY = 'retrodb_rom_reports';
 const FILTERS_KEY = 'retrodb_reports_filters';
@@ -710,7 +778,7 @@ const EMPTY_ROWS = {
     'naming-results': document.getElementById('naming-results').innerHTML,
     'mismatch-results': document.getElementById('mismatch-results').innerHTML
 };
-LIST_TABS.forEach(tab => {
+[...LIST_TABS, 'storage'].forEach(tab => {
     EMPTY_ROWS[tab + '-results'] = document.getElementById(tab + '-results').innerHTML;
 });
 
@@ -769,6 +837,7 @@ function saveScanResults() {
         namingIssues: namingIssues,
         mismatchIssues: mismatchIssues,
         lists: Object.fromEntries(LIST_TABS.map(tab => [tab, LISTS[tab].rows])),
+        storage: storage,
         allSystems: allSystems,
         timestamp: Date.now(),
         cacheVersion: CACHE_VERSION
@@ -794,6 +863,7 @@ function loadScanResults() {
             namingIssues = data.namingIssues || [];
             mismatchIssues = data.mismatchIssues || [];
             LIST_TABS.forEach(tab => { LISTS[tab].rows = (data.lists || {})[tab] || []; });
+            storage = data.storage || null;
             allSystems = data.allSystems || [];
             return data.timestamp;
         }
@@ -817,6 +887,10 @@ function clearScanResults() {
     // Reset sort state
     sortState.naming = defaultSort();
     sortState.mismatch = defaultSort();
+    storage = null;
+    sortState.storage = [STORAGE_SORT];
+    updateSortIndicators('storage');
+    ['bytes', 'free', 'saving'].forEach(key => { document.getElementById('stat-storage-' + key).textContent = '-'; });
     LIST_TABS.forEach(tab => {
         LISTS[tab].rows = [];
         sortState[tab] = defaultSort();
@@ -955,6 +1029,21 @@ async function runFullScan() {
         }
     }
 
+    try {
+        const response = await fetch('/api/reports/storage');
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+            console.error('Storage scan failed:', data.error);
+            hasError = true;
+        } else {
+            storage = { systems: data.systems, drives: data.drives };
+            renderStorage();
+        }
+    } catch (error) {
+        console.error('Storage scan error:', error);
+        hasError = true;
+    }
+
     // Update tab counts
     document.getElementById('count-naming').textContent = formatNumber(namingIssues.length);
     document.getElementById('count-mismatch').textContent = formatNumber(mismatchIssues.length);
@@ -1040,6 +1129,10 @@ function getSortValue(item, column) {
         case 'scraped_title': return (item.scraped_title || '').toLowerCase();
         case 'region':        return (item.region || '').toLowerCase();
         case 'year':          return (item.release_date || '').slice(0, 4);
+        case 'files':
+        case 'bytes':
+        case 'compressed':
+        case 'saving':        return item[column];
         default:              return '';
     }
 }
@@ -1093,6 +1186,7 @@ function sortColumn(tab, column, event) {
     // Re-apply the appropriate tab's filters (which also re-sorts)
     if (tab === 'naming') applyFilters();
     else if (LISTS[tab]) applyListFilters(tab);
+    else if (tab === 'storage') renderStorage();
     else applyMismatchFilters();
 }
 
@@ -1346,6 +1440,28 @@ function renderListTable(tab, items) {
             ${item.game_id ? `<td class="action-cell">
                 <button type="button" class="action-btn" data-on-click="viewGame" data-args="${actionArgs(item.game_id)}" title="${escapeHtml(VIEW_LABEL)}" aria-label="${escapeHtml(VIEW_LABEL)}">👁️</button>
             </td>` : `<td>${escapeHtml(item.details || '')}</td>`}
+        </tr>
+    `).join('');
+}
+
+// Disk space per system, and the totals above it
+function renderStorage() {
+    if (!storage) return;
+    const total = (rows, key) => formatBytes(rows.reduce((sum, row) => sum + row[key], 0));
+    document.getElementById('stat-storage-bytes').textContent = total(storage.systems, 'bytes');
+    document.getElementById('stat-storage-free').textContent = total(storage.drives, 'free');
+    document.getElementById('stat-storage-saving').textContent = total(storage.systems, 'saving');
+    if (storage.systems.length === 0) {
+        document.getElementById('storage-results').innerHTML = EMPTY_ROWS['storage-results'];
+        return;
+    }
+    document.getElementById('storage-results').innerHTML = reportSortItems(storage.systems, 'storage').map(row => `
+        <tr>
+            <td><span class="system-badge">${escapeHtml(row.system)}</span></td>
+            <td>${formatNumber(row.files)}</td>
+            <td>${escapeHtml(formatBytes(row.bytes))}</td>
+            <td>${row.bytes ? Math.round(row.compressed / row.bytes * 100) : 0}%</td>
+            <td>${row.saving ? escapeHtml(formatBytes(row.saving)) : '-'}</td>
         </tr>
     `).join('');
 }
@@ -1687,20 +1803,20 @@ async function executeBatchRename() {
 document.addEventListener('DOMContentLoaded', function() {
     updateSortIndicators('naming');
     updateSortIndicators('mismatch');
-    LIST_TABS.forEach(updateSortIndicators);
+    [...LIST_TABS, 'storage'].forEach(updateSortIndicators);
 
     // Restore last-used tab (hash takes priority over localStorage)
     const hashTab = window.location.hash ? window.location.hash.substring(1) : null;
     let savedTab;
     try { savedTab = localStorage.getItem('retrodb_reports_tab'); } catch(e) {}
     const restoreTab = hashTab || savedTab;
-    if (restoreTab && ['naming', 'mismatch', ...LIST_TABS].includes(restoreTab)) {
+    if (restoreTab && ['naming', 'mismatch', ...LIST_TABS, 'storage'].includes(restoreTab)) {
         switchTab(restoreTab);
     }
     
     // Restore cached scan results from localStorage
     const timestamp = loadScanResults();
-    if (timestamp && (namingIssues.length > 0 || mismatchIssues.length > 0 || LIST_TABS.some(tab => LISTS[tab].rows.length > 0))) {
+    if (timestamp && (namingIssues.length > 0 || mismatchIssues.length > 0 || LIST_TABS.some(tab => LISTS[tab].rows.length > 0) || storage)) {
         // Populate dropdowns first so saved filter values can be set
         populateSystemFilters();
         LIST_TABS.forEach(tab => {
@@ -1714,6 +1830,7 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('count-naming').textContent = formatNumber(namingIssues.length);
         document.getElementById('count-mismatch').textContent = formatNumber(mismatchIssues.length);
         LIST_TABS.forEach(updateListResults);
+        renderStorage();
         updateLastScanIndicator(timestamp);
     }
     

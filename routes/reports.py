@@ -24,6 +24,7 @@ from services.api_helpers import handle_api_errors, success, error
 from services.auth import login_required, editor_required
 from services.rom_scanner import rom_type_problem
 from services.rom_folder_check import broken_discs, skipped_files
+from services.rom_storage import storage_report
 from services.rom_rename import RenameRefused, rename_game_file
 from services.security import safe_filename, safe_path
 import settings_manager
@@ -433,15 +434,23 @@ def _problem_details(problem):
     return _('This folder has nothing in it')
 
 
-def _folder_report(check):
-    """One disk check's problems as rows for the page, or a refusal when the
-    ROM folder is not there: an unplugged drive is not a clean library."""
+def _rom_folder_missing():
+    """A refusal when the ROM folder is not there, else None: an unplugged
+    drive is not a clean, empty library."""
     rom_path = _get_rom_path()
-    if not rom_path or not os.path.isdir(rom_path):
-        return error(_('ROM folder not found. Check the drive is connected, or set it in Settings → Paths.'), 400)
+    if rom_path and os.path.isdir(rom_path):
+        return None
+    return error(_('ROM folder not found. Check the drive is connected, or set it in Settings → Paths.'), 400)
+
+
+def _folder_report(check):
+    """One disk check's problems as rows for the page."""
+    refused = _rom_folder_missing()
+    if refused is not None:
+        return refused
     return success(rows=[
         {'system': p['system'], 'filename': p['filename'] or 'systeminfo.txt',
-         'kinds': [p['kind']], 'details': _problem_details(p)} for p in check(rom_path)])
+         'kinds': [p['kind']], 'details': _problem_details(p)} for p in check(_get_rom_path())])
 
 
 @reports_bp.route('/api/reports/skipped-files')
@@ -458,6 +467,17 @@ def api_reports_skipped_files():
 def api_reports_broken_discs():
     """Disc files that would stop a game starting (PASS-59-768)."""
     return _folder_report(broken_discs)
+
+
+@reports_bp.route('/api/reports/storage')
+@login_required
+@handle_api_errors
+def api_reports_storage():
+    """Disk space per system, and what CHD could save (PASS-59-769)."""
+    refused = _rom_folder_missing()
+    if refused is not None:
+        return refused
+    return success(**storage_report(_get_rom_path()))
 
 
 # =============================================================================
