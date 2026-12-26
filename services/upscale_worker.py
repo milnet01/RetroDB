@@ -289,7 +289,8 @@ def _log_to_file(log_name=_LOG_NAME):
     os.dup2(fd, 1)
     os.dup2(fd, 2)
     os.close(fd)
-    sys.stdout = sys.stderr = open(2, 'w', buffering=1, closefd=False)
+    sys.stdout = sys.stderr = open(2, 'w', buffering=1, closefd=False,
+                                   encoding='utf-8', errors='replace')
     logging.basicConfig(level=logging.INFO, stream=sys.stderr, force=True,
                         format=f'%(asctime)s - {log_name[:-4]} - %(name)s - %(levelname)s - %(message)s')
 

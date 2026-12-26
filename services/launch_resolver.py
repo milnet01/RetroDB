@@ -180,19 +180,21 @@ def _vice_option_files(binary_str: str, core_path: str, rom_path: Path) -> list:
     if not m:
         return []
     # Imported here: emulator_adapters imports this module at load time.
-    from services.emulator_adapters import _cfg, retroarch_cfg, retroarch_path
+    from services.emulator_adapters import (_cfg, retroarch_cfg, retroarch_folder,
+                                            retroarch_path)
     found = retroarch_cfg(binary_str)
     if not found:
         return []
     home, cfg_path = found
+    folder = retroarch_folder(binary_str)
     cfg = _cfg(cfg_path)
     if cfg.get('global_core_options') == 'true':
         path = cfg.get('core_options_path') or str(cfg_path.parent / 'retroarch-core-options.cfg')
-        return [Path(retroarch_path(path, home))]
+        return [Path(retroarch_path(path, home, folder))]
     conf_dir = cfg.get('rgui_config_directory', '')
     if not conf_dir or conf_dir == 'default':
         conf_dir = str(cfg_path.parent / 'config')
-    core_dir = Path(retroarch_path(conf_dir, home)) / f'VICE {m.group(1)}'
+    core_dir = Path(retroarch_path(conf_dir, home, folder)) / f'VICE {m.group(1)}'
     # A game's own or its folder's options file wins over the core's
     # when game_specific_options is on; map those too where they exist.
     return [core_dir / f'VICE {m.group(1)}.opt'] + [
@@ -286,21 +288,26 @@ def _default_cores_dir() -> str:
 
 def _cfg_cores_dir(binary) -> str:
     """The cores folder a RetroArch's own retroarch.cfg names, read against
-    its home: a portable AppImage's own, else ~. '' when it names none."""
+    its home: a portable AppImage's own, else ~. Where it names none, the
+    `cores` folder a Windows or macOS build keeps; '' for any other."""
     if not binary:
         return ''
     # Imported here: emulator_adapters imports this module at load time.
-    from services.emulator_adapters import _cfg, retroarch_cfg, retroarch_path
+    from services.emulator_adapters import (_cfg, retroarch_cfg, retroarch_folder,
+                                            retroarch_path)
     try:
         found = retroarch_cfg(binary)
         value = _cfg(found[1]).get('libretro_directory', '') if found else ''
     except OSError:
         return ''
-    # ":/cores" is RetroArch's own folder, unknown from here; a folder that is
-    # not there would hide every Play button, so the default is tried then.
-    if not value or value == 'default' or value.startswith(':'):
+    own = retroarch_folder(binary)
+    if value in ('', 'default') and own:
+        value = ':/cores'
+    # ":" is RetroArch's own folder, unknown on Linux; a folder that is not
+    # there would hide every Play button, so the default is tried then.
+    if value in ('', 'default') or (value.startswith(':') and not own):
         return ''
-    folder = retroarch_path(value, found[0])
+    folder = retroarch_path(value, found[0] if found else Path.home(), own)
     return folder if Path(folder).expanduser().is_dir() else ''
 
 

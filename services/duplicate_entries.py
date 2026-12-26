@@ -17,6 +17,7 @@
 
 import json
 import logging
+import os
 
 from services.achievement_linking import normalize_title_for_dedup
 from services.database import get_db, query, execute
@@ -95,7 +96,7 @@ def find_groups(system_id=None):
             'system': members[0]['system_name'],
             'suggested_keep': keep['id'],
             'games': [{'id': m['id'], 'title': m['title'], 'source': _source(m['rom_path']),
-                       'file': (m['rom_path'] or '').rsplit('/', 1)[-1]} for m in members],
+                       'file': os.path.basename(m['rom_path'] or '')} for m in members],
         })
     groups.sort(key=lambda g: ((g['system'] or '').lower(), g['games'][0]['title'].lower()))
     return groups

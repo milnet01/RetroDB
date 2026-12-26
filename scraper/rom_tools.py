@@ -44,6 +44,12 @@ def _(message, **values):
     return gettext(message, **values)
 
 
+def _missing_program(program):
+    """What a user is told when a program an archive needs is not installed."""
+    return _("%(program)s is not installed or not on PATH. Install it, then try again.",
+             program=program)
+
+
 def _folder_bytes(folder):
     """(bytes, disk use) of the files under `folder`. An unpacker may give a file
     its full size before filling it, so only disk use shows progress; its unit
@@ -112,11 +118,30 @@ def _reserve_name(folder, stem, ext):
     counter = 1
     while True:
         try:
-            open(path, 'x').close()
+            open(path, 'x', encoding='utf-8').close()
             return path
         except FileExistsError:
             path = folder / f"{stem}_{counter}{ext}"
             counter += 1
+
+
+def _unzip(path, folder, max_bytes):
+    """Unpack a .zip without the unzip program, which Windows does not have.
+    Returns (returncode, stderr) as unzip would. zipfile keeps every name
+    inside `folder` and reads no more of a member than its stated size."""
+    import zipfile
+    import zlib
+    try:
+        with zipfile.ZipFile(path) as zf:
+            if sum(member.file_size for member in zf.infolist()) > max_bytes:
+                return -9, _('the archive unpacks to more than the limit of %(size)s',
+                             size=format_size(max_bytes))
+            zf.extractall(folder)
+    except (zipfile.BadZipFile, zlib.error, EOFError, OSError) as e:
+        return 3, str(e)
+    except (RuntimeError, NotImplementedError) as e:  # a password, or a packing it cannot read
+        return 82, str(e)
+    return 0, ''
 
 
 def _run_extract(cmd, folder, max_bytes=None, timeout=300):
@@ -127,7 +152,9 @@ def _run_extract(cmd, folder, max_bytes=None, timeout=300):
     `max_bytes` (default: MAX_EXTRACT_BYTES, and never more than the free space
     less 1 GB) or when it writes nothing for `timeout` seconds, so a big archive
     on a slow drive may take as long as it needs. The check reads what is on disk,
-    so an archive whose header lies about its sizes is still stopped.
+    so an archive whose header lies about its sizes is still stopped. A
+    command that is not installed gives returncode 127 and says so in stderr,
+    but for unzip, whose work _unzip does.
     """
     import signal
     import types
@@ -137,8 +164,13 @@ def _run_extract(cmd, folder, max_bytes=None, timeout=300):
             max_bytes = min(max_bytes, max(0, shutil.disk_usage(folder).free - _FREE_SPACE_RESERVE))
         except OSError:
             pass
-    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                            text=True, start_new_session=True, env=host_env())
+    try:
+        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                encoding='utf-8', errors='replace', start_new_session=True, env=host_env())
+    except FileNotFoundError:
+        code, reason = (_unzip(cmd[4], folder, max_bytes) if cmd[0] == 'unzip'
+                        else (127, _missing_program(cmd[0])))
+        return types.SimpleNamespace(returncode=code, stdout='', stderr=reason)
     collected = []
     reader = threading.Thread(target=lambda: collected.append(proc.communicate()), daemon=True)
     reader.start()
@@ -384,7 +416,7 @@ def convert_one_to_chd(
         _remove_stale_parts(dst)
 
         cmd = [chdman_path, *chd_command(src_path, system), "-i", str(src), "-o", str(tmp)]
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=convert_timeout, env=host_env())
+        proc = subprocess.run(cmd, capture_output=True, encoding='utf-8', errors='replace', timeout=convert_timeout, env=host_env())
 
         if proc.returncode != 0 or not tmp.exists():
             result["status"] = "failed"
@@ -394,7 +426,7 @@ def convert_one_to_chd(
         if do_verify:
             verify = subprocess.run(
                 [chdman_path, "verify", "-i", str(tmp)],
-                capture_output=True, text=True, timeout=verify_timeout, env=host_env(),
+                capture_output=True, encoding='utf-8', errors='replace', timeout=verify_timeout, env=host_env(),
             )
             reason = chd_verify_failure(verify, src)
             if reason is not None:
@@ -1028,8 +1060,18 @@ class ArchiveScanner:
 
         files = self._list_members(path)
         if files is None:
-            return {"success": False, "error": _("The archive could not be read")}
+            return {"success": False, "error": self._unlisted_reason(path)}
         return {"success": True, "files": files}
+
+    def _unlisted_reason(self, archive_path: Path, damaged: str | None = None) -> str:
+        """Why _list_members gave None: the program that lists this type is not
+        installed (Python itself lists a .zip), or the archive is damaged,
+        which `damaged` words when it is given."""
+        ext = self._get_extension(archive_path)
+        program = self.ARCHIVE_TEST_COMMANDS[ext][0]
+        if ext != ".zip" and shutil.which(program) is None:
+            return _missing_program(program)
+        return damaged or _("The archive could not be read")
 
     def _list_members(self, archive_path: Path) -> list[dict[str, Any]] | None:
         """The files in an archive (no folders), each {name, size} and
@@ -1046,7 +1088,7 @@ class ArchiveScanner:
             # "lt" and "-slt" print one "Key: value" or "Key = value" block per member.
             cmd = (["7z", "l", "-slt", str(archive_path)] if ext == ".7z"
                    else ["unrar", "lt", str(archive_path)])
-            result = subprocess.run(cmd, capture_output=True, text=True, timeout=60, env=host_env())
+            result = subprocess.run(cmd, capture_output=True, encoding='utf-8', errors='replace', timeout=60, env=host_env())
             if result.returncode != 0:
                 return None
             if ext == ".7z":
@@ -1081,7 +1123,8 @@ class ArchiveScanner:
         # Get current contents before deletion for verification
         listed = self._list_archive_contents(path)
         if listed is None:
-            return {"success": False, "error": _("The archive could not be read; nothing removed")}
+            return {"success": False, "error": self._unlisted_reason(
+                path, _("The archive could not be read; nothing removed"))}
         contents_before = set(listed)
         logger.debug(f"Archive contains {len(contents_before)} files before deletion")
         
@@ -1114,8 +1157,12 @@ class ArchiveScanner:
             
             logger.info(f"Executing command: {cmd[0]} {cmd[1]} ... ({len(files_to_remove)} files)")
             logger.debug(f"Full command: {cmd}")
-            result = subprocess.run(cmd, capture_output=True, text=True, timeout=120, env=host_env())
-            
+            try:
+                result = subprocess.run(cmd, capture_output=True, encoding='utf-8', errors='replace',
+                                        timeout=120, env=host_env())
+            except FileNotFoundError:
+                return {"success": False, "error": _missing_program(cmd[0])}
+
             logger.info(f"Command return code: {result.returncode}")
             if result.stdout:
                 logger.debug(f"Command stdout: {result.stdout[:500]}")
@@ -1243,7 +1290,7 @@ class ArchiveScanner:
         # List the members; one ROM file is enough, more than one makes a playlist of discs
         contents = self._list_archive_contents(path)
         if contents is None:
-            return {"success": False, "error": _("The archive could not be read")}
+            return {"success": False, "error": self._unlisted_reason(path)}
         
         # Find ROM files in the archive
         rom_files = sorted([f for f in contents if _is_rom_member(f)])
@@ -1412,7 +1459,7 @@ class ArchiveScanner:
         path = Path(archive_path)
         members = self._list_members(path)
         if members is None:
-            return {"success": False, "error": _("The archive could not be read")}
+            return {"success": False, "error": self._unlisted_reason(path)}
         games = [m["name"] for m in members if not _is_side_file(m["name"], extensions)]
         suffix = os.path.splitext(games[0])[1].lower() if len(games) == 1 else None
         if suffix not in extensions:
@@ -1572,10 +1619,10 @@ class ArchiveScanner:
                 self._unchecked.append(f"{archive_path.name}: password-protected")
                 return None
             return False
-        except FileNotFoundError as e:
+        except FileNotFoundError:
             if ext == ".zip":
                 return self._test_zip(archive_path)
-            self._unchecked.append(f"{archive_path.name}: {e}")
+            self._unchecked.append(f"{archive_path.name}: {_missing_program(cmd[0])}")
         except Exception as e:
             self._unchecked.append(f"{archive_path.name}: {e}")
         return None
@@ -1649,7 +1696,7 @@ def format_size(size: int) -> str:
 def check_tool_availability() -> dict[str, bool]:
     """Check which tools are available"""
     return {
-        "unzip": shutil.which("unzip") is not None,
+        "unzip": True,  # _unzip stands in where it is not installed
         "7z": shutil.which("7z") is not None,
         "unrar": shutil.which("unrar") is not None or shutil.which("rar") is not None,
         "chdman": shutil.which("chdman") is not None

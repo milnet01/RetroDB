@@ -56,8 +56,10 @@ def _get_rom_path():
 
 def _inside_root(real_path, root_real):
     """Whether a resolved path is the root or below it. Boundary-aware: a bare
-    startswith() would let a sibling like /roms_other past /roms."""
-    return real_path == root_real or real_path.startswith(root_real + os.sep)
+    startswith() would let a sibling like /roms_other past /roms. A whole
+    drive, such as D:\\, already ends with the separator."""
+    prefix = root_real if root_real.endswith(os.sep) else root_real + os.sep
+    return real_path == root_real or real_path.startswith(prefix)
 
 
 # Create blueprint
@@ -229,7 +231,7 @@ def rom_tools_config_unreadable():
     if not os.path.exists(path):
         return False
     try:
-        with open(path, 'r') as f:
+        with open(path, 'r', encoding='utf-8') as f:
             return not isinstance(json.load(f), dict)
     except (OSError, ValueError):
         return True
@@ -242,7 +244,7 @@ def load_rom_tools_config():
 
     try:
         if os.path.exists(config_path):
-            with open(config_path, 'r') as f:
+            with open(config_path, 'r', encoding='utf-8') as f:
                 saved = json.load(f)
             # PASS-59-405 — a value saved before a check existed (a
             # chdman_path, say) is checked again; one that fails keeps the
@@ -314,7 +316,7 @@ def check_rom_tools_availability():
     from platform_utils import get_tool_install_instructions, PLATFORM_NAME
     instructions = get_tool_install_instructions()
     tools = {
-        'unzip': shutil.which('unzip') is not None,
+        'unzip': True,  # rom_tools._unzip stands in where it is not installed
         'zip': shutil.which('zip') is not None,
         '7z': shutil.which('7z') is not None,
         'unrar': shutil.which('unrar') is not None or shutil.which('rar') is not None,
@@ -1238,7 +1240,7 @@ def api_chd_verify_verify():
                 file_size = os.path.getsize(file_path)
                 task['results']['total_size'] += file_size
                 result = subprocess.run([chdman_path, 'verify', '-i', file_path],
-                                      capture_output=True, text=True, timeout=600, env=host_env())
+                                      capture_output=True, encoding='utf-8', errors='replace', timeout=600, env=host_env())
                 reason = chd_verify_failure(result, Path(file_path))
                 status = 'valid' if reason is None else 'invalid'
                 task['results'][status] += 1

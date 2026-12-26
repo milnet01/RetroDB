@@ -90,7 +90,7 @@ def _validate_binary(path: str) -> dict:
         return {'path': path, 'error': _('RetroArch was not found there')}
     try:
         rv = subprocess.run([path, '--version'],
-                            capture_output=True, text=True, timeout=5, env=host_env())
+                            capture_output=True, encoding='utf-8', errors='replace', timeout=5, env=host_env())
         out = (rv.stdout or '') + (rv.stderr or '')
         if 'RetroArch' not in out:
             return {'path': path, 'error': _('that program is not RetroArch')}

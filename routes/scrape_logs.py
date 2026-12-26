@@ -202,7 +202,7 @@ def api_delete_log(filename):
         for category in log_manager.LOGGER_CATEGORIES:
             today = os.path.abspath(log_manager.get_log_filename(category))
             if today == target:
-                open(today, 'w').close()
+                open(today, 'w', encoding='utf-8').close()
                 return success(message=f'Cleared {filename}', cleared=True)
         os.remove(filepath)
         return success(message=f'Deleted {filename}')

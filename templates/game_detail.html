@@ -722,7 +722,7 @@
                 {% else %}
                 <div class="ed-row">
                     <span class="ed-label">{{ _('File:') }}</span>
-                    <span class="ed-value mono" id="currentFilename">{{ game.rom_path.split('/')[-1] }}</span>
+                    <span class="ed-value mono" id="currentFilename">{{ game.rom_path|file_name }}</span>
                     <button type="button" class="btn-rename" data-on-click="openRenameModal" title="{{ _('Rename ROM file') }}" aria-label="{{ _('Rename ROM file') }}">✏️</button>
                 </div>
                 <div class="ed-row">
@@ -1022,7 +1022,7 @@ const GAME_PAGE = {
     systemName: {{ game.system_name|tojson }},
     systemFolder: {{ game.system_folder|tojson }},
     romPath: {{ game.rom_path|tojson }},
-    romFilename: {{ game.rom_path.split('/')[-1]|tojson }},
+    romFilename: {{ game.rom_path|file_name|tojson }},
     canScrape: {{ 'true' if has_perm('scrape') else 'false' }},
     show3DBoxart: {{ 'true' if user_settings.get('preferred_boxart', '2d') == '3d' and game.boxart_3d else 'false' }},
     libraryUrl: {{ url_for("games.all_games")|tojson }},

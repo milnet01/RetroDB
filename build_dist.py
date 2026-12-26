@@ -116,7 +116,7 @@ def get_version(base_dir):
     updater and the release workflow do; a local config.py can be stale."""
     config_path = os.path.join(base_dir, 'config.example.py')
     if os.path.exists(config_path):
-        with open(config_path, 'r') as f:
+        with open(config_path, 'r', encoding='utf-8') as f:
             for line in f:
                 if line.strip().startswith('APP_VERSION'):
                     return line.split('=')[1].strip().strip('"').strip("'")
@@ -366,7 +366,7 @@ def build_standalone(base_dir, version, host_name, cpu_only=False):
     if cpu_only:
         # Beside the executable: the updater then fetches the CPU build again
         # (services/updater.py CPU_MARKER).
-        with open(os.path.join(bundle_dir, 'CPU-BUILD'), 'w') as f:
+        with open(os.path.join(bundle_dir, 'CPU-BUILD'), 'w', encoding='utf-8') as f:
             f.write('CPU-only build\n')
 
     zip_name = f"RetroDB-v{version}-{host_name}{variant}-Standalone.zip"

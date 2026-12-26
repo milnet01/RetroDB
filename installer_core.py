@@ -76,7 +76,7 @@ def detect_distro():
     if sys.platform != 'linux':
         return 'unknown'
     try:
-        with open('/etc/os-release') as f:
+        with open('/etc/os-release', encoding='utf-8') as f:
             content = f.read().lower()
         for line in content.splitlines():
             if line.startswith('id_like=') or line.startswith('id='):

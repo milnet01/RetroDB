@@ -1295,7 +1295,7 @@ async function viewArchive(path, type) {
     const request = ++archiveRequest;
     currentArchivePath = path;
     currentArchiveType = type || 'unknown';
-    document.getElementById('archiveModalTitle').textContent = `📦 ${path.split('/').pop()}`;
+    document.getElementById('archiveModalTitle').textContent = `📦 ${path.split(/[\\/]/).pop()}`;
     document.getElementById('archiveFileList').innerHTML = '<li class="archive-file-item">' + escapeHtml({{ _('Loading...')|tojson }}) + '</li>';
     document.getElementById('archiveModal').classList.add('active');
     
@@ -1454,7 +1454,7 @@ function skippedFilesNote(skippedFiles) {
 }
 
 async function createM3U(path) {
-    const archiveName = path.split('/').pop();
+    const archiveName = path.split(/[\\/]/).pop();
     const folderName = archiveName.replace(/\.[^.]+$/, '');
     
     showConfirm('💿 ' + {{ _('Create M3U')|tojson }}, 
@@ -1554,7 +1554,7 @@ async function processBatchRemove() {
         if (batchState.cancelled) break;
         
         const result = batchState.items[batchState.current];
-        const filename = result.path.split('/').pop();
+        const filename = result.path.split(/[\\/]/).pop();
         
         // Update UI
         updateBatchProgress(filename);
@@ -1740,7 +1740,7 @@ async function processBatchM3U() {
         if (batchState.cancelled) break;
         
         const result = batchState.items[batchState.current];
-        const filename = result.path.split('/').pop();
+        const filename = result.path.split(/[\\/]/).pop();
         
         // Update UI
         updateBatchProgress(filename);
