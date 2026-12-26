@@ -186,8 +186,8 @@ def invalidate_filter_cache():
 def _get_filter_options(system_id=None):
     """Get unique values for filter dropdowns (every MULTI_FILTER_FIELDS field and each rating board).
 
-    Reads every field in a single query instead of one per field, then splits
-    values in Python (necessary for comma-delimited data).
+    One query per field counts each stored text; Python then splits the texts
+    (necessary for comma-delimited data).
     Results are cached for 60 seconds to avoid re-computing on every page load.
     """
     cache_key = f"filter_{system_id or 'all'}"
@@ -198,29 +198,34 @@ def _get_filter_options(system_id=None):
 
     params = (system_id,) if system_id else ()
 
-    # One pass over the games for every list, the rating boards included
-    # (PASS-59-376: they were nine more scans).
     rating_cols = {k: RATING_SYSTEMS[k]['db_column'] for k in RATING_SYSTEM_KEYS
                    if RATING_SYSTEMS[k]['db_column'].isidentifier()}
     # Counted over the rows the lists show: no bonus discs or BIOS sets.
     where = f"WHERE {listed_sql('g')}" + (" AND g.system_id = ?" if system_id else "")
-    rows = query(f"""
-        SELECT {', '.join(MULTI_FILTER_FIELDS)}, {', '.join(rating_cols.values())}
-        FROM games g {where}
-    """, params)
 
+    # SQL counts the rows of each stored text, so Python splits a text once,
+    # not once per game. MIN(id) puts spellings that differ only by case in
+    # the order the library holds them. The + keeps the grouping off that
+    # column's own index, which would read every game row (PASS-59-718).
     field_counts = {f: {} for f in MULTI_FILTER_FIELDS}
+    for field, counts in field_counts.items():
+        for row in query(f"""
+            SELECT g.{field} AS text, COUNT(*) AS games FROM games g
+            {where} AND g.{field} IS NOT NULL AND g.{field} != ''
+            GROUP BY +g.{field} ORDER BY MIN(g.id)
+        """, params):
+            for v in split_names(row['text']):
+                counts[v] = counts.get(v, 0) + row['games']
+
+    # Few ratings differ, so one query groups by all the boards at once.
     rating_counts = {k: {} for k in rating_cols}
-    for row in rows:
-        for field, counts in field_counts.items():
-            raw = row[field]
-            if raw:
-                for v in split_names(raw):
-                    counts[v] = counts.get(v, 0) + 1
+    rating_list = ', '.join(f'g.{col}' for col in rating_cols.values())
+    for row in query(f"SELECT {rating_list}, COUNT(*) AS games FROM games g "
+                     f"{where} GROUP BY {rating_list}", params):
         for key, col in rating_cols.items():
             value = row[col]
             if value:
-                rating_counts[key][value] = rating_counts[key].get(value, 0) + 1
+                rating_counts[key][value] = rating_counts[key].get(value, 0) + row['games']
 
     options = {f: sorted(counts.items(), key=lambda x: x[0].lower())
                for f, counts in field_counts.items()}
@@ -261,24 +266,56 @@ def listed_sql(alias='g'):
     return f"({' AND '.join(_listed_rules(alias).values())})"
 
 
+def listed_letters(system_id=None):
+    """The first letters of the listed games' names, sorted, for the letter
+    bar: the whole library, or one system. The inner DISTINCT leaves few
+    letters to upper-case."""
+    system = " AND g.system_id = ?" if system_id else ""
+    rows = query(f"""
+        SELECT DISTINCT UPPER(first) AS letter FROM (
+            SELECT DISTINCT SUBSTR(COALESCE(g.sort_title, g.title), 1, 1) AS first
+            FROM games g WHERE {listed_sql('g')}{system})
+        ORDER BY letter
+    """, (system_id,) if system_id else ())
+    return [r['letter'] for r in rows if r['letter']]
+
+
+# Holds for a game whose system is there; one whose system is gone is never
+# listed. A join would say the same, but SQLite then picks an index that lacks
+# the filter's or sort's column and reads every game row (PASS-59-718). The +
+# keeps it from searching system by system.
+HAS_SYSTEM_SQL = "+g.system_id IN (SELECT id FROM systems)"
+
+
 def one_row_per_group(where, values):
     """`where` narrowed to each version group's preferred row (PASS-59-106
-    §4.3), over `games g JOIN systems s`. Returns (where, values).
+    §4.3), over `games g`. Returns (where, values).
     Only grouped rows are ranked: a game in no group is its own group, and
-    ranking every row cost the library list most of its time (PASS-59-376)."""
+    ranking every row cost the library list most of its time (PASS-59-376).
+    The + stops SQLite answering the OR from two indexes, which would lose
+    the name order a page stops early on (PASS-59-718)."""
     from services.version_groups import preferred_rank_sql
     rank_sql, rank_values = preferred_rank_sql('g')
-    return f"""(({where}) AND (g.version_group_id IS NULL OR g.id IN (
+    return f"""(({where}) AND (+g.version_group_id IS NULL OR g.id IN (
             SELECT id FROM (
                 SELECT g.id, ROW_NUMBER() OVER (
                          PARTITION BY g.version_group_id
                          ORDER BY {rank_sql}, g.id) AS version_rank
-                FROM games g JOIN systems s ON g.system_id = s.id
+                FROM games g
                 WHERE g.version_group_id IS NOT NULL AND ({where})
             ) WHERE version_rank = 1)))""", [*values, *rank_values, *values]
 
 
 GROUP_KEY_SQL = "COALESCE(g.version_group_id, -g.id)"
+
+
+def card_count_sql(when='1', alias='g'):
+    """SQL counting the cards of the rows where `when` holds: a version group
+    is one card, a game in no group is its own. Adding the two is quicker than
+    COUNT(DISTINCT) over a key that differs for almost every game."""
+    group = f"{alias}.version_group_id"
+    return (f"(COUNT(DISTINCT CASE WHEN {when} THEN {group} END)"
+            f" + COUNT(CASE WHEN {when} AND {group} IS NULL THEN 1 END))")
 
 
 # PASS-53-2 — the Library sort control's choices. A `sort` param not in this
@@ -348,16 +385,23 @@ LEFT JOIN (
 
 
 def _build_games_query(params, count_only=False, ids_only=False, user_id=None,
-                       group_versions=True):
+                       group_versions=True, page=None):
     """Build dynamic WHERE clause for game queries from filter params.
 
     Returns (sql, bind_values) tuple. The SQL is either a SELECT for data,
-    a COUNT, or an ids-only query depending on flags.
+    a COUNT, or an ids-only query depending on flags. `page` is the card
+    query's (limit, offset); None is the whole list.
+
+    The filters read `games g` alone and name only columns that
+    idx_games_list_name (migration 061) holds, so SQLite answers them from
+    that index and not from the wide game rows. A filter or sort on another
+    column still works, but reads every game row: add it to the index.
 
     PASS-59-106 §4.3 — with `group_versions` (the default) the filters run
     first, then each version group keeps one row: its preferred version
     (services.version_groups.preferred_rank_sql). Ungrouped games are their
-    own group. `group_versions=False` counts every row, for `total_roms`.
+    own group. A count gives `total`, the cards, and `total_roms`, every row;
+    `group_versions=False` makes `total` count rows too.
 
     Pass 31.1 — `user_id` scopes the achievement and PSN progress joins to
     the caller. The card query needs it: without it those joins would take
@@ -385,8 +429,10 @@ def _build_games_query(params, count_only=False, ids_only=False, user_id=None,
         values.append(params['system'])
 
     if params.get('system_type'):
-        conditions.append("s.system_type = ?")
+        conditions.append("+g.system_id IN (SELECT id FROM systems WHERE system_type = ?)")
         values.append(params['system_type'])
+    else:
+        conditions.append(HAS_SYSTEM_SQL)
 
     for field in MULTI_FILTER_FIELDS:
         wanted = _as_list(params.get(field))
@@ -438,7 +484,8 @@ def _build_games_query(params, count_only=False, ids_only=False, user_id=None,
         conditions.append("g.has_retroachievements = 1")
 
     if params.get('_unscraped'):
-        conditions.append("g.scraped = 0")
+        # The +: idx_games_scraped would read half the game rows of a new library.
+        conditions.append("+g.scraped = 0")
 
     if params.get('_no_boxart'):
         conditions.append("(g.boxart IS NULL OR g.boxart = '')")
@@ -456,19 +503,22 @@ def _build_games_query(params, count_only=False, ids_only=False, user_id=None,
     if count_only:
         # One card per group that has a matching row: counting the groups
         # gives the same number without ranking (PASS-59-376).
-        counted = f"COUNT(DISTINCT {GROUP_KEY_SQL})" if group_versions else "COUNT(*)"
-        sql = f"SELECT {counted} as total FROM games g JOIN systems s ON g.system_id = s.id WHERE {where}"
+        counted = card_count_sql() if group_versions else "COUNT(*)"
+        sql = f"SELECT {counted} AS total, COUNT(*) AS total_roms FROM games g WHERE {where}"
         return sql, values
 
     if group_versions:
         where, values = one_row_per_group(where, values)
 
-    if ids_only:
-        sql = f"SELECT g.id FROM games g JOIN systems s ON g.system_id = s.id WHERE {where} ORDER BY {order_by}"
-    else:
+    sql = f"SELECT g.id FROM games g WHERE {where} ORDER BY {order_by}"
+    if not ids_only:
+        # The page's ids are picked first, so only its own cards are read.
+        if page:
+            sql += " LIMIT ? OFFSET ?"
+            values.extend(page)
         # Pass 31.1 / 31.2 — psn and gap joins scope by user_id, so each
         # user sees only their own progress on game cards.
-        sql = f"{CARD_SELECT_SQL}\n            WHERE {where}\n            ORDER BY {order_by}"
+        sql = f"{CARD_SELECT_SQL}\n            WHERE g.id IN ({sql})\n            ORDER BY {order_by}"
         # The gap JOIN, the status JOIN (PASS-59-332) and the psn subquery
         # each consume one user_id bind, in that order, before the WHERE
         # bindings.

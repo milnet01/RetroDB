@@ -260,10 +260,10 @@ class TestAnalyticsRatingBuckets:
 
 class TestAnalyticsPlaytimeRegex:
     def test_main_extras_is_not_read_as_main(self, monkeypatch):
-        from services import analytics
-        monkeypatch.setattr(analytics, 'query', lambda *a, **k: [
-            {'playtime_estimate': 'Main+Extras: 50 hrs | 100%: 90 hrs'},
-            {'playtime_estimate': 'Main: 6½ hrs | Main+Extras: 8 hrs | 100%: 12 hrs'},
+        from services import analytics, playtime
+        monkeypatch.setattr(playtime, 'query', lambda *a, **k: [
+            {'estimate': 'Main+Extras: 50 hrs | 100%: 90 hrs', 'games': 1},
+            {'estimate': 'Main: 6½ hrs | Main+Extras: 8 hrs | 100%: 12 hrs', 'games': 1},
         ])
         _labels, _data, avg, count = analytics._get_playtime_data()
         assert count == 1
