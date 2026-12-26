@@ -11684,8 +11684,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: feature.
   Source: ROM Tools feature review 2026-12-21 (user approved).
 
-- 📋 [PASS-59-770] **ROM Reports lists bad dumps, hacks, betas and prototypes from file names (feature, LOW).**
+- ✅ [PASS-59-770] **ROM Reports lists bad dumps, hacks, betas and prototypes from file names (feature, LOW).**
   Tab for [b] [h] [o] [t] (Beta) (Proto) and similar marks; relates to PASS-59-746.
+  Marked Copies tab in ROM Reports. Translations of its new strings and
+  the help row follow with the last 4.0.0 batch.
   **Layman:** Lists files marked as bad copies, hacks, betas or prototypes so you can replace them.
   Kind: feature.
   Source: ROM Tools feature review 2026-12-21 (user approved).
