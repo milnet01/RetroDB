@@ -634,6 +634,9 @@ def api_clz_import():
             try:
                 # The same title and sort title the Steam, Xbox and PSN imports give.
                 title, sort_title = new_game_title(game['title'])
+                if not title:
+                    skipped += 1
+                    continue
                 # Check if game already exists (normalized matching)
                 if any((normalize_title(name), game['system_id']) in existing_norm
                        for name in (title, game['title'])):

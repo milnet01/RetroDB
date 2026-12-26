@@ -10,7 +10,7 @@ import os
 from flask import Blueprint, jsonify, render_template, request
 from flask_babel import gettext as _
 
-from services.api_helpers import handle_api_errors, error
+from services.api_helpers import handle_api_errors, json_body, error
 from services.auth import admin_required
 
 bp = Blueprint('mame_names', __name__)
@@ -32,7 +32,7 @@ def _file_or_none(value):
 @handle_api_errors
 def api_mame_names_start():
     from services.jobs import mame_names_job
-    data = request.get_json(silent=True) or {}
+    data = json_body()
     typed = [data.get('list_path'), data.get('extra_list_path'), data.get('category_path')]
     if any(isinstance(p, str) and p.strip() and not _file_or_none(p) for p in typed):
         return error(_('One of those files was not found.'), 400)

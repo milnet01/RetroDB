@@ -272,3 +272,92 @@ def test_a_refused_rename_puts_every_playlist_back_by_replacing_it(db, tmp_path,
     assert written_in_place == []
     assert (tmp_path / 'Old.m3u').read_text() == 'Old/d1.chd\n'
     assert (tmp_path / 'Other.m3u').read_text() == 'Old/d1.chd\n'
+
+
+# --- merging, versions, imports -----------------------------------------------
+
+def test_merging_into_a_bonus_disc_gives_its_parent_the_other_discs(db):
+    db.add(1, 'clz_import/psx/a')
+    db.add(2, parent_game_id=1, is_bonus_disc=1)
+    db.add(3, 'clz_import/psx/b')
+    db.add(4, parent_game_id=3, is_bonus_disc=1)
+
+    duplicate_entries.merge(2, [3])
+
+    assert db.run("SELECT parent_game_id FROM games WHERE id = 4") == [(1,)]
+
+
+def test_linking_checks_the_games_inside_the_write(db, monkeypatch):
+    db.add(1)
+    db.add(2)
+    real = version_groups.get_db_with_context
+
+    def delete_first():
+        db.run("DELETE FROM games WHERE id = 2")
+        return real()
+    monkeypatch.setattr(version_groups, 'get_db_with_context', delete_first)
+
+    with pytest.raises(version_groups.VersionLinkError):
+        version_groups.link([1, 2])
+
+    assert db.run("SELECT version_group_id FROM games") == [(None,)]
+
+
+def test_rejecting_a_missing_game_writes_nothing(db):
+    db.add(1)
+    db.add(2)
+
+    with pytest.raises(duplicate_entries.MergeError):
+        duplicate_entries.reject([1, 2, 99])
+
+    assert db.run("SELECT COUNT(*) FROM duplicate_rejections") == [(0,)]
+
+
+@pytest.mark.parametrize('url', ['/api/versions/link', '/api/duplicate-entries/merge',
+                                 '/api/duplicate-entries/reject', '/api/mame-names/start'])
+def test_a_list_as_the_body_is_not_a_server_error(db, admin_test_client, url):
+    client, csrf = admin_test_client()
+
+    assert _post(client, csrf, url, json=[1]).status_code < 500
+
+
+def test_a_clz_row_with_no_title_is_skipped(db, admin_test_client):
+    client, csrf = admin_test_client()
+
+    reply = _post(client, csrf, '/api/clz-import/import',
+                  json={'games': [{'title': '', 'system_id': 1, 'system_folder': 'psx'}]})
+
+    assert reply.get_json()['skipped'] == 1
+    assert db.run("SELECT COUNT(*) FROM games") == [(0,)]
+
+
+def test_a_damaged_lzma_zip_has_no_md5(tmp_path, monkeypatch):
+    rom = tmp_path / 'a.sfc'
+    rom.write_bytes(b'x')
+
+    def damaged(*_args):
+        raise lzma.LZMAError('Corrupt input data')
+    monkeypatch.setattr(rom_identity, '_read_into', damaged)
+
+    assert rom_identity.file_md5(str(rom)) is None
+
+
+def test_chd_serials_use_the_saved_chdman(tmp_path, monkeypatch):
+    from routes import tools
+    chdman = '/opt/local/bin/chdman'  # an allowed folder that is rarely on PATH
+    monkeypatch.setattr(disc_serial.shutil, 'which', lambda name: name)
+    saved = tmp_path / 'rom_tools_config.json'
+    saved.write_text(json.dumps({'chdman_path': chdman}))
+    monkeypatch.setattr(tools, '_rom_tools_config_path', lambda: str(saved))
+
+    assert disc_serial._chdman() == chdman
+
+
+@pytest.mark.parametrize('name, region', [
+    ('Game (Australia).zip', 'Australia'), ('Game (UK).zip', 'UK'),
+    ('Game (Netherlands).zip', 'Netherlands'), ('Game (Sweden).zip', 'Sweden'),
+    ('Game (Canada).zip', 'Canada'), ('Game (Taiwan).zip', 'Taiwan'),
+    ('Game (Japan, Europe).zip', 'Japan/Europe'), ('Game (USA, Europe).zip', 'USA/Europe'),
+])
+def test_every_country_name_is_read_from_a_file_name(name, region):
+    assert extract_region_from_filename(name) == region

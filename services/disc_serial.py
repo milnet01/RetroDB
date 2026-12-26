@@ -86,8 +86,14 @@ def _cue_reader(cue: Path) -> Optional[SectorReader]:
     return _image_reader(data, track_m.group(1))
 
 
+def _chdman() -> Optional[str]:
+    """The chdman saved on the ROM Tools page, which need not be on PATH."""
+    from routes.tools import load_rom_tools_config
+    return shutil.which(load_rom_tools_config().get('chdman_path') or 'chdman')
+
+
 def _chd_reader(chd: Path) -> Optional[SectorReader]:
-    chdman = shutil.which('chdman')
+    chdman = _chdman()
     if not chdman:
         return None
     info = subprocess.run([chdman, 'info', '-i', str(chd)], capture_output=True,

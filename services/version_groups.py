@@ -99,17 +99,19 @@ def link(game_ids):
     games are on two systems or include a bonus disc (INV-1).
     """
     ids = _clean_ids(game_ids)
-    rows = query(f"SELECT id, system_id, is_bonus_disc, version_group_id FROM games "
-                 f"WHERE id IN ({_placeholders(ids)})", tuple(ids))
-    if len(rows) != len(ids):
-        raise VersionLinkError('not_found')
-    if len({r['system_id'] for r in rows}) > 1:
-        raise VersionLinkError('systems')
-    if any(r['is_bonus_disc'] for r in rows):
-        raise VersionLinkError('bonus')
-
-    existing = sorted({r['version_group_id'] for r in rows if r['version_group_id']})
     with get_db_with_context() as conn:
+        # Locked before the read, so no delete or unlink lands between the
+        # checks and the write.
+        conn.execute('BEGIN IMMEDIATE')
+        rows = conn.execute(f"SELECT id, system_id, is_bonus_disc, version_group_id FROM games "
+                            f"WHERE id IN ({_placeholders(ids)})", tuple(ids)).fetchall()
+        if len(rows) != len(ids):
+            raise VersionLinkError('not_found')
+        if len({r['system_id'] for r in rows}) > 1:
+            raise VersionLinkError('systems')
+        if any(r['is_bonus_disc'] for r in rows):
+            raise VersionLinkError('bonus')
+        existing = sorted({r['version_group_id'] for r in rows if r['version_group_id']})
         if existing:
             group_id, merged = existing[0], existing[1:]
         else:
