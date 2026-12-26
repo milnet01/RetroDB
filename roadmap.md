@@ -11379,8 +11379,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: PASS-59-469-helper-2026-12-14.
 
-- 📋 [PASS-59-734] **Split the edit branch of the game page into smaller steps (readability, MEDIUM).**
+- ✅ [PASS-59-734] **Split the edit branch of the game page into smaller steps (readability, MEDIUM).**
   L05-F05 (review-readability 2026-12-07): the edit branch of game_detail in routes/games.py still holds about 30 single-use locals and the UPDATE value tuple. Left out of PASS-59-541 as a larger restructure.
+  Done 2026-12-26.
   **Layman:** The game page's save code is broken into named steps, so a change to one field does not mean reading 300 lines.
   Kind: refactor.
   Source: Batch 45 session, 2026-12-16.
@@ -11502,8 +11503,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: chore.
   Source: review 2026-12-16 (Batch 52 cold review).
 
-- 📋 [PASS-59-749] **PSN sign-in moves out of the trophy pages file (readability, LOW)**
+- ✅ [PASS-59-749] **PSN sign-in moves out of the trophy pages file (readability, LOW)**
   routes/trophies.py holds both local RPCS3 trophies and PSN sign-in and sync, and background jobs import PSN sign-in from this routes file. Move the PSN client and token helpers to a service module. Deferred by the user 2026-12-17: it changes how the jobs load that code.
+  Done 2026-12-26: services/psn_client.py and services/psn_titles.py.
   **Layman:** Tidy-up: PSN sign-in code moves to its own file so the trophy pages file does one job.
   Kind: refactor.
   Source: review 2026-12-07 (L06-F23), deferred in Batch 53.
@@ -11905,6 +11907,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   agreed by the user on 2026-12-22. When a fixed Pillow is out: bump it,
   regenerate the lock, then remove --ignore-vuln from scripts/ci_local.sh,
   the row in docs/DEPENDENCY_POLICY.md §9 and tests/test_cve_exceptions.py.
+  2026-12-26: upstream merged the fix (Pillow PR 10641) but has not
+  released it; 13.0.0 is still the newest. The user agreed to wait for
+  the release.
   **Layman:** One Pillow warning is skipped because no fixed version exists yet; update Pillow and remove the skip when one does.
   Kind: security.
   Source: Pre-push gate 2026-12-22.
@@ -12388,8 +12393,10 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: feature.
   Source: user-request-2026-12-08.
 
-- 📋 [PASS-59-680] **Game page: move its inline CSS and JS into cached files (perf, M).**
+- ✅ [PASS-59-680] **Game page: move its inline CSS and JS into cached files (perf, M).**
   game_detail.html carries large inline style and script blocks, re-sent on every game page view. Move them into static/css and static/js files the bundlers build, so the browser caches them. Check: desktop and 375px walk, no console errors.
+  Done 2026-12-26 (69bc735b, b9041136): the template fell from 185 KB to
+  65 KB.
   **Layman:** Game pages would load a little faster, because the browser could keep their styles and scripts between visits.
   Kind: perf.
   Source: PF09a#5, 2026-12-07 review (PASS-59-429); user chose after 4.0.0, 2026-12-08.
@@ -12418,12 +12425,14 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: feature.
   Source: user-decision-2026-12-08.
 
-- 📋 [PASS-59-687] **Counted messages use each language's plural forms (i18n, LOW).**
+- ✅ [PASS-59-687] **Counted messages use each language's plural forms (i18n, LOW).**
   The JS t() helper has no plural support, so count messages use
   '{count} game(s)' or a hand-made singular (Batch 10's Duplicate
   Entries line). Polish, Russian, Ukrainian and Hebrew need more than
   two forms. Add an ngettext-style helper on both sides (Flask-Babel
   ngettext, a JS tn()) and move counted messages to it.
+  Done 2026-12-26 (edeea17a): tn() in the browser, ngettext on the
+  server; spec i18n.md section 6.
   **Layman:** Messages like '3 games' read correctly in languages with several plural forms.
   Kind: fix.
   Source: noticed-2026-12-08-batch-10.
@@ -12444,26 +12453,29 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: investigate.
   Source: Batch 11, finding PF02#1 (user chose measure first, 2026-12-08).
 
-- 📋 [PASS-59-698] **The other picture downloaders make one request per file (performance, LOW).**
+- ✅ [PASS-59-698] **The other picture downloaders make one request per file (performance, LOW).**
   base_scraper.download_image, services/image_utils (validate then GET),
   services/jobs/base and routes/museum still walk redirects with HEAD
   and then GET. Move them to ssrf.pinned_get.
+  Done 2026-12-26 (bc5daa20).
   **Layman:** Some picture downloads still ask the site twice per picture.
   Kind: perf.
   Source: Batch 12 fixes, 2026-12-09.
 
-- 📋 [PASS-59-699] **TheGamesDB, IGDB, RAWG and Steam download their pictures a few at a time (performance, LOW).**
+- ✅ [PASS-59-699] **TheGamesDB, IGDB, RAWG and Steam download their pictures a few at a time (performance, LOW).**
   Only the ScreenScraper merger downloads its non-screenshot media in
   parallel (Batch 12, PF03b#2). The other mergers still fetch box art,
   fanart and logos one after another.
+  Done 2026-12-26 (c2d69d25): at most three at once per source.
   **Layman:** Applying a scrape from the other sources still waits for each picture in turn.
   Kind: perf.
   Source: Batch 12 fixes, 2026-12-09.
 
-- 📋 [PASS-59-700] **The wishlist first search asks only the three sources it can use (performance, LOW).**
+- ✅ [PASS-59-700] **The wishlist first search asks only the three sources it can use (performance, LOW).**
   wishlist_scraper._scrape_wishlist_item: the first search_games asks
   every enabled source, then keeps tgdb, igdb and rawg. Pass
   sources=list(_SUPPORTED_SCRAPERS).
+  Done 2026-12-26 (3e4375d2).
   **Layman:** Adding a wish still asks sources whose answers are thrown away.
   Kind: perf.
   Source: Batch 12 fixes, 2026-12-09.
@@ -12508,6 +12520,15 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   and measure page times before and after. Needs a plan through write-spec
   --plan before building; the desktop port reads the same database
   (native-port plan), so the schema serves both.
+  Measured 2026-12-26 on a copy of the real library (11,954 games) and on the
+  same copy grown to 59,770. Everyday pages (dashboard, Library, a console, a
+  game, trophies, analytics) answer in 15 to 84 ms at the first size and in at
+  most about 200 ms at the second; their database share is 2 to 59 ms. Stored
+  figures would save time nobody can see and add triggers to keep right.
+  The slow ones are tools, and their time is Python, not SQL: Fix Box Regions
+  (631 ms, about halved the same day), version suggestions (557 ms) and the
+  maintenance previews (190 to 300 ms). Recommendation: drop the
+  stored-figures plan. Waiting for the user's decision.
   **Layman:** Pages that add up or search the whole library each time they open get their answers kept in the database instead, so they stay fast as the library grows.
   Kind: perf.
   Source: user-request-2026-12-10.
