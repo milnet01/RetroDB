@@ -4,7 +4,7 @@
 {% from "_macros/game_page.html" import key_details, hltb_panel with context %}
 {% set needs_games_bundle = true %}
 
-{% block title %}{{ game.title }} Steam Achievements - RetroDB{% endblock %}
+{% block title %}{{ game.title }} - {{ _('Steam Achievements') }} - RetroDB{% endblock %}
 
 {% block content %}
 <div class="page-box detail-page">
@@ -96,7 +96,7 @@
                 {% if progress.last_synced %}
                 <div class="trophy-summary-counts">
                     <span class="trophy-count" style="color: var(--text-muted); font-size: 0.85rem;">
-                        {% trans synced=progress.last_synced[:16] %}Last synced: {{ synced }}{% endtrans %}
+                        {% trans synced=progress.last_synced|tz('short') %}Last synced: {{ synced }}{% endtrans %}
                     </span>
                 </div>
                 {% endif %}

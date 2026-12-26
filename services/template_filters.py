@@ -4,10 +4,12 @@
 # Call `register_filters(app)` from the Flask app setup to install these.
 # =============================================================================
 
+import re
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 from flask import g
+from flask_babel import gettext as _
 
 from services.formatters import format_size, number_style
 from services.image_srcset import boxart_srcset
@@ -111,6 +113,32 @@ def tz_filter(value, fmt='datetime'):
         return value
 
 
+_STORED_TIME = re.compile(r'(\d+(?:\.\d+)?) (hrs|mins)')
+
+
+def play_time_filter(value):
+    """One stored play time ("2.5 hrs", "42 mins") in the reader's language.
+    Any other text, such as an old row's "25½ Hours", stays as it is. The JS
+    twin is playTimeValue (static/js/utils.js)."""
+    match = _STORED_TIME.fullmatch((value or '').strip())
+    if not match:
+        return value
+    text = _('{n} hrs') if match.group(2) == 'hrs' else _('{n} mins')
+    return text.replace('{n}', format_number_filter(float(match.group(1))))
+
+
+def play_time_text_filter(estimate):
+    """A whole stored play time ("Main: 2 hrs | 100%: 5 hrs") in the reader's
+    language. The JS twin is playTimeText (static/js/utils.js)."""
+    names = {'Main': _('Main Story'), 'Main+Extras': _('Main + Extras'),
+             '100%': _('Completionist'), 'Average': _('Average')}
+    parts = []
+    for part in (estimate or '').split('|'):
+        name, colon, time = part.strip().partition(': ')
+        parts.append(f'{names.get(name, name)}: {play_time_filter(time)}' if colon else name)
+    return ' | '.join(parts)
+
+
 def company_names_filter(value):
     """A publisher or developer list as names, "Foo, Ltd." kept whole (PASS-59-299)."""
     return split_names(value)
@@ -123,5 +151,7 @@ def register_filters(app):
     app.template_filter('format_size')(format_size_filter)
     app.template_filter('format_ratio')(format_ratio_filter)
     app.template_filter('tz')(tz_filter)
+    app.template_filter('play_time')(play_time_filter)
+    app.template_filter('play_time_text')(play_time_text_filter)
     app.template_filter('company_names')(company_names_filter)
     app.jinja_env.globals['boxart_srcset'] = boxart_srcset

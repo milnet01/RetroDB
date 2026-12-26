@@ -175,7 +175,7 @@
         <button type="button" class="filter-btn bulk-action-btn psn-bulk-action" data-on-click="PSNTrophyController.selectNotSynced" id="psnSelectNotSyncedBtn" style="display: none;" title="{{ _('Select games without synced trophy details') }}">
             <span class="filter-icon">🔄</span> {{ _('Not Synced') }}
         </button>
-        <button type="button" class="filter-btn bulk-action-btn psn-bulk-action" data-on-click="PSNTrophyController.selectIncomplete" id="psnSelectIncompleteBtn" style="display: none;" title="{% trans %}Select games with < 100% progress{% endtrans %}">
+        <button type="button" class="filter-btn bulk-action-btn psn-bulk-action" data-on-click="PSNTrophyController.selectIncomplete" id="psnSelectIncompleteBtn" style="display: none;" title="{% trans pct='100%' %}Select games with < {{ pct }} progress{% endtrans %}">
             <span class="filter-icon">📊</span> {{ _('Incomplete') }}
         </button>
         <button type="button" class="filter-btn bulk-scrape-btn psn-bulk-action" data-on-click="startBulkRefresh" id="psnBulkRefreshBtn" style="display: none;">
@@ -1161,8 +1161,8 @@ const PSNTrophyController = (function() {
                         '<div class="psn-trophy-game-meta">' +
                             '<span class="psn-trophy-game-npwr">' + escapeHtml(game.npwr_id) + '</span>' +
                             (game.trophies_synced
-                                ? '<span class="sync-status-badge synced" title="Individual trophies synced">✓</span>'
-                                : '<span class="sync-status-badge not-synced" title="Trophy details not synced">○</span>') +
+                                ? '<span class="sync-status-badge synced" title="' + escapeHtml({{ _('Individual trophies synced')|tojson }}) + '">✓</span>'
+                                : '<span class="sync-status-badge not-synced" title="' + escapeHtml({{ _('Trophy details not synced')|tojson }}) + '">○</span>') +
                         '</div>' +
                         '<span class="psn-platform-badge platform-' + escapeHtml(platformLower) + '">' + escapeHtml(game.platform) + '</span>' +
                     '</div>' +
@@ -1264,7 +1264,7 @@ const PSNTrophyController = (function() {
         if (bulkMode) {
             grid?.classList.add('bulk-mode');
             bulkModeBtn?.classList.add('active');
-            if (bulkModeText) bulkModeText.textContent = 'Cancel';
+            if (bulkModeText) bulkModeText.textContent = {{ _('Cancel')|tojson }};
             bulkActionBtns.forEach(btn => btn.style.display = 'inline-flex');
             document.querySelectorAll('.bulk-select-checkbox').forEach(cb => cb.style.display = 'block');
         } else {
@@ -1283,7 +1283,7 @@ const PSNTrophyController = (function() {
 
         grid?.classList.remove('bulk-mode');
         bulkModeBtn?.classList.remove('active');
-        if (bulkModeText) bulkModeText.textContent = 'Select';
+        if (bulkModeText) bulkModeText.textContent = {{ _('Select')|tojson }};
         bulkActionBtns.forEach(btn => btn.style.display = 'none');
 
         document.querySelectorAll('.bulk-select-checkbox').forEach(cb => cb.style.display = 'none');
@@ -1424,7 +1424,7 @@ async function syncTrophies() {
             syncPolling = setInterval(pollSyncStatus, 1000);
             pollSyncStatus();
         } else {
-            if (status) status.textContent = 'Error: ' + (data.error || 'Sync failed');
+            if (status) status.textContent = t({{ _('Error: {error}')|tojson }}, {error: data.error || {{ _('Sync failed')|tojson }}});
             setTimeout(() => {
                 if (modal) {
                     hideModal(modal);
@@ -1433,7 +1433,7 @@ async function syncTrophies() {
             }, 3000);
         }
     } catch (error) {
-        if (status) status.textContent = 'Failed to start sync: ' + error.message;
+        if (status) status.textContent = t({{ _('Failed to start sync: {error}')|tojson }}, {error: error.message});
         setTimeout(() => {
             if (modal) {
                 hideModal(modal);
@@ -1461,20 +1461,20 @@ async function pollSyncStatus() {
         document.getElementById('syncImageCount').textContent = formatNumber(s.images_downloaded || 0);
 
         if (s.phase === 'fetching') {
-            if (status) status.textContent = 'Fetching game list from PSN...';
+            if (status) status.textContent = {{ _('Fetching game list from PSN...')|tojson }};
         } else if (s.phase === 'syncing') {
-            if (status) status.textContent = 'Syncing ' + formatNumber(s.current) + ' / ' + formatNumber(s.total) + ' games';
+            if (status) status.textContent = t({{ _('Syncing games: {current} / {total}')|tojson }}, {current: s.current, total: s.total});
         } else if (s.phase === 'complete') {
             clearInterval(syncPolling);
             syncPolling = null;
             if (progress) progress.style.width = '100%';
-            if (status) status.textContent = 'Synced ' + formatNumber(s.games_synced) + ' games · ' + formatNumber(s.images_downloaded) + ' images downloaded';
+            if (status) status.textContent = tn('Synced {n} game', 'Synced {n} games', s.games_synced) + ' · ' + tn('{n} image downloaded', '{n} images downloaded', s.images_downloaded);
             if (currentGame) currentGame.textContent = '';
             document.getElementById('syncFooter').style.display = 'flex';
         } else if (s.phase === 'error') {
             clearInterval(syncPolling);
             syncPolling = null;
-            if (status) status.textContent = 'Error: ' + (s.error || 'Sync failed');
+            if (status) status.textContent = t({{ _('Error: {error}')|tojson }}, {error: s.error || {{ _('Sync failed')|tojson }}});
             setTimeout(() => {
                 const m = document.getElementById('syncModal');
                 hideModal(m);
@@ -1528,7 +1528,7 @@ async function startBulkRefresh() {
     document.getElementById('bulkFooter').style.display = 'none';
     document.getElementById('bulkResultsLive').style.display = 'flex';
     document.getElementById('bulkPauseBtnIcon').textContent = '⏸️';
-    document.getElementById('bulkPauseBtnText').textContent = 'Pause';
+    document.getElementById('bulkPauseBtnText').textContent = {{ _('Pause')|tojson }};
 
     modal.classList.add('active');
     // Pass 37.2 — focus-trap for keyboard users while the bulk refresh runs.
@@ -1560,13 +1560,13 @@ async function startBulkRefresh() {
                 });
             }
         } else {
-            document.getElementById('bulkRefreshStatus').textContent = 'Error: ' + (data.error || 'Failed to start');
+            document.getElementById('bulkRefreshStatus').textContent = t({{ _('Error: {error}')|tojson }}, {error: data.error || {{ _('Failed to start')|tojson }}});
             setTimeout(() => {
                 hideModal(modal);
             }, 2000);
         }
     } catch (error) {
-        document.getElementById('bulkRefreshStatus').textContent = 'Network error: ' + error.message;
+        document.getElementById('bulkRefreshStatus').textContent = t({{ _('Network error: {error}')|tojson }}, {error: error.message});
         setTimeout(() => {
             hideModal(modal);
         }, 2000);
@@ -1586,7 +1586,7 @@ async function pollBulkRefreshStatus() {
 
         if (!data.success) return;
 
-        document.getElementById('bulkCurrentGame').textContent = data.current_game || 'Processing...';
+        document.getElementById('bulkCurrentGame').textContent = data.current_game || {{ _('Processing...')|tojson }};
         document.getElementById('bulkProgressFill').style.width = data.percent + '%';
         document.getElementById('bulkProgressText').textContent = formatNumber(data.processed || 0) + ' / ' + formatNumber(data.total);
         document.getElementById('bulkSuccessLive').textContent = formatNumber(data.success_count || 0);
@@ -1594,15 +1594,15 @@ async function pollBulkRefreshStatus() {
         document.getElementById('bulkSkippedLive').textContent = formatNumber(data.skipped || 0);
 
         if (data.paused) {
-            document.getElementById('bulkRefreshStatus').textContent = '⏸️ Paused - Click Resume to continue';
+            document.getElementById('bulkRefreshStatus').textContent = '⏸️ ' + {{ _('Paused - Click Resume to continue')|tojson }};
             document.getElementById('bulkPauseBtnIcon').textContent = '▶️';
-            document.getElementById('bulkPauseBtnText').textContent = 'Resume';
+            document.getElementById('bulkPauseBtnText').textContent = {{ _('Resume')|tojson }};
         } else if (data.cancelled) {
-            document.getElementById('bulkRefreshStatus').textContent = '❌ Cancelled';
+            document.getElementById('bulkRefreshStatus').textContent = '❌ ' + {{ _('Cancelled')|tojson }};
         } else {
-            document.getElementById('bulkRefreshStatus').textContent = 'Refreshing ' + formatNumber(data.processed || 0) + ' / ' + formatNumber(data.total) + ' - ' + data.percent + '%';
+            document.getElementById('bulkRefreshStatus').textContent = t({{ _('Refreshing {current} / {total}')|tojson }}, {current: data.processed || 0, total: data.total}) + ' - ' + data.percent + '%';
             document.getElementById('bulkPauseBtnIcon').textContent = '⏸️';
-            document.getElementById('bulkPauseBtnText').textContent = 'Pause';
+            document.getElementById('bulkPauseBtnText').textContent = {{ _('Pause')|tojson }};
         }
 
         if (data.completed) {
@@ -1623,11 +1623,11 @@ function stopBulkRefreshPolling() {
 
 function showBulkRefreshComplete(data) {
     if (data.cancelled) {
-        document.getElementById('bulkRefreshStatus').textContent = '❌ Cancelled';
+        document.getElementById('bulkRefreshStatus').textContent = '❌ ' + {{ _('Cancelled')|tojson }};
     } else {
-        document.getElementById('bulkRefreshStatus').textContent = 'Bulk refresh complete!';
+        document.getElementById('bulkRefreshStatus').textContent = {{ _('Bulk refresh complete!')|tojson }};
     }
-    document.getElementById('bulkCurrentGame').textContent = 'Done';
+    document.getElementById('bulkCurrentGame').textContent = {{ _('Done')|tojson }};
     document.getElementById('bulkControlsRow').style.display = 'none';
     document.getElementById('bulkFooter').style.display = 'flex';
 }

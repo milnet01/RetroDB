@@ -809,14 +809,14 @@ const HLTBManager = {
         const extrasEl = document.getElementById(ctx.extrasTimeId);
         const completeEl = document.getElementById(ctx.completeTimeId);
 
-        if (mainEl) mainEl.textContent = pending.main_story;
-        if (extrasEl) extrasEl.textContent = pending.main_extra;
-        if (completeEl) completeEl.textContent = pending.completionist;
+        if (mainEl) mainEl.textContent = playTimeValue(pending.main_story);
+        if (extrasEl) extrasEl.textContent = playTimeValue(pending.main_extra);
+        if (completeEl) completeEl.textContent = playTimeValue(pending.completionist);
 
         // RAWG gives one average instead of the three times.
         const averageEl = document.getElementById(ctx.averageTimeId);
         const averageRow = document.getElementById(ctx.averageRowId);
-        if (averageEl) averageEl.textContent = pending.average || '--';
+        if (averageEl) averageEl.textContent = playTimeValue(pending.average) || '--';
         if (averageRow) averageRow.hidden = !pending.average;
         for (const el of [mainEl, extrasEl, completeEl]) {
             if (el && el.parentElement) el.parentElement.hidden = !!pending.average;
@@ -941,7 +941,7 @@ const HLTBManager = {
     timeRowsHtml(data) {
         const row = (label, value) => `<div class="hltb-time-row">
                     <span class="hltb-label">${escapeHtml(label)}</span>
-                    <span class="hltb-value">${value ? escapeHtml(String(value)) : '--'}</span>
+                    <span class="hltb-value">${value ? escapeHtml(playTimeValue(String(value))) : '--'}</span>
                 </div>`;
         if (data.average) return row(t('Average'), data.average);
         return row(t('Main Story'), data.main_story)
@@ -1157,7 +1157,7 @@ const TAG_KINDS = [
          const defaults = (data.default_controllers || []).map(name).filter(Boolean);
          const isDefault = new Set(defaults.map(n => n.toLowerCase()));
          const others = (data.controllers || []).map(name).filter(n => n && !isDefault.has(n.toLowerCase()));
-         return [{label: '★ System Defaults', values: defaults}, {label: 'Other Controllers', values: others}];
+         return [{label: '★ ' + t('System Defaults'), values: defaults}, {label: t('Other Controllers'), values: others}];
      },
      modal: ['gemControllerContainer', 'gemControllerHidden', 'gemControllerDropdown'],
      page: ['controllerContainer', 'edit_controller_hidden', 'controllerDropdown']},
@@ -1706,7 +1706,7 @@ const GameEditModal = {
             savedDiv.innerHTML = `
                 <div id="gemHltbDisplay" class="hltb-compact"></div>
                 <div class="hltb-actions" style="margin-top: var(--spacing-sm);">
-                    <button class="btn btn-danger btn-sm" data-on-click="clearHltbFromModal">✕ Clear</button>
+                    <button class="btn btn-danger btn-sm" data-on-click="clearHltbFromModal">✕ ${escapeHtml(t('Clear'))}</button>
                 </div>`;
             display = document.getElementById('gemHltbDisplay');
         }
@@ -1745,7 +1745,7 @@ const GameEditModal = {
                 ${playTimeSourceHtml(game.playtime_source, game.playtime_reports)}`;
             savedDiv.style.display = 'block';
         } else {
-            display.innerHTML = '<div class="hltb-empty">No playtime data</div>';
+            display.innerHTML = `<div class="hltb-empty">${escapeHtml(t('No playtime data'))}</div>`;
             savedDiv.style.display = 'none';
         }
     },

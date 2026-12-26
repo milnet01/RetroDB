@@ -1,19 +1,19 @@
 {% extends "base.html" %}
 {% set adaptive_layout = true %}
 
-{% block title %}Lists - RetroDB{% endblock %}
+{% block title %}{{ _('Lists') }} - RetroDB{% endblock %}
 
 {% block content %}
 <div class="page-box grid-4 lists-page">
 <!-- Page Header -->
 <div class="page-header">
     <div>
-        <h1 class="page-title">Lists</h1>
-        <p class="page-subtitle">Create custom lists to group and organize your games</p>
+        <h1 class="page-title">{{ _('Lists') }}</h1>
+        <p class="page-subtitle">{{ _('Create custom lists to group and organize your games') }}</p>
     </div>
     <div class="page-actions">
         <button type="button" class="btn btn-primary" data-on-click="openCreateListModal">
-            <span class="btn-icon">+</span> New List
+            <span class="btn-icon">+</span> {{ _('New List') }}
         </button>
     </div>
 </div>
@@ -31,12 +31,12 @@
 <!-- Empty State -->
 <div class="empty-state" id="listsEmptyState" style="display: none;">
     <div class="empty-state-icon">📋</div>
-    <div class="empty-state-title">No Lists Yet</div>
+    <div class="empty-state-title">{{ _('No Lists Yet') }}</div>
     <div class="empty-state-text">
-        Create your first list to start curating your game collection.
+        {{ _('Create your first list to start curating your game collection.') }}
     </div>
     <button type="button" class="btn btn-primary" data-on-click="openCreateListModal">
-        <span class="btn-icon">+</span> Create List
+        <span class="btn-icon">+</span> {{ _('Create List') }}
     </button>
 </div>
 
@@ -44,21 +44,21 @@
 <div class="custom-modal" id="listModal" data-on-click="closeListModal" data-self-only>
     <div class="custom-modal-content" style="max-width: 500px;" role="dialog" aria-modal="true" aria-labelledby="listModalTitle">
         <div class="custom-modal-header">
-            <h3 id="listModalTitle">New List</h3>
-            <button type="button" class="custom-modal-close" data-on-click="closeListModal" aria-label="Close">&times;</button>
+            <h3 id="listModalTitle">{{ _('New List') }}</h3>
+            <button type="button" class="custom-modal-close" data-on-click="closeListModal" aria-label="{{ _('Close') }}">&times;</button>
         </div>
         <div class="custom-modal-body">
             <input type="hidden" id="listEditId" value="">
             <div class="form-group">
-                <label class="form-label" for="listNameInput">List Name</label>
-                <input type="text" id="listNameInput" class="form-control" placeholder="e.g., Best RPGs, Weekend Games..." maxlength="100">
+                <label class="form-label" for="listNameInput">{{ _('List Name') }}</label>
+                <input type="text" id="listNameInput" class="form-control" placeholder="{{ _('e.g., Best RPGs, Weekend Games...') }}" maxlength="100">
             </div>
             <div class="form-group">
-                <label class="form-label" for="listDescInput">Description <span style="color: var(--text-muted); font-weight: 400; text-transform: none;">(optional)</span></label>
-                <textarea id="listDescInput" class="form-control" rows="3" placeholder="What is this list about?" maxlength="500" style="resize: vertical;"></textarea>
+                <label class="form-label" for="listDescInput">{{ _('Description') }} <span style="color: var(--text-muted); font-weight: 400; text-transform: none;">{{ _('(optional)') }}</span></label>
+                <textarea id="listDescInput" class="form-control" rows="3" placeholder="{{ _('What is this list about?') }}" maxlength="500" style="resize: vertical;"></textarea>
             </div>
             <div class="form-group">
-                <div class="form-label" id="listIconLabel">Icon</div>
+                <div class="form-label" id="listIconLabel">{{ _('Icon') }}</div>
                 <div class="list-icon-picker" id="listIconPicker" role="group" aria-labelledby="listIconLabel">
                     <button type="button" class="list-icon-option active" aria-pressed="true" data-icon="📋" data-on-click="selectListIcon" data-args='["$this"]'>📋</button>
                     <button type="button" class="list-icon-option" aria-pressed="false" data-icon="🎮" data-on-click="selectListIcon" data-args='["$this"]'>🎮</button>
@@ -80,8 +80,8 @@
             </div>
         </div>
         <div class="custom-modal-footer">
-            <button type="button" class="btn btn-secondary" data-on-click="closeListModal">Cancel</button>
-            <button type="button" class="btn btn-primary" id="listSaveBtn" data-on-click="saveList">Create List</button>
+            <button type="button" class="btn btn-secondary" data-on-click="closeListModal">{{ _('Cancel') }}</button>
+            <button type="button" class="btn btn-primary" id="listSaveBtn" data-on-click="saveList">{{ _('Create List') }}</button>
         </div>
     </div>
 </div>
@@ -331,7 +331,7 @@ function renderLists() {
     grid.innerHTML = allLists.map(list => {
         const icon = escapeHtml(list.icon || '📋');
         const name = escapeHtml(list.name);
-        const desc = list.description ? escapeHtml(list.description) : '<span style="color: var(--text-muted); font-style: italic;">No description</span>';
+        const desc = list.description ? escapeHtml(list.description) : '<span style="color: var(--text-muted); font-style: italic;">' + escapeHtml({{ _('No description')|tojson }}) + '</span>';
         const count = list.game_count || 0;
         const date = list.created_at ? formatDate(list.created_at) : '';
 
@@ -346,12 +346,12 @@ function renderLists() {
                 </a>
                 <div class="list-card-footer">
                     <div class="list-card-meta">
-                        <span class="list-card-count">${formatNumber(count)} game${count !== 1 ? 's' : ''}</span>
+                        <span class="list-card-count">${escapeHtml(tn('{n} game', '{n} games', count))}</span>
                         ${date ? `<span class="list-card-date">${escapeHtml(date)}</span>` : ''}
                     </div>
                     <div class="list-card-actions">
-                        <button type="button" class="list-action-btn" data-on-click="openEditListModal" data-args="${actionArgs(list.id)}" title="Edit list" aria-label="Edit list">&#9998;</button>
-                        <button type="button" class="list-action-btn danger" data-name="${escapeHtml(list.name)}" data-on-click="confirmDeleteList" data-args="${actionArgs(list.id, '$this.dataset.name')}" title="Delete list" aria-label="Delete list">&#10005;</button>
+                        <button type="button" class="list-action-btn" data-on-click="openEditListModal" data-args="${actionArgs(list.id)}" title="${escapeHtml({{ _('Edit List')|tojson }})}" aria-label="${escapeHtml({{ _('Edit List')|tojson }})}">&#9998;</button>
+                        <button type="button" class="list-action-btn danger" data-name="${escapeHtml(list.name)}" data-on-click="confirmDeleteList" data-args="${actionArgs(list.id, '$this.dataset.name')}" title="${escapeHtml({{ _('Delete List')|tojson }})}" aria-label="${escapeHtml({{ _('Delete List')|tojson }})}">&#10005;</button>
                     </div>
                 </div>
             </div>
@@ -361,8 +361,8 @@ function renderLists() {
 
 function openCreateListModal() {
     const trigger = document.activeElement;
-    document.getElementById('listModalTitle').textContent = 'New List';
-    document.getElementById('listSaveBtn').textContent = 'Create List';
+    document.getElementById('listModalTitle').textContent = {{ _('New List')|tojson }};
+    document.getElementById('listSaveBtn').textContent = {{ _('Create List')|tojson }};
     document.getElementById('listEditId').value = '';
     document.getElementById('listNameInput').value = '';
     document.getElementById('listDescInput').value = '';
@@ -381,8 +381,8 @@ function openEditListModal(listId) {
     const list = allLists.find(l => l.id === listId);
     if (!list) return;
 
-    document.getElementById('listModalTitle').textContent = 'Edit List';
-    document.getElementById('listSaveBtn').textContent = 'Save Changes';
+    document.getElementById('listModalTitle').textContent = {{ _('Edit List')|tojson }};
+    document.getElementById('listSaveBtn').textContent = {{ _('Save Changes')|tojson }};
     document.getElementById('listEditId').value = list.id;
     document.getElementById('listNameInput').value = list.name;
     document.getElementById('listDescInput').value = list.description || '';

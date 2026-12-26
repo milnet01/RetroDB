@@ -3,7 +3,7 @@
 {% from "_macros/nav_tabs.html" import rom_tool_header, rom_tool_tabs %}
 {% from "_macros/browse_button.html" import browse_button with context %}
 
-{% block title %}CHD Verify - RetroDB{% endblock %}
+{% block title %}{{ _('CHD Verify') }} - RetroDB{% endblock %}
 
 {% block styles %}
 <style>
@@ -199,7 +199,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 async function scanFiles() {
     const path = getFullPath();
-    document.getElementById('fileList').innerHTML = '<div class="empty-state">Scanning...</div>';
+    document.getElementById('fileList').innerHTML = '<div class="empty-state">' + escapeHtml({{ _('Scanning...')|tojson }}) + '</div>';
     
     try {
         const response = await fetch('/api/rom-tools/chd-verify/scan', {
@@ -214,16 +214,16 @@ async function scanFiles() {
             foundFiles = data.files;
             renderFileList();
         } else {
-            document.getElementById('fileList').innerHTML = `<div class="empty-state">Error: ${escapeHtml(data.error || 'Unknown error')}</div>`;
+            document.getElementById('fileList').innerHTML = `<div class="empty-state">${escapeHtml(t({{ _('Error: {error}')|tojson }}, {error: data.error || {{ _('Unknown error')|tojson }}}))}</div>`;
         }
     } catch (error) {
-        document.getElementById('fileList').innerHTML = `<div class="empty-state">Error: ${escapeHtml(error.message || 'An error occurred')}</div>`;
+        document.getElementById('fileList').innerHTML = `<div class="empty-state">${escapeHtml(t({{ _('Error: {error}')|tojson }}, {error: error.message || {{ _('An error occurred')|tojson }}}))}</div>`;
     }
 }
 
 function renderFileList() {
     if (foundFiles.length === 0) {
-        document.getElementById('fileList').innerHTML = '<div class="empty-state">No CHD files found</div>';
+        document.getElementById('fileList').innerHTML = '<div class="empty-state">' + escapeHtml({{ _('No CHD files found')|tojson }}) + '</div>';
         setVerifyDisabled(true);
         return;
     }
@@ -231,9 +231,9 @@ function renderFileList() {
     let html = `
         <div class="file-list-header">
             <span><input type="checkbox" checked aria-label="${escapeHtml(SELECT_ALL_LABEL)}" data-on-click="toggleAll" data-args="${actionArgs('$this')}"></span>
-            <span>Filename</span>
-            <span>Size</span>
-            <span>Status</span>
+            <span>${escapeHtml({{ _('Filename')|tojson }})}</span>
+            <span>${escapeHtml({{ _('Size')|tojson }})}</span>
+            <span>${escapeHtml({{ _('Status')|tojson }})}</span>
         </div>
     `;
     
@@ -243,7 +243,7 @@ function renderFileList() {
                 <input type="checkbox" checked aria-label="${escapeHtml(SELECT_ROW_LABEL.replace('{name}', () => f.name))}" data-index="${i}">
                 <span class="filename" title="${escapeHtml(f.path)}">${escapeHtml(f.name)}</span>
                 <span class="filesize">${formatBytes(f.size)}</span>
-                <span class="status-badge status-pending">Pending</span>
+                <span class="status-badge status-pending">${escapeHtml({{ _('Pending')|tojson }})}</span>
             </div>
         `;
     });

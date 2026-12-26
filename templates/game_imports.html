@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% set adaptive_layout = true %}
-{% block title %}Game Imports - RetroDB{% endblock %}
+{% block title %}{{ _('Game Imports') }} - RetroDB{% endblock %}
 {% block content %}
 <div class="page-box">
 <style>
@@ -530,7 +530,7 @@ async function uploadClzFile(input) {
     if (!file) return;
 
     const overlay = document.getElementById('loadingOverlay');
-    document.getElementById('loadingText').textContent = 'Parsing CLZ PDF...';
+    document.getElementById('loadingText').textContent = {{ _('Parsing CLZ PDF...')|tojson }};
     overlay.classList.add('active');
 
     const formData = new FormData();
@@ -603,7 +603,7 @@ function renderClzTable() {
             <td class="checkbox-cell"><input type="checkbox" class="clz-checkbox" aria-label="${escapeHtml(SELECT_ROW_LABEL.replace('{name}', () => game.title || ''))}" data-index="${idx}" ${!isNew ? 'disabled' : ''} data-on-change="updateSelection" data-args="${actionArgs('clz')}"></td>
             <td>${escapeHtml(game.title)}</td>
             <td>${game.system_name ? '<span class="platform-badge">' + escapeHtml(game.system_name) + '</span>' : '<span style="color:var(--neon-orange)">' + escapeHtml(game.clz_platform || '?') + '</span>'}</td>
-            <td>${game.existing ? '<span class="status-existing">Already imported</span>' : (isNew ? '<span class="status-new">New</span>' : '<span style="color:var(--neon-orange)">No system match</span>')}</td>
+            <td>${game.existing ? '<span class="status-existing">' + escapeHtml({{ _('Already imported')|tojson }}) + '</span>' : (isNew ? '<span class="status-new">' + escapeHtml({{ _('New')|tojson }}) + '</span>' : '<span style="color:var(--neon-orange)">' + escapeHtml({{ _('No system match')|tojson }}) + '</span>')}</td>
         `;
         const cb = tr.querySelector('.clz-checkbox');
         if (cb && !cb.disabled && ticked.has(String(idx))) cb.checked = true;
@@ -622,7 +622,7 @@ async function importClzGames() {
     if (!selected.length) { showNotification({{ _('No games selected')|tojson }}, 'warning'); return; }
 
     const overlay = document.getElementById('loadingOverlay');
-    document.getElementById('loadingText').textContent = `Importing ${formatNumber(selected.length)} games...`;
+    document.getElementById('loadingText').textContent = tn('Importing {n} game...', 'Importing {n} games...', selected.length);
     overlay.classList.add('active');
 
     try {
@@ -715,7 +715,7 @@ async function fetchLibrary(platform, opts) {
 
 async function fetchSteamLibrary() {
     await fetchLibrary('steam', {
-        loadingText: 'Fetching Steam library...',
+        loadingText: {{ _('Fetching Steam library...')|tojson }},
         url: '/api/steam/fetch-library',
         body: {
             steam_api_key: document.getElementById('steamApiKey').value.trim() || undefined,
@@ -766,7 +766,7 @@ async function checkXboxStatus() {
 
 async function fetchXboxLibrary() {
     await fetchLibrary('xbox', {
-        loadingText: 'Fetching Xbox library...',
+        loadingText: {{ _('Fetching Xbox library...')|tojson }},
         url: '/api/xbox/fetch-library',
         foundMessage: {{ _('Xbox games found: {total} ({existing} already imported)')|tojson }},
         afterNotice(data) {
@@ -792,7 +792,7 @@ function renderTable(platform) {
         const idx = state[platform].games.indexOf(game);
         // The tick box and the Status cell are the same on every platform.
         const checkboxCell = `<td class="checkbox-cell"><input type="checkbox" class="${platform}-checkbox" aria-label="${escapeHtml(SELECT_ROW_LABEL.replace('{name}', () => game.name || ''))}" data-index="${idx}" ${!isNew ? 'disabled' : ''} data-on-change="updateSelection" data-args="${actionArgs(String(platform))}"></td>`;
-        const statusCell = `<td>${!isNew ? '<span class="status-existing">Already imported</span>' : (game.will_link ? `<span class="status-new">${escapeHtml({{ _('In your library: link it')|tojson }})}</span>` : '<span class="status-new">New</span>')}</td>`;
+        const statusCell = `<td>${!isNew ? '<span class="status-existing">' + escapeHtml({{ _('Already imported')|tojson }}) + '</span>' : (game.will_link ? `<span class="status-new">${escapeHtml({{ _('In your library: link it')|tojson }})}</span>` : '<span class="status-new">' + escapeHtml({{ _('New')|tojson }}) + '</span>')}</td>`;
         if (platform === 'steam') {
             tr.innerHTML = checkboxCell + `
                 <td class="icon-cell">${game.icon_url ? `<img src="${escapeHtml(game.icon_url)}" alt="" loading="lazy" data-on-error="hide">` : ''}</td>
@@ -865,7 +865,7 @@ function updateSelection(platform) {
     document.querySelectorAll('.' + platform + '-checkbox:checked').forEach(cb => {
         if (cb.closest('tr').style.display !== 'none') count++;
     });
-    document.getElementById(platform + 'SelectedInfo').textContent = `${formatNumber(count)} game${count !== 1 ? 's' : ''} selected`;
+    document.getElementById(platform + 'SelectedInfo').textContent = tn('{n} game selected', '{n} games selected', count);
     document.getElementById(platform + 'ImportBtn').disabled = count === 0;
 }
 
@@ -888,7 +888,7 @@ async function importGames(platform) {
     const selected = getSelectedGames(platform);
     if (!selected.length) { showNotification({{ _('No games selected')|tojson }}, 'warning'); return; }
     const overlay = document.getElementById('loadingOverlay');
-    document.getElementById('loadingText').textContent = `Importing ${formatNumber(selected.length)} games...`;
+    document.getElementById('loadingText').textContent = tn('Importing {n} game...', 'Importing {n} games...', selected.length);
     overlay.classList.add('active');
     const urlMap = { steam: '/api/steam/import', xbox: '/api/xbox/import', psn: '/api/psn/import' };
     const url = urlMap[platform];
@@ -959,7 +959,7 @@ async function checkPsnStatus() {
 
 async function fetchPsnLibrary() {
     await fetchLibrary('psn', {
-        loadingText: 'Fetching PSN library...',
+        loadingText: {{ _('Fetching PSN library...')|tojson }},
         url: '/api/psn/fetch-library',
         showProfile(profile) {
             if (!profile.username) return;

@@ -80,7 +80,7 @@
                 <option value="">{{ _('All Games') }}</option>
                 <option value="in-progress">{{ _('In Progress') }}</option>
                 <option value="not-started">{{ _('Not Started') }}</option>
-                <option value="completed">{% trans %}Completed (100%){% endtrans %}</option>
+                <option value="completed">{% trans pct='100%' %}Completed ({{ pct }}){% endtrans %}</option>
             </select>
         </div>
     </div>

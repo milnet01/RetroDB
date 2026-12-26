@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% set adaptive_layout = true %}
 
-{% block title %}{{ system.name if system else 'System' }} - Museum - RetroDB{% endblock %}
+{% block title %}{{ system.name if system else _('System') }} - {{ _('Museum') }} - RetroDB{% endblock %}
 
 {% block content %}
 {# The content and image buttons call editor-only APIs (PASS-59-346). #}

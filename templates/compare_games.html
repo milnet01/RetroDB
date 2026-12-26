@@ -115,6 +115,8 @@
                         <div class="compare-desc">{{ val0[:200] }}{% if val0|length > 200 %}...{% endif %}</div>
                     {% elif field in ('genre', 'modes', 'perspective', 'dimension', 'game_structure') and val0 %}
                         {{ display_field_value(field, val0) }}
+                    {% elif field == 'playtime_estimate' and val0 %}
+                        {{ val0|play_time_text }}
                     {% else %}
                         {{ val0 or '—' }}
                     {% endif %}
@@ -128,6 +130,8 @@
                         <div class="compare-desc">{{ val1[:200] }}{% if val1|length > 200 %}...{% endif %}</div>
                     {% elif field in ('genre', 'modes', 'perspective', 'dimension', 'game_structure') and val1 %}
                         {{ display_field_value(field, val1) }}
+                    {% elif field == 'playtime_estimate' and val1 %}
+                        {{ val1|play_time_text }}
                     {% else %}
                         {{ val1 or '—' }}
                     {% endif %}

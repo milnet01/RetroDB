@@ -6,7 +6,7 @@
 {# Link, unlink and HLTB need the edit permission (PASS-59-286) #}
 {% set _can_edit = has_permission('edit') %}
 
-{% block title %}{{ psn_game.title }} Trophies - RetroDB{% endblock %}
+{% block title %}{{ psn_game.title }} - {{ _('Trophies') }} - RetroDB{% endblock %}
 
 {% block content %}
 {% macro trophy_item(trophy, unlocked) %}
@@ -32,7 +32,7 @@
                 {% if trophy.trophy_type == 'P' %}{{ _('Platinum') }}{% elif trophy.trophy_type == 'G' %}{{ _('Gold') }}{% elif trophy.trophy_type == 'S' %}{{ _('Silver') }}{% else %}{{ _('Bronze') }}{% endif %}
             </span>
             {% if trophy.rarity %}
-            <span class="psn-trophy-rarity">{{ trophy.rarity|round(1)|format_number }}% {{ trophy.rarity_label or '' }}</span>
+            <span class="psn-trophy-rarity">{{ trophy.rarity|round(1)|format_number }}% {{ display_field_value('rarity', trophy.rarity_label) }}</span>
             {% endif %}
             {% if unlocked and trophy.earned_date %}
             <span class="trophy-timestamp">🕐 {{ trophy.earned_date|tz('short') }}</span>
@@ -174,7 +174,7 @@
                         <span class="hltb-match-platform">{{ hltb_data.platform }}</span>
                         {% endif %}
                         {% if hltb_data.confidence %}
-                        <span class="hltb-match-confidence">{{ [(hltb_data.confidence * 100)|round|int, 100]|min }}% match</span>
+                        <span class="hltb-match-confidence">{% trans pct=[(hltb_data.confidence * 100)|round|int, 100]|min %}{{ pct }}% match{% endtrans %}</span>
                         {% endif %}
                     </div>
                     {% endif %}
@@ -182,20 +182,20 @@
                         {% if hltb_data and hltb_data.average %}
                         <div class="hltb-time-row">
                             <span class="hltb-label">{{ _('Average') }}</span>
-                            <span class="hltb-value">{{ hltb_data.average }}</span>
+                            <span class="hltb-value">{{ hltb_data.average|play_time }}</span>
                         </div>
                         {% else %}
                         <div class="hltb-time-row">
                             <span class="hltb-label">{{ _('Main Story') }}</span>
-                            <span class="hltb-value" id="hltbMain">{{ hltb_data.main_story if hltb_data else '--' }}</span>
+                            <span class="hltb-value" id="hltbMain">{{ hltb_data.main_story|play_time if hltb_data else '--' }}</span>
                         </div>
                         <div class="hltb-time-row">
                             <span class="hltb-label">{{ _('Main + Extras') }}</span>
-                            <span class="hltb-value" id="hltbMainExtra">{{ hltb_data.main_extra if hltb_data else '--' }}</span>
+                            <span class="hltb-value" id="hltbMainExtra">{{ hltb_data.main_extra|play_time if hltb_data else '--' }}</span>
                         </div>
                         <div class="hltb-time-row">
                             <span class="hltb-label">{{ _('Completionist') }}</span>
-                            <span class="hltb-value" id="hltbComplete">{{ hltb_data.completionist if hltb_data else '--' }}</span>
+                            <span class="hltb-value" id="hltbComplete">{{ hltb_data.completionist|play_time if hltb_data else '--' }}</span>
                         </div>
                         {% endif %}
                     </div>
@@ -662,7 +662,7 @@ function showLinkSearch() {
     if (search) {
         search.style.display = 'block';
         const label = search.querySelector('.md-label');
-        if (label) label.textContent = 'Change Linked Game';
+        if (label) label.textContent = {{ _('Change Linked Game')|tojson }};
     }
     const input = document.getElementById('gameLinkSearch');
     if (input) input.focus();
@@ -695,7 +695,7 @@ async function searchGamesForLink() {
         const data = await resp.json();
 
         if (!data.results || data.results.length === 0) {
-            resultsDiv.innerHTML = '<div style="text-align: center; color: var(--text-muted); padding: var(--spacing-sm);">No games found</div>';
+            resultsDiv.innerHTML = '<div style="text-align: center; color: var(--text-muted); padding: var(--spacing-sm);">' + escapeHtml({{ _('No games found')|tojson }}) + '</div>';
             return;
         }
 
@@ -750,7 +750,7 @@ async function searchGamesForLink() {
         });
 
     } catch (error) {
-        resultsDiv.innerHTML = '<div class="alert alert-error">❌ Search failed</div>';
+        resultsDiv.innerHTML = '<div class="alert alert-error">❌ ' + escapeHtml({{ _('Search failed')|tojson }}) + '</div>';
         console.error('Game search error:', error);
     }
 }

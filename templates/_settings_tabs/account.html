@@ -34,7 +34,7 @@
                 <h3 style="margin: 0; color: var(--text-primary);">{{ current_user.display_name or current_user.username }}</h3>
                 <p style="margin: 0.25rem 0 0; color: var(--text-secondary);">@{{ current_user.username }}</p>
                 <span class="badge {% if current_user.role == 'admin' %}badge-purple{% elif current_user.role == 'editor' %}badge-success{% else %}badge-warning{% endif %}" style="margin-top: 0.5rem;">
-                    {{ current_user.role | upper }}
+                    {{ display_field_value('role', current_user.role|capitalize)|upper }}
                 </span>
             </div>
         </div>
@@ -752,7 +752,7 @@
                     </td>
                     <td>
                         <span class="badge {% if user.role == 'admin' %}badge-purple{% elif user.role == 'editor' %}badge-success{% else %}badge-warning{% endif %}">
-                            {{ user.role | upper }}
+                            {{ display_field_value('role', user.role|capitalize)|upper }}
                         </span>
                     </td>
                     <td>

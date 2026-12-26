@@ -3,7 +3,7 @@
 {% set adaptive_layout = true %}
 {% from "_macros/legal_disclaimer.html" import trademark_notice %}
 
-{% block title %}Gaming Systems - RetroDB{% endblock %}
+{% block title %}{{ _('Gaming Systems') }} - RetroDB{% endblock %}
 
 {% block content %}
 <div class="page-box grid-4 systems-page">
@@ -75,12 +75,12 @@
                     <span class="system-folder-badge">📁 {{ system.folder }}</span>
                 </div>
                 <div class="system-card-stats">
-                    <span class="rom-count-badge">{{ system.rom_count|format_number }} ROM{{ 's' if system.rom_count != 1 else '' }}</span>
+                    <span class="rom-count-badge">{% trans count=system.rom_count, num=system.rom_count|format_number %}{{ num }} ROM{% pluralize %}{{ num }} ROMs{% endtrans %}</span>
                     {% if system.missing_count and system.missing_count > 0 %}
                     <span class="missing-count-badge">{{ system.missing_count|format_number }} {{ _('unscraped') }}</span>
                     {% endif %}
                     {% if system.system_type %}
-                    <span class="system-type-tag {{ system.system_type|lower }}">{{ system.system_type }}</span>
+                    <span class="system-type-tag {{ system.system_type|lower }}">{{ display_field_value('system_type', system.system_type) }}</span>
                     {% endif %}
                     {% if features.get('ra_supported') %}
                     <span class="system-feature-badge ra-badge" title="{{ _('Supports RetroAchievements') }}">🏆 {{ _('RA') }}</span>
@@ -634,17 +634,17 @@ function showSpecs(folder, event) {
         }
         
         const specLabels = {
-            'manufacturer': '🏭 Manufacturer',
-            'released': '📅 Released',
-            'generation': '🎮 Generation',
+            'manufacturer': '🏭 ' + {{ _('Manufacturer')|tojson }},
+            'released': '📅 ' + {{ _('Released')|tojson }},
+            'generation': '🎮 ' + {{ _('Generation')|tojson }},
             'cpu': '🔧 CPU',
             'gpu': '🖥️ GPU',
             'ram': '💾 RAM',
             'vram': '📺 VRAM',
-            'resolution': '📐 Resolution',
-            'colors': '🎨 Colors',
-            'sound': '🔊 Sound',
-            'media': '💿 Media'
+            'resolution': '📐 ' + {{ _('Resolution')|tojson }},
+            'colors': '🎨 ' + {{ _('Colors')|tojson }},
+            'sound': '🔊 ' + {{ _('Sound')|tojson }},
+            'media': '💿 ' + {{ _('Media')|tojson }}
         };
         
         for (const [key, label] of Object.entries(specLabels)) {
@@ -675,10 +675,10 @@ function showSpecs(folder, event) {
         if (systemType) {
             html += `
                 <div class="specs-grid">${systemTypeSpecItem(systemType)}</div>
-                <div class="no-specs" style="margin-top: var(--spacing-md);">No additional specifications available for this system.</div>
+                <div class="no-specs" style="margin-top: var(--spacing-md);">${escapeHtml({{ _('No additional specifications available for this system.')|tojson }})}</div>
             `;
         } else {
-            html += '<div class="no-specs">No specifications available for this system.</div>';
+            html += '<div class="no-specs">' + escapeHtml({{ _('No specifications available for this system.')|tojson }}) + '</div>';
         }
         
         body.innerHTML = html;
@@ -694,8 +694,8 @@ function showSpecs(folder, event) {
 function systemTypeSpecItem(systemType) {
     return `
         <div class="spec-item">
-            <div class="spec-label">📦 Type</div>
-            <div class="spec-value"><span class="system-type-tag ${escapeHtml(systemType.toLowerCase())}">${escapeHtml(systemType)}</span></div>
+            <div class="spec-label">📦 ${escapeHtml({{ _('Type')|tojson }})}</div>
+            <div class="spec-value"><span class="system-type-tag ${escapeHtml(systemType.toLowerCase())}">${escapeHtml(tField(systemType))}</span></div>
         </div>
     `;
 }

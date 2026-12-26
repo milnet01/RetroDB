@@ -17,6 +17,7 @@ import requests
 
 import config
 from services.database import get_request_db
+from services.i18n_labels import N_
 from services.image_utils import ALLOWED_IMAGE_FORMATS
 from services.auth import login_required, editor_required
 from services.jobs.base import _commit_with_retry
@@ -55,25 +56,25 @@ GENERATION_ORDER = [
 
 # Friendly display names for generation groups
 GENERATION_DISPLAY = {
-    '1st Generation': '1st Generation',
-    '1st/2nd Generation (Handheld)': '1st/2nd Generation Handhelds',
-    '2nd Generation': '2nd Generation',
-    '3rd Generation': '3rd Generation',
-    '4th Generation': '4th Generation',
-    '4th Generation (Handheld)': '4th Generation Handhelds',
-    '5th Generation': '5th Generation',
-    '5th Generation (Handheld)': '5th Generation Handhelds',
-    '6th Generation': '6th Generation',
-    '6th Generation (Handheld)': '6th Generation Handhelds',
-    '7th Generation': '7th Generation',
-    '7th Generation (Handheld)': '7th Generation Handhelds',
-    '8th Generation': '8th Generation',
-    '8th Generation (Handheld)': '8th Generation Handhelds',
-    '8th/9th Generation (Hybrid)': '8th/9th Generation Hybrid',
-    '9th Generation': '9th Generation',
-    'Computers': 'Computers',
-    'Arcade': 'Arcade',
-    'Other': 'Other',
+    '1st Generation': N_('1st Generation'),
+    '1st/2nd Generation (Handheld)': N_('1st/2nd Generation Handhelds'),
+    '2nd Generation': N_('2nd Generation'),
+    '3rd Generation': N_('3rd Generation'),
+    '4th Generation': N_('4th Generation'),
+    '4th Generation (Handheld)': N_('4th Generation Handhelds'),
+    '5th Generation': N_('5th Generation'),
+    '5th Generation (Handheld)': N_('5th Generation Handhelds'),
+    '6th Generation': N_('6th Generation'),
+    '6th Generation (Handheld)': N_('6th Generation Handhelds'),
+    '7th Generation': N_('7th Generation'),
+    '7th Generation (Handheld)': N_('7th Generation Handhelds'),
+    '8th Generation': N_('8th Generation'),
+    '8th Generation (Handheld)': N_('8th Generation Handhelds'),
+    '8th/9th Generation (Hybrid)': N_('8th/9th Generation Hybrid'),
+    '9th Generation': N_('9th Generation'),
+    'Computers': N_('Computers'),
+    'Arcade': N_('Arcade'),
+    'Other': N_('Other'),
 }
 
 # Era descriptions for timeline context
@@ -92,11 +93,11 @@ GENERATION_ERAS = {
     '7th Generation (Handheld)': '2004–2013',
     '8th Generation': '2012–2020',
     '8th Generation (Handheld)': '2011–2019',
-    '8th/9th Generation (Hybrid)': '2017–Present',
-    '9th Generation': '2020–Present',
-    'Computers': 'Various',
-    'Arcade': 'Various',
-    'Other': 'Various',
+    '8th/9th Generation (Hybrid)': N_('2017–Present'),
+    '9th Generation': N_('2020–Present'),
+    'Computers': N_('Various'),
+    'Arcade': N_('Various'),
+    'Other': N_('Various'),
 }
 
 
@@ -299,8 +300,8 @@ def museum():
         if gen_key in generations:
             sorted_generations.append((
                 gen_key,
-                GENERATION_DISPLAY.get(gen_key, gen_key),
-                GENERATION_ERAS.get(gen_key, ''),
+                _(GENERATION_DISPLAY[gen_key]),
+                _(GENERATION_ERAS[gen_key]) if gen_key in GENERATION_ERAS else '',
                 generations[gen_key],
             ))
     # Add any unlisted generations at the end

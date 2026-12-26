@@ -59,6 +59,8 @@ const shared = {
   formatHltbPlaytime: "readonly",
   playTimeSourceHtml: "readonly",
   playTimeSourceText: "readonly",
+  playTimeText: "readonly",
+  playTimeValue: "readonly",
   formatNumber: "readonly",
   initNavScrollSpy: "readonly",
   safeParseJSON: "readonly",

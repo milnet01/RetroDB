@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% set adaptive_layout = true %}
 
-{% block title %}{{ system.name if system else 'System' }} - Museum - RetroDB{% endblock %}
+{% block title %}{{ system.name if system else _('System') }} - {{ _('Museum') }} - RetroDB{% endblock %}
 
 {% block content %}
 {% set can_edit = has_permission('edit') %}
@@ -14,7 +14,7 @@
 {% from "museum/_parts/spec_rows.html" import spec_rows %}
 
 <header class="museum-masthead">
-    <p class="museum-kicker">{{ [entry.manufacturer, specs.get('generation'), entry.system_type]|select|join(', ') }}</p>
+    <p class="museum-kicker">{{ [entry.manufacturer, specs.get('generation'), display_field_value('system_type', entry.system_type)]|select|join(', ') }}</p>
     <h1>{{ system.name }}</h1>
     {% if museum_data and museum_data.summary %}<p class="museum-stand">{{ museum_data.summary }}</p>{% endif %}
     {{ byline(museum_data) }}

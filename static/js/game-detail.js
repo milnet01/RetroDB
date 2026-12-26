@@ -74,7 +74,7 @@ async function confirmRename() {
     
     // Validation
     if (!newFilename) {
-        errorEl.textContent = 'Please enter a filename.';
+        errorEl.textContent = t('Please enter a filename.');
         errorEl.classList.add('show');
         return;
     }
@@ -82,7 +82,7 @@ async function confirmRename() {
     // Check for invalid characters
     const invalidChars = /[<>:"/\\|?*]/;
     if (invalidChars.test(newFilename)) {
-        errorEl.textContent = 'Filename contains invalid characters: < > : " / \\ | ? *';
+        errorEl.textContent = t('Filename contains invalid characters:') + ' < > : " / \\ | ? *';
         errorEl.classList.add('show');
         return;
     }
@@ -129,11 +129,11 @@ async function confirmRename() {
             // Show success message
             showModal('✅ ' + t('Success'), t('ROM file renamed successfully!'));
         } else {
-            errorEl.textContent = data.error || 'Failed to rename file.';
+            errorEl.textContent = data.error || t('Failed to rename file.');
             errorEl.classList.add('show');
         }
     } catch (err) {
-        errorEl.textContent = 'Error: ' + err.message;
+        errorEl.textContent = t('Error: {error}', {error: err.message});
         errorEl.classList.add('show');
     }
 }
@@ -441,7 +441,7 @@ function updateCampaignLabel() {
     const label = document.getElementById('campaignToggleLabel');
     
     if (toggle && label) {
-        label.textContent = toggle.checked ? 'Yes' : 'No';
+        label.textContent = toggle.checked ? t('Yes') : t('No');
     }
 }
 
@@ -807,17 +807,17 @@ function openGameDetailFilterModal(filterType, filterValue, sortBy = null) {
     
     // Set title based on filter type
     const titles = {
-        'genre': 'Games by Genre',
-        'publisher': 'Games by Publisher', 
-        'developer': 'Games by Developer',
-        'modes': 'Games by Player Mode',
-        'franchise': 'Games in Series',
-        'series': 'Games in Series'
+        'genre': t('Games by Genre'),
+        'publisher': t('Games by Publisher'), 
+        'developer': t('Games by Developer'),
+        'modes': t('Games by Player Mode'),
+        'franchise': t('Games in Series'),
+        'series': t('Games in Series')
     };
     
-    titleEl.textContent = titles[filterType] || 'Filter Games';
-    subtitleEl.textContent = `Showing all games with ${filterType}: "${filterValue}"`;
-    resultsEl.innerHTML = '<div class="scrape-results-loading">Loading games...</div>';
+    titleEl.textContent = titles[filterType] || t('Filter Games');
+    subtitleEl.textContent = t('Showing all games with “{value}”', {value: tField(filterValue)});
+    resultsEl.innerHTML = `<div class="scrape-results-loading">${escapeHtml(t('Loading games...'))}</div>`;
 
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
@@ -853,7 +853,7 @@ function openGameDetailFilterModal(filterType, filterValue, sortBy = null) {
                                 <div class="filter-game-system">${escapeHtml(game.system_name || t('Unknown System'))}</div>
                                 <div class="filter-game-meta">
                                     ${game.release_date ? '📅 ' + escapeHtml(game.release_date) + ' ' : ''}
-                                    ${game.genre ? '• ' + escapeHtml(game.genre) : ''}
+                                    ${game.genre ? '• ' + escapeHtml(tField(game.genre)) : ''}
                                 </div>
                             </div>
                         </a>
@@ -862,13 +862,13 @@ function openGameDetailFilterModal(filterType, filterValue, sortBy = null) {
                 
                 resultsEl.innerHTML = html;
             } else {
-                resultsEl.innerHTML = '<div class="scrape-results-placeholder">No games found matching this filter.</div>';
+                resultsEl.innerHTML = `<div class="scrape-results-placeholder">${escapeHtml(t('No games found matching this filter.'))}</div>`;
             }
         })
         .catch(error => {
             if (seq !== filterRequestSeq) return;
             console.error('Filter error:', error);
-            resultsEl.innerHTML = '<div class="scrape-results-placeholder">Error loading games.</div>';
+            resultsEl.innerHTML = `<div class="scrape-results-placeholder">${escapeHtml(t('Error loading games.'))}</div>`;
         });
 }
 
@@ -912,7 +912,7 @@ function showPendingHltb() {
         headerHtml += `<span class="hltb-match-year">${escapeHtml(String(pendingHltbData.release_year))}</span>`;
     }
     if (confidence > 0) {
-        headerHtml += `<span class="hltb-match-confidence">${confidence}% ${escapeHtml(t('match'))}</span>`;
+        headerHtml += `<span class="hltb-match-confidence">${escapeHtml(t('{confidence}% match', {confidence: confidence}))}</span>`;
     }
     if (pendingHltbData.matched_via_alternate && pendingHltbData.search_term_used) {
         headerHtml += `<span class="hltb-match-alt-notice" title="${escapeHtml(t('Matched using this alternate/regional title — confirm it refers to the same game before saving.'))}">⚡ ${ t('via “{term}”').replace('{term}', () => escapeHtml(pendingHltbData.search_term_used)) }</span>`;
@@ -920,12 +920,12 @@ function showPendingHltb() {
     document.getElementById('hltbMatchHeader').innerHTML = headerHtml;
 
     // Show pending results
-    document.getElementById('hltbPendingMain').textContent = pendingHltbData.main_story;
-    document.getElementById('hltbPendingExtra').textContent = pendingHltbData.main_extra;
-    document.getElementById('hltbPendingComplete').textContent = pendingHltbData.completionist;
+    document.getElementById('hltbPendingMain').textContent = playTimeValue(pendingHltbData.main_story);
+    document.getElementById('hltbPendingExtra').textContent = playTimeValue(pendingHltbData.main_extra);
+    document.getElementById('hltbPendingComplete').textContent = playTimeValue(pendingHltbData.completionist);
 
     // RAWG gives one average instead of the three times.
-    document.getElementById('hltbPendingAverage').textContent = pendingHltbData.average || '--';
+    document.getElementById('hltbPendingAverage').textContent = playTimeValue(pendingHltbData.average) || '--';
     document.getElementById('hltbPendingAverageRow').hidden = !pendingHltbData.average;
     for (const id of ['hltbPendingMain', 'hltbPendingExtra', 'hltbPendingComplete']) {
         document.getElementById(id).parentElement.hidden = !!pendingHltbData.average;

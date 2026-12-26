@@ -6,7 +6,7 @@
 {% from "_macros/ra_tools.html" import ra_find_games, ra_clear_all %}
 {% set needs_games_bundle = true %}
 
-{% block title %}{{ system.name }} Achievements - RetroDB{% endblock %}
+{% block title %}{{ system.name }} - {{ _('Achievements') }} - RetroDB{% endblock %}
 
 {% block content %}
 <div class="page-box grid-4 achievements-page">
@@ -204,7 +204,7 @@
                 <option value="">{{ _('All Games') }}</option>
                 <option value="in-progress">{{ _('In Progress') }}</option>
                 <option value="not-started">{{ _('Not Started') }}</option>
-                <option value="completed">{% trans %}Completed (100%){% endtrans %}</option>
+                <option value="completed">{% trans pct='100%' %}Completed ({{ pct }}){% endtrans %}</option>
             </select>
         </div>
         {% endif %}
@@ -300,7 +300,7 @@ function initializeFromHTML() {
 
 // Format relative time for last synced
 function formatRelativeTime(dateString) {
-    if (!dateString) return 'Never synced';
+    if (!dateString) return {{ _('Never synced')|tojson }};
     
     const date = new Date(dateString);
     const now = new Date();
@@ -310,28 +310,27 @@ function formatRelativeTime(dateString) {
     const diffDays = Math.floor(diffHours / 24);
     
     // Less than 2 minutes
-    if (diffMins < 2) return 'Just synced';
+    if (diffMins < 2) return {{ _('Just synced')|tojson }};
     
     // Less than 60 minutes
-    if (diffMins < 60) return `Synced ${diffMins} minutes ago`;
+    if (diffMins < 60) return tn('Synced {n} minute ago', 'Synced {n} minutes ago', diffMins);
     
     // Less than 24 hours
     if (diffHours < 24) {
-        const hourText = diffHours === 1 ? 'hour' : 'hours';
-        return `Synced ${diffHours} ${hourText} ago`;
+        return tn('Synced {n} hour ago', 'Synced {n} hours ago', diffHours);
     }
     
     // Days
-    const dayText = diffDays === 1 ? 'day' : 'days';
+    const synced = tn('Synced {n} day ago', 'Synced {n} days ago', diffDays);
     // Format date and time (DateUtils.formatShort)
     const formattedDate = (typeof DateUtils !== 'undefined') ? DateUtils.formatShort(date) : date.toISOString().slice(0, 16).replace('T', ' ');
     
     if (diffDays >= 3) {
         // Show date in brackets for 3+ days
-        return `Synced ${diffDays} ${dayText} ago (${formattedDate})`;
+        return `${synced} (${formattedDate})`;
     }
     
-    return `Synced ${diffDays} ${dayText} ago`;
+    return synced;
 }
 
 // Update the cache status display

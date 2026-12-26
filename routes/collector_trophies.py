@@ -16,12 +16,14 @@ import logging
 from datetime import datetime, timezone
 
 from flask import Blueprint, render_template, jsonify, g
+from flask_babel import gettext, ngettext
 
 from services.api_helpers import handle_api_errors, success
 from services.auth import login_required, permission_required
 from services.database import get_request_db, query
 from services.formatters import get_manufacturer
 from services.game_utils import IMPORT_SOURCES
+from services.i18n_labels import N_
 from services.playtime import main_story_hours
 
 logger = logging.getLogger(__name__)
@@ -45,112 +47,112 @@ TROPHY_DEFINITIONS = [
     # -------------------------------------------------------------------------
     # COLLECTION - raw game count, system count, genre/franchise/manufacturer
     # -------------------------------------------------------------------------
-    _t('first_game',          'First Steps',          'Add your first game',                    '\U0001F3AE',           'bronze',   'collection',      1,     'game_count'),
-    _t('ten_games',           'Getting Started',      'Reach 10 games',                         '\U0001F4DA',           'bronze',   'collection',      10,    'game_count'),
-    _t('five_systems',        'Multi-Platform',       'Have games across 5 systems',            '\U0001F579️',     'bronze',   'collection',      5,     'system_count'),
-    _t('hundred_games',       'Century Club',         'Reach 100 games',                        '\U0001F4AF',           'silver',   'collection',      100,   'game_count'),
-    _t('ten_systems',         'System Collector',     'Have games across 10 systems',           '\U0001F5A5️',     'silver',   'collection',      10,    'system_count'),
-    _t('five_hundred_games',  'Serious Collector',    'Reach 500 games',                        '\U0001F48E',           'silver',   'collection',      500,   'game_count'),
-    _t('thousand_games',      'Grand Collector',      'Reach 1,000 games',                      '\U0001F451',           'gold',     'collection',      1000,  'game_count'),
-    _t('twenty_systems',      'Platform Master',      'Have games across 20 systems',           '\U0001F30D',           'gold',     'collection',      20,    'system_count'),
-    _t('five_thousand',       'Legendary Hoarder',    'Reach 5,000 games',                      '\U0001F525',           'platinum', 'collection',      5000,  'game_count'),
-    _t('thirty_systems',      'Universal Collector',  'Span 30+ systems',                       '\U0001F680',           'platinum', 'collection',      30,    'system_count'),
-    _t('genre_hopper',        'Genre Hopper',         'Games in 5 different genres',            '\U0001F3AD',           'bronze',   'collection',      5,     'distinct_genres'),
-    _t('renaissance_gamer',   'Renaissance Gamer',    'Games in 15 different genres',           '\U0001F3A8',           'silver',   'collection',      15,    'distinct_genres'),
-    _t('brand_loyalty',       'Brand Loyalty',        '5 games in the same franchise',          '\U0001F91D',           'bronze',   'collection',      5,     'max_franchise_count'),
-    _t('franchise_fan',       'Franchise Fan',        '10 games in the same franchise',         '\U0001F4AA',           'silver',   'collection',      10,    'max_franchise_count'),
-    _t('franchise_obsessed',  'Franchise Obsessed',   '20 games in the same franchise',         '\U0001F4E3',           'gold',     'collection',      20,    'max_franchise_count'),
-    _t('big_three',           'Big Three',            'Own a Nintendo, a Sony, and a Microsoft game', '\U0001F3DB️', 'gold', 'collection',      1,     'has_big_three'),
-    _t('hardware_historian',  'Hardware Historian',   'Games from 8+ different manufacturers',  '\U0001F3DB️',     'platinum', 'collection',      8,     'distinct_manufacturers'),
+    _t('first_game',          N_('First Steps'),          N_('Add your first game'),                    '\U0001F3AE',           'bronze',   'collection',      1,     'game_count'),
+    _t('ten_games',           N_('Getting Started'),      N_('Reach 10 games'),                         '\U0001F4DA',           'bronze',   'collection',      10,    'game_count'),
+    _t('five_systems',        N_('Multi-Platform'),       N_('Have games across 5 systems'),            '\U0001F579️',     'bronze',   'collection',      5,     'system_count'),
+    _t('hundred_games',       N_('Century Club'),         N_('Reach 100 games'),                        '\U0001F4AF',           'silver',   'collection',      100,   'game_count'),
+    _t('ten_systems',         N_('System Collector'),     N_('Have games across 10 systems'),           '\U0001F5A5️',     'silver',   'collection',      10,    'system_count'),
+    _t('five_hundred_games',  N_('Serious Collector'),    N_('Reach 500 games'),                        '\U0001F48E',           'silver',   'collection',      500,   'game_count'),
+    _t('thousand_games',      N_('Grand Collector'),      N_('Reach 1,000 games'),                      '\U0001F451',           'gold',     'collection',      1000,  'game_count'),
+    _t('twenty_systems',      N_('Platform Master'),      N_('Have games across 20 systems'),           '\U0001F30D',           'gold',     'collection',      20,    'system_count'),
+    _t('five_thousand',       N_('Legendary Hoarder'),    N_('Reach 5,000 games'),                      '\U0001F525',           'platinum', 'collection',      5000,  'game_count'),
+    _t('thirty_systems',      N_('Universal Collector'),  N_('Span 30+ systems'),                       '\U0001F680',           'platinum', 'collection',      30,    'system_count'),
+    _t('genre_hopper',        N_('Genre Hopper'),         N_('Games in 5 different genres'),            '\U0001F3AD',           'bronze',   'collection',      5,     'distinct_genres'),
+    _t('renaissance_gamer',   N_('Renaissance Gamer'),    N_('Games in 15 different genres'),           '\U0001F3A8',           'silver',   'collection',      15,    'distinct_genres'),
+    _t('brand_loyalty',       N_('Brand Loyalty'),        N_('5 games in the same franchise'),          '\U0001F91D',           'bronze',   'collection',      5,     'max_franchise_count'),
+    _t('franchise_fan',       N_('Franchise Fan'),        N_('10 games in the same franchise'),         '\U0001F4AA',           'silver',   'collection',      10,    'max_franchise_count'),
+    _t('franchise_obsessed',  N_('Franchise Obsessed'),   N_('20 games in the same franchise'),         '\U0001F4E3',           'gold',     'collection',      20,    'max_franchise_count'),
+    _t('big_three',           N_('Big Three'),            N_('Own a Nintendo, a Sony, and a Microsoft game'), '\U0001F3DB️', 'gold', 'collection',      1,     'has_big_three'),
+    _t('hardware_historian',  N_('Hardware Historian'),   N_('Games from 8+ different manufacturers'),  '\U0001F3DB️',     'platinum', 'collection',      8,     'distinct_manufacturers'),
 
     # -------------------------------------------------------------------------
     # DISCOVERY - scraping, wishlist, imports, critic darlings
     # -------------------------------------------------------------------------
-    _t('first_scrape',        'Data Hunter',          'Scrape your first game',                 '\U0001F50D',           'bronze',   'discovery',       1,     'scraped_count'),
-    _t('fifty_scraped',       'Metadata Maven',       'Scrape 50 games',                        '\U0001F4E1',           'silver',   'discovery',       50,    'scraped_count'),
-    _t('all_scraped_100',     'Completionist Curator','100% metadata coverage',                 '\U0001F4DC',           'gold',     'discovery',       100,   'scraped_percentage'),
-    _t('wishing_well',        'Wishing Well',         'Add your first wishlist item',           '\U0001F31F',           'bronze',   'discovery',       1,     'wishlist_count'),
-    _t('import_initiate',     'Import Initiate',      'Import your first Steam/Xbox/PSN/CLZ game','\U0001F4E5',         'bronze',   'discovery',       1,     'has_platform_import'),
-    _t('critics_pick',        "Critic's Pick",        'Own a game rated 90+',                   '\U0001F3C5',           'bronze',   'discovery',       1,     'critics_pick_90_count'),
-    _t('highly_acclaimed',    'Highly Acclaimed',     'Own 10 games rated 90+',                 '\U0001F947',           'silver',   'discovery',       10,    'critics_pick_90_count'),
-    _t('masterpiece',         'Masterpiece Collection','Own 25 games rated 90+',                '\U0001F3C6',           'gold',     'discovery',       25,    'critics_pick_90_count'),
+    _t('first_scrape',        N_('Data Hunter'),          N_('Scrape your first game'),                 '\U0001F50D',           'bronze',   'discovery',       1,     'scraped_count'),
+    _t('fifty_scraped',       N_('Metadata Maven'),       N_('Scrape 50 games'),                        '\U0001F4E1',           'silver',   'discovery',       50,    'scraped_count'),
+    _t('all_scraped_100',     N_('Completionist Curator'),N_('Every game scraped'),                 '\U0001F4DC',           'gold',     'discovery',       100,   'scraped_percentage'),
+    _t('wishing_well',        N_('Wishing Well'),         N_('Add your first wishlist item'),           '\U0001F31F',           'bronze',   'discovery',       1,     'wishlist_count'),
+    _t('import_initiate',     N_('Import Initiate'),      N_('Import your first Steam/Xbox/PSN/CLZ game'),'\U0001F4E5',         'bronze',   'discovery',       1,     'has_platform_import'),
+    _t('critics_pick',        N_("Critic's Pick"),        N_('Own a game rated 90+'),                   '\U0001F3C5',           'bronze',   'discovery',       1,     'critics_pick_90_count'),
+    _t('highly_acclaimed',    N_('Highly Acclaimed'),     N_('Own 10 games rated 90+'),                 '\U0001F947',           'silver',   'discovery',       10,    'critics_pick_90_count'),
+    _t('masterpiece',         N_('Masterpiece Collection'),N_('Own 25 games rated 90+'),                '\U0001F3C6',           'gold',     'discovery',       25,    'critics_pick_90_count'),
 
     # -------------------------------------------------------------------------
     # COMPLETION - played-through games
     # -------------------------------------------------------------------------
-    _t('first_complete',      'Finisher',             'Complete your first game',               '✅',               'bronze',   'completion',      1,     'completed_count'),
-    _t('ten_complete',        'Dedicated Player',     'Complete 10 games',                      '\U0001F3C5',           'silver',   'completion',      10,    'completed_count'),
-    _t('fifty_complete',      'True Gamer',           'Complete 50 games',                      '\U0001F3C6',           'gold',     'completion',      50,    'completed_count'),
-    _t('hundred_complete',    'Living Legend',        'Complete 100 games',                     '⭐',               'platinum', 'completion',      100,   'completed_count'),
+    _t('first_complete',      N_('Finisher'),             N_('Complete your first game'),               '✅',               'bronze',   'completion',      1,     'completed_count'),
+    _t('ten_complete',        N_('Dedicated Player'),     N_('Complete 10 games'),                      '\U0001F3C5',           'silver',   'completion',      10,    'completed_count'),
+    _t('fifty_complete',      N_('True Gamer'),           N_('Complete 50 games'),                      '\U0001F3C6',           'gold',     'completion',      50,    'completed_count'),
+    _t('hundred_complete',    N_('Living Legend'),        N_('Complete 100 games'),                     '⭐',               'platinum', 'completion',      100,   'completed_count'),
 
     # -------------------------------------------------------------------------
     # MEDIA - boxart / screenshots / video / fanart coverage
     # -------------------------------------------------------------------------
-    _t('picture_perfect',     'Picture Perfect',      'First game with boxart',                 '\U0001F5BC️',     'bronze',   'media',           1,     'boxart_count'),
-    _t('snapshot',            'Snapshot',             '10 games with screenshots',              '\U0001F4F8',           'bronze',   'media',           10,    'screenshots_count'),
-    _t('art_gallery',         'Art Gallery',          '100 games with boxart',                  '\U0001F5BC️',     'silver',   'media',           100,   'boxart_count'),
-    _t('cinematographer',     'Cinematographer',      '25 games with video',                    '\U0001F3AC',           'silver',   'media',           25,    'video_count'),
-    _t('complete_collection', 'Complete Collection',  '1,000 games with boxart',                '\U0001F4BF',           'gold',     'media',           1000,  'boxart_count'),
-    _t('museum_quality',      'Museum Quality',       '500 games with full media (boxart+desc+screenshots+fanart)', '\U0001F3DB️', 'platinum', 'media', 500, 'full_media_count'),
+    _t('picture_perfect',     N_('Picture Perfect'),      N_('First game with boxart'),                 '\U0001F5BC️',     'bronze',   'media',           1,     'boxart_count'),
+    _t('snapshot',            N_('Snapshot'),             N_('10 games with screenshots'),              '\U0001F4F8',           'bronze',   'media',           10,    'screenshots_count'),
+    _t('art_gallery',         N_('Art Gallery'),          N_('100 games with boxart'),                  '\U0001F5BC️',     'silver',   'media',           100,   'boxart_count'),
+    _t('cinematographer',     N_('Cinematographer'),      N_('25 games with video'),                    '\U0001F3AC',           'silver',   'media',           25,    'video_count'),
+    _t('complete_collection', N_('Complete Collection'),  N_('1,000 games with boxart'),                '\U0001F4BF',           'gold',     'media',           1000,  'boxart_count'),
+    _t('museum_quality',      N_('Museum Quality'),       N_('500 games with full media (boxart+desc+screenshots+fanart)'), '\U0001F3DB️', 'platinum', 'media', 500, 'full_media_count'),
 
     # -------------------------------------------------------------------------
     # ERA - release-date spread
     # -------------------------------------------------------------------------
-    _t('time_traveler',       'Time Traveler',        'Games from 3 different decades',         '⏳',               'bronze',   'era',             3,     'distinct_decades'),
-    _t('history_buff',        'History Buff',         'Games from 5 different decades',         '\U0001F4DC',           'silver',   'era',             5,     'distinct_decades'),
-    _t('chronicler',          'Chronicler',           'Games from every decade 1970s-2020s',    '\U0001F5D3️',     'gold',     'era',             1,     'has_all_decades'),
-    _t('vintage_vault',       'Vintage Vault',        'Own a game released before 1980',        '\U0001F3F0',           'platinum', 'era',             1,     'has_pre_1980'),
+    _t('time_traveler',       N_('Time Traveler'),        N_('Games from 3 different decades'),         '⏳',               'bronze',   'era',             3,     'distinct_decades'),
+    _t('history_buff',        N_('History Buff'),         N_('Games from 5 different decades'),         '\U0001F4DC',           'silver',   'era',             5,     'distinct_decades'),
+    _t('chronicler',          N_('Chronicler'),           N_('Games from every decade 1970s-2020s'),    '\U0001F5D3️',     'gold',     'era',             1,     'has_all_decades'),
+    _t('vintage_vault',       N_('Vintage Vault'),        N_('Own a game released before 1980'),        '\U0001F3F0',           'platinum', 'era',             1,     'has_pre_1980'),
 
     # -------------------------------------------------------------------------
     # ACHIEVEMENTS - unified across RetroAchievements / Steam / Xbox / PSN
     # -------------------------------------------------------------------------
-    _t('first_blood',         'First Blood',          'Earn your first achievement',            '\U0001F52A',           'bronze',   'achievements',    1,     'total_achievements_earned'),
-    _t('achievement_hunter',  'Achievement Hunter',   'Earn 100 achievements',                  '\U0001F3F9',           'silver',   'achievements',    100,   'total_achievements_earned'),
-    _t('first_platinum',      'First Platinum',       '100% complete your first game',          '\U0001F947',           'silver',   'achievements',    1,     'full_completion_count'),
-    _t('trophy_wall',         'Trophy Wall',          'Earn 1,000 achievements',                '\U0001F3C6',           'gold',     'achievements',    1000,  'total_achievements_earned'),
-    _t('perfectionist',       'Perfectionist',        '100% complete 10 games',                 '\U0001F4AF',           'gold',     'achievements',    10,    'full_completion_count'),
-    _t('achievement_legend',  'Achievement Legend',   'Earn 5,000 achievements',                '\U0001F451',           'platinum', 'achievements',    5000,  'total_achievements_earned'),
+    _t('first_blood',         N_('First Blood'),          N_('Earn your first achievement'),            '\U0001F52A',           'bronze',   'achievements',    1,     'total_achievements_earned'),
+    _t('achievement_hunter',  N_('Achievement Hunter'),   N_('Earn 100 achievements'),                  '\U0001F3F9',           'silver',   'achievements',    100,   'total_achievements_earned'),
+    _t('first_platinum',      N_('First Platinum'),       N_('Earn every achievement in one game'),          '\U0001F947',           'silver',   'achievements',    1,     'full_completion_count'),
+    _t('trophy_wall',         N_('Trophy Wall'),          N_('Earn 1,000 achievements'),                '\U0001F3C6',           'gold',     'achievements',    1000,  'total_achievements_earned'),
+    _t('perfectionist',       N_('Perfectionist'),        N_('Earn every achievement in 10 games'),                 '\U0001F4AF',           'gold',     'achievements',    10,    'full_completion_count'),
+    _t('achievement_legend',  N_('Achievement Legend'),   N_('Earn 5,000 achievements'),                '\U0001F451',           'platinum', 'achievements',    5000,  'total_achievements_earned'),
 
     # -------------------------------------------------------------------------
     # STORAGE - total ROM bytes on disk
     # -------------------------------------------------------------------------
-    _t('filling_up',          'Filling Up',           '10 GB of ROMs',                          '\U0001F4BE',           'bronze',   'storage',         10,    'total_storage_gb'),
-    _t('serious_storage',     'Serious Storage',      '100 GB of ROMs',                         '\U0001F4BD',           'silver',   'storage',         100,   'total_storage_gb'),
-    _t('data_archive',        'Data Archive',         '1 TB of ROMs',                           '\U0001F4C0',           'gold',     'storage',         1024,  'total_storage_gb'),
-    _t('petabyte_club',       'Petabyte Club',        '10 TB of ROMs',                          '\U0001F5C4️',     'platinum', 'storage',         10240, 'total_storage_gb'),
+    _t('filling_up',          N_('Filling Up'),           N_('10 GB of ROMs'),                          '\U0001F4BE',           'bronze',   'storage',         10,    'total_storage_gb'),
+    _t('serious_storage',     N_('Serious Storage'),      N_('100 GB of ROMs'),                         '\U0001F4BD',           'silver',   'storage',         100,   'total_storage_gb'),
+    _t('data_archive',        N_('Data Archive'),         N_('1 TB of ROMs'),                           '\U0001F4C0',           'gold',     'storage',         1024,  'total_storage_gb'),
+    _t('petabyte_club',       N_('Petabyte Club'),        N_('10 TB of ROMs'),                          '\U0001F5C4️',     'platinum', 'storage',         10240, 'total_storage_gb'),
 
     # -------------------------------------------------------------------------
     # PLAYTIME - summed HLTB main-story estimates across the library
     # -------------------------------------------------------------------------
-    _t('weekend_gamer',       'Weekend Gamer',        '1,000 h of main-story play time in library',  '\U0001F3AE',           'silver',   'playtime',        1000,  'total_hltb_hours'),
-    _t('life_savings',        'Life Savings',         '10,000 h of main-story play time in library', '⏱️',         'gold',     'playtime',        10000, 'total_hltb_hours'),
-    _t('immortal_gamer',      'Immortal Gamer',       '100,000 h of main-story play time',           '\U0001F9DF',           'platinum', 'playtime',        100000,'total_hltb_hours'),
+    _t('weekend_gamer',       N_('Weekend Gamer'),        N_('1,000 h of main-story play time in library'),  '\U0001F3AE',           'silver',   'playtime',        1000,  'total_hltb_hours'),
+    _t('life_savings',        N_('Life Savings'),         N_('10,000 h of main-story play time in library'), '⏱️',         'gold',     'playtime',        10000, 'total_hltb_hours'),
+    _t('immortal_gamer',      N_('Immortal Gamer'),       N_('100,000 h of main-story play time'),           '\U0001F9DF',           'platinum', 'playtime',        100000,'total_hltb_hours'),
 
     # -------------------------------------------------------------------------
     # MANUFACTURER LOYALISTS - per-manufacturer game counts
     # -------------------------------------------------------------------------
-    _t('nintendo_fan',        'Nintendo Fan',         '10 games from Nintendo systems',         '\U0001F344',           'bronze',   'manufacturer',    10,    'nintendo_count'),
-    _t('nintendo_devotee',    'Nintendo Devotee',     '100 games from Nintendo systems',        '\U0001F407',           'silver',   'manufacturer',    100,   'nintendo_count'),
-    _t('sony_fan',            'Sony Fan',             '10 games from Sony systems',             '\U0001F3AE',           'bronze',   'manufacturer',    10,    'sony_count'),
-    _t('sony_devotee',        'Sony Devotee',         '100 games from Sony systems',            '\U0001F576️',     'silver',   'manufacturer',    100,   'sony_count'),
-    _t('sega_fan',            'Sega Fan',             '10 games from Sega systems',             '\U0001F4A5',           'bronze',   'manufacturer',    10,    'sega_count'),
-    _t('sega_devotee',        'Sega Devotee',         '100 games from Sega systems',            '\U0001F994',           'silver',   'manufacturer',    100,   'sega_count'),
-    _t('microsoft_fan',       'Microsoft Fan',        '10 games from Microsoft systems',        '\U0001FA9F',           'bronze',   'manufacturer',    10,    'microsoft_count'),
-    _t('microsoft_devotee',   'Microsoft Devotee',    '100 games from Microsoft systems',       '\U0001F7E2',           'silver',   'manufacturer',    100,   'microsoft_count'),
-    _t('atari_fan',           'Atari Fan',            '10 games from Atari systems',            '\U0001F579️',     'bronze',   'manufacturer',    10,    'atari_count'),
-    _t('atari_devotee',       'Atari Devotee',        '100 games from Atari systems',           '\U0001F47E',           'silver',   'manufacturer',    100,   'atari_count'),
-    _t('snk_fan',             'SNK Fan',              '5 games from SNK systems',               '\U0001F94A',           'bronze',   'manufacturer',    5,     'snk_count'),
-    _t('snk_devotee',         'SNK Devotee',          '25 games from SNK systems',              '\U0001F945',           'silver',   'manufacturer',    25,    'snk_count'),
-    _t('nec_fan',             'NEC Fan',              '5 games from NEC systems (TG16/PCE)',    '\U0001F4BB',           'bronze',   'manufacturer',    5,     'nec_count'),
-    _t('nec_devotee',         'NEC Devotee',          '25 games from NEC systems',              '\U0001F5A8️',     'silver',   'manufacturer',    25,    'nec_count'),
+    _t('nintendo_fan',        N_('Nintendo Fan'),         N_('10 games from Nintendo systems'),         '\U0001F344',           'bronze',   'manufacturer',    10,    'nintendo_count'),
+    _t('nintendo_devotee',    N_('Nintendo Devotee'),     N_('100 games from Nintendo systems'),        '\U0001F407',           'silver',   'manufacturer',    100,   'nintendo_count'),
+    _t('sony_fan',            N_('Sony Fan'),             N_('10 games from Sony systems'),             '\U0001F3AE',           'bronze',   'manufacturer',    10,    'sony_count'),
+    _t('sony_devotee',        N_('Sony Devotee'),         N_('100 games from Sony systems'),            '\U0001F576️',     'silver',   'manufacturer',    100,   'sony_count'),
+    _t('sega_fan',            N_('Sega Fan'),             N_('10 games from Sega systems'),             '\U0001F4A5',           'bronze',   'manufacturer',    10,    'sega_count'),
+    _t('sega_devotee',        N_('Sega Devotee'),         N_('100 games from Sega systems'),            '\U0001F994',           'silver',   'manufacturer',    100,   'sega_count'),
+    _t('microsoft_fan',       N_('Microsoft Fan'),        N_('10 games from Microsoft systems'),        '\U0001FA9F',           'bronze',   'manufacturer',    10,    'microsoft_count'),
+    _t('microsoft_devotee',   N_('Microsoft Devotee'),    N_('100 games from Microsoft systems'),       '\U0001F7E2',           'silver',   'manufacturer',    100,   'microsoft_count'),
+    _t('atari_fan',           N_('Atari Fan'),            N_('10 games from Atari systems'),            '\U0001F579️',     'bronze',   'manufacturer',    10,    'atari_count'),
+    _t('atari_devotee',       N_('Atari Devotee'),        N_('100 games from Atari systems'),           '\U0001F47E',           'silver',   'manufacturer',    100,   'atari_count'),
+    _t('snk_fan',             N_('SNK Fan'),              N_('5 games from SNK systems'),               '\U0001F94A',           'bronze',   'manufacturer',    5,     'snk_count'),
+    _t('snk_devotee',         N_('SNK Devotee'),          N_('25 games from SNK systems'),              '\U0001F945',           'silver',   'manufacturer',    25,    'snk_count'),
+    _t('nec_fan',             N_('NEC Fan'),              N_('5 games from NEC systems (TG16/PCE)'),    '\U0001F4BB',           'bronze',   'manufacturer',    5,     'nec_count'),
+    _t('nec_devotee',         N_('NEC Devotee'),          N_('25 games from NEC systems'),              '\U0001F5A8️',     'silver',   'manufacturer',    25,    'nec_count'),
 
     # -------------------------------------------------------------------------
     # ICONIC-SYSTEM LOYALISTS - specific consoles
     # -------------------------------------------------------------------------
-    _t('nes_loyalist',        'NES Loyalist',         '10 NES games',                           '\U0001F4E6',           'bronze',   'system_loyalist', 10,    'nes_count'),
-    _t('snes_master',         'SNES Master',          '10 SNES games',                          '\U0001F308',           'bronze',   'system_loyalist', 10,    'snes_count'),
-    _t('genesis_ruler',       'Genesis Ruler',        '10 Genesis / Mega Drive games',          '⚜️',         'bronze',   'system_loyalist', 10,    'genesis_count'),
-    _t('playstation_master',  'PlayStation Master',   '10 PlayStation (PS1) games',             '◇',               'bronze',   'system_loyalist', 10,    'psx_count'),
+    _t('nes_loyalist',        N_('NES Loyalist'),         N_('10 NES games'),                           '\U0001F4E6',           'bronze',   'system_loyalist', 10,    'nes_count'),
+    _t('snes_master',         N_('SNES Master'),          N_('10 SNES games'),                          '\U0001F308',           'bronze',   'system_loyalist', 10,    'snes_count'),
+    _t('genesis_ruler',       N_('Genesis Ruler'),        N_('10 Genesis / Mega Drive games'),          '⚜️',         'bronze',   'system_loyalist', 10,    'genesis_count'),
+    _t('playstation_master',  N_('PlayStation Master'),   N_('10 PlayStation (PS1) games'),             '◇',               'bronze',   'system_loyalist', 10,    'psx_count'),
 ]
 
 
@@ -165,16 +167,16 @@ TROPHY_DEFINITIONS = [
 TIER_POINTS = {'bronze': 10, 'silver': 25, 'gold': 50, 'platinum': 100}
 
 RANK_TIERS = [
-    ('Pixel Rookie',          0),
-    ('Cartridge Hunter',      50),
-    ('Controller Enthusiast', 150),
-    ('Collector',             300),
-    ('Retro Curator',         500),
-    ('Archivist',             800),
-    ('Vault Keeper',          1150),
-    ('Connoisseur',           1500),
-    ('Grandmaster',           1900),
-    ('ROM Legend',            2300),
+    (N_('Pixel Rookie'),          0),
+    (N_('Cartridge Hunter'),      50),
+    (N_('Controller Enthusiast'), 150),
+    (N_('Collector'),             300),
+    (N_('Retro Curator'),         500),
+    (N_('Archivist'),             800),
+    (N_('Vault Keeper'),          1150),
+    (N_('Connoisseur'),           1500),
+    (N_('Grandmaster'),           1900),
+    (N_('ROM Legend'),            2300),
 ]
 
 
@@ -213,10 +215,10 @@ def compute_collector_rank(trophies):
 
     earned_count = sum(1 for t in trophies if t.get('earned_at'))
     return {
-        'name': current_name,
+        'name': gettext(current_name),
         'tier_index': current_idx,
         'points': points,
-        'next_name': next_name,
+        'next_name': gettext(next_name) if next_name else None,
         'next_threshold': next_threshold,
         'progress_percent': progress_pct,
         'earned_count': earned_count,
@@ -236,8 +238,8 @@ def get_current_rank():
     user_id = g.user['id'] if getattr(g, 'user', None) else None
     if not user_id:
         return {
-            'name': RANK_TIERS[0][0], 'tier_index': 0, 'points': 0,
-            'next_name': RANK_TIERS[1][0], 'next_threshold': RANK_TIERS[1][1],
+            'name': gettext(RANK_TIERS[0][0]), 'tier_index': 0, 'points': 0,
+            'next_name': gettext(RANK_TIERS[1][0]), 'next_threshold': RANK_TIERS[1][1],
             'progress_percent': 0, 'earned_count': 0, 'total_count': len(TROPHY_DEFINITIONS),
         }
     try:
@@ -250,8 +252,8 @@ def get_current_rank():
         rows = []
     if not rows:
         return {
-            'name': RANK_TIERS[0][0], 'tier_index': 0, 'points': 0,
-            'next_name': RANK_TIERS[1][0], 'next_threshold': RANK_TIERS[1][1],
+            'name': gettext(RANK_TIERS[0][0]), 'tier_index': 0, 'points': 0,
+            'next_name': gettext(RANK_TIERS[1][0]), 'next_threshold': RANK_TIERS[1][1],
             'progress_percent': 0, 'earned_count': 0, 'total_count': len(TROPHY_DEFINITIONS),
         }
     return compute_collector_rank(rows)
@@ -540,7 +542,7 @@ def _refresh_trophies(user_id=None):
 
     logger.info(
         "Collector trophies refreshed: %d total earned, %d newly earned, rank=%s (%d pts)",
-        total_earned, newly_earned, rank['name'], rank['points']
+        total_earned, newly_earned, RANK_TIERS[rank['tier_index']][0], rank['points']
     )
 
     return {
@@ -599,6 +601,19 @@ def _empty_trophies_from_definitions():
     return stubs
 
 
+def _in_reader_language(trophies):
+    """The trophies with name and description in the reader's language. The
+    stored rows hold English, so the words come from the definitions."""
+    words = {td['id']: (td['name'], td['description']) for td in TROPHY_DEFINITIONS}
+    shown = []
+    for trophy in trophies:
+        name, description = words.get(trophy['id'], (None, None))
+        if name:
+            trophy = {**trophy, 'name': gettext(name), 'description': gettext(description)}
+        shown.append(trophy)
+    return shown
+
+
 @bp.route('/collector-trophies')
 @login_required
 def collector_trophies_page():
@@ -610,7 +625,8 @@ def collector_trophies_page():
     button is what writes rows and computes scores.
     """
     user_id = g.user['id']
-    trophies = _trophies_sorted(user_id) or _empty_trophies_from_definitions()
+    trophies = _in_reader_language(
+        _trophies_sorted(user_id) or _empty_trophies_from_definitions())
 
     rank = compute_collector_rank(trophies)
     earned_count = rank['earned_count']
@@ -638,7 +654,8 @@ def get_all_trophies():
     for the rationale; same fix.
     """
     user_id = g.user['id']
-    trophies = _trophies_sorted(user_id) or _empty_trophies_from_definitions()
+    trophies = _in_reader_language(
+        _trophies_sorted(user_id) or _empty_trophies_from_definitions())
 
     rank = compute_collector_rank(trophies)
     return jsonify({
@@ -662,7 +679,8 @@ def refresh_trophies():
     """Recalculate the caller's trophy progress from current database state."""
     result = _refresh_trophies(user_id=g.user['id'])
     return success(
-        message=f"{result['newly_earned']} new trophies earned!" if result['newly_earned']
-                else 'Trophy progress updated.',
+        message=ngettext('%(num)s new trophy earned!', '%(num)s new trophies earned!',
+                         result['newly_earned']) if result['newly_earned']
+                else gettext('Trophy progress updated.'),
         **result,
     )

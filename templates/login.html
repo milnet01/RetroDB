@@ -326,7 +326,7 @@ function loginUser(userId, password) {
     .catch(error => {
         console.error('Login error:', error);
         const errorDiv = document.getElementById('loginError');
-        errorDiv.textContent = 'Network error - please try again';
+        errorDiv.textContent = {{ _('Network error. Please try again.')|tojson }};
         errorDiv.classList.add('show');
     });
 }

@@ -2785,11 +2785,11 @@ async function loadDropdownOptions(category, containerId) {
             container.innerHTML = data.options.map(opt => `
                 <span class="option-tag">
                     ${escapeHtml(opt.value)}
-                    <button type="button" class="delete-btn" data-on-click="deleteDropdownOption" data-args="${actionArgs(opt.id, String(category), String(containerId))}" title="Delete" aria-label="Delete">×</button>
+                    <button type="button" class="delete-btn" data-on-click="deleteDropdownOption" data-args="${actionArgs(opt.id, String(category), String(containerId))}" title="${escapeHtml({{ _('Delete')|tojson }})}" aria-label="${escapeHtml({{ _('Delete')|tojson }})}">×</button>
                 </span>
             `).join('');
         } else {
-            container.innerHTML = '<span class="text-muted">No options defined</span>';
+            container.innerHTML = '<span class="text-muted">' + escapeHtml({{ _('No options defined')|tojson }}) + '</span>';
         }
     } catch (error) {
         console.error('Error loading dropdown options:', error);
@@ -2880,11 +2880,11 @@ async function loadLogoReference(systems) {
         const missing = '✗ ' + {{ _('Missing')|tojson }};
         tbody.innerHTML = systems.map(system => {
             const files = data.files[system.folder] || {};
-            const systemType = system.system_type || 'Unknown';
+            const systemType = system.system_type || '';
             return `
                 <tr>
-                    <td>${escapeHtml(system.name || 'Unknown')}</td>
-                    <td><span class="system-type-badge ${escapeHtml(systemType.toLowerCase())}">${escapeHtml(systemType)}</span></td>
+                    <td>${escapeHtml(system.name || {{ _('Unknown')|tojson }})}</td>
+                    <td><span class="system-type-badge ${escapeHtml(systemType.toLowerCase())}">${escapeHtml(systemType ? tField(systemType) : {{ _('Unknown')|tojson }})}</span></td>
                     <td>${escapeHtml(system.folder || 'N/A')}</td>
                     <td>${escapeHtml(files.logo || `${system.folder}.png`)}</td>
                     <td class="${files.logo ? 'status-ok' : 'status-missing'}">${escapeHtml(files.logo ? found : missing)}</td>

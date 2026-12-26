@@ -34,10 +34,13 @@ def jinja_env():
     """
     from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-    return Environment(
+    env = Environment(
         loader=FileSystemLoader(str(TEMPLATES_DIR)),
         autoescape=select_autoescape(["html"]),
+        extensions=["jinja2.ext.i18n"],
     )
+    env.install_null_translations(newstyle=True)
+    return env
 
 
 # ---------------------------------------------------------------------------

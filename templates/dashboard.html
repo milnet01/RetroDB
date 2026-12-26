@@ -5,7 +5,7 @@
 {% from "_macros/score_bands.html" import health_color, health_band, health_label %}
 {% from "_macros/stat_figure.html" import stat_figure %}
 
-{% block title %}Dashboard - RetroDB{% endblock %}
+{% block title %}{{ _('Dashboard') }} - RetroDB{% endblock %}
 
 {% block content %}
 <div class="page-box grid-4 dashboard-page">
@@ -303,10 +303,10 @@
             <div class="system-card-bottom">
                 <div class="system-info">
                     <span class="system-info-icon">📁</span>
-                    <span>{{ system.rom_count|format_number }} ROM{{ 's' if system.rom_count != 1 else '' }}</span>
+                    <span>{% trans count=system.rom_count, num=system.rom_count|format_number %}{{ num }} ROM{% pluralize %}{{ num }} ROMs{% endtrans %}</span>
                 </div>
                 {% if system.system_type %}
-                <div class="system-type-badge {{ system.system_type|lower }}">{{ system.system_type }}</div>
+                <div class="system-type-badge {{ system.system_type|lower }}">{{ display_field_value('system_type', system.system_type) }}</div>
                 {% endif %}
                 <!-- Scraped progress bar -->
                 {% set scraped_pct = ((system.scraped_count or 0) / system.rom_count * 100) if system.rom_count > 0 else 0 %}
@@ -356,7 +356,7 @@
                     <td>
                         <span class="completion-badge in-progress">{{ _('In Progress') }}</span>
                         {% if game.playtime_estimate %}
-                            <span class="playtime-hint">{{ game.playtime_estimate.split('|')[0].strip() if '|' in (game.playtime_estimate or '') else game.playtime_estimate }}</span>
+                            <span class="playtime-hint">{{ game.playtime_estimate.split('|')[0]|play_time_text }}</span>
                         {% endif %}
                     </td>
                 </tr>

@@ -275,7 +275,7 @@ function hltbRenderPending() {
         const platChip = item.match_platform
             ? `<span class="meta-chip">${escapeHtml(item.match_platform)}</span>`
             : '';
-        const playtime = item.playtime || REVIEW_TEXT.no_playtime;
+        const playtime = playTimeText(item.playtime) || REVIEW_TEXT.no_playtime;
         // Where the time came from; RAWG's chip is the credit link its terms ask for.
         const sourceText = playTimeSourceText(item.source, item.players);
         const sourceChip = !sourceText ? ''

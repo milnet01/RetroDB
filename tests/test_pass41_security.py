@@ -1941,7 +1941,7 @@ class TestPass41_13cLabelAsGroupHeading:
 
     def test_lists_icon_label_promoted(self):
         body = read_source('templates/lists.html')
-        assert '<div class="form-label" id="listIconLabel">Icon</div>' in body
+        assert '<div class="form-label" id="listIconLabel">{{ _(\'Icon\') }}</div>' in body
         assert 'role="group" aria-labelledby="listIconLabel"' in body
 
     def test_tags_color_label_promoted(self):

@@ -18,7 +18,7 @@
     ('moved-article', _('Moved Article'), 'Article', '')
 ] %}
 
-{% block title %}ROM Reports - RetroDB{% endblock %}
+{% block title %}{{ _('ROM Reports') }} - RetroDB{% endblock %}
 
 {% block styles %}
 <style>
@@ -703,10 +703,10 @@ function formatRelativeTime(timestamp) {
     const hours = Math.floor(diff / 3600000);
     const days = Math.floor(diff / 86400000);
     
-    if (minutes < 1) return 'just now';
-    if (minutes < 60) return `${minutes} minute${minutes !== 1 ? 's' : ''} ago`;
-    if (hours < 24) return `${hours} hour${hours !== 1 ? 's' : ''} ago`;
-    return `${days} day${days !== 1 ? 's' : ''} ago`;
+    if (minutes < 1) return {{ _('Just now')|tojson }};
+    if (minutes < 60) return tn('{count} minute ago', '{count} minutes ago', minutes);
+    if (hours < 24) return tn('{count} hour ago', '{count} hours ago', hours);
+    return tn('{count} day ago', '{count} days ago', days);
 }
 
 // Update last scan indicator
@@ -1084,7 +1084,7 @@ function renderMismatchTable(items) {
                 <td colspan="7">
                     <div class="empty-state">
                         <div class="icon">✅</div>
-                        <p>No name mismatches found! All ROM filenames match scraped metadata.</p>
+                        <p>${escapeHtml({{ _('No name mismatches found! All ROM filenames match scraped metadata.')|tojson }})}</p>
                     </div>
                 </td>
             </tr>
@@ -1393,7 +1393,7 @@ async function executeBatchRename() {
         const progress = Math.round(((i + 1) / total) * 100);
         
         // Update current file display
-        document.getElementById('batchCurrentFile').textContent = `Renaming: ${item.filename}`;
+        document.getElementById('batchCurrentFile').textContent = t({{ _('Renaming: {name}')|tojson }}, {name: item.filename});
         document.getElementById('batchProgressBar').style.width = progress + '%';
         document.getElementById('batchProgressBar').textContent = progress + '%';
         

@@ -30,7 +30,7 @@ def test_shared_panel_escapes_and_formats_players():
     # The times are drawn by timeRowsHtml, which escapes every value.
     assert 'HLTBManager.timeRowsHtml(data)' in shared
     rows = MODALS[MODALS.index('timeRowsHtml(data) {'):start]
-    assert 'escapeHtml(String(value))' in rows
+    assert 'escapeHtml(playTimeValue(String(value)))' in rows
     for field in ('main_story', 'main_extra', 'completionist', 'average'):
         assert f'data.{field}' in rows
     assert 'formatNumber(data.players)' in shared

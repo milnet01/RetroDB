@@ -4,7 +4,7 @@
 {% from "_macros/breadcrumb.html" import breadcrumb %}
 {% from "_macros/game_page.html" import key_details, play_time_rows, play_time_source with context %}
 
-{% block title %}{{ trophy_set.title }} Trophies - RetroDB{% endblock %}
+{% block title %}{{ trophy_set.title }} - {{ _('Trophies') }} - RetroDB{% endblock %}
 
 {% block content %}
 <div class="page-box detail-page">
@@ -138,7 +138,7 @@
                 <div class="hltb-match-header">
                     <span class="hltb-match-title">{{ game.hltb_match_name }}</span>
                     {% if game.hltb_match_platform %}<span class="hltb-match-platform">{{ game.hltb_match_platform }}</span>{% endif %}
-                    {% if game.hltb_match_confidence %}<span class="hltb-match-confidence">{{ [(game.hltb_match_confidence * 100) | round | int, 100] | min }}% match</span>{% endif %}
+                    {% if game.hltb_match_confidence %}<span class="hltb-match-confidence">{% trans pct=[(game.hltb_match_confidence * 100) | round | int, 100] | min %}{{ pct }}% match{% endtrans %}</span>{% endif %}
                 </div>
                 {% endif %}
                 <!-- Time Rows -->
@@ -298,8 +298,8 @@ function confirmHltbMatch(data, match) {
     // Format time helper
     const formatTime = (hours) => {
         if (!hours || hours === 0) return '--';
-        if (hours < 1) return Math.round(hours * 60) + ' mins';
-        return hours.toFixed(1).replace('.0', '') + ' hrs';
+        if (hours < 1) return playTimeValue(Math.round(hours * 60) + ' mins');
+        return playTimeValue(hours.toFixed(1).replace('.0', '') + ' hrs');
     };
 
     // The lookup sends a percent (PASS-59-249).
@@ -351,7 +351,7 @@ function confirmHltbMatch(data, match) {
                     <div class="hltb-match-header">
                         <span class="hltb-match-title">${escapeHtml(match.match_name)}</span>
                         ${match.match_platform ? `<span class="hltb-match-platform">${escapeHtml(match.match_platform)}</span>` : ''}
-                        ${confidence ? `<span class="hltb-match-confidence">${confidence}% match</span>` : ''}
+                        ${confidence ? `<span class="hltb-match-confidence">${escapeHtml(t({{ _('%(pct)s%% match', pct='{confidence}')|tojson }}, {confidence: confidence}))}</span>` : ''}
                     </div>`;
             }
 

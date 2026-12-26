@@ -3,7 +3,7 @@
    static/js/box-viewer.js); the faces record rides on #boxViewer. #}
 <div id="boxartZoomModal" class="modal" role="dialog" aria-modal="true" aria-label="{{ _('Game Cover') }}" data-focus-trap data-focus-trap-content="self" data-focus-trap-onescape="closeBoxartZoom" data-on-click="closeBoxartZoom" data-args='["$event"]'>
     <button type="button" class="modal-close" data-on-click="closeBoxartZoom" data-args='["$event"]' aria-label="{{ _('Close') }}">×</button>
-    <img class="modal-content boxart-zoom-image" id="boxartZoomImage" src="" alt="Game Cover">
+    <img class="modal-content boxart-zoom-image" id="boxartZoomImage" src="" alt="{{ _('Game Cover') }}">
     <div class="box-viewer" id="boxViewer" data-record='{{ box_faces|tojson }}'
          data-scans='{{ box_scans|tojson }}' hidden>
         <div class="box-viewer-stage" tabindex="0" role="img"

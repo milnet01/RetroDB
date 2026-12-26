@@ -400,7 +400,7 @@ async function scanTrophies() {
     
     btn.disabled = true;
     modal.classList.add('active');
-    status.textContent = 'Scanning trophy folders...';
+    status.textContent = {{ _('Scanning trophy folders...')|tojson }};
     progress.style.width = '30%';
     
     try {
@@ -415,13 +415,13 @@ async function scanTrophies() {
                 window.location.reload();
             }, 1000);
         } else {
-            status.textContent = 'Error: ' + data.error;
+            status.textContent = t({{ _('Error: {error}')|tojson }}, {error: data.error});
             setTimeout(() => {
                 modal.classList.remove('active');
             }, 2000);
         }
     } catch (error) {
-        status.textContent = 'Failed to scan: ' + error.message;
+        status.textContent = t({{ _('Failed to scan: {error}')|tojson }}, {error: error.message});
         setTimeout(() => {
             modal.classList.remove('active');
         }, 2000);

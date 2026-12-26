@@ -155,6 +155,34 @@ function formatHltbPlaytime(pending) {
 }
 
 /**
+ * One stored play time ('2.5 hrs', '42 mins') in the reader's language; any
+ * other text comes back as it is. The server twin is play_time_filter in
+ * services/template_filters.py.
+ * @param {string|null} value
+ * @returns {string|null}
+ */
+function playTimeValue(value) {
+    const m = /^(\d+(?:\.\d+)?) (hrs|mins)$/.exec(value || '');
+    if (!m) return value;
+    return m[2] === 'hrs' ? t('{n} hrs', {n: Number(m[1])}) : t('{n} mins', {n: Number(m[1])});
+}
+
+/**
+ * A whole stored play time ('Main: 2 hrs | 100%: 5 hrs') in the reader's
+ * language, '' for none. The server twin is play_time_text_filter.
+ * @param {string|null} estimate
+ * @returns {string}
+ */
+function playTimeText(estimate) {
+    const names = {'Main': t('Main Story'), 'Main+Extras': t('Main + Extras'),
+                   '100%': t('Completionist'), 'Average': t('Average')};
+    return (estimate || '').split('|').map(part => {
+        const [name, time] = part.trim().split(': ');
+        return time ? `${names[name] || name}: ${playTimeValue(time)}` : name;
+    }).join(' | ');
+}
+
+/**
  * The words that say where a saved or looked-up play time came from, as plain
  * text ('' for no known source). The server twin is play_time_source in
  * templates/_macros/game_page.html.
@@ -1366,6 +1394,8 @@ RetroDB.formatBytes = formatBytes;
 RetroDB.formatNumber = formatNumber;
 RetroDB.formatRatio = formatRatio;
 RetroDB.formatHltbPlaytime = formatHltbPlaytime;
+RetroDB.playTimeValue = playTimeValue;
+RetroDB.playTimeText = playTimeText;
 RetroDB.playTimeSourceText = playTimeSourceText;
 RetroDB.playTimeSourceHtml = playTimeSourceHtml;
 RetroDB.t = t;
@@ -1403,6 +1433,8 @@ window.formatNumber = formatNumber;
 window.formatRatio = formatRatio;
 window.escapeHtml = escapeHtml;
 window.formatHltbPlaytime = formatHltbPlaytime;
+window.playTimeValue = playTimeValue;
+window.playTimeText = playTimeText;
 window.playTimeSourceText = playTimeSourceText;
 window.playTimeSourceHtml = playTimeSourceHtml;
 window.failMessage = failMessage;

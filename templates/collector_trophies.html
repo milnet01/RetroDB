@@ -96,7 +96,7 @@
                 <div class="trophy-card-name">{{ trophy.name }}</div>
                 <div class="trophy-card-desc">{{ trophy.description }}</div>
                 {% if trophy.earned_at %}
-                <div class="trophy-card-earned">{% trans date=trophy.earned_at[:10] %}Earned {{ date }}{% endtrans %}</div>
+                <div class="trophy-card-earned">{% trans date=trophy.earned_at|tz('date') %}Earned {{ date }}{% endtrans %}</div>
                 {% else %}
                 <div class="trophy-card-progress-bar">
                     <div class="trophy-card-progress-fill"

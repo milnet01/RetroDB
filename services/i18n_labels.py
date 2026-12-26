@@ -59,13 +59,30 @@ _CANONICAL_LABEL_ANCHORS = (
     _('Sandbox'), _('Turn-Based'),
 )
 
+# Other fixed words the database or the config stores in English and a page
+# shows: a console's type, a person's role, a PSN trophy's rarity, the app's
+# own description. They take the same route as the field labels above.
+_STORED_WORD_ANCHORS = (
+    _('Console'), _('Handheld'), _('Computer'), _('Arcade'), _('Engine'),
+    _('Admin'), _('Editor'), _('Player'), _('Viewer'),
+    _('Common'), _('Rare'), _('Very Rare'), _('Ultra Rare'),
+    _('Retro Gaming ROM Library Manager'),
+)
+
+
+def N_(text):
+    """Mark an English text for the catalog and return it unchanged. For a
+    table read at import; the page translates it with gettext()."""
+    return text
+
+
 # Plain-string view of the same canonical set, for field_labels_map() to build
 # window.FIELD_LABELS. Derived from the anchors so the two never drift (str() of
 # a lazy_gettext proxy runs the translation, so it gives the English msgid only
 # while no request locale is active — as at import, where this line runs. Do not
 # reuse this str(anchor) inside a request, or import this module for the first
 # time there: the keys would come out translated).
-CANONICAL_LABELS = tuple(str(anchor) for anchor in _CANONICAL_LABEL_ANCHORS)
+CANONICAL_LABELS = tuple(str(anchor) for anchor in _CANONICAL_LABEL_ANCHORS + _STORED_WORD_ANCHORS)
 
 
 def display_field_value(field, value):

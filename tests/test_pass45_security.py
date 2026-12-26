@@ -573,7 +573,7 @@ class TestPass45_4XssSinks:
         # / main_extra / completionist.
         # timeRowsHtml draws the rows and escapes each value it is given.
         rows = body[body.index('timeRowsHtml(data) {'):body.index('updateSavedDisplay(ctx, data) {')]
-        assert 'escapeHtml(String(value))' in rows, (
+        assert 'escapeHtml(playTimeValue(String(value)))' in rows, (
             "game-modals.js must escape each time before innerHTML (Pass 45.4)"
         )
         for field in ('main_story', 'main_extra', 'completionist'):
