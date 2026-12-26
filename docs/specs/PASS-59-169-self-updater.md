@@ -114,8 +114,7 @@ below it.
 1. Name the database copy
    `database/backups/pre_update_<from>_to_<to>_<stamp>.db` (`db_backup`).
    The helper writes it once this process has stopped (§5.2), so it holds
-   what the job drain saves. The newest four `pre_update_*` copies already
-   there are kept and older ones deleted.
+   what the job drain saves. Backups named `pre_*` are never pruned.
 2. Write `.update/plan.json` (§5.1).
 3. Start the **new** version's helper, detached from this process:
    source `python <staging>/updater_apply.py <plan>`, standalone

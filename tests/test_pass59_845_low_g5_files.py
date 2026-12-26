@@ -184,21 +184,6 @@ def test_the_update_database_copy_is_flushed_before_it_is_named(tmp_path, monkey
     assert [os.path.basename(p).endswith('.partial') for p in flushed] == [True]
 
 
-def test_old_update_backups_are_pruned(tmp_path):
-    from services import updater
-    for i in range(7):
-        path = tmp_path / f'pre_update_{i}.db'
-        path.write_bytes(b'x')
-        os.utime(path, (1000 + i, 1000 + i))
-    (tmp_path / 'pre_restore_1.db').write_bytes(b'x')
-
-    updater._prune_update_backups(str(tmp_path))
-
-    assert sorted(os.listdir(tmp_path)) == [
-        'pre_restore_1.db', 'pre_update_3.db', 'pre_update_4.db',
-        'pre_update_5.db', 'pre_update_6.db']
-
-
 def test_a_second_source_of_one_chd_does_not_replace_it(
         admin_test_client, monkeypatch, tmp_path):
     import time
