@@ -242,7 +242,9 @@ REFERENCES games(id) ON DELETE CASCADE, added_at TEXT)`.
 ## 5. Invariants
 
 - **INV-1** — A game MobyGames finds costs a light search and the record
-  by id. A search that finds nothing may ask again (vowels left open, then
+  by id. A game with a saved `mobygames_id` costs the record alone, unless
+  its title or console does not match, or the scrape is a Full Re-scrape
+  (PASS-59-135). A search that finds nothing may ask again (vowels left open, then
   the longest word), so up to three searches come before the record. Applying it, or fetching it again within
   10 minutes, costs none.
   *Test:* `tests/test_scrape_mobygames.py`, a fallback run and apply

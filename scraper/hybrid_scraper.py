@@ -920,7 +920,7 @@ def _fallback_order(primary_source, sources_data, restrict_to_selected,
 def _run_fallbacks(metadata, result, sources_data, game, db_game_id,
                    primary_source, system_folder, secondary_sources,
                    restrict_to_selected, media_force, c, only_source=None,
-                   searched_empty=None):
+                   searched_empty=None, stored_moby_id=None):
     """Fill still-empty metadata fields from secondary scrapers.
 
     Iterates the user's configured scraper priority (minus the primary and
@@ -1005,6 +1005,7 @@ def _run_fallbacks(metadata, result, sources_data, game, db_game_id,
             'user_ticked': restrict_to_selected,
             'api_keys': fallback_settings.get('api_keys', {}),
             'searched_empty': searched_empty or {},
+            'stored_moby_id': stored_moby_id,
         }
         if fallback_scrapers and not only_source:
             _fill_listed_sales(metadata, result, system_folder, game_title)
@@ -1168,6 +1169,26 @@ def _fetch_rawg(lookup):
     return fetch_rawg(rawg_id, db_game_id=lookup['game_id']) if rawg_id else None
 
 
+def _stored_moby_record(lookup, fetch_moby):
+    """The record of the MobyGames id a scrape saved on this game, or None when
+    there is none or it is not this game's (PASS-59-135). It saves the search:
+    MobyGames' turns are what a bulk scrape waits for most."""
+    stored = lookup.get('stored_moby_id')
+    if not stored or _secondary_for('mobygames', lookup):
+        return None
+    folder = lookup['system_folder']
+    record = fetch_moby(stored, folder)
+    if not record:
+        return None
+    platform = moby_platform_id(folder)
+    on_platform = any(p.get('platform_id') == platform for p in record.get('platforms') or [])
+    if _pick_best_fallback([{'id': stored, 'name': record.get('title') or '',
+                             'platform_match': on_platform}], lookup['title']):
+        return record
+    logger.info(f"MobyGames: saved id {stored} is not '{lookup['title']}', searching")
+    return None
+
+
 def _fetch_mobygames(lookup):
     """MobyGames' record for the game, or None. A game passed over because the
     hour's allowance is spent, or the server is not answering, goes on the
@@ -1182,12 +1203,14 @@ def _fetch_mobygames(lookup):
     down = None
     if not service_limits.stopped(service_limits.MOBYGAMES):
         logger.info(f"Trying MobyGames fallback for: '{title}'")
-        try:
-            moby_id = _fallback_id('mobygames', 'MobyGames', lookup,
-                                   lambda: search_moby(title, folder, limit=5))
-        except SourceDown as e:
-            moby_id, down = None, e
-        record = fetch_moby(moby_id, folder) if moby_id else None
+        record = _stored_moby_record(lookup, fetch_moby)
+        if not record:
+            try:
+                moby_id = _fallback_id('mobygames', 'MobyGames', lookup,
+                                       lambda: search_moby(title, folder, limit=5))
+            except SourceDown as e:
+                moby_id, down = None, e
+            record = fetch_moby(moby_id, folder) if moby_id else None
     stop = service_limits.stopped(service_limits.MOBYGAMES)
     if record is None and stop and stop['reason'] in (service_limits.LIMIT_REACHED,
                                                       service_limits.UNAVAILABLE):
@@ -1900,6 +1923,8 @@ def apply_hybrid_metadata(db_game_id, primary_source, primary_id, system_folder,
                 primary_source, system_folder, secondary_sources,
                 restrict_to_selected, media_force, c, only_source=only_source,
                 searched_empty=searched_empty,
+                # Full Re-scrape looks every game up afresh.
+                stored_moby_id=None if force_overwrite else game.get('mobygames_id'),
             )
         _use_esde_rating(metadata, result)
 
