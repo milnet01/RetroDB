@@ -44,7 +44,8 @@ else:
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
     BUNDLE_DIR = BASE_DIR
 
-DB_PATH = os.environ.get('RETRODB_DB_PATH', os.path.join(BASE_DIR, "database", "roms.db"))
+# `or`: set but empty would open a temporary database that keeps nothing.
+DB_PATH = os.environ.get('RETRODB_DB_PATH') or os.path.join(BASE_DIR, "database", "roms.db")
 # Env-overridable so the test suite can be hard-isolated from real scraped media
 # (the media-cleanup helpers delete files under these roots). Unset in normal
 # use → identical behaviour to before.

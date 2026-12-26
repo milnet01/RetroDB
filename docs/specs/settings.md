@@ -66,8 +66,7 @@ as the JSON stores; it appears in the table for symmetry.
   - `RETRODB_SECRET_KEY` is read in `app.py:_get_secret_key()`, never in
     `config.py`. It has its own three-tier ladder — see Precedence.
 - **`data/settings.json`** — every UI-editable preference: paths
-  (`rom_path`, `esde_gamelists_path`, …), server port, theme, scraper
-  priority/enabled flags, notification timeouts (the household's, used by
+  (`rom_path`, `esde_gamelists_path`, …), server port, notification timeouts (the household's, used by
   anyone without their own in `user_settings.notification_timeouts`), naming
   convention, logging
   config, RetroArch launch settings. Full default set lives in
@@ -236,10 +235,11 @@ mid-write — a single crash mid-save would wipe every setting.
 Call `atomic_write_bytes` (or `atomic_write_text`) directly for secret-bearing
 writes — `.secret_key` and DB backups pass `mode=0o600`, and because step 3
 precedes step 4 the final path never exists at the default umask. Settings JSON
-goes through `atomic_write_json`, which takes the `0o644` default because the
-data dir's own permissions are the access boundary. Note `atomic_write_json`
-exposes no `mode` parameter: a JSON store that ever needs `0o600` must call
-`atomic_write_text` itself.
+goes through `atomic_write_json`, whose `mode` defaults to owner-only
+(`0o600`).
+
+Daily log files older than 30 days are removed at each server start
+(`log_manager.clear_old_logs`); the Settings button removes them sooner.
 
 ## Validator pattern
 
@@ -350,7 +350,7 @@ unless explicitly noted.
 | --- | --- | --- | --- |
 | `/api/settings` | GET | n/a | `data/settings.json` |
 | `/api/settings` | POST | `validate_settings_value` per key (Pass 32.2) | `data/settings.json` |
-| `/api/settings/reset` | POST | n/a (reset to `DEFAULT_SETTINGS`, keeping `setup_completed` and `rom_path`, PASS-59-265) | `data/settings.json` |
+| `/api/settings/reset` | POST | n/a (reset to `DEFAULT_SETTINGS`, keeping `setup_completed` and `rom_path`, PASS-59-265; applies live and returns `restart_required` for a changed port) | `data/settings.json` |
 | `/api/settings/paths` | GET | n/a | `data/settings.json` |
 | `/api/settings/paths` | POST | `validate_settings_path` (Pass 32.1) | `data/settings.json` |
 | `/api/settings/logging` | POST | `validate_settings_value('logging', …)` (Pass 45.11) | `data/settings.json` |
@@ -431,8 +431,7 @@ in the Settings page).
 4. **Decide on restart semantics.** List the key in
    `settings_manager.RESTART_REQUIRED_SETTINGS` if a restart is what makes
    the new value take effect — a startup-bound key like `server_port` must be
-   listed; a per-call reader may still be listed where a restart is the
-   conservative advice (`rom_path` is). A key with no reader at all is never
+   listed; a per-call reader is not. A key with no reader at all is never
    listed, because it should not be on the surface in the first place — that
    is step 0, and Known invariants states it.
 5. **Wire the UI.** Add the toggle to the relevant settings-page partial
@@ -513,12 +512,9 @@ before you assume either behaves like `settings.json`:
   merges by an explicit **key allowlist** (`priority`, `enabled`, `api_keys`,
   `minimum_match_score`, `match_mode`, `match_criteria`), so an unknown or
   retired key never reaches the loaded dict at all. Nothing to prune.
-- `rom_tools_config.json` — `routes/tools.py::load_rom_tools_config()` does a
-  blanket `defaults.update(saved)`, so a retired key **does** survive into the
-  loaded dict and gets re-saved, exactly as `settings.json` behaved before
-  `_RETIRED_SETTINGS`. It is inert (with the validator gone no POST can set
-  it again) but it will keep appearing in that store's GET response. Add the
-  analogue there if a retirement ever needs to be invisible.
+- `rom_tools_config.json` — `routes/tools.py::load_rom_tools_config()` drops
+  a key no validator knows and checks each saved value again, so a retired key
+  never reaches the loaded dict. Nothing to prune.
 
 ## Authentication
 
@@ -618,10 +614,9 @@ pure functions with no filesystem dependency.
   entry in `settings_manager.RESTART_REQUIRED_SETTINGS` must be a key that
   something actually reads, so that restarting genuinely results in the new
   value being used — `requires_restart()` reports it to the client and the
-  client tells the operator to restart. The bar is a real consumer, not a
-  startup-time one: `server_port` is startup-bound, while `rom_path` is read
-  per call (`settings_manager.get_effective_path`) and is listed only because
-  a restart is the conservative advice. **A key that is validated and stored
+  client tells the operator to restart. `server_port` is startup-bound;
+  `rom_path` is read per call (`settings_manager.get_effective_path`) and is
+  not listed. **A key that is validated and stored
   but never read at all does not belong on the settings surface** — wire it
   up or retire it (v3.23.1, which did one of each). Half machine-checked:
   `tests/test_settings_bind_config.py::test_every_restart_required_key_is_a_real_setting`
@@ -640,6 +635,8 @@ pure functions with no filesystem dependency.
   `settings.json.corrupt-<UTC timestamp>` and the save proceeds. If it parses
   now, the read failure was transient and the save is refused (returns
   `False`). Pinned by `tests/test_pass59_settings.py` (Pass 59.42).
+  The setup wizard does the same for an unreadable `scraper_settings.json`,
+  keeping it as `scraper_settings.json.corrupt-<UTC timestamp>`.
 - **The validator cross-check is one-directional.** The import-time guard is
   `set(DEFAULT_SETTINGS) - set(_VALIDATORS)`, so a default without a
   validator raises and a *validator without a default* does not. Retirements

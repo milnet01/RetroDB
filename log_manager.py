@@ -331,7 +331,10 @@ def get_log_files():
     for filename in sorted(os.listdir(LOGS_DIR), reverse=True):
         if filename.endswith('.log'):
             filepath = os.path.join(LOGS_DIR, filename)
-            stat = os.stat(filepath)
+            try:
+                stat = os.stat(filepath)
+            except OSError:
+                continue    # deleted while listing, or a broken link
             
             # Parse category and date from filename
             parts = filename.rsplit('_', 1)
