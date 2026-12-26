@@ -56,8 +56,10 @@ def _get_rom_path():
 
 def _inside_root(real_path, root_real):
     """Whether a resolved path is the root or below it. Boundary-aware: a bare
-    startswith() would let a sibling like /roms_other past /roms."""
-    return real_path == root_real or real_path.startswith(root_real + os.sep)
+    startswith() would let a sibling like /roms_other past /roms. A whole
+    drive, such as D:\\, already ends with the separator."""
+    prefix = root_real if root_real.endswith(os.sep) else root_real + os.sep
+    return real_path == root_real or real_path.startswith(prefix)
 
 
 # Create blueprint

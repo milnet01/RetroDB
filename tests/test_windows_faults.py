@@ -104,3 +104,13 @@ def test_duplicate_entries_show_the_file_name_of_a_windows_path(monkeypatch):
     monkeypatch.setattr(os.path, 'basename', ntpath.basename)
     [group] = duplicate_entries.find_groups()
     assert [g['file'] for g in group['games']] == ['Halo.exe', '123']
+
+
+# --- A ROM folder that is a whole drive --------------------------------------
+
+def test_a_folder_is_inside_a_root_that_ends_with_the_separator():
+    """'D:\\' on Windows, '/' here."""
+    from routes import tools
+    drive = os.path.abspath(os.sep)
+    assert tools._inside_root(os.path.join(drive, 'psx'), drive)
+    assert tools._inside_root(drive, drive)
