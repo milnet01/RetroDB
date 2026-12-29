@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=875 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=876 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -395,66 +395,6 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   User asked 2026-12-23 where to see the shots: ROM Tools > Screenshot
   Review (/tools/screenshot-review). Their judgement is still to come.
   **Layman:** A game's screenshots come from its own console, not from a version on another console.
-  Kind: implement.
-
-- 🚧 [PASS-59-169] **RetroDB updates itself from GitHub Releases (FEATURE, L).**
-  - **Status**: implemented in 3.33.0, not yet tried against a real
-    published release.
-  - **Asked** (user, 2026-10-27): a self-updater. Decided the same day:
-    check plus one-click install (never unattended), GitHub Releases as
-    the source, source and standalone installs both, spec then straight
-    to code with the code as the review.
-  - **Spec**: `docs/specs/PASS-59-169-self-updater.md`.
-  - **Shape**: `services/updater.py` checks
-    `releases/latest` (drafts stay invisible until published, so
-    publishing is the switch), downloads the asset for this install,
-    checks it against the release's SHA-256 file and unpacks it safely.
-    Install backs up the database and starts the NEW version's helper
-    (`updater_apply.py`, or `retrodb --apply-update`), which swaps files
-    after RetroDB exits, restarts, waits for `/health` to report the new
-    version and otherwise rolls files and database back. Settings >
-    System > Updates and an admin dashboard banner (`static/js/updates.js`).
-  - **Verify (still to do on real releases)**: publish a release after
-    this one ships, then update a source install and a standalone on
-    Linux and Windows from it; break one (a release whose program exits
-    at once) and see the rollback bring the old version back.
-
-  ---
-  2026-12-14: built in 3.33.0 (031d4162) and documented; set to in
-  progress because the real-release check under Verify is still owed.
-  **Layman:** RetroDB can download and install its own updates.
-  Kind: implement.
-
-- 🚧 [PASS-59-218] **Steam and Xbox imports keep what the services already send (enhancement, M).**
-  - **Status**: in-progress
-  - **Source**: PASS-59-162, 2026-10-31. Notes: ai_steam_xbox S1 to S7, X1 to X7. The library has no Steam or Xbox rows, and Xbox has no real reply, so the Xbox claims are unproven.
-  - **Problem**: `get_app_details` has no callers, so imports stay nearly empty. A title match never links the Steam ID, so no achievements. Play time is fetched then dropped. Xbox may stop at 100 games, and phone and PC titles may be filed as Xbox One.
-  - **Needs**: one real Xbox sign-in to test. Steam store data has real board ratings and a Metacritic score.
-  - **Decided** (user, 2026-11-02): Steam first, tested with the user's
-    own Steam account against a scratch database. Then the user is guided
-    through Microsoft's app registration and one Xbox sign-in;
-    `xbox_client_id` and `xbox_client_secret` are empty, so registration
-    comes first. Xbox fixes wait for real replies.
-  - **Progress** (2026-11-02): Steam built and run against the user's real account on a scratch database (8 games). `SteamSyncJob` fills empty fields once per game from the store, keeps play time in `platform_play_time`, and a Steam or Xbox title match now links its ID. Steam's date and genre are left out: DOOM 3 is dated 2007, its Steam release, and 7 of 8 genres are only Action. Also fixed: an admin's Fetch Library sent Steam the masked key.
-    - **Not done**: Steam's review summary (`appreviews?json=1`) answered with a web page, not data, so no user scores. S6 (achievement language) and the `hidden` flag are left. The S3 note's example was wrong: `generate_sort_title` pads numbers and does not move "The".
-    - **Next**: Xbox X1 to X7, after the user registers a Microsoft app and signs in once.
-  - **Progress** (2026-11-09): **Progress** (2026-11-09): X1-X7 carried out in PASS-59-261 (OpenXBL).
-    A live Xbox reply is still owed there.
-
-  ---
-  **Progress** (2026-11-16): Xbox confirmed live through PASS-59-261
-  (a638ecdb). Left: Steam's review summary (Steam answers with a web
-  page, not data), S6 achievement language, and the `hidden` flag.
-  Waiting-on (2026-12-14): Steam's review summary waits on Steam (it
-  answers with a web page, not data). S6 achievement language and the
-  hidden flag are not waiting on anything; they are small and still to
-  do.
-  Achievement text in the user's language and covered hidden achievements:
-  5231ebc4 and 35bcb979 (2026-12-24). Two new words wait for the
-  translation batch.
-  Only Steam's review summary is left, and Steam blocks it (checked
-  2026-12-26).
-  **Layman:** Steam and Xbox imports keep the extra details those services already send.
   Kind: implement.
 
 - ✅ [PASS-59-261] **Xbox import signs in with a free OpenXBL key, not an Azure app (feature, M).**
@@ -5271,6 +5211,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Photos each needs: front, back, both sides, top, underside, and a sharp
   close-up of the label; a folding one also open and closed.
   Waiting-on: the user's choice.
+  2026-12-29 (user): not a chosen few but every version of every console we
+  can, because this is a museum. Also wanted: a way to show how each console
+  evolved, saying what changed in the case and in the hardware inside.
+  Correction: the version buttons this item says exist are not in the app;
+  services/hardware_models.py returns one model per console. The page that
+  shows the versions is the next item.
+  No longer waiting on a choice of models. Still open: before or after 4.0.0.
   **Layman:** A console that was redesigned could show each of its looks in 3D, not only the first one.
   Kind: feature.
   Source: user-request-2026-12-02.
@@ -12211,6 +12158,30 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: gate run 2026-12-26.
 
+- 📋 [PASS-59-876] **Museum: show how each console evolved, version by version, with what changed outside and inside.**
+  User, 2026-12-29: plan a way to show the evolution of consoles and, where
+  possible, say what changed in the design of the case and in the hardware.
+  PASS-59-355 builds the 3D models; this item is the facts and the page, and
+  works with a photo, or with neither, until a model exists.
+  First step: the plan and mockups, shown to the user before any code.
+  Every stated change needs a named source; one with none is left out.
+  Plan, 2026-12-29 (waiting on the user's choice of layout):
+  1. Mockups in .hearth/mockups/console-evolution (local): A a row of
+     versions with the changes since the one before, B compare any two, C a
+     story to scroll. Recommended: A, with B behind its Compare button.
+  2. Facts: one file of versions per console, each with year, model number,
+     size, weight, power, and its outside and inside changes. Every change
+     names its source; what no source states is left out.
+  3. Build the page with the PlayStation 2 first, then add consoles a few at
+     a time, best known first. A console with one version shows no row.
+  4. Photos from Wikimedia Commons, circuit boards too, credited as now.
+  5. 3D models join their version as PASS-59-355 builds them.
+  Tried on the PlayStation 2: Sony's press releases and manuals gave most
+  sizes, weights and power figures; Wikipedia gave the chip changes.
+  **Layman:** Each console's page shows every version that was sold, side by side, and says what changed in its case and in the hardware inside.
+  Kind: feature.
+  Source: user-request-2026-12-29.
+
 ## 4.0.x — Fixes and new features for the web version
 
 After 4.0.0 the web version still gets bug fixes and, now and then, a good new feature (user, 2026-11-21), always as 4.0.x: the 4.0 updater treats 4.1.0 and up as the desktop app. Most work after 4.0.0 goes to the desktop app.
@@ -13463,6 +13434,70 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** The Windows test PC has neither 7-Zip nor chdman, so archives with accented names and real disc conversions were only checked with stand-ins.
   Kind: investigate.
   Source: Windows test run, 2026-12-26.
+
+- 🚧 [PASS-59-169] **RetroDB updates itself from GitHub Releases (FEATURE, L).**
+  - **Status**: implemented in 3.33.0, not yet tried against a real
+    published release.
+  - **Asked** (user, 2026-10-27): a self-updater. Decided the same day:
+    check plus one-click install (never unattended), GitHub Releases as
+    the source, source and standalone installs both, spec then straight
+    to code with the code as the review.
+  - **Spec**: `docs/specs/PASS-59-169-self-updater.md`.
+  - **Shape**: `services/updater.py` checks
+    `releases/latest` (drafts stay invisible until published, so
+    publishing is the switch), downloads the asset for this install,
+    checks it against the release's SHA-256 file and unpacks it safely.
+    Install backs up the database and starts the NEW version's helper
+    (`updater_apply.py`, or `retrodb --apply-update`), which swaps files
+    after RetroDB exits, restarts, waits for `/health` to report the new
+    version and otherwise rolls files and database back. Settings >
+    System > Updates and an admin dashboard banner (`static/js/updates.js`).
+  - **Verify (still to do on real releases)**: publish a release after
+    this one ships, then update a source install and a standalone on
+    Linux and Windows from it; break one (a release whose program exits
+    at once) and see the rollback bring the old version back.
+
+  ---
+  2026-12-14: built in 3.33.0 (031d4162) and documented; set to in
+  progress because the real-release check under Verify is still owed.
+  2026-12-29: moved to 4.0.x (user). The check under Verify needs a published
+  release newer than one that has the updater, so it follows 4.0.0.
+  **Layman:** RetroDB can download and install its own updates.
+  Kind: implement.
+
+- 🚧 [PASS-59-218] **Steam and Xbox imports keep what the services already send (enhancement, M).**
+  - **Status**: in-progress
+  - **Source**: PASS-59-162, 2026-10-31. Notes: ai_steam_xbox S1 to S7, X1 to X7. The library has no Steam or Xbox rows, and Xbox has no real reply, so the Xbox claims are unproven.
+  - **Problem**: `get_app_details` has no callers, so imports stay nearly empty. A title match never links the Steam ID, so no achievements. Play time is fetched then dropped. Xbox may stop at 100 games, and phone and PC titles may be filed as Xbox One.
+  - **Needs**: one real Xbox sign-in to test. Steam store data has real board ratings and a Metacritic score.
+  - **Decided** (user, 2026-11-02): Steam first, tested with the user's
+    own Steam account against a scratch database. Then the user is guided
+    through Microsoft's app registration and one Xbox sign-in;
+    `xbox_client_id` and `xbox_client_secret` are empty, so registration
+    comes first. Xbox fixes wait for real replies.
+  - **Progress** (2026-11-02): Steam built and run against the user's real account on a scratch database (8 games). `SteamSyncJob` fills empty fields once per game from the store, keeps play time in `platform_play_time`, and a Steam or Xbox title match now links its ID. Steam's date and genre are left out: DOOM 3 is dated 2007, its Steam release, and 7 of 8 genres are only Action. Also fixed: an admin's Fetch Library sent Steam the masked key.
+    - **Not done**: Steam's review summary (`appreviews?json=1`) answered with a web page, not data, so no user scores. S6 (achievement language) and the `hidden` flag are left. The S3 note's example was wrong: `generate_sort_title` pads numbers and does not move "The".
+    - **Next**: Xbox X1 to X7, after the user registers a Microsoft app and signs in once.
+  - **Progress** (2026-11-09): **Progress** (2026-11-09): X1-X7 carried out in PASS-59-261 (OpenXBL).
+    A live Xbox reply is still owed there.
+
+  ---
+  **Progress** (2026-11-16): Xbox confirmed live through PASS-59-261
+  (a638ecdb). Left: Steam's review summary (Steam answers with a web
+  page, not data), S6 achievement language, and the `hidden` flag.
+  Waiting-on (2026-12-14): Steam's review summary waits on Steam (it
+  answers with a web page, not data). S6 achievement language and the
+  hidden flag are not waiting on anything; they are small and still to
+  do.
+  Achievement text in the user's language and covered hidden achievements:
+  5231ebc4 and 35bcb979 (2026-12-24). Two new words wait for the
+  translation batch.
+  Only Steam's review summary is left, and Steam blocks it (checked
+  2026-12-26).
+  2026-12-29: moved to 4.0.x (user). Only Steam's review summary is left, and
+  Steam blocks it.
+  **Layman:** Steam and Xbox imports keep the extra details those services already send.
+  Kind: implement.
 
 ## Desktop milestone 1 — browse and play
 
