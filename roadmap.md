@@ -5165,6 +5165,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Commons hardware categories (a0760454); 193 of the 642 newer entries now
   have one. The walk ended early when Commons dropped the connection, after
   5,882 files. Turned down: wrong model, a remake, or no named photographer.
+  Progress (2026-12-30): 9 more credited photos from 173 new Commons names
+  (both Konami Justifiers, J-Cart, DS Rumble Pak and Memory Expansion Pak,
+  Randnet modem, SK-1100 twice, TeraDrive keyboard). 193 of the 642 newer
+  entries now carry a credit; the 193 given on 2026-12-27 counted six
+  uncredited pictures. The TeraDrive keyboard is renamed HTR-2106, its real
+  part number. The category walk now saves its place and can resume.
   **Layman:** More of the museum's controllers and add-ons get a picture, and consoles whose accessories were only half found get the rest.
   Kind: research.
   Source: user-request-2026-11-30.
