@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=876 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=877 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -5171,6 +5171,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   entries now carry a credit; the 193 given on 2026-12-27 counted six
   uncredited pictures. The TeraDrive keyboard is renamed HTR-2106, its real
   part number. The category walk now saves its place and can resume.
+  Progress (2026-12-30, second batch): 114 more credited photos (935de7c2),
+  from Openverse and Wikimedia Commons, each looked at beside its entry. 257 of
+  the 642 newer entries now carry a credit. Turned down where the photo showed
+  another product, such as the plain Circle Pad Pro for the XL one. Some older
+  shipped entries that had no photo have one now too.
   **Layman:** More of the museum's controllers and add-ons get a picture, and consoles whose accessories were only half found get the rest.
   Kind: research.
   Source: user-request-2026-11-30.
@@ -12184,6 +12189,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   5. 3D models join their version as PASS-59-355 builds them.
   Tried on the PlayStation 2: Sony's press releases and manuals gave most
   sizes, weights and power figures; Wikipedia gave the chip changes.
+  Shipped so far, 2026-12-30 (fd9c3cde): layout A with B behind Compare (user,
+  2026-12-29). PlayStation, PlayStation 2, Game Boy, Nintendo DS, NES and
+  Mega Drive (Genesis) are in, with a source for every change. The page walk at
+  1440 and 375 px found no problems. The other consoles follow after 4.0.0;
+  their facts go in data/museum_versions.json, and need no new code.
   **Layman:** Each console's page shows every version that was sold, side by side, and says what changed in its case and in the hardware inside.
   Kind: feature.
   Source: user-request-2026-12-29.
@@ -13504,6 +13514,17 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Steam blocks it.
   **Layman:** Steam and Xbox imports keep the extra details those services already send.
   Kind: implement.
+
+- 📋 [PASS-59-877] **Museum: some Genesis accessories are listed twice.**
+  Seen while adding photos: genesis/menacer-mk-1601 and menacer-1657-mk-1657;
+  sega-mouse-mk-1645 and mega-mouse-1658-mk-1658; 3-button-control-pad-1650-
+  1653-mk-1650 and sega-control-pad-1650; 6-button-control-pad-1470-1650-mk-1470
+  and 6-button-arcade-pad-mk-1470. Check first that each pair is one product,
+  and look for the same on other consoles. Merge into one entry, keeping the
+  better facts. An entry the user edited or assigned must keep its links.
+  **Layman:** The same Genesis pad, mouse and light gun appear twice in the museum under slightly different names.
+  Kind: fix.
+  Source: PASS-59-353 photo work, 2026-12-30.
 
 ## Desktop milestone 1 — browse and play
 
