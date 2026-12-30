@@ -177,7 +177,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Pop-up messages and dialogs show in your own language, not English.
   Kind: implement.
 
-- 📋 [PASS-59-111] **Make renewing the PSN sign-in painless (MEDIUM, M)**
+- ✅ [PASS-59-111] **Make renewing the PSN sign-in painless (MEDIUM, M)**
   - **Target**: the PSN setup in `templates/_settings_tabs/account.html`
     (NPSSO wizard, Copy NPSSO bookmarklet, paste auto-detect) and
     `services/jobs/psn_keepalive.py`, which renews a live session daily but
@@ -240,6 +240,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Progress (2026-12-26): the bulk refresh's progress line and errors are in
   the reader's language too (547aee57), and the server's sign-in error
   already was. Left: one real sign-in by the user, to judge how it feels.
+  Closed 2026-12-30 (user): the sign-in works; any trouble at the next
+  renewal is reported then as a new item.
   **Layman:** Renewing your PlayStation Network sign-in takes a few clicks instead of a hunt for a token.
   Kind: implement.
   Lanes: psn, ui.
@@ -394,6 +396,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   left to build.
   User asked 2026-12-23 where to see the shots: ROM Tools > Screenshot
   Review (/tools/screenshot-review). Their judgement is still to come.
+  2026-12-30 (user): will look through Screenshot Review first; stays
+  open.
   **Layman:** A game's screenshots come from its own console, not from a version on another console.
   Kind: implement.
 
@@ -4052,6 +4056,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   2026-12-14: Mega Drive / Master System and the PS3 case are built
   (6231209d, 78c7314f, d1402106, 04cfec8f, b79f3bde), so in progress;
   the other cases still need their photos.
+  User decisions 2026-12-30: the guessed sizes of the rarer cases stay as
+  they are for 4.0.0. The user will look at the PS3 case and say whether it
+  is right; that is all this item waits on before 4.0.0.
   **Layman:** Make each kind of 3D game box look like the real case, with its edges, finger holes and hanging tabs.
   Kind: research.
   Source: user-request-2026-11-21.
@@ -5115,6 +5122,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   and computers). Next in models351/STATUS.md: Game Gear, PS Vita, DS
   and Switch, which wait for cold reviews; the user paused new review
   lanes until 31 December.
+  2026-12-30: the user photographed their own Xbox One pad (Model 1537,
+  121 photos) and DualSense (red, 79 photos; model it in the white pack-in
+  colours). A Dreamcast pad follows. Xbox Series pad in build.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
@@ -5226,7 +5236,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   X, Atari Lynx II, Intellivision II, Commodore 64C.
   Photos each needs: front, back, both sides, top, underside, and a sharp
   close-up of the label; a folding one also open and closed.
-  Waiting-on: the user's choice.
+  Choice made: see the decisions below.
   2026-12-29 (user): not a chosen few but every version of every console we
   can, because this is a museum. Also wanted: a way to show how each console
   evolved, saying what changed in the case and in the hardware inside.
@@ -5234,6 +5244,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   services/hardware_models.py returns one model per console. The page that
   shows the versions is the next item.
   No longer waiting on a choice of models. Still open: before or after 4.0.0.
+  User decision 2026-12-30: the 3D models of redesigns come after 4.0.0.
   **Layman:** A console that was redesigned could show each of its looks in 3D, not only the first one.
   Kind: feature.
   Source: user-request-2026-12-02.
