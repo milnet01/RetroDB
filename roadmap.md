@@ -5176,6 +5176,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   the 642 newer entries now carry a credit. Turned down where the photo showed
   another product, such as the plain Circle Pad Pro for the XL one. Some older
   shipped entries that had no photo have one now too.
+  2026-12-30: third batch, twelve more photos (Game Genie for Game Boy,
+  CMD RAMLink, AMX Mouse, Mobile Adapter GB, Go!Cam and others), each
+  looked at and credited. The Commons category walk is finished and its
+  easy matches are used up. Left out: a Mockingboard photo (a modern
+  remake) and a PSP camera photo whose model could not be told.
   **Layman:** More of the museum's controllers and add-ons get a picture, and consoles whose accessories were only half found get the rest.
   Kind: research.
   Source: user-request-2026-11-30.
