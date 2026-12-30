@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 23:31+0200\n"
+"POT-Creation-Date: 2026-12-30 02:41+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zu\n"
@@ -277,7 +277,7 @@ msgstr "Ayikwazanga ukulanda idatha yezimpumelelo"
 
 #: routes/achievements.py:335 routes/controllers.py:169
 #: routes/controllers.py:242 routes/controllers.py:357 routes/museum.py:383
-#: routes/museum.py:478 routes/museum.py:540 routes/ra_sync.py:97
+#: routes/museum.py:511 routes/museum.py:573 routes/ra_sync.py:97
 #: routes/systems.py:104 routes/systems.py:186
 msgid "System not found"
 msgstr "Isistimu ayitholakali"
@@ -628,7 +628,7 @@ msgstr "Ukushintsha iphasiwedi akudingeki"
 msgid "No file provided"
 msgstr "Alikho ifayela elinikeziwe"
 
-#: routes/auth.py:707 routes/museum.py:849
+#: routes/auth.py:707 routes/museum.py:882
 msgid "No file selected"
 msgstr "Alikho ifayela elikhethiwe"
 
@@ -648,7 +648,7 @@ msgstr ""
 "Ukulayisha kwe-avatar kudinga i-Pillow; sicela ucele umqhubi ukuba afake "
 "izidingo zephrojekthi."
 
-#: routes/auth.py:752 routes/games.py:100 routes/museum.py:881
+#: routes/auth.py:752 routes/games.py:100 routes/museum.py:914
 msgid "Invalid image file"
 msgstr "Ifayela lesithombe elingavumelekile"
 
@@ -672,7 +672,7 @@ msgstr ""
 
 #: routes/bonus_discs.py:327 routes/bonus_discs.py:358
 #: routes/controllers.py:146 routes/controllers.py:214
-#: routes/controllers.py:392 routes/museum.py:546 routes/museum.py:591
+#: routes/controllers.py:392 routes/museum.py:579 routes/museum.py:624
 #: routes/settings.py:222 routes/settings.py:507 routes/settings.py:590
 #: routes/systems.py:178
 msgid "Request body must be a JSON object"
@@ -1460,8 +1460,8 @@ msgid "Controller \"%(name)s\" already exists"
 msgstr "Isilawuli \"%(name)s\" sesivele sikhona"
 
 #: routes/controllers.py:203 routes/controllers.py:233
-#: routes/controllers.py:283 routes/controllers.py:395 routes/museum.py:768
-#: routes/museum.py:842 routes/museum.py:919
+#: routes/controllers.py:283 routes/controllers.py:395 routes/museum.py:801
+#: routes/museum.py:875 routes/museum.py:952
 msgid "Controller not found"
 msgstr "Isilawuli asitholakali"
 
@@ -1538,7 +1538,7 @@ msgstr ""
 "I-RetroDB iphatha izilungiselelo zomdlalo ngamunye ku-DuckStation, PCSX2 "
 "ne-RPCS3 kuphela."
 
-#: routes/games.py:98 routes/museum.py:871
+#: routes/games.py:98 routes/museum.py:904
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "Ifayela likhulu kakhulu (> %(max)s MB)."
@@ -2126,83 +2126,83 @@ msgstr "Ama-handheld"
 msgid "Game engines"
 msgstr "Izinjini zemidlalo"
 
-#: routes/museum.py:482 routes/scraper.py:954
+#: routes/museum.py:515 routes/scraper.py:954
 msgid "No AI provider configured"
 msgstr "Akukho mhlinzeki we-AI olungiselelwe"
 
-#: routes/museum.py:491
+#: routes/museum.py:524
 #, python-format
 msgid "Unknown provider: %(provider)s"
 msgstr "Umhlinzeki ongaziwa: %(provider)s"
 
-#: routes/museum.py:505
+#: routes/museum.py:538
 msgid "Empty AI response"
 msgstr "Impendulo ye-AI engenalutho"
 
-#: routes/museum.py:512
+#: routes/museum.py:545
 msgid "No usable content in AI response"
 msgstr "Akukho okuqukethwe okusebenzisekayo empendulweni ye-AI"
 
-#: routes/museum.py:550
+#: routes/museum.py:583
 #, python-format
 msgid "The year must be between %(low)d and %(high)d."
 msgstr "Unyaka kumele ube phakathi kuka-%(low)d no-%(high)d."
 
-#: routes/museum.py:554
+#: routes/museum.py:587
 msgid "Units sold must be a whole number."
 msgstr "Amayunithi adayiswe kumele abe inombolo ephelele."
 
-#: routes/museum.py:556
+#: routes/museum.py:589
 msgid "Units sold is too large."
 msgstr "Inani lamayunithi athengisiwe likhulu kakhulu."
 
-#: routes/museum.py:561
+#: routes/museum.py:594
 #, python-format
 msgid "Keep this to %(limit)d characters."
 msgstr "Gcina lokhu kube nezinhlamvu ezingaphezu kwe-%(limit)d."
 
-#: routes/museum.py:789
+#: routes/museum.py:822
 msgid "Could not find a suitable image for this controller"
 msgstr "Ayikwazanga ukuthola isithombe esifanele lesi silawuli"
 
-#: routes/museum.py:806
+#: routes/museum.py:839
 msgid "No controllers found"
 msgstr "Akukho zilawuli ezitholakele"
 
-#: routes/museum.py:809
+#: routes/museum.py:842
 msgid "An image fetch is already running"
 msgstr "Ukulanda izithombe sekuvele kuyaqhubeka"
 
-#: routes/museum.py:845
+#: routes/museum.py:878
 msgid "No image file provided"
 msgstr "Alikho ifayela lesithombe elinikeziwe"
 
-#: routes/museum.py:861
+#: routes/museum.py:894
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "Ifayela likhulu kakhulu (%(size)s MB). Ubukhulu obukhulu ngu-%(max)s MB."
 
-#: routes/museum.py:874
+#: routes/museum.py:907
 msgid "File is too small"
 msgstr "Ifayela lincane kakhulu"
 
-#: routes/museum.py:891
+#: routes/museum.py:924
 msgid "Uploaded, but the background could not be removed."
 msgstr "Kulayishiwe, kodwa ingemuva alikwazanga ukususwa."
 
-#: routes/museum.py:898
+#: routes/museum.py:931
 msgid "Failed to process image"
 msgstr "Yehlulekile ukucubungula isithombe"
 
-#: routes/museum.py:922
+#: routes/museum.py:955
 msgid "No image to process"
 msgstr "Asikho isithombe esizocutshungulwa"
 
-#: routes/museum.py:926
+#: routes/museum.py:959
 msgid "Image file not found"
 msgstr "Ifayela lesithombe alitholakali"
 
-#: routes/museum.py:936 routes/museum.py:939 routes/museum.py:943
+#: routes/museum.py:969 routes/museum.py:972 routes/museum.py:976
 #: services/js_i18n_strings.py:821
 msgid "Background removal failed"
 msgstr "Ukukhishwa kwesizinda kwehlulekile"
@@ -5376,7 +5376,7 @@ msgstr ""
 "Qinisekisa ngaphambi kokugcina."
 
 #: services/js_i18n_strings.py:1115
-#: templates/museum/encyclopedia_system.html:55
+#: templates/museum/encyclopedia_system.html:56
 msgid "Memory"
 msgstr "Inkumbulo"
 
@@ -5881,7 +5881,7 @@ msgid "Processing..."
 msgstr "Iyacubungula..."
 
 #: services/js_i18n_strings.py:1228
-#: templates/museum/encyclopedia_system.html:55
+#: templates/museum/encyclopedia_system.html:56
 msgid "Processor speed"
 msgstr "Isivinini sesiprosesa"
 
@@ -6619,9 +6619,9 @@ msgstr "Iyavumelanisa: {processed} / {total}"
 #: templates/logs.html:731 templates/multi_disc_organizer.html:176
 #: templates/museum/encyclopedia_system.html:4
 #: templates/museum/gallery_system.html:4 templates/museum/hall_system.html:4
-#: templates/reports.html:427 templates/reports.html:504
-#: templates/reports.html:575 templates/reports.html:626
-#: templates/screenshot_review.html:68
+#: templates/museum/versions.html:62 templates/reports.html:427
+#: templates/reports.html:504 templates/reports.html:575
+#: templates/reports.html:626 templates/screenshot_review.html:68
 #: templates/steam_achievement_game.html:116 templates/versions_review.html:21
 #: templates/wishlist.html:73 templates/xbox_achievement_game.html:109
 msgid "System"
@@ -6901,7 +6901,7 @@ msgid "Unhandled rejection: {error}"
 msgstr "Ukwenqatshwa okungaphathwanga: {error}"
 
 #: services/js_i18n_strings.py:1432 templates/museum/_parts/facts.html:6
-#: templates/museum/encyclopedia_system.html:55
+#: templates/museum/encyclopedia_system.html:56
 msgid "Units sold"
 msgstr "Amayunithi adayiswe"
 
@@ -7111,7 +7111,7 @@ msgid "in queue"
 msgstr "kusekulayini"
 
 #: services/js_i18n_strings.py:1476
-#: templates/museum/encyclopedia_system.html:64
+#: templates/museum/encyclopedia_system.html:65
 msgid "not known"
 msgstr "akwaziwa"
 
@@ -8188,6 +8188,57 @@ msgstr ""
 #, python-format
 msgid "RetroArch core not found: %(path)s"
 msgstr "I-core ye-RetroArch ayitholakalanga: %(path)s"
+
+#: services/museum_versions.py:21 templates/game_detail.html:236
+msgid "Front"
+msgstr "Ngaphambili"
+
+#: services/museum_versions.py:21 templates/game_detail.html:235
+#: templates/game_detail.html:237 templates/setup.html:131
+#: templates/setup.html:156 templates/setup.html:202 templates/setup.html:290
+#: templates/setup.html:306
+msgid "Back"
+msgstr "Emuva"
+
+#: services/museum_versions.py:21 templates/museum/versions.html:111
+#: templates/museum/versions.html:171
+msgid "Inside"
+msgstr "Ngaphakathi"
+
+#: services/museum_versions.py:25
+msgid "Screen"
+msgstr "Isikrini"
+
+#: services/museum_versions.py:26
+msgid "Loading a game"
+msgstr "Ukulayisha umdlalo"
+
+#: services/museum_versions.py:27
+msgid "Power supply"
+msgstr "Umphakeli wamandla"
+
+#: services/museum_versions.py:28
+msgid "Network socket"
+msgstr "Isokhethi yenethiwekhi"
+
+#: services/museum_versions.py:29
+msgid "Main chips"
+msgstr "Ama-chip amakhulu"
+
+#: services/museum_versions.py:75 templates/analytics.html:661
+#: templates/chd_converter.html:219 templates/chd_verify.html:235
+#: templates/museum/versions.html:149 templates/recycle_bin.html:46
+#: templates/reports.html:632 templates/settings.html:3019
+msgid "Size"
+msgstr "Usayizi"
+
+#: services/museum_versions.py:76 templates/museum/versions.html:150
+msgid "Weight"
+msgstr "Isisindo"
+
+#: services/museum_versions.py:77 templates/museum/versions.html:151
+msgid "Power"
+msgstr "Amandla asetshenziswayo"
 
 #: services/player.py:315
 #, python-format
@@ -9468,12 +9519,6 @@ msgstr "Imidlalo Emikhulu Kunayo Yonke"
 #: templates/game_imports.html:410 templates/logs.html:789
 msgid "Game"
 msgstr "Umdlalo"
-
-#: templates/analytics.html:661 templates/chd_converter.html:219
-#: templates/chd_verify.html:235 templates/recycle_bin.html:46
-#: templates/reports.html:632 templates/settings.html:3019
-msgid "Size"
-msgstr "Usayizi"
 
 #: templates/analytics.html:1520
 msgid "1 Player"
@@ -10985,8 +11030,8 @@ msgstr "Iphutha lokusesha imidlalo."
 
 #: templates/_settings_tabs/customization.html:5
 #: templates/_settings_tabs/customization.html:12 templates/controllers.html:5
-#: templates/controllers.html:135 templates/museum/encyclopedia_system.html:87
-#: templates/museum/hall_system.html:44 templates/museum/hall_system.html:55
+#: templates/controllers.html:135 templates/museum/encyclopedia_system.html:88
+#: templates/museum/hall_system.html:45 templates/museum/hall_system.html:56
 msgid "Controllers"
 msgstr "Izilawuli"
 
@@ -11089,7 +11134,7 @@ msgstr "isb., 1992"
 
 #: templates/controllers.html:232 templates/controllers.html:298
 #: templates/museum/_parts/controllers.html:71
-#: templates/museum/gallery_system.html:95
+#: templates/museum/gallery_system.html:96
 msgid "Button Layout"
 msgstr "Isakhiwo Sezinkinobho"
 
@@ -11930,9 +11975,10 @@ msgstr "Susa umdlalo ku-database"
 #: templates/game_detail.html:190 templates/game_detail.html:206
 #: templates/game_detail.html:227 templates/museum/_parts/controllers.html:30
 #: templates/museum/_parts/hw_picture.html:17
-#: templates/museum/encyclopedia_system.html:98
+#: templates/museum/encyclopedia_system.html:99
 #: templates/museum/gallery_system.html:25
-#: templates/museum/gallery_system.html:84 templates/museum/hall.html:106
+#: templates/museum/gallery_system.html:85 templates/museum/hall.html:106
+#: templates/museum/versions.html:24
 #, python-format
 msgid "Enlarge %(name)s"
 msgstr "Khulisa %(name)s"
@@ -11953,16 +11999,6 @@ msgstr "Ingemuva lebhokisi"
 #: templates/game_detail.html:234 templates/game_detail.html:235
 msgid "Show the back of the box"
 msgstr "Bonisa ingemuva lebhokisi"
-
-#: templates/game_detail.html:235 templates/game_detail.html:237
-#: templates/setup.html:131 templates/setup.html:156 templates/setup.html:202
-#: templates/setup.html:290 templates/setup.html:306
-msgid "Back"
-msgstr "Emuva"
-
-#: templates/game_detail.html:236
-msgid "Front"
-msgstr "Ngaphambili"
 
 #: templates/game_detail.html:236
 msgid "Show the front of the box"
@@ -20705,6 +20741,7 @@ msgid "Compare %(name)s"
 msgstr "Qhathanisa i-%(name)s"
 
 #: templates/museum/encyclopedia.html:20 templates/museum/encyclopedia.html:79
+#: templates/museum/versions.html:82
 msgid "Compare"
 msgstr "Qhathanisa"
 
@@ -20716,7 +20753,7 @@ msgstr "Yiya ohlwini lwohlamvu"
 msgid "Family lines"
 msgstr "Imigqa yemindeni"
 
-#: templates/museum/encyclopedia.html:54
+#: templates/museum/encyclopedia.html:54 templates/museum/versions.html:95
 msgid "Side by side"
 msgstr "Eceleni kwenye"
 
@@ -20733,42 +20770,42 @@ msgid "Compare tray"
 msgstr "Ithreyi yokuqhathanisa"
 
 #: templates/museum/_parts/specs.html:4
-#: templates/museum/encyclopedia_system.html:36
+#: templates/museum/encyclopedia_system.html:37
 msgid "Technical Specifications"
 msgstr "Imininingwane Yezobuchwepheshe"
 
-#: templates/museum/encyclopedia_system.html:47
+#: templates/museum/encyclopedia_system.html:48
 msgid "Fact box"
 msgstr "Ibhokisi lamaqiniso"
 
-#: templates/museum/encyclopedia_system.html:54
+#: templates/museum/encyclopedia_system.html:55
 msgid "Against its rival"
 msgstr "Uma kuqhathaniswa nesilingani sayo"
 
 #: templates/museum/_parts/top_games.html:3
-#: templates/museum/encyclopedia_system.html:75
-#: templates/museum/hall_system.html:43
+#: templates/museum/encyclopedia_system.html:76
+#: templates/museum/hall_system.html:44
 msgid "Top 10 Games"
 msgstr "Imidlalo Engu-10 Ephezulu"
 
 #: templates/museum/_parts/top_games.html:28
-#: templates/museum/encyclopedia_system.html:79
-#: templates/museum/gallery_system.html:120
+#: templates/museum/encyclopedia_system.html:80
+#: templates/museum/gallery_system.html:121
 msgid "AI suggested"
 msgstr "Iphakanyiswe yi-AI"
 
-#: templates/museum/encyclopedia_system.html:88
-#: templates/museum/hall_system.html:45 templates/museum/hall_system.html:60
+#: templates/museum/encyclopedia_system.html:89
+#: templates/museum/hall_system.html:46 templates/museum/hall_system.html:61
 msgid "Peripherals"
 msgstr "Okunye okuxhumekayo"
 
-#: templates/museum/encyclopedia_system.html:114
-#: templates/museum/gallery_system.html:126
-#: templates/museum/hall_system.html:46 templates/museum/hall_system.html:66
+#: templates/museum/encyclopedia_system.html:115
+#: templates/museum/gallery_system.html:127
+#: templates/museum/hall_system.html:47 templates/museum/hall_system.html:67
 msgid "In my library"
 msgstr "Emtapweni wami"
 
-#: templates/museum/encyclopedia_system.html:119
+#: templates/museum/encyclopedia_system.html:120
 msgid "See also"
 msgstr "Bheka nalokhu"
 
@@ -20805,33 +20842,33 @@ msgid "Open my games for it"
 msgstr "Vula imidlalo yami yayo"
 
 #: templates/museum/_parts/hw_picture.html:25
-#: templates/museum/gallery_system.html:46
+#: templates/museum/gallery_system.html:47
 msgid "Turn it with your mouse or finger, or the arrow keys."
 msgstr "Yiphendulele ngegundane noma ngomunwe, noma ngokhiye bemicibisholo."
 
 #: templates/museum/_parts/history.html:5
-#: templates/museum/gallery_system.html:53 templates/museum/hall_system.html:41
+#: templates/museum/gallery_system.html:54 templates/museum/hall_system.html:42
 msgid "History"
 msgstr "Umlando"
 
-#: templates/museum/gallery_system.html:62
+#: templates/museum/gallery_system.html:63
 msgid "Exhibit label"
 msgstr "Ilebuli yombukiso"
 
-#: templates/museum/gallery_system.html:72
+#: templates/museum/gallery_system.html:73
 msgid "Display case: controllers"
 msgstr "Ikhabethe lokubukisa: izilawuli"
 
-#: templates/museum/gallery_system.html:73
+#: templates/museum/gallery_system.html:74
 msgid "Display case: add-ons and peripherals"
 msgstr "Ikhabethe lokubukisa: izengezo nokunye okuxhumekayo"
 
-#: templates/museum/gallery_system.html:109
+#: templates/museum/gallery_system.html:110
 msgid "On show from my library: the top 10"
 msgstr "Kubukiswa emtapweni wami: eziyi-10 eziphezulu"
 
-#: templates/museum/gallery_system.html:129
-#: templates/museum/hall_system.html:70
+#: templates/museum/gallery_system.html:130
+#: templates/museum/hall_system.html:71
 msgid "Before and after"
 msgstr "Ngaphambi nangemva"
 
@@ -20885,13 +20922,141 @@ msgid "View Library (%(count)s)"
 msgstr "Buka Umtapo (%(count)s)"
 
 #: templates/museum/_parts/not_found.html:5
-#: templates/museum/_parts/related.html:10 templates/museum/hall_system.html:32
+#: templates/museum/_parts/related.html:10 templates/museum/hall_system.html:33
 msgid "Back to Museum"
 msgstr "Buyela Kwimnyuziyamu"
 
-#: templates/museum/hall_system.html:42
+#: templates/museum/hall_system.html:43
 msgid "Specifications"
 msgstr "Imininingwane"
+
+#: templates/museum/versions.html:10
+msgid "Not known yet"
+msgstr "Akukaziwa okwamanje"
+
+#: templates/museum/versions.html:26
+msgid "No free photo of this version yet"
+msgstr "Asikho isithombe samahhala sale nguqulo okwamanje"
+
+#: templates/museum/versions.html:40
+msgid "New:"
+msgstr "Okusha:"
+
+#: templates/museum/versions.html:40
+msgid "Gone:"
+msgstr "Okususiwe:"
+
+#: templates/museum/versions.html:40
+msgid "Changed:"
+msgstr "Okushintshile:"
+
+#: templates/museum/versions.html:42
+#, python-format
+msgid "Source: %(name)s"
+msgstr "Umthombo: %(name)s"
+
+#: templates/museum/versions.html:47
+msgid "No change found in our sources"
+msgstr "Alukho ushintsho olutholakele emithonjeni yethu"
+
+#: templates/museum/versions.html:55
+#, python-format
+msgid "Front view of %(name)s"
+msgstr "Umbono wangaphambili we-%(name)s"
+
+#: templates/museum/versions.html:62
+msgid "Every version"
+msgstr "Zonke izinguqulo"
+
+#: templates/museum/versions.html:70
+#, python-format
+msgid "%(name)s: every version"
+msgstr "%(name)s: zonke izinguqulo"
+
+#: templates/museum/versions.html:73
+msgid "Choose any two. The rows that differ are marked."
+msgstr "Khetha noma yiziphi ezimbili. Imigqa ehlukile imakiwe."
+
+#: templates/museum/versions.html:75
+msgid "First version"
+msgstr "Inguqulo yokuqala"
+
+#: templates/museum/versions.html:75
+msgid "Second version"
+msgstr "Inguqulo yesibili"
+
+#: templates/museum/versions.html:101
+msgid "(changed)"
+msgstr "(kushintshile)"
+
+#: templates/museum/versions.html:107
+msgid "Every change between them"
+msgstr "Zonke izinguquko eziphakathi kwazo"
+
+#: templates/museum/versions.html:109
+msgid "Choose two different versions."
+msgstr "Khetha izinguqulo ezimbili ezihlukene."
+
+#: templates/museum/versions.html:111 templates/museum/versions.html:171
+msgid "Outside"
+msgstr "Ngaphandle"
+
+#: templates/museum/versions.html:114
+msgid "Back to every version"
+msgstr "Buyela kuzo zonke izinguqulo"
+
+#: templates/museum/versions.html:119
+msgid "Pick a version to see it and what changed since the one before."
+msgstr "Khetha inguqulo ukuze uyibone nalokho okushintshile kusukela kwedlule."
+
+#: templates/museum/versions.html:120
+msgid "Versions"
+msgstr "Izinguqulo"
+
+#: templates/museum/versions.html:126
+msgid "No photo yet"
+msgstr "Asikho isithombe okwamanje"
+
+#: templates/museum/versions.html:137
+msgid "Photos"
+msgstr "Izithombe"
+
+#: templates/museum/versions.html:157
+#, python-format
+msgid "Size, weight and power from: %(name)s"
+msgstr "Usayizi, isisindo namandla kusuka ku: %(name)s"
+
+#: templates/museum/versions.html:161
+msgid "Filled: this version. Dashed: the first one. Same scale."
+msgstr ""
+"Okugcwalisiwe: le nguqulo. Imigqa enqamukile: eyokuqala. Isikali "
+"esifanayo."
+
+#: templates/museum/versions.html:163
+msgid "Compare two versions"
+msgstr "Qhathanisa izinguqulo ezimbili"
+
+#: templates/museum/versions.html:167
+#, python-format
+msgid "What changed since %(year)s (%(model)s)"
+msgstr "Okushintshile kusukela ngo-%(year)s (%(model)s)"
+
+#: templates/museum/versions.html:167
+msgid "What it started with"
+msgstr "Eyaqala ngakho"
+
+#: templates/museum/versions.html:174
+msgid "Older"
+msgstr "Endala"
+
+#: templates/museum/versions.html:175
+msgid "Newer"
+msgstr "Entsha"
+
+#: templates/museum/versions.html:176
+#, python-format
+msgid "Back to %(name)s"
+msgstr "Buyela ku-%(name)s"
 
 #: templates/museum/_parts/browse_foot.html:6
 msgid "Scan your ROM library first to populate the museum."
@@ -21255,6 +21420,11 @@ msgstr ""
 "Ayikho idatha yemidlalo ephezulu etholakalayo. Khiqiza okuqukethwe ukuze "
 "uthole imidlalo ephezulu ephakanyiswe yi-AI, noma wengeze imidlalo "
 "enamaphuzu wabagxeki emtapweni wakho."
+
+#: templates/museum/_parts/versions_link.html:3
+#, python-format
+msgid "See all %(count)s versions"
+msgstr "Bona zonke izinguqulo ezingu-%(count)s"
 
 #: templates/museum/_parts/view_switch.html:2
 msgid "Museum view"

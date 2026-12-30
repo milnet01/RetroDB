@@ -28,6 +28,7 @@
                     {% trans count=game_count|format_number %}View Library ({{ count }}){% endtrans %}
                 </a>
                 {% endif %}
+                {% include 'museum/_parts/versions_link.html' %}
                 {% include 'museum/_parts/edit_buttons.html' %}
                 <a href="{{ url_for('museum.museum') }}" class="btn btn-ghost">{{ _('Back to Museum') }}</a>
             </div>

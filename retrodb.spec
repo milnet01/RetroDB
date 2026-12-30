@@ -188,6 +188,8 @@ DATAS = [
     # PASS-59-181 — the museum shipped with the app, filled into a new
     # database at startup (services/museum_seed.py).
     ('data/museum_seed.json', 'data'),
+    # How each console evolved, version by version (services/museum_versions.py).
+    ('data/museum_versions.json', 'data'),
     # PASS-59-326 — the console colours a built 3D box's spine is printed in;
     # without it every generated spine falls back to grey.
     ('services/box3d/case_colors.json', 'services/box3d'),

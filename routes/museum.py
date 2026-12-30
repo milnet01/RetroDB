@@ -23,7 +23,7 @@ from services.image_utils import ALLOWED_IMAGE_FORMATS
 from services.auth import login_required, editor_required
 from services.jobs.base import _commit_with_retry
 from services.system_catalog import SYSTEM_SPECS
-from services import hardware_models, museum_views
+from services import hardware_models, museum_versions, museum_views
 
 logger = logging.getLogger(__name__)
 
@@ -454,7 +454,40 @@ def museum_system(system_id):
                            top_games=top_games,
                            controllers=controllers,
                            peripherals=peripherals,
+                           version_count=len(museum_versions.for_system(folder)),
                            game_count=game_count)
+
+
+@bp.route('/museum/<int:system_id>/versions')
+@login_required
+def museum_system_versions(system_id):
+    """How one console evolved (PASS-59-876): ?v= picks a version, ?a= and ?b=
+    compare two. An unknown version falls back to the first, an unknown ?b= to
+    the last."""
+    system = get_request_db().execute(
+        "SELECT id, name, folder FROM systems WHERE id = ?", (system_id,)).fetchone()
+    versions = museum_versions.for_system(system['folder']) if system else ()
+    if not versions:
+        return render_template('museum/versions.html', system=None), 404
+
+    sizes = [v['size'] for v in versions if v.get('size')]
+    page = {'system': system, 'versions': versions, 'photos': museum_versions.PHOTOS,
+            'photo_dir': museum_versions.PHOTO_DIR,
+            'widest': max((s[0] for s in sizes), default=0),
+            'tallest': max((s[1] for s in sizes), default=0)}
+    if 'a' in request.args or 'b' in request.args:
+        a = museum_versions.position(versions, request.args.get('a'))
+        b = museum_versions.position(versions, request.args.get('b'), default=len(versions) - 1)
+        return render_template('museum/versions.html', **page, a=a, b=b,
+                               rows=museum_versions.compare_rows(versions[a], versions[b]),
+                               outside=museum_versions.changes_between(versions, a, b, 'outside'),
+                               inside=museum_versions.changes_between(versions, a, b, 'inside'))
+    n = museum_versions.position(versions, request.args.get('v'))
+    shot = request.args.get('photo')
+    if shot not in versions[n]['photos']:
+        shot = next(iter(versions[n]['photos']), None)
+    return render_template('museum/versions.html', **page, n=n, shot=shot,
+                           features=museum_versions.FEATURES)
 
 
 # =============================================================================

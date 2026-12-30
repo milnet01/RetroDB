@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 23:31+0200\n"
+"POT-Creation-Date: 2026-12-30 02:41+0200\n"
 "PO-Revision-Date: 2026-07-01 09:16+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hant\n"
@@ -268,7 +268,7 @@ msgstr "無法取得成就資料"
 
 #: routes/achievements.py:335 routes/controllers.py:169
 #: routes/controllers.py:242 routes/controllers.py:357 routes/museum.py:383
-#: routes/museum.py:478 routes/museum.py:540 routes/ra_sync.py:97
+#: routes/museum.py:511 routes/museum.py:573 routes/ra_sync.py:97
 #: routes/systems.py:104 routes/systems.py:186
 msgid "System not found"
 msgstr "未找到系統"
@@ -617,7 +617,7 @@ msgstr "無需更改密碼"
 msgid "No file provided"
 msgstr "未提供檔案"
 
-#: routes/auth.py:707 routes/museum.py:849
+#: routes/auth.py:707 routes/museum.py:882
 msgid "No file selected"
 msgstr "未選擇檔案"
 
@@ -635,7 +635,7 @@ msgid ""
 "project requirements."
 msgstr "上傳頭像需要 Pillow；請聯絡操作員安裝專案相依套件。"
 
-#: routes/auth.py:752 routes/games.py:100 routes/museum.py:881
+#: routes/auth.py:752 routes/games.py:100 routes/museum.py:914
 msgid "Invalid image file"
 msgstr "無效的圖片檔案"
 
@@ -657,7 +657,7 @@ msgstr "額外光碟可連結到一款主遊戲,且僅限一層"
 
 #: routes/bonus_discs.py:327 routes/bonus_discs.py:358
 #: routes/controllers.py:146 routes/controllers.py:214
-#: routes/controllers.py:392 routes/museum.py:546 routes/museum.py:591
+#: routes/controllers.py:392 routes/museum.py:579 routes/museum.py:624
 #: routes/settings.py:222 routes/settings.py:507 routes/settings.py:590
 #: routes/systems.py:178
 msgid "Request body must be a JSON object"
@@ -1440,8 +1440,8 @@ msgid "Controller \"%(name)s\" already exists"
 msgstr "手把「%(name)s」已存在"
 
 #: routes/controllers.py:203 routes/controllers.py:233
-#: routes/controllers.py:283 routes/controllers.py:395 routes/museum.py:768
-#: routes/museum.py:842 routes/museum.py:919
+#: routes/controllers.py:283 routes/controllers.py:395 routes/museum.py:801
+#: routes/museum.py:875 routes/museum.py:952
 msgid "Controller not found"
 msgstr "未找到手把"
 
@@ -1512,7 +1512,7 @@ msgstr "該值不在可選項中。"
 msgid "RetroDB manages per-game settings for DuckStation, PCSX2 and RPCS3 only."
 msgstr "RetroDB 僅為 DuckStation、PCSX2 和 RPCS3 管理個別遊戲的設定。"
 
-#: routes/games.py:98 routes/museum.py:871
+#: routes/games.py:98 routes/museum.py:904
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "檔案過大（> %(max)s MB）。"
@@ -2080,83 +2080,83 @@ msgstr "掌上型主機"
 msgid "Game engines"
 msgstr "遊戲引擎"
 
-#: routes/museum.py:482 routes/scraper.py:954
+#: routes/museum.py:515 routes/scraper.py:954
 msgid "No AI provider configured"
 msgstr "未配置 AI 提供方"
 
-#: routes/museum.py:491
+#: routes/museum.py:524
 #, python-format
 msgid "Unknown provider: %(provider)s"
 msgstr "未知來源：%(provider)s"
 
-#: routes/museum.py:505
+#: routes/museum.py:538
 msgid "Empty AI response"
 msgstr "AI 回應為空"
 
-#: routes/museum.py:512
+#: routes/museum.py:545
 msgid "No usable content in AI response"
 msgstr "AI 回應中沒有可用內容"
 
-#: routes/museum.py:550
+#: routes/museum.py:583
 #, python-format
 msgid "The year must be between %(low)d and %(high)d."
 msgstr "年份必須介於 %(low)d 和 %(high)d 之間。"
 
-#: routes/museum.py:554
+#: routes/museum.py:587
 msgid "Units sold must be a whole number."
 msgstr "銷售數量必須是整數。"
 
-#: routes/museum.py:556
+#: routes/museum.py:589
 msgid "Units sold is too large."
 msgstr "售出數量過大。"
 
-#: routes/museum.py:561
+#: routes/museum.py:594
 #, python-format
 msgid "Keep this to %(limit)d characters."
 msgstr "請限制在 %(limit)d 個字元以內。"
 
-#: routes/museum.py:789
+#: routes/museum.py:822
 msgid "Could not find a suitable image for this controller"
 msgstr "未能為此手把找到合適的圖片"
 
-#: routes/museum.py:806
+#: routes/museum.py:839
 msgid "No controllers found"
 msgstr "未找到任何手把"
 
-#: routes/museum.py:809
+#: routes/museum.py:842
 msgid "An image fetch is already running"
 msgstr "圖片擷取已在執行"
 
-#: routes/museum.py:845
+#: routes/museum.py:878
 msgid "No image file provided"
 msgstr "未提供圖片檔案"
 
-#: routes/museum.py:861
+#: routes/museum.py:894
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "檔案過大（%(size)s MB）。上限為 %(max)s MB。"
 
-#: routes/museum.py:874
+#: routes/museum.py:907
 msgid "File is too small"
 msgstr "檔案太小"
 
-#: routes/museum.py:891
+#: routes/museum.py:924
 msgid "Uploaded, but the background could not be removed."
 msgstr "已上傳，但無法移除背景。"
 
-#: routes/museum.py:898
+#: routes/museum.py:931
 msgid "Failed to process image"
 msgstr "處理圖片失敗"
 
-#: routes/museum.py:922
+#: routes/museum.py:955
 msgid "No image to process"
 msgstr "沒有可處理的圖片"
 
-#: routes/museum.py:926
+#: routes/museum.py:959
 msgid "Image file not found"
 msgstr "未找到圖片檔案"
 
-#: routes/museum.py:936 routes/museum.py:939 routes/museum.py:943
+#: routes/museum.py:969 routes/museum.py:972 routes/museum.py:976
 #: services/js_i18n_strings.py:821
 msgid "Background removal failed"
 msgstr "背景移除失敗"
@@ -5194,7 +5194,7 @@ msgid ""
 msgstr "透過備用標題「{term}」比對——來源將其列為「{name}」。請在儲存前確認。"
 
 #: services/js_i18n_strings.py:1115
-#: templates/museum/encyclopedia_system.html:55
+#: templates/museum/encyclopedia_system.html:56
 msgid "Memory"
 msgstr "記憶體"
 
@@ -5685,7 +5685,7 @@ msgid "Processing..."
 msgstr "正在處理…"
 
 #: services/js_i18n_strings.py:1228
-#: templates/museum/encyclopedia_system.html:55
+#: templates/museum/encyclopedia_system.html:56
 msgid "Processor speed"
 msgstr "處理器速度"
 
@@ -6391,9 +6391,9 @@ msgstr "同步中：{processed} / {total}"
 #: templates/logs.html:731 templates/multi_disc_organizer.html:176
 #: templates/museum/encyclopedia_system.html:4
 #: templates/museum/gallery_system.html:4 templates/museum/hall_system.html:4
-#: templates/reports.html:427 templates/reports.html:504
-#: templates/reports.html:575 templates/reports.html:626
-#: templates/screenshot_review.html:68
+#: templates/museum/versions.html:62 templates/reports.html:427
+#: templates/reports.html:504 templates/reports.html:575
+#: templates/reports.html:626 templates/screenshot_review.html:68
 #: templates/steam_achievement_game.html:116 templates/versions_review.html:21
 #: templates/wishlist.html:73 templates/xbox_achievement_game.html:109
 msgid "System"
@@ -6643,7 +6643,7 @@ msgid "Unhandled rejection: {error}"
 msgstr "未處理的拒絕:{error}"
 
 #: services/js_i18n_strings.py:1432 templates/museum/_parts/facts.html:6
-#: templates/museum/encyclopedia_system.html:55
+#: templates/museum/encyclopedia_system.html:56
 msgid "Units sold"
 msgstr "銷售數量"
 
@@ -6845,7 +6845,7 @@ msgid "in queue"
 msgstr "在佇列中"
 
 #: services/js_i18n_strings.py:1476
-#: templates/museum/encyclopedia_system.html:64
+#: templates/museum/encyclopedia_system.html:65
 msgid "not known"
 msgstr "不明"
 
@@ -7731,6 +7731,57 @@ msgstr "系統 %(system)s 選擇了 RetroArch，但沒有為它設定 RetroArch 
 #, python-format
 msgid "RetroArch core not found: %(path)s"
 msgstr "找不到 RetroArch 核心：%(path)s"
+
+#: services/museum_versions.py:21 templates/game_detail.html:236
+msgid "Front"
+msgstr "正面"
+
+#: services/museum_versions.py:21 templates/game_detail.html:235
+#: templates/game_detail.html:237 templates/setup.html:131
+#: templates/setup.html:156 templates/setup.html:202 templates/setup.html:290
+#: templates/setup.html:306
+msgid "Back"
+msgstr "背面"
+
+#: services/museum_versions.py:21 templates/museum/versions.html:111
+#: templates/museum/versions.html:171
+msgid "Inside"
+msgstr "內部"
+
+#: services/museum_versions.py:25
+msgid "Screen"
+msgstr "螢幕"
+
+#: services/museum_versions.py:26
+msgid "Loading a game"
+msgstr "遊戲載入方式"
+
+#: services/museum_versions.py:27
+msgid "Power supply"
+msgstr "電源供應器"
+
+#: services/museum_versions.py:28
+msgid "Network socket"
+msgstr "網路插孔"
+
+#: services/museum_versions.py:29
+msgid "Main chips"
+msgstr "主要晶片"
+
+#: services/museum_versions.py:75 templates/analytics.html:661
+#: templates/chd_converter.html:219 templates/chd_verify.html:235
+#: templates/museum/versions.html:149 templates/recycle_bin.html:46
+#: templates/reports.html:632 templates/settings.html:3019
+msgid "Size"
+msgstr "大小"
+
+#: services/museum_versions.py:76 templates/museum/versions.html:150
+msgid "Weight"
+msgstr "重量"
+
+#: services/museum_versions.py:77 templates/museum/versions.html:151
+msgid "Power"
+msgstr "耗電量"
 
 #: services/player.py:315
 #, python-format
@@ -8932,12 +8983,6 @@ msgstr "最大的遊戲"
 #: templates/game_imports.html:410 templates/logs.html:789
 msgid "Game"
 msgstr "遊戲"
-
-#: templates/analytics.html:661 templates/chd_converter.html:219
-#: templates/chd_verify.html:235 templates/recycle_bin.html:46
-#: templates/reports.html:632 templates/settings.html:3019
-msgid "Size"
-msgstr "大小"
 
 #: templates/analytics.html:1520
 msgid "1 Player"
@@ -10421,8 +10466,8 @@ msgstr "搜尋遊戲時發生錯誤。"
 
 #: templates/_settings_tabs/customization.html:5
 #: templates/_settings_tabs/customization.html:12 templates/controllers.html:5
-#: templates/controllers.html:135 templates/museum/encyclopedia_system.html:87
-#: templates/museum/hall_system.html:44 templates/museum/hall_system.html:55
+#: templates/controllers.html:135 templates/museum/encyclopedia_system.html:88
+#: templates/museum/hall_system.html:45 templates/museum/hall_system.html:56
 msgid "Controllers"
 msgstr "手把"
 
@@ -10513,7 +10558,7 @@ msgstr "例如 1992"
 
 #: templates/controllers.html:232 templates/controllers.html:298
 #: templates/museum/_parts/controllers.html:71
-#: templates/museum/gallery_system.html:95
+#: templates/museum/gallery_system.html:96
 msgid "Button Layout"
 msgstr "按鍵佈局"
 
@@ -11325,9 +11370,10 @@ msgstr "從資料庫刪除遊戲"
 #: templates/game_detail.html:190 templates/game_detail.html:206
 #: templates/game_detail.html:227 templates/museum/_parts/controllers.html:30
 #: templates/museum/_parts/hw_picture.html:17
-#: templates/museum/encyclopedia_system.html:98
+#: templates/museum/encyclopedia_system.html:99
 #: templates/museum/gallery_system.html:25
-#: templates/museum/gallery_system.html:84 templates/museum/hall.html:106
+#: templates/museum/gallery_system.html:85 templates/museum/hall.html:106
+#: templates/museum/versions.html:24
 #, python-format
 msgid "Enlarge %(name)s"
 msgstr "放大 %(name)s"
@@ -11348,16 +11394,6 @@ msgstr "盒子背面"
 #: templates/game_detail.html:234 templates/game_detail.html:235
 msgid "Show the back of the box"
 msgstr "顯示盒子背面"
-
-#: templates/game_detail.html:235 templates/game_detail.html:237
-#: templates/setup.html:131 templates/setup.html:156 templates/setup.html:202
-#: templates/setup.html:290 templates/setup.html:306
-msgid "Back"
-msgstr "背面"
-
-#: templates/game_detail.html:236
-msgid "Front"
-msgstr "正面"
 
 #: templates/game_detail.html:236
 msgid "Show the front of the box"
@@ -19525,6 +19561,7 @@ msgid "Compare %(name)s"
 msgstr "比較 %(name)s"
 
 #: templates/museum/encyclopedia.html:20 templates/museum/encyclopedia.html:79
+#: templates/museum/versions.html:82
 msgid "Compare"
 msgstr "比較"
 
@@ -19536,7 +19573,7 @@ msgstr "跳到字母"
 msgid "Family lines"
 msgstr "系列產品"
 
-#: templates/museum/encyclopedia.html:54
+#: templates/museum/encyclopedia.html:54 templates/museum/versions.html:95
 msgid "Side by side"
 msgstr "並排比較"
 
@@ -19553,42 +19590,42 @@ msgid "Compare tray"
 msgstr "比較欄"
 
 #: templates/museum/_parts/specs.html:4
-#: templates/museum/encyclopedia_system.html:36
+#: templates/museum/encyclopedia_system.html:37
 msgid "Technical Specifications"
 msgstr "技術規格"
 
-#: templates/museum/encyclopedia_system.html:47
+#: templates/museum/encyclopedia_system.html:48
 msgid "Fact box"
 msgstr "資料欄"
 
-#: templates/museum/encyclopedia_system.html:54
+#: templates/museum/encyclopedia_system.html:55
 msgid "Against its rival"
 msgstr "與競爭對手比較"
 
 #: templates/museum/_parts/top_games.html:3
-#: templates/museum/encyclopedia_system.html:75
-#: templates/museum/hall_system.html:43
+#: templates/museum/encyclopedia_system.html:76
+#: templates/museum/hall_system.html:44
 msgid "Top 10 Games"
 msgstr "遊戲 Top 10"
 
 #: templates/museum/_parts/top_games.html:28
-#: templates/museum/encyclopedia_system.html:79
-#: templates/museum/gallery_system.html:120
+#: templates/museum/encyclopedia_system.html:80
+#: templates/museum/gallery_system.html:121
 msgid "AI suggested"
 msgstr "AI 建議"
 
-#: templates/museum/encyclopedia_system.html:88
-#: templates/museum/hall_system.html:45 templates/museum/hall_system.html:60
+#: templates/museum/encyclopedia_system.html:89
+#: templates/museum/hall_system.html:46 templates/museum/hall_system.html:61
 msgid "Peripherals"
 msgstr "周邊設備"
 
-#: templates/museum/encyclopedia_system.html:114
-#: templates/museum/gallery_system.html:126
-#: templates/museum/hall_system.html:46 templates/museum/hall_system.html:66
+#: templates/museum/encyclopedia_system.html:115
+#: templates/museum/gallery_system.html:127
+#: templates/museum/hall_system.html:47 templates/museum/hall_system.html:67
 msgid "In my library"
 msgstr "在我的遊戲庫中"
 
-#: templates/museum/encyclopedia_system.html:119
+#: templates/museum/encyclopedia_system.html:120
 msgid "See also"
 msgstr "另請參閱"
 
@@ -19621,33 +19658,33 @@ msgid "Open my games for it"
 msgstr "開啟我在此系統上的遊戲"
 
 #: templates/museum/_parts/hw_picture.html:25
-#: templates/museum/gallery_system.html:46
+#: templates/museum/gallery_system.html:47
 msgid "Turn it with your mouse or finger, or the arrow keys."
 msgstr "可用滑鼠、手指或方向鍵來旋轉。"
 
 #: templates/museum/_parts/history.html:5
-#: templates/museum/gallery_system.html:53 templates/museum/hall_system.html:41
+#: templates/museum/gallery_system.html:54 templates/museum/hall_system.html:42
 msgid "History"
 msgstr "歷史"
 
-#: templates/museum/gallery_system.html:62
+#: templates/museum/gallery_system.html:63
 msgid "Exhibit label"
 msgstr "展品標籤"
 
-#: templates/museum/gallery_system.html:72
+#: templates/museum/gallery_system.html:73
 msgid "Display case: controllers"
 msgstr "展示櫃:手把"
 
-#: templates/museum/gallery_system.html:73
+#: templates/museum/gallery_system.html:74
 msgid "Display case: add-ons and peripherals"
 msgstr "展示櫃:擴充配件與周邊設備"
 
-#: templates/museum/gallery_system.html:109
+#: templates/museum/gallery_system.html:110
 msgid "On show from my library: the top 10"
 msgstr "我的遊戲庫精選展出:前 10 名"
 
-#: templates/museum/gallery_system.html:129
-#: templates/museum/hall_system.html:70
+#: templates/museum/gallery_system.html:130
+#: templates/museum/hall_system.html:71
 msgid "Before and after"
 msgstr "前後對照"
 
@@ -19692,13 +19729,139 @@ msgid "View Library (%(count)s)"
 msgstr "檢視遊戲庫（%(count)s）"
 
 #: templates/museum/_parts/not_found.html:5
-#: templates/museum/_parts/related.html:10 templates/museum/hall_system.html:32
+#: templates/museum/_parts/related.html:10 templates/museum/hall_system.html:33
 msgid "Back to Museum"
 msgstr "返回博物館"
 
-#: templates/museum/hall_system.html:42
+#: templates/museum/hall_system.html:43
 msgid "Specifications"
 msgstr "規格參數"
+
+#: templates/museum/versions.html:10
+msgid "Not known yet"
+msgstr "尚不清楚"
+
+#: templates/museum/versions.html:26
+msgid "No free photo of this version yet"
+msgstr "此版本暫無可自由使用的照片"
+
+#: templates/museum/versions.html:40
+msgid "New:"
+msgstr "新增："
+
+#: templates/museum/versions.html:40
+msgid "Gone:"
+msgstr "取消："
+
+#: templates/museum/versions.html:40
+msgid "Changed:"
+msgstr "變更："
+
+#: templates/museum/versions.html:42
+#, python-format
+msgid "Source: %(name)s"
+msgstr "來源：%(name)s"
+
+#: templates/museum/versions.html:47
+msgid "No change found in our sources"
+msgstr "我們的資料來源中未發現變化"
+
+#: templates/museum/versions.html:55
+#, python-format
+msgid "Front view of %(name)s"
+msgstr "%(name)s 正面圖"
+
+#: templates/museum/versions.html:62
+msgid "Every version"
+msgstr "所有版本"
+
+#: templates/museum/versions.html:70
+#, python-format
+msgid "%(name)s: every version"
+msgstr "%(name)s：所有版本"
+
+#: templates/museum/versions.html:73
+msgid "Choose any two. The rows that differ are marked."
+msgstr "任選兩個版本。不同的列會加以標示。"
+
+#: templates/museum/versions.html:75
+msgid "First version"
+msgstr "第一個版本"
+
+#: templates/museum/versions.html:75
+msgid "Second version"
+msgstr "第二個版本"
+
+#: templates/museum/versions.html:101
+msgid "(changed)"
+msgstr "（有變化）"
+
+#: templates/museum/versions.html:107
+msgid "Every change between them"
+msgstr "兩者之間的所有變化"
+
+#: templates/museum/versions.html:109
+msgid "Choose two different versions."
+msgstr "請選擇兩個不同的版本。"
+
+#: templates/museum/versions.html:111 templates/museum/versions.html:171
+msgid "Outside"
+msgstr "外部"
+
+#: templates/museum/versions.html:114
+msgid "Back to every version"
+msgstr "返回所有版本"
+
+#: templates/museum/versions.html:119
+msgid "Pick a version to see it and what changed since the one before."
+msgstr "選擇一個版本，查看它以及相較上一版本的變化。"
+
+#: templates/museum/versions.html:120
+msgid "Versions"
+msgstr "版本"
+
+#: templates/museum/versions.html:126
+msgid "No photo yet"
+msgstr "暫無照片"
+
+#: templates/museum/versions.html:137
+msgid "Photos"
+msgstr "照片"
+
+#: templates/museum/versions.html:157
+#, python-format
+msgid "Size, weight and power from: %(name)s"
+msgstr "尺寸、重量與耗電量資料來自：%(name)s"
+
+#: templates/museum/versions.html:161
+msgid "Filled: this version. Dashed: the first one. Same scale."
+msgstr "實心：目前版本。虛線：初代版本。比例相同。"
+
+#: templates/museum/versions.html:163
+msgid "Compare two versions"
+msgstr "比較兩個版本"
+
+#: templates/museum/versions.html:167
+#, python-format
+msgid "What changed since %(year)s (%(model)s)"
+msgstr "自 %(year)s 年（%(model)s）以來的變化"
+
+#: templates/museum/versions.html:167
+msgid "What it started with"
+msgstr "最初的配置"
+
+#: templates/museum/versions.html:174
+msgid "Older"
+msgstr "較舊"
+
+#: templates/museum/versions.html:175
+msgid "Newer"
+msgstr "較新"
+
+#: templates/museum/versions.html:176
+#, python-format
+msgid "Back to %(name)s"
+msgstr "返回 %(name)s"
 
 #: templates/museum/_parts/browse_foot.html:6
 msgid "Scan your ROM library first to populate the museum."
@@ -20039,6 +20202,11 @@ msgid ""
 "No top games data available. Generate content to get AI-suggested top "
 "games, or add games with critic scores to your library."
 msgstr "暫無熱門遊戲資料。請生成內容以取得 AI 推薦的熱門遊戲，或向遊戲庫中新增帶有媒體評分的遊戲。"
+
+#: templates/museum/_parts/versions_link.html:3
+#, python-format
+msgid "See all %(count)s versions"
+msgstr "查看全部 %(count)s 個版本"
 
 #: templates/museum/_parts/view_switch.html:2
 msgid "Museum view"

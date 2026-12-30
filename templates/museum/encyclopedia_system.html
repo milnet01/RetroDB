@@ -18,7 +18,8 @@
     <h1>{{ system.name }}</h1>
     {% if museum_data and museum_data.summary %}<p class="museum-stand">{{ museum_data.summary }}</p>{% endif %}
     {{ byline(museum_data) }}
-    <div class="museum-hero-actions">{% include 'museum/_parts/edit_buttons.html' %}</div>
+    <div class="museum-hero-actions">{% include 'museum/_parts/versions_link.html' %}
+                {% include 'museum/_parts/edit_buttons.html' %}</div>
 </header>
 
 <div class="museum-spread">

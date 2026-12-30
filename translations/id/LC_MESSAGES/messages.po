@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 23:31+0200\n"
+"POT-Creation-Date: 2026-12-30 02:41+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: id\n"
@@ -272,7 +272,7 @@ msgstr "Tidak dapat mengambil data achievement"
 
 #: routes/achievements.py:335 routes/controllers.py:169
 #: routes/controllers.py:242 routes/controllers.py:357 routes/museum.py:383
-#: routes/museum.py:478 routes/museum.py:540 routes/ra_sync.py:97
+#: routes/museum.py:511 routes/museum.py:573 routes/ra_sync.py:97
 #: routes/systems.py:104 routes/systems.py:186
 msgid "System not found"
 msgstr "Sistem tidak ditemukan"
@@ -621,7 +621,7 @@ msgstr "Perubahan kata sandi tidak diperlukan"
 msgid "No file provided"
 msgstr "Tidak ada berkas yang diberikan"
 
-#: routes/auth.py:707 routes/museum.py:849
+#: routes/auth.py:707 routes/museum.py:882
 msgid "No file selected"
 msgstr "Tidak ada berkas yang dipilih"
 
@@ -641,7 +641,7 @@ msgstr ""
 "Unggah avatar memerlukan Pillow; mohon minta operator untuk memasang "
 "requirements proyek."
 
-#: routes/auth.py:752 routes/games.py:100 routes/museum.py:881
+#: routes/auth.py:752 routes/games.py:100 routes/museum.py:914
 msgid "Invalid image file"
 msgstr "Berkas gambar tidak valid"
 
@@ -663,7 +663,7 @@ msgstr "Disk bonus terhubung ke satu game utama, hanya satu tingkat"
 
 #: routes/bonus_discs.py:327 routes/bonus_discs.py:358
 #: routes/controllers.py:146 routes/controllers.py:214
-#: routes/controllers.py:392 routes/museum.py:546 routes/museum.py:591
+#: routes/controllers.py:392 routes/museum.py:579 routes/museum.py:624
 #: routes/settings.py:222 routes/settings.py:507 routes/settings.py:590
 #: routes/systems.py:178
 msgid "Request body must be a JSON object"
@@ -1449,8 +1449,8 @@ msgid "Controller \"%(name)s\" already exists"
 msgstr "Kontroler \"%(name)s\" sudah ada"
 
 #: routes/controllers.py:203 routes/controllers.py:233
-#: routes/controllers.py:283 routes/controllers.py:395 routes/museum.py:768
-#: routes/museum.py:842 routes/museum.py:919
+#: routes/controllers.py:283 routes/controllers.py:395 routes/museum.py:801
+#: routes/museum.py:875 routes/museum.py:952
 msgid "Controller not found"
 msgstr "Kontroler tidak ditemukan"
 
@@ -1525,7 +1525,7 @@ msgstr ""
 "RetroDB hanya mengelola pengaturan per game untuk DuckStation, PCSX2, dan"
 " RPCS3."
 
-#: routes/games.py:98 routes/museum.py:871
+#: routes/games.py:98 routes/museum.py:904
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "Berkas terlalu besar (> %(max)s MB)."
@@ -2114,83 +2114,83 @@ msgstr "Konsol genggam"
 msgid "Game engines"
 msgstr "Mesin game"
 
-#: routes/museum.py:482 routes/scraper.py:954
+#: routes/museum.py:515 routes/scraper.py:954
 msgid "No AI provider configured"
 msgstr "Tidak ada penyedia AI yang dikonfigurasi"
 
-#: routes/museum.py:491
+#: routes/museum.py:524
 #, python-format
 msgid "Unknown provider: %(provider)s"
 msgstr "Penyedia tidak dikenal: %(provider)s"
 
-#: routes/museum.py:505
+#: routes/museum.py:538
 msgid "Empty AI response"
 msgstr "Respons AI kosong"
 
-#: routes/museum.py:512
+#: routes/museum.py:545
 msgid "No usable content in AI response"
 msgstr "Tidak ada konten yang dapat digunakan dalam respons AI"
 
-#: routes/museum.py:550
+#: routes/museum.py:583
 #, python-format
 msgid "The year must be between %(low)d and %(high)d."
 msgstr "Tahun harus antara %(low)d dan %(high)d."
 
-#: routes/museum.py:554
+#: routes/museum.py:587
 msgid "Units sold must be a whole number."
 msgstr "Jumlah unit terjual harus berupa bilangan bulat."
 
-#: routes/museum.py:556
+#: routes/museum.py:589
 msgid "Units sold is too large."
 msgstr "Jumlah unit terjual terlalu besar."
 
-#: routes/museum.py:561
+#: routes/museum.py:594
 #, python-format
 msgid "Keep this to %(limit)d characters."
 msgstr "Batasi hingga %(limit)d karakter."
 
-#: routes/museum.py:789
+#: routes/museum.py:822
 msgid "Could not find a suitable image for this controller"
 msgstr "Tidak dapat menemukan gambar yang sesuai untuk kontroler ini"
 
-#: routes/museum.py:806
+#: routes/museum.py:839
 msgid "No controllers found"
 msgstr "Tidak ada kontroler yang ditemukan"
 
-#: routes/museum.py:809
+#: routes/museum.py:842
 msgid "An image fetch is already running"
 msgstr "Pengambilan gambar sudah berjalan"
 
-#: routes/museum.py:845
+#: routes/museum.py:878
 msgid "No image file provided"
 msgstr "Tidak ada berkas gambar yang diberikan"
 
-#: routes/museum.py:861
+#: routes/museum.py:894
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "Berkas terlalu besar (%(size)s MB). Maksimum adalah %(max)s MB."
 
-#: routes/museum.py:874
+#: routes/museum.py:907
 msgid "File is too small"
 msgstr "Berkas terlalu kecil"
 
-#: routes/museum.py:891
+#: routes/museum.py:924
 msgid "Uploaded, but the background could not be removed."
 msgstr "Terunggah, tetapi latar belakang tidak dapat dihapus."
 
-#: routes/museum.py:898
+#: routes/museum.py:931
 msgid "Failed to process image"
 msgstr "Gagal memproses gambar"
 
-#: routes/museum.py:922
+#: routes/museum.py:955
 msgid "No image to process"
 msgstr "Tidak ada gambar untuk diproses"
 
-#: routes/museum.py:926
+#: routes/museum.py:959
 msgid "Image file not found"
 msgstr "Berkas gambar tidak ditemukan"
 
-#: routes/museum.py:936 routes/museum.py:939 routes/museum.py:943
+#: routes/museum.py:969 routes/museum.py:972 routes/museum.py:976
 #: services/js_i18n_strings.py:821
 msgid "Background removal failed"
 msgstr "Penghapusan latar belakang gagal"
@@ -5335,7 +5335,7 @@ msgstr ""
 "\"{name}\". Konfirmasi sebelum menyimpan."
 
 #: services/js_i18n_strings.py:1115
-#: templates/museum/encyclopedia_system.html:55
+#: templates/museum/encyclopedia_system.html:56
 msgid "Memory"
 msgstr "Memori"
 
@@ -5838,7 +5838,7 @@ msgid "Processing..."
 msgstr "Memproses..."
 
 #: services/js_i18n_strings.py:1228
-#: templates/museum/encyclopedia_system.html:55
+#: templates/museum/encyclopedia_system.html:56
 msgid "Processor speed"
 msgstr "Kecepatan prosesor"
 
@@ -6572,9 +6572,9 @@ msgstr "Menyinkronkan: {processed} / {total}"
 #: templates/logs.html:731 templates/multi_disc_organizer.html:176
 #: templates/museum/encyclopedia_system.html:4
 #: templates/museum/gallery_system.html:4 templates/museum/hall_system.html:4
-#: templates/reports.html:427 templates/reports.html:504
-#: templates/reports.html:575 templates/reports.html:626
-#: templates/screenshot_review.html:68
+#: templates/museum/versions.html:62 templates/reports.html:427
+#: templates/reports.html:504 templates/reports.html:575
+#: templates/reports.html:626 templates/screenshot_review.html:68
 #: templates/steam_achievement_game.html:116 templates/versions_review.html:21
 #: templates/wishlist.html:73 templates/xbox_achievement_game.html:109
 msgid "System"
@@ -6853,7 +6853,7 @@ msgid "Unhandled rejection: {error}"
 msgstr "Penolakan tak tertangani: {error}"
 
 #: services/js_i18n_strings.py:1432 templates/museum/_parts/facts.html:6
-#: templates/museum/encyclopedia_system.html:55
+#: templates/museum/encyclopedia_system.html:56
 msgid "Units sold"
 msgstr "Unit terjual"
 
@@ -7063,7 +7063,7 @@ msgid "in queue"
 msgstr "dalam antrean"
 
 #: services/js_i18n_strings.py:1476
-#: templates/museum/encyclopedia_system.html:64
+#: templates/museum/encyclopedia_system.html:65
 msgid "not known"
 msgstr "tidak diketahui"
 
@@ -8126,6 +8126,57 @@ msgstr ""
 #, python-format
 msgid "RetroArch core not found: %(path)s"
 msgstr "Core RetroArch tidak ditemukan: %(path)s"
+
+#: services/museum_versions.py:21 templates/game_detail.html:236
+msgid "Front"
+msgstr "Depan"
+
+#: services/museum_versions.py:21 templates/game_detail.html:235
+#: templates/game_detail.html:237 templates/setup.html:131
+#: templates/setup.html:156 templates/setup.html:202 templates/setup.html:290
+#: templates/setup.html:306
+msgid "Back"
+msgstr "Belakang"
+
+#: services/museum_versions.py:21 templates/museum/versions.html:111
+#: templates/museum/versions.html:171
+msgid "Inside"
+msgstr "Bagian dalam"
+
+#: services/museum_versions.py:25
+msgid "Screen"
+msgstr "Layar"
+
+#: services/museum_versions.py:26
+msgid "Loading a game"
+msgstr "Cara memuat game"
+
+#: services/museum_versions.py:27
+msgid "Power supply"
+msgstr "Catu daya"
+
+#: services/museum_versions.py:28
+msgid "Network socket"
+msgstr "Soket jaringan"
+
+#: services/museum_versions.py:29
+msgid "Main chips"
+msgstr "Chip utama"
+
+#: services/museum_versions.py:75 templates/analytics.html:661
+#: templates/chd_converter.html:219 templates/chd_verify.html:235
+#: templates/museum/versions.html:149 templates/recycle_bin.html:46
+#: templates/reports.html:632 templates/settings.html:3019
+msgid "Size"
+msgstr "Ukuran"
+
+#: services/museum_versions.py:76 templates/museum/versions.html:150
+msgid "Weight"
+msgstr "Berat"
+
+#: services/museum_versions.py:77 templates/museum/versions.html:151
+msgid "Power"
+msgstr "Konsumsi daya"
 
 #: services/player.py:315
 #, python-format
@@ -9388,12 +9439,6 @@ msgstr "Game Terbesar"
 #: templates/game_imports.html:410 templates/logs.html:789
 msgid "Game"
 msgstr "Game"
-
-#: templates/analytics.html:661 templates/chd_converter.html:219
-#: templates/chd_verify.html:235 templates/recycle_bin.html:46
-#: templates/reports.html:632 templates/settings.html:3019
-msgid "Size"
-msgstr "Ukuran"
 
 #: templates/analytics.html:1520
 msgid "1 Player"
@@ -10896,8 +10941,8 @@ msgstr "Terjadi kesalahan saat mencari game."
 
 #: templates/_settings_tabs/customization.html:5
 #: templates/_settings_tabs/customization.html:12 templates/controllers.html:5
-#: templates/controllers.html:135 templates/museum/encyclopedia_system.html:87
-#: templates/museum/hall_system.html:44 templates/museum/hall_system.html:55
+#: templates/controllers.html:135 templates/museum/encyclopedia_system.html:88
+#: templates/museum/hall_system.html:45 templates/museum/hall_system.html:56
 msgid "Controllers"
 msgstr "Kontroler"
 
@@ -10999,7 +11044,7 @@ msgstr "mis., 1992"
 
 #: templates/controllers.html:232 templates/controllers.html:298
 #: templates/museum/_parts/controllers.html:71
-#: templates/museum/gallery_system.html:95
+#: templates/museum/gallery_system.html:96
 msgid "Button Layout"
 msgstr "Tata Letak Tombol"
 
@@ -11836,9 +11881,10 @@ msgstr "Hapus game dari database"
 #: templates/game_detail.html:190 templates/game_detail.html:206
 #: templates/game_detail.html:227 templates/museum/_parts/controllers.html:30
 #: templates/museum/_parts/hw_picture.html:17
-#: templates/museum/encyclopedia_system.html:98
+#: templates/museum/encyclopedia_system.html:99
 #: templates/museum/gallery_system.html:25
-#: templates/museum/gallery_system.html:84 templates/museum/hall.html:106
+#: templates/museum/gallery_system.html:85 templates/museum/hall.html:106
+#: templates/museum/versions.html:24
 #, python-format
 msgid "Enlarge %(name)s"
 msgstr "Perbesar %(name)s"
@@ -11859,16 +11905,6 @@ msgstr "Sisi belakang boks"
 #: templates/game_detail.html:234 templates/game_detail.html:235
 msgid "Show the back of the box"
 msgstr "Tampilkan sisi belakang boks"
-
-#: templates/game_detail.html:235 templates/game_detail.html:237
-#: templates/setup.html:131 templates/setup.html:156 templates/setup.html:202
-#: templates/setup.html:290 templates/setup.html:306
-msgid "Back"
-msgstr "Belakang"
-
-#: templates/game_detail.html:236
-msgid "Front"
-msgstr "Depan"
 
 #: templates/game_detail.html:236
 msgid "Show the front of the box"
@@ -20522,6 +20558,7 @@ msgid "Compare %(name)s"
 msgstr "Bandingkan %(name)s"
 
 #: templates/museum/encyclopedia.html:20 templates/museum/encyclopedia.html:79
+#: templates/museum/versions.html:82
 msgid "Compare"
 msgstr "Bandingkan"
 
@@ -20533,7 +20570,7 @@ msgstr "Lompat ke huruf"
 msgid "Family lines"
 msgstr "Garis keluarga"
 
-#: templates/museum/encyclopedia.html:54
+#: templates/museum/encyclopedia.html:54 templates/museum/versions.html:95
 msgid "Side by side"
 msgstr "Berdampingan"
 
@@ -20550,42 +20587,42 @@ msgid "Compare tray"
 msgstr "Baki perbandingan"
 
 #: templates/museum/_parts/specs.html:4
-#: templates/museum/encyclopedia_system.html:36
+#: templates/museum/encyclopedia_system.html:37
 msgid "Technical Specifications"
 msgstr "Spesifikasi Teknis"
 
-#: templates/museum/encyclopedia_system.html:47
+#: templates/museum/encyclopedia_system.html:48
 msgid "Fact box"
 msgstr "Kotak fakta"
 
-#: templates/museum/encyclopedia_system.html:54
+#: templates/museum/encyclopedia_system.html:55
 msgid "Against its rival"
 msgstr "Melawan saingannya"
 
 #: templates/museum/_parts/top_games.html:3
-#: templates/museum/encyclopedia_system.html:75
-#: templates/museum/hall_system.html:43
+#: templates/museum/encyclopedia_system.html:76
+#: templates/museum/hall_system.html:44
 msgid "Top 10 Games"
 msgstr "10 Game Teratas"
 
 #: templates/museum/_parts/top_games.html:28
-#: templates/museum/encyclopedia_system.html:79
-#: templates/museum/gallery_system.html:120
+#: templates/museum/encyclopedia_system.html:80
+#: templates/museum/gallery_system.html:121
 msgid "AI suggested"
 msgstr "Disarankan AI"
 
-#: templates/museum/encyclopedia_system.html:88
-#: templates/museum/hall_system.html:45 templates/museum/hall_system.html:60
+#: templates/museum/encyclopedia_system.html:89
+#: templates/museum/hall_system.html:46 templates/museum/hall_system.html:61
 msgid "Peripherals"
 msgstr "Periferal"
 
-#: templates/museum/encyclopedia_system.html:114
-#: templates/museum/gallery_system.html:126
-#: templates/museum/hall_system.html:46 templates/museum/hall_system.html:66
+#: templates/museum/encyclopedia_system.html:115
+#: templates/museum/gallery_system.html:127
+#: templates/museum/hall_system.html:47 templates/museum/hall_system.html:67
 msgid "In my library"
 msgstr "Di Pustaka saya"
 
-#: templates/museum/encyclopedia_system.html:119
+#: templates/museum/encyclopedia_system.html:120
 msgid "See also"
 msgstr "Lihat juga"
 
@@ -20622,33 +20659,33 @@ msgid "Open my games for it"
 msgstr "Buka Game saya untuknya"
 
 #: templates/museum/_parts/hw_picture.html:25
-#: templates/museum/gallery_system.html:46
+#: templates/museum/gallery_system.html:47
 msgid "Turn it with your mouse or finger, or the arrow keys."
 msgstr "Putar dengan mouse atau jari, atau tombol panah."
 
 #: templates/museum/_parts/history.html:5
-#: templates/museum/gallery_system.html:53 templates/museum/hall_system.html:41
+#: templates/museum/gallery_system.html:54 templates/museum/hall_system.html:42
 msgid "History"
 msgstr "Sejarah"
 
-#: templates/museum/gallery_system.html:62
+#: templates/museum/gallery_system.html:63
 msgid "Exhibit label"
 msgstr "Label pameran"
 
-#: templates/museum/gallery_system.html:72
+#: templates/museum/gallery_system.html:73
 msgid "Display case: controllers"
 msgstr "Etalase: kontroler"
 
-#: templates/museum/gallery_system.html:73
+#: templates/museum/gallery_system.html:74
 msgid "Display case: add-ons and peripherals"
 msgstr "Etalase: add-on dan periferal"
 
-#: templates/museum/gallery_system.html:109
+#: templates/museum/gallery_system.html:110
 msgid "On show from my library: the top 10"
 msgstr "Dipamerkan dari Pustaka saya: 10 teratas"
 
-#: templates/museum/gallery_system.html:129
-#: templates/museum/hall_system.html:70
+#: templates/museum/gallery_system.html:130
+#: templates/museum/hall_system.html:71
 msgid "Before and after"
 msgstr "Sebelum dan sesudah"
 
@@ -20702,13 +20739,139 @@ msgid "View Library (%(count)s)"
 msgstr "Lihat Pustaka (%(count)s)"
 
 #: templates/museum/_parts/not_found.html:5
-#: templates/museum/_parts/related.html:10 templates/museum/hall_system.html:32
+#: templates/museum/_parts/related.html:10 templates/museum/hall_system.html:33
 msgid "Back to Museum"
 msgstr "Kembali ke Museum"
 
-#: templates/museum/hall_system.html:42
+#: templates/museum/hall_system.html:43
 msgid "Specifications"
 msgstr "Spesifikasi"
+
+#: templates/museum/versions.html:10
+msgid "Not known yet"
+msgstr "Belum diketahui"
+
+#: templates/museum/versions.html:26
+msgid "No free photo of this version yet"
+msgstr "Belum ada foto bebas untuk versi ini"
+
+#: templates/museum/versions.html:40
+msgid "New:"
+msgstr "Baru:"
+
+#: templates/museum/versions.html:40
+msgid "Gone:"
+msgstr "Hilang:"
+
+#: templates/museum/versions.html:40
+msgid "Changed:"
+msgstr "Berubah:"
+
+#: templates/museum/versions.html:42
+#, python-format
+msgid "Source: %(name)s"
+msgstr "Sumber: %(name)s"
+
+#: templates/museum/versions.html:47
+msgid "No change found in our sources"
+msgstr "Tidak ditemukan perubahan di sumber kami"
+
+#: templates/museum/versions.html:55
+#, python-format
+msgid "Front view of %(name)s"
+msgstr "Tampak depan %(name)s"
+
+#: templates/museum/versions.html:62
+msgid "Every version"
+msgstr "Semua versi"
+
+#: templates/museum/versions.html:70
+#, python-format
+msgid "%(name)s: every version"
+msgstr "%(name)s: semua versi"
+
+#: templates/museum/versions.html:73
+msgid "Choose any two. The rows that differ are marked."
+msgstr "Pilih dua mana saja. Baris yang berbeda ditandai."
+
+#: templates/museum/versions.html:75
+msgid "First version"
+msgstr "Versi pertama"
+
+#: templates/museum/versions.html:75
+msgid "Second version"
+msgstr "Versi kedua"
+
+#: templates/museum/versions.html:101
+msgid "(changed)"
+msgstr "(berubah)"
+
+#: templates/museum/versions.html:107
+msgid "Every change between them"
+msgstr "Semua perubahan di antara keduanya"
+
+#: templates/museum/versions.html:109
+msgid "Choose two different versions."
+msgstr "Pilih dua versi yang berbeda."
+
+#: templates/museum/versions.html:111 templates/museum/versions.html:171
+msgid "Outside"
+msgstr "Bagian luar"
+
+#: templates/museum/versions.html:114
+msgid "Back to every version"
+msgstr "Kembali ke semua versi"
+
+#: templates/museum/versions.html:119
+msgid "Pick a version to see it and what changed since the one before."
+msgstr "Pilih versi untuk melihatnya dan apa yang berubah sejak versi sebelumnya."
+
+#: templates/museum/versions.html:120
+msgid "Versions"
+msgstr "Versi"
+
+#: templates/museum/versions.html:126
+msgid "No photo yet"
+msgstr "Belum ada foto"
+
+#: templates/museum/versions.html:137
+msgid "Photos"
+msgstr "Foto"
+
+#: templates/museum/versions.html:157
+#, python-format
+msgid "Size, weight and power from: %(name)s"
+msgstr "Ukuran, berat, dan konsumsi daya dari: %(name)s"
+
+#: templates/museum/versions.html:161
+msgid "Filled: this version. Dashed: the first one. Same scale."
+msgstr "Terisi: versi ini. Garis putus-putus: versi pertama. Skala sama."
+
+#: templates/museum/versions.html:163
+msgid "Compare two versions"
+msgstr "Bandingkan dua versi"
+
+#: templates/museum/versions.html:167
+#, python-format
+msgid "What changed since %(year)s (%(model)s)"
+msgstr "Yang berubah sejak %(year)s (%(model)s)"
+
+#: templates/museum/versions.html:167
+msgid "What it started with"
+msgstr "Bekal awalnya"
+
+#: templates/museum/versions.html:174
+msgid "Older"
+msgstr "Lebih lama"
+
+#: templates/museum/versions.html:175
+msgid "Newer"
+msgstr "Lebih baru"
+
+#: templates/museum/versions.html:176
+#, python-format
+msgid "Back to %(name)s"
+msgstr "Kembali ke %(name)s"
 
 #: templates/museum/_parts/browse_foot.html:6
 msgid "Scan your ROM library first to populate the museum."
@@ -21070,6 +21233,11 @@ msgstr ""
 "Tidak ada data game teratas yang tersedia. Buat konten untuk mendapatkan "
 "game teratas saran AI, atau tambahkan game dengan skor kritikus ke "
 "pustaka Anda."
+
+#: templates/museum/_parts/versions_link.html:3
+#, python-format
+msgid "See all %(count)s versions"
+msgstr "Lihat semua %(count)s versi"
 
 #: templates/museum/_parts/view_switch.html:2
 msgid "Museum view"

@@ -39,6 +39,7 @@
                 {% if game_count > 0 %}
                 <a href="{{ url_for('systems.system_games', system_id=system.id) }}" class="btn btn-primary">{{ _('Open my games for it') }}</a>
                 {% endif %}
+                {% include 'museum/_parts/versions_link.html' %}
                 {% include 'museum/_parts/edit_buttons.html' %}
             </div>
         </div>

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 23:31+0200\n"
+"POT-Creation-Date: 2026-12-30 02:41+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: eo\n"
@@ -262,7 +262,7 @@ msgstr "⟦Çöüļð ñöţ ƒéţçĥ àçĥìéⱴéɱéñţ ðàţà⟧"
 
 #: routes/achievements.py:335 routes/controllers.py:169
 #: routes/controllers.py:242 routes/controllers.py:357 routes/museum.py:383
-#: routes/museum.py:478 routes/museum.py:540 routes/ra_sync.py:97
+#: routes/museum.py:511 routes/museum.py:573 routes/ra_sync.py:97
 #: routes/systems.py:104 routes/systems.py:186
 msgid "System not found"
 msgstr "⟦Šýšţéɱ ñöţ ƒöüñð⟧"
@@ -611,7 +611,7 @@ msgstr "⟦Þàššŵöŕð çĥàñĝé ñöţ ŕéɋüìŕéð⟧"
 msgid "No file provided"
 msgstr "⟦Ñö ƒìļé þŕöⱴìðéð⟧"
 
-#: routes/auth.py:707 routes/museum.py:849
+#: routes/auth.py:707 routes/museum.py:882
 msgid "No file selected"
 msgstr "⟦Ñö ƒìļé šéļéçţéð⟧"
 
@@ -627,7 +627,7 @@ msgstr "⟦Ƒìļé ţöö ļàŕĝé. Ɱàжìɱüɱ šìžé ìš 2ⱮƁ⟧"
 msgid "Avatar uploads require Pillow; please ask the operator to install the project requirements."
 msgstr "⟦Àⱴàţàŕ üþļöàðš ŕéɋüìŕé Þìļļöŵ; þļéàšé àšķ ţĥé öþéŕàţöŕ ţö ìñšţàļļ ţĥé þŕöĵéçţ ŕéɋüìŕéɱéñţš.⟧"
 
-#: routes/auth.py:752 routes/games.py:100 routes/museum.py:881
+#: routes/auth.py:752 routes/games.py:100 routes/museum.py:914
 msgid "Invalid image file"
 msgstr "⟦Ìñⱴàļìð ìɱàĝé ƒìļé⟧"
 
@@ -649,7 +649,7 @@ msgstr "⟦À ƀöñüš ðìšç ļìñķš ţö à ɱàìñ ĝàɱé, öñé �
 
 #: routes/bonus_discs.py:327 routes/bonus_discs.py:358
 #: routes/controllers.py:146 routes/controllers.py:214
-#: routes/controllers.py:392 routes/museum.py:546 routes/museum.py:591
+#: routes/controllers.py:392 routes/museum.py:579 routes/museum.py:624
 #: routes/settings.py:222 routes/settings.py:507 routes/settings.py:590
 #: routes/systems.py:178
 msgid "Request body must be a JSON object"
@@ -1431,8 +1431,8 @@ msgid "Controller \"%(name)s\" already exists"
 msgstr "⟦Çöñţŕöļļéŕ \"%(name)s\" àļŕéàðý éжìšţš⟧"
 
 #: routes/controllers.py:203 routes/controllers.py:233
-#: routes/controllers.py:283 routes/controllers.py:395 routes/museum.py:768
-#: routes/museum.py:842 routes/museum.py:919
+#: routes/controllers.py:283 routes/controllers.py:395 routes/museum.py:801
+#: routes/museum.py:875 routes/museum.py:952
 msgid "Controller not found"
 msgstr "⟦Çöñţŕöļļéŕ ñöţ ƒöüñð⟧"
 
@@ -1501,7 +1501,7 @@ msgstr "⟦Ţĥàţ ⱴàļüé ìš ñöţ öñé öƒ ţĥé çĥöìçéš.�
 msgid "RetroDB manages per-game settings for DuckStation, PCSX2 and RPCS3 only."
 msgstr "⟦ŔéţŕöÐƁ ɱàñàĝéš þéŕ-ĝàɱé šéţţìñĝš ƒöŕ ÐüçķŠţàţìöñ, ÞÇŠЖ2 àñð ŔÞÇŠ3 öñļý.⟧"
 
-#: routes/games.py:98 routes/museum.py:871
+#: routes/games.py:98 routes/museum.py:904
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "⟦Ƒìļé ţöö ļàŕĝé (> %(max)s ⱮƁ).⟧"
@@ -2056,83 +2056,83 @@ msgstr "⟦Ĥàñðĥéļðš⟧"
 msgid "Game engines"
 msgstr "⟦Ĝàɱé éñĝìñéš⟧"
 
-#: routes/museum.py:482 routes/scraper.py:954
+#: routes/museum.py:515 routes/scraper.py:954
 msgid "No AI provider configured"
 msgstr "⟦Ñö ÀÌ þŕöⱴìðéŕ çöñƒìĝüŕéð⟧"
 
-#: routes/museum.py:491
+#: routes/museum.py:524
 #, python-format
 msgid "Unknown provider: %(provider)s"
 msgstr "⟦Üñķñöŵñ þŕöⱴìðéŕ: %(provider)s⟧"
 
-#: routes/museum.py:505
+#: routes/museum.py:538
 msgid "Empty AI response"
 msgstr "⟦Éɱþţý ÀÌ ŕéšþöñšé⟧"
 
-#: routes/museum.py:512
+#: routes/museum.py:545
 msgid "No usable content in AI response"
 msgstr "⟦Ñö üšàƀļé çöñţéñţ ìñ ÀÌ ŕéšþöñšé⟧"
 
-#: routes/museum.py:550
+#: routes/museum.py:583
 #, python-format
 msgid "The year must be between %(low)d and %(high)d."
 msgstr "⟦Ţĥé ýéàŕ ɱüšţ ƀé ƀéţŵééñ %(low)d àñð %(high)d.⟧"
 
-#: routes/museum.py:554
+#: routes/museum.py:587
 msgid "Units sold must be a whole number."
 msgstr "⟦Üñìţš šöļð ɱüšţ ƀé à ŵĥöļé ñüɱƀéŕ.⟧"
 
-#: routes/museum.py:556
+#: routes/museum.py:589
 msgid "Units sold is too large."
 msgstr "⟦Üñìţš šöļð ìš ţöö ļàŕĝé.⟧"
 
-#: routes/museum.py:561
+#: routes/museum.py:594
 #, python-format
 msgid "Keep this to %(limit)d characters."
 msgstr "⟦Ķééþ ţĥìš ţö %(limit)d çĥàŕàçţéŕš.⟧"
 
-#: routes/museum.py:789
+#: routes/museum.py:822
 msgid "Could not find a suitable image for this controller"
 msgstr "⟦Çöüļð ñöţ ƒìñð à šüìţàƀļé ìɱàĝé ƒöŕ ţĥìš çöñţŕöļļéŕ⟧"
 
-#: routes/museum.py:806
+#: routes/museum.py:839
 msgid "No controllers found"
 msgstr "⟦Ñö çöñţŕöļļéŕš ƒöüñð⟧"
 
-#: routes/museum.py:809
+#: routes/museum.py:842
 msgid "An image fetch is already running"
 msgstr "⟦Àñ ìɱàĝé ƒéţçĥ ìš àļŕéàðý ŕüññìñĝ⟧"
 
-#: routes/museum.py:845
+#: routes/museum.py:878
 msgid "No image file provided"
 msgstr "⟦Ñö ìɱàĝé ƒìļé þŕöⱴìðéð⟧"
 
-#: routes/museum.py:861
+#: routes/museum.py:894
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "⟦Ƒìļé ţöö ļàŕĝé (%(size)s ⱮƁ). Ɱàжìɱüɱ ìš %(max)s ⱮƁ.⟧"
 
-#: routes/museum.py:874
+#: routes/museum.py:907
 msgid "File is too small"
 msgstr "⟦Ƒìļé ìš ţöö šɱàļļ⟧"
 
-#: routes/museum.py:891
+#: routes/museum.py:924
 msgid "Uploaded, but the background could not be removed."
 msgstr "⟦Üþļöàðéð, ƀüţ ţĥé ƀàçķĝŕöüñð çöüļð ñöţ ƀé ŕéɱöⱴéð.⟧"
 
-#: routes/museum.py:898
+#: routes/museum.py:931
 msgid "Failed to process image"
 msgstr "⟦Ƒàìļéð ţö þŕöçéšš ìɱàĝé⟧"
 
-#: routes/museum.py:922
+#: routes/museum.py:955
 msgid "No image to process"
 msgstr "⟦Ñö ìɱàĝé ţö þŕöçéšš⟧"
 
-#: routes/museum.py:926
+#: routes/museum.py:959
 msgid "Image file not found"
 msgstr "⟦Ìɱàĝé ƒìļé ñöţ ƒöüñð⟧"
 
-#: routes/museum.py:936 routes/museum.py:939 routes/museum.py:943
+#: routes/museum.py:969 routes/museum.py:972 routes/museum.py:976
 #: services/js_i18n_strings.py:821
 msgid "Background removal failed"
 msgstr "⟦Ɓàçķĝŕöüñð ŕéɱöⱴàļ ƒàìļéð⟧"
@@ -5097,7 +5097,7 @@ msgid "Matched via alternate title \"{term}\" — the source lists it as \"{name
 msgstr "⟦Ɱàţçĥéð ⱴìà àļţéŕñàţé ţìţļé \"{term}\" — ţĥé šöüŕçé ļìšţš ìţ àš \"{name}\". Çöñƒìŕɱ ƀéƒöŕé šàⱴìñĝ.⟧"
 
 #: services/js_i18n_strings.py:1115
-#: templates/museum/encyclopedia_system.html:55
+#: templates/museum/encyclopedia_system.html:56
 msgid "Memory"
 msgstr "⟦Ɱéɱöŕý⟧"
 
@@ -5582,7 +5582,7 @@ msgid "Processing..."
 msgstr "⟦Þŕöçéššìñĝ...⟧"
 
 #: services/js_i18n_strings.py:1228
-#: templates/museum/encyclopedia_system.html:55
+#: templates/museum/encyclopedia_system.html:56
 msgid "Processor speed"
 msgstr "⟦Þŕöçéššöŕ šþééð⟧"
 
@@ -6265,9 +6265,9 @@ msgstr "⟦Šýñçìñĝ: {processed} / {total}⟧"
 #: templates/logs.html:731 templates/multi_disc_organizer.html:176
 #: templates/museum/encyclopedia_system.html:4
 #: templates/museum/gallery_system.html:4 templates/museum/hall_system.html:4
-#: templates/reports.html:427 templates/reports.html:504
-#: templates/reports.html:575 templates/reports.html:626
-#: templates/screenshot_review.html:68
+#: templates/museum/versions.html:62 templates/reports.html:427
+#: templates/reports.html:504 templates/reports.html:575
+#: templates/reports.html:626 templates/screenshot_review.html:68
 #: templates/steam_achievement_game.html:116 templates/versions_review.html:21
 #: templates/wishlist.html:73 templates/xbox_achievement_game.html:109
 msgid "System"
@@ -6491,7 +6491,7 @@ msgid "Unhandled rejection: {error}"
 msgstr "⟦Üñĥàñðļéð ŕéĵéçţìöñ: {error}⟧"
 
 #: services/js_i18n_strings.py:1432 templates/museum/_parts/facts.html:6
-#: templates/museum/encyclopedia_system.html:55
+#: templates/museum/encyclopedia_system.html:56
 msgid "Units sold"
 msgstr "⟦Üñìţš šöļð⟧"
 
@@ -6689,7 +6689,7 @@ msgid "in queue"
 msgstr "⟦ìñ ɋüéüé⟧"
 
 #: services/js_i18n_strings.py:1476
-#: templates/museum/encyclopedia_system.html:64
+#: templates/museum/encyclopedia_system.html:65
 msgid "not known"
 msgstr "⟦ñöţ ķñöŵñ⟧"
 
@@ -7622,6 +7622,57 @@ msgstr "⟦ŔéţŕöÀŕçĥ ìš çĥöšéñ ƒöŕ šýšţéɱ %(system)s, 
 #, python-format
 msgid "RetroArch core not found: %(path)s"
 msgstr "⟦ŔéţŕöÀŕçĥ çöŕé ñöţ ƒöüñð: %(path)s⟧"
+
+#: services/museum_versions.py:21 templates/game_detail.html:236
+msgid "Front"
+msgstr "⟦Ƒŕöñţ⟧"
+
+#: services/museum_versions.py:21 templates/game_detail.html:235
+#: templates/game_detail.html:237 templates/setup.html:131
+#: templates/setup.html:156 templates/setup.html:202 templates/setup.html:290
+#: templates/setup.html:306
+msgid "Back"
+msgstr "⟦Ɓàçķ⟧"
+
+#: services/museum_versions.py:21 templates/museum/versions.html:111
+#: templates/museum/versions.html:171
+msgid "Inside"
+msgstr "⟦Ìñšìðé⟧"
+
+#: services/museum_versions.py:25
+msgid "Screen"
+msgstr "⟦Šçŕééñ⟧"
+
+#: services/museum_versions.py:26
+msgid "Loading a game"
+msgstr "⟦Ļöàðìñĝ à ĝàɱé⟧"
+
+#: services/museum_versions.py:27
+msgid "Power supply"
+msgstr "⟦Þöŵéŕ šüþþļý⟧"
+
+#: services/museum_versions.py:28
+msgid "Network socket"
+msgstr "⟦Ñéţŵöŕķ šöçķéţ⟧"
+
+#: services/museum_versions.py:29
+msgid "Main chips"
+msgstr "⟦Ɱàìñ çĥìþš⟧"
+
+#: services/museum_versions.py:75 templates/analytics.html:661
+#: templates/chd_converter.html:219 templates/chd_verify.html:235
+#: templates/museum/versions.html:149 templates/recycle_bin.html:46
+#: templates/reports.html:632 templates/settings.html:3019
+msgid "Size"
+msgstr "⟦Šìžé⟧"
+
+#: services/museum_versions.py:76 templates/museum/versions.html:150
+msgid "Weight"
+msgstr "⟦Ŵéìĝĥţ⟧"
+
+#: services/museum_versions.py:77 templates/museum/versions.html:151
+msgid "Power"
+msgstr "⟦Þöŵéŕ⟧"
 
 #: services/player.py:315
 #, python-format
@@ -8768,12 +8819,6 @@ msgstr "⟦Ļàŕĝéšţ Ĝàɱéš⟧"
 #: templates/game_imports.html:410 templates/logs.html:789
 msgid "Game"
 msgstr "⟦Ĝàɱé⟧"
-
-#: templates/analytics.html:661 templates/chd_converter.html:219
-#: templates/chd_verify.html:235 templates/recycle_bin.html:46
-#: templates/reports.html:632 templates/settings.html:3019
-msgid "Size"
-msgstr "⟦Šìžé⟧"
 
 #: templates/analytics.html:1520
 msgid "1 Player"
@@ -10237,8 +10282,8 @@ msgstr "⟦Éŕŕöŕ šéàŕçĥìñĝ ĝàɱéš.⟧"
 
 #: templates/_settings_tabs/customization.html:5
 #: templates/_settings_tabs/customization.html:12 templates/controllers.html:5
-#: templates/controllers.html:135 templates/museum/encyclopedia_system.html:87
-#: templates/museum/hall_system.html:44 templates/museum/hall_system.html:55
+#: templates/controllers.html:135 templates/museum/encyclopedia_system.html:88
+#: templates/museum/hall_system.html:45 templates/museum/hall_system.html:56
 msgid "Controllers"
 msgstr "⟦Çöñţŕöļļéŕš⟧"
 
@@ -10318,7 +10363,7 @@ msgstr "⟦é.ĝ., 1992⟧"
 
 #: templates/controllers.html:232 templates/controllers.html:298
 #: templates/museum/_parts/controllers.html:71
-#: templates/museum/gallery_system.html:95
+#: templates/museum/gallery_system.html:96
 msgid "Button Layout"
 msgstr "⟦Ɓüţţöñ Ļàýöüţ⟧"
 
@@ -11114,9 +11159,10 @@ msgstr "⟦Ðéļéţé ĝàɱé ƒŕöɱ ðàţàƀàšé⟧"
 #: templates/game_detail.html:190 templates/game_detail.html:206
 #: templates/game_detail.html:227 templates/museum/_parts/controllers.html:30
 #: templates/museum/_parts/hw_picture.html:17
-#: templates/museum/encyclopedia_system.html:98
+#: templates/museum/encyclopedia_system.html:99
 #: templates/museum/gallery_system.html:25
-#: templates/museum/gallery_system.html:84 templates/museum/hall.html:106
+#: templates/museum/gallery_system.html:85 templates/museum/hall.html:106
+#: templates/museum/versions.html:24
 #, python-format
 msgid "Enlarge %(name)s"
 msgstr "⟦Éñļàŕĝé %(name)s⟧"
@@ -11137,16 +11183,6 @@ msgstr "⟦Ɓàçķ öƒ ţĥé ƀöж⟧"
 #: templates/game_detail.html:234 templates/game_detail.html:235
 msgid "Show the back of the box"
 msgstr "⟦Šĥöŵ ţĥé ƀàçķ öƒ ţĥé ƀöж⟧"
-
-#: templates/game_detail.html:235 templates/game_detail.html:237
-#: templates/setup.html:131 templates/setup.html:156 templates/setup.html:202
-#: templates/setup.html:290 templates/setup.html:306
-msgid "Back"
-msgstr "⟦Ɓàçķ⟧"
-
-#: templates/game_detail.html:236
-msgid "Front"
-msgstr "⟦Ƒŕöñţ⟧"
 
 #: templates/game_detail.html:236
 msgid "Show the front of the box"
@@ -18772,6 +18808,7 @@ msgid "Compare %(name)s"
 msgstr "⟦Çöɱþàŕé %(name)s⟧"
 
 #: templates/museum/encyclopedia.html:20 templates/museum/encyclopedia.html:79
+#: templates/museum/versions.html:82
 msgid "Compare"
 msgstr "⟦Çöɱþàŕé⟧"
 
@@ -18783,7 +18820,7 @@ msgstr "⟦Ĵüɱþ ţö à ļéţţéŕ⟧"
 msgid "Family lines"
 msgstr "⟦Ƒàɱìļý ļìñéš⟧"
 
-#: templates/museum/encyclopedia.html:54
+#: templates/museum/encyclopedia.html:54 templates/museum/versions.html:95
 msgid "Side by side"
 msgstr "⟦Šìðé ƀý šìðé⟧"
 
@@ -18800,42 +18837,42 @@ msgid "Compare tray"
 msgstr "⟦Çöɱþàŕé ţŕàý⟧"
 
 #: templates/museum/_parts/specs.html:4
-#: templates/museum/encyclopedia_system.html:36
+#: templates/museum/encyclopedia_system.html:37
 msgid "Technical Specifications"
 msgstr "⟦Ţéçĥñìçàļ Šþéçìƒìçàţìöñš⟧"
 
-#: templates/museum/encyclopedia_system.html:47
+#: templates/museum/encyclopedia_system.html:48
 msgid "Fact box"
 msgstr "⟦Ƒàçţ ƀöж⟧"
 
-#: templates/museum/encyclopedia_system.html:54
+#: templates/museum/encyclopedia_system.html:55
 msgid "Against its rival"
 msgstr "⟦Àĝàìñšţ ìţš ŕìⱴàļ⟧"
 
 #: templates/museum/_parts/top_games.html:3
-#: templates/museum/encyclopedia_system.html:75
-#: templates/museum/hall_system.html:43
+#: templates/museum/encyclopedia_system.html:76
+#: templates/museum/hall_system.html:44
 msgid "Top 10 Games"
 msgstr "⟦Ţöþ 10 Ĝàɱéš⟧"
 
 #: templates/museum/_parts/top_games.html:28
-#: templates/museum/encyclopedia_system.html:79
-#: templates/museum/gallery_system.html:120
+#: templates/museum/encyclopedia_system.html:80
+#: templates/museum/gallery_system.html:121
 msgid "AI suggested"
 msgstr "⟦ÀÌ šüĝĝéšţéð⟧"
 
-#: templates/museum/encyclopedia_system.html:88
-#: templates/museum/hall_system.html:45 templates/museum/hall_system.html:60
+#: templates/museum/encyclopedia_system.html:89
+#: templates/museum/hall_system.html:46 templates/museum/hall_system.html:61
 msgid "Peripherals"
 msgstr "⟦Þéŕìþĥéŕàļš⟧"
 
-#: templates/museum/encyclopedia_system.html:114
-#: templates/museum/gallery_system.html:126
-#: templates/museum/hall_system.html:46 templates/museum/hall_system.html:66
+#: templates/museum/encyclopedia_system.html:115
+#: templates/museum/gallery_system.html:127
+#: templates/museum/hall_system.html:47 templates/museum/hall_system.html:67
 msgid "In my library"
 msgstr "⟦Ìñ ɱý ļìƀŕàŕý⟧"
 
-#: templates/museum/encyclopedia_system.html:119
+#: templates/museum/encyclopedia_system.html:120
 msgid "See also"
 msgstr "⟦Šéé àļšö⟧"
 
@@ -18870,33 +18907,33 @@ msgid "Open my games for it"
 msgstr "⟦Öþéñ ɱý ĝàɱéš ƒöŕ ìţ⟧"
 
 #: templates/museum/_parts/hw_picture.html:25
-#: templates/museum/gallery_system.html:46
+#: templates/museum/gallery_system.html:47
 msgid "Turn it with your mouse or finger, or the arrow keys."
 msgstr "⟦Ţüŕñ ìţ ŵìţĥ ýöüŕ ɱöüšé öŕ ƒìñĝéŕ, öŕ ţĥé àŕŕöŵ ķéýš.⟧"
 
 #: templates/museum/_parts/history.html:5
-#: templates/museum/gallery_system.html:53 templates/museum/hall_system.html:41
+#: templates/museum/gallery_system.html:54 templates/museum/hall_system.html:42
 msgid "History"
 msgstr "⟦Ĥìšţöŕý⟧"
 
-#: templates/museum/gallery_system.html:62
+#: templates/museum/gallery_system.html:63
 msgid "Exhibit label"
 msgstr "⟦Éжĥìƀìţ ļàƀéļ⟧"
 
-#: templates/museum/gallery_system.html:72
+#: templates/museum/gallery_system.html:73
 msgid "Display case: controllers"
 msgstr "⟦Ðìšþļàý çàšé: çöñţŕöļļéŕš⟧"
 
-#: templates/museum/gallery_system.html:73
+#: templates/museum/gallery_system.html:74
 msgid "Display case: add-ons and peripherals"
 msgstr "⟦Ðìšþļàý çàšé: àðð-öñš àñð þéŕìþĥéŕàļš⟧"
 
-#: templates/museum/gallery_system.html:109
+#: templates/museum/gallery_system.html:110
 msgid "On show from my library: the top 10"
 msgstr "⟦Öñ šĥöŵ ƒŕöɱ ɱý ļìƀŕàŕý: ţĥé ţöþ 10⟧"
 
-#: templates/museum/gallery_system.html:129
-#: templates/museum/hall_system.html:70
+#: templates/museum/gallery_system.html:130
+#: templates/museum/hall_system.html:71
 msgid "Before and after"
 msgstr "⟦Ɓéƒöŕé àñð àƒţéŕ⟧"
 
@@ -18936,13 +18973,139 @@ msgid "View Library (%(count)s)"
 msgstr "⟦Ѵìéŵ Ļìƀŕàŕý (%(count)s)⟧"
 
 #: templates/museum/_parts/not_found.html:5
-#: templates/museum/_parts/related.html:10 templates/museum/hall_system.html:32
+#: templates/museum/_parts/related.html:10 templates/museum/hall_system.html:33
 msgid "Back to Museum"
 msgstr "⟦Ɓàçķ ţö Ɱüšéüɱ⟧"
 
-#: templates/museum/hall_system.html:42
+#: templates/museum/hall_system.html:43
 msgid "Specifications"
 msgstr "⟦Šþéçìƒìçàţìöñš⟧"
+
+#: templates/museum/versions.html:10
+msgid "Not known yet"
+msgstr "⟦Ñöţ ķñöŵñ ýéţ⟧"
+
+#: templates/museum/versions.html:26
+msgid "No free photo of this version yet"
+msgstr "⟦Ñö ƒŕéé þĥöţö öƒ ţĥìš ⱴéŕšìöñ ýéţ⟧"
+
+#: templates/museum/versions.html:40
+msgid "New:"
+msgstr "⟦Ñéŵ:⟧"
+
+#: templates/museum/versions.html:40
+msgid "Gone:"
+msgstr "⟦Ĝöñé:⟧"
+
+#: templates/museum/versions.html:40
+msgid "Changed:"
+msgstr "⟦Çĥàñĝéð:⟧"
+
+#: templates/museum/versions.html:42
+#, python-format
+msgid "Source: %(name)s"
+msgstr "⟦Šöüŕçé: %(name)s⟧"
+
+#: templates/museum/versions.html:47
+msgid "No change found in our sources"
+msgstr "⟦Ñö çĥàñĝé ƒöüñð ìñ öüŕ šöüŕçéš⟧"
+
+#: templates/museum/versions.html:55
+#, python-format
+msgid "Front view of %(name)s"
+msgstr "⟦Ƒŕöñţ ⱴìéŵ öƒ %(name)s⟧"
+
+#: templates/museum/versions.html:62
+msgid "Every version"
+msgstr "⟦Éⱴéŕý ⱴéŕšìöñ⟧"
+
+#: templates/museum/versions.html:70
+#, python-format
+msgid "%(name)s: every version"
+msgstr "⟦%(name)s: éⱴéŕý ⱴéŕšìöñ⟧"
+
+#: templates/museum/versions.html:73
+msgid "Choose any two. The rows that differ are marked."
+msgstr "⟦Çĥööšé àñý ţŵö. Ţĥé ŕöŵš ţĥàţ ðìƒƒéŕ àŕé ɱàŕķéð.⟧"
+
+#: templates/museum/versions.html:75
+msgid "First version"
+msgstr "⟦Ƒìŕšţ ⱴéŕšìöñ⟧"
+
+#: templates/museum/versions.html:75
+msgid "Second version"
+msgstr "⟦Šéçöñð ⱴéŕšìöñ⟧"
+
+#: templates/museum/versions.html:101
+msgid "(changed)"
+msgstr "⟦(çĥàñĝéð)⟧"
+
+#: templates/museum/versions.html:107
+msgid "Every change between them"
+msgstr "⟦Éⱴéŕý çĥàñĝé ƀéţŵééñ ţĥéɱ⟧"
+
+#: templates/museum/versions.html:109
+msgid "Choose two different versions."
+msgstr "⟦Çĥööšé ţŵö ðìƒƒéŕéñţ ⱴéŕšìöñš.⟧"
+
+#: templates/museum/versions.html:111 templates/museum/versions.html:171
+msgid "Outside"
+msgstr "⟦Öüţšìðé⟧"
+
+#: templates/museum/versions.html:114
+msgid "Back to every version"
+msgstr "⟦Ɓàçķ ţö éⱴéŕý ⱴéŕšìöñ⟧"
+
+#: templates/museum/versions.html:119
+msgid "Pick a version to see it and what changed since the one before."
+msgstr "⟦Þìçķ à ⱴéŕšìöñ ţö šéé ìţ àñð ŵĥàţ çĥàñĝéð šìñçé ţĥé öñé ƀéƒöŕé.⟧"
+
+#: templates/museum/versions.html:120
+msgid "Versions"
+msgstr "⟦Ѵéŕšìöñš⟧"
+
+#: templates/museum/versions.html:126
+msgid "No photo yet"
+msgstr "⟦Ñö þĥöţö ýéţ⟧"
+
+#: templates/museum/versions.html:137
+msgid "Photos"
+msgstr "⟦Þĥöţöš⟧"
+
+#: templates/museum/versions.html:157
+#, python-format
+msgid "Size, weight and power from: %(name)s"
+msgstr "⟦Šìžé, ŵéìĝĥţ àñð þöŵéŕ ƒŕöɱ: %(name)s⟧"
+
+#: templates/museum/versions.html:161
+msgid "Filled: this version. Dashed: the first one. Same scale."
+msgstr "⟦Ƒìļļéð: ţĥìš ⱴéŕšìöñ. Ðàšĥéð: ţĥé ƒìŕšţ öñé. Šàɱé šçàļé.⟧"
+
+#: templates/museum/versions.html:163
+msgid "Compare two versions"
+msgstr "⟦Çöɱþàŕé ţŵö ⱴéŕšìöñš⟧"
+
+#: templates/museum/versions.html:167
+#, python-format
+msgid "What changed since %(year)s (%(model)s)"
+msgstr "⟦Ŵĥàţ çĥàñĝéð šìñçé %(year)s (%(model)s)⟧"
+
+#: templates/museum/versions.html:167
+msgid "What it started with"
+msgstr "⟦Ŵĥàţ ìţ šţàŕţéð ŵìţĥ⟧"
+
+#: templates/museum/versions.html:174
+msgid "Older"
+msgstr "⟦Öļðéŕ⟧"
+
+#: templates/museum/versions.html:175
+msgid "Newer"
+msgstr "⟦Ñéŵéŕ⟧"
+
+#: templates/museum/versions.html:176
+#, python-format
+msgid "Back to %(name)s"
+msgstr "⟦Ɓàçķ ţö %(name)s⟧"
 
 #: templates/museum/_parts/browse_foot.html:6
 msgid "Scan your ROM library first to populate the museum."
@@ -19265,6 +19428,11 @@ msgstr "⟦ѴŔÀⱮ⟧"
 #: templates/museum/_parts/top_games.html:37
 msgid "No top games data available. Generate content to get AI-suggested top games, or add games with critic scores to your library."
 msgstr "⟦Ñö ţöþ ĝàɱéš ðàţà àⱴàìļàƀļé. Ĝéñéŕàţé çöñţéñţ ţö ĝéţ ÀÌ-šüĝĝéšţéð ţöþ ĝàɱéš, öŕ àðð ĝàɱéš ŵìţĥ çŕìţìç šçöŕéš ţö ýöüŕ ļìƀŕàŕý.⟧"
+
+#: templates/museum/_parts/versions_link.html:3
+#, python-format
+msgid "See all %(count)s versions"
+msgstr "⟦Šéé àļļ %(count)s ⱴéŕšìöñš⟧"
 
 #: templates/museum/_parts/view_switch.html:2
 msgid "Museum view"

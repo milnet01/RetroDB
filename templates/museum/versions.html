@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{% set adaptive_layout = true %}
+{# PASS-59-876 — how one console evolved: a row of its versions with what
+   changed since the one before, or two of them side by side. Every choice is
+   a link, so the page works without a script; museum.js only scrolls the row
+   to the version shown. #}
+{% from "museum/_parts/photo_credit.html" import photo_credit %}
+
+{% macro value(v, unit=None) %}
+{%- if v is none or v is undefined %}<span class="text-muted">{{ _('Not known yet') }}</span>
+{%- elif v is string %}{{ v }}
+{%- elif v is iterable %}{{ v|join(' × ') }} mm
+{%- elif unit == 'kg' and v < 1 %}{{ (v * 1000)|round|int }} g
+{%- else %}{{ v|format_number }} {{ unit }}{% endif %}
+{%- endmacro %}
+
+{% macro row_value(label, v) %}{{ value(v, {'Weight': 'kg', 'Power': 'W'}.get(label)) }}{% endmacro %}
+
+{% macro picture(v, shot) %}
+{% set photo = v.photos.get(shot) %}
+<div class="museum-hw-pic museum-version-pic">
+    {% if photo %}
+    <img src="{{ url_for('static', filename=photo_dir ~ '/' ~ photo.file) }}" alt="{{ v.model }}" role="button" tabindex="0"
+         aria-label="{{ _('Enlarge %(name)s', name=v.model) }}" data-on-click="openHardwareLightbox" data-args='["$this"]'>
+    {% else %}
+    <p class="text-muted">{{ _('No free photo of this version yet') }}</p>
+    {% endif %}
+</div>
+{% if photo and photo.shows %}<p class="museum-hw-caption">{{ photo.shows }}</p>{% endif %}
+{{ photo_credit({'credit': photo}) }}
+{% endmacro %}
+
+{% macro change_list(title, side, changes) %}
+<section class="museum-box museum-changes museum-changes-{{ side }}">
+    <h3>{{ title }}</h3>
+    {% if changes %}
+    <ul>
+        {% for v, c in changes %}
+        <li class="{{ c.kind }}">
+            <span class="visually-hidden">{{ {'new': _('New:'), 'gone': _('Gone:'), 'changed': _('Changed:')}[c.kind] }}</span>
+            {% if v %}<b>{{ v.year }}:</b>{% endif %} {{ c.text }}
+            <a href="{{ c.source.url }}" target="_blank" rel="noopener noreferrer">{{ _('Source: %(name)s', name=c.source.name) }}</a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="text-muted">{{ _('No change found in our sources') }}</p>
+    {% endif %}
+</section>
+{% endmacro %}
+
+{# Front views at one scale; the drawing is as big as the console's largest version. #}
+{% macro front_view(shown, ghost=None) %}
+{% if shown.size %}
+<svg class="museum-size-drawing" viewBox="-3 -3 {{ widest + 6 }} {{ tallest + 6 }}" role="img" aria-label="{{ _('Front view of %(name)s', name=shown.model) }}">
+    {% if ghost and ghost.size %}<rect class="ghost" x="0" y="{{ tallest - ghost.size[1] }}" width="{{ ghost.size[0] }}" height="{{ ghost.size[1] }}" rx="3"/>{% endif %}
+    <rect x="0" y="{{ tallest - shown.size[1] }}" width="{{ shown.size[0] }}" height="{{ shown.size[1] }}" rx="3"/>
+</svg>
+{% endif %}
+{% endmacro %}
+
+{% block title %}{{ system.name if system else _('System') }} - {{ _('Every version') }} - RetroDB{% endblock %}
+
+{% block content %}
+<div class="page-box grid-4 museum-system-page museum-versions-page">
+{% if not system %}
+{% include 'museum/_parts/not_found.html' %}
+{% else %}
+{% set page_url = url_for('museum.museum_system_versions', system_id=system.id) %}
+<h1 class="museum-hero-title">{{ _('%(name)s: every version', name=system.name) }}</h1>
+
+{% if rows is defined %}
+<p class="museum-hero-summary">{{ _('Choose any two. The rows that differ are marked.') }}</p>
+<form class="museum-compare-pick" method="get" action="{{ page_url }}">
+    {% for field, at, label in [('a', a, _('First version')), ('b', b, _('Second version'))] %}
+    <label>{{ label }}
+        <select name="{{ field }}" class="form-select">
+            {% for v in versions %}<option value="{{ v.id }}"{% if loop.index0 == at %} selected{% endif %}>{{ v.year }}: {{ v.model }}</option>{% endfor %}
+        </select>
+    </label>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary">{{ _('Compare') }}</button>
+</form>
+
+<div class="museum-compare-pair">
+    {% for v in [versions[a], versions[b]] %}
+    <div>
+        <h2 class="museum-section-title">{{ v.year }}: {{ v.name }}</h2>
+        {{ picture(v, 'front') }}
+        {{ front_view(v) }}
+    </div>
+    {% endfor %}
+</div>
+
+<h2 class="museum-section-title mt-lg" id="side-by-side">{{ _('Side by side') }}</h2>
+<div class="museum-box museum-compare-box">
+<table class="museum-compare-table">
+    <thead><tr><td></td><th scope="col">{{ versions[a].model }}</th><th scope="col">{{ versions[b].model }}</th></tr></thead>
+    <tbody>
+    {% for label, x, y, differ in rows %}
+    <tr{% if differ %} class="differs"{% endif %}><th scope="row">{{ _(label) }}{% if differ %} <span>{{ _('(changed)') }}</span>{% endif %}</th><td>{{ row_value(label, x) }}</td><td>{{ row_value(label, y) }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+
+<h2 class="museum-section-title mt-lg">{{ _('Every change between them') }}</h2>
+{% if a == b %}
+<p class="text-muted">{{ _('Choose two different versions.') }}</p>
+{% else %}
+<div class="museum-changes-pair">{{ change_list(_('Outside'), 'outside', outside) }}{{ change_list(_('Inside'), 'inside', inside) }}</div>
+{% endif %}
+<div class="museum-hero-actions mt-lg">
+    <a href="{{ page_url }}?v={{ versions[b].id }}" class="btn btn-secondary">{{ _('Back to every version') }}</a>
+</div>
+
+{% else %}
+{% set v = versions[n] %}
+<p class="museum-hero-summary">{{ _('Pick a version to see it and what changed since the one before.') }}</p>
+<nav class="museum-version-rail" aria-label="{{ _('Versions') }}">
+    {% for other in versions %}
+    <a href="{{ page_url }}?v={{ other.id }}"{% if loop.index0 == n %} class="active" aria-current="page"{% endif %}>
+        <span class="museum-version-thumb">
+            {% set thumb = other.photos.values()|first %}
+            {% if thumb %}<img src="{{ url_for('static', filename=photo_dir ~ '/' ~ thumb.file) }}" alt="">
+            {% else %}{{ _('No photo yet') }}{% endif %}
+        </span>
+        <b>{{ other.year }}</b>
+        <span>{{ other.name }}</span>
+    </a>
+    {% endfor %}
+</nav>
+
+<div class="museum-version-top">
+    <div>
+        {% if v.photos|length > 1 %}
+        <nav class="museum-hw-tabs" aria-label="{{ _('Photos') }}">
+            {% for key, label in photos if key in v.photos %}
+            <a href="{{ page_url }}?v={{ v.id }}&amp;photo={{ key }}" class="btn btn-sm btn-secondary"{% if key == shot %} aria-current="page"{% endif %}>{{ _(label) }}</a>
+            {% endfor %}
+        </nav>
+        {% endif %}
+        {{ picture(v, shot) }}
+    </div>
+    <div class="museum-box">
+        <h2>{{ v.year }}: {{ v.name }}</h2>
+        <p class="text-muted">{{ [v.model, v.sold]|select|join(', ') }}</p>
+        <dl class="museum-facts">
+            <div><dt>{{ _('Size') }}</dt><dd>{{ value(v.size) }}</dd></div>
+            <div><dt>{{ _('Weight') }}</dt><dd>{{ value(v.weight_kg, 'kg') }}</dd></div>
+            <div><dt>{{ _('Power') }}</dt><dd>{{ value(v.watts, 'W') }}</dd></div>
+            {% for key, label in features if v.features.get(key) %}
+            <div><dt>{{ _(label) }}</dt><dd>{{ v.features[key] }}</dd></div>
+            {% endfor %}
+        </dl>
+        {% if v.figures %}
+        <p class="museum-photo-credit"><a href="{{ v.figures.url }}" target="_blank" rel="noopener noreferrer">{{ _('Size, weight and power from: %(name)s', name=v.figures.name) }}</a></p>
+        {% endif %}
+        {{ front_view(v, versions[0] if n else None) }}
+        {% if n and v.size and versions[0].size %}
+        <p class="museum-hw-caption">{{ _('Filled: this version. Dashed: the first one. Same scale.') }}</p>
+        {% endif %}
+        <a class="btn btn-primary" href="{{ page_url }}?a={{ versions[n - 1 if n else 0].id }}&amp;b={{ versions[n if n else 1].id }}">{{ _('Compare two versions') }}</a>
+    </div>
+</div>
+
+<h2 class="museum-section-title mt-lg" id="changes">{% if n %}{{ _('What changed since %(year)s (%(model)s)', year=versions[n - 1].year, model=versions[n - 1].model) }}{% else %}{{ _('What it started with') }}{% endif %}</h2>
+{% set outside = [] %}{% for c in v.outside %}{% set _ignored = outside.append((None, c)) %}{% endfor %}
+{% set inside = [] %}{% for c in v.inside %}{% set _ignored = inside.append((None, c)) %}{% endfor %}
+{# The first version has nothing before it: a side with nothing noted is left out. #}
+<div class="museum-changes-pair">{% if n or outside %}{{ change_list(_('Outside'), 'outside', outside) }}{% endif %}{% if n or inside %}{{ change_list(_('Inside'), 'inside', inside) }}{% endif %}</div>
+
+<div class="museum-version-steps">
+    {% if n %}<a class="btn btn-secondary" href="{{ page_url }}?v={{ versions[n - 1].id }}">&larr; {{ _('Older') }}</a>{% endif %}
+    {% if n < versions|length - 1 %}<a class="btn btn-secondary" href="{{ page_url }}?v={{ versions[n + 1].id }}">{{ _('Newer') }} &rarr;</a>{% endif %}
+    <a class="btn btn-ghost" href="{{ url_for('museum.museum_system', system_id=system.id) }}">{{ _('Back to %(name)s', name=system.name) }}</a>
+</div>
+{% endif %}
+
+{% from "_macros/legal_disclaimer.html" import trademark_notice %}
+{{ trademark_notice('text-muted text-sm mt-lg') }}
+{% include 'museum/_parts/hw_lightbox.html' %}
+{% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/museum.js') }}?v={{ config.APP_VERSION }}"></script>
+{% endblock %}

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 23:31+0200\n"
+"POT-Creation-Date: 2026-12-30 02:41+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -268,7 +268,7 @@ msgstr "実績データを取得できませんでした"
 
 #: routes/achievements.py:335 routes/controllers.py:169
 #: routes/controllers.py:242 routes/controllers.py:357 routes/museum.py:383
-#: routes/museum.py:478 routes/museum.py:540 routes/ra_sync.py:97
+#: routes/museum.py:511 routes/museum.py:573 routes/ra_sync.py:97
 #: routes/systems.py:104 routes/systems.py:186
 msgid "System not found"
 msgstr "システムが見つかりません"
@@ -617,7 +617,7 @@ msgstr "パスワードの変更は不要です"
 msgid "No file provided"
 msgstr "ファイルが指定されていません"
 
-#: routes/auth.py:707 routes/museum.py:849
+#: routes/auth.py:707 routes/museum.py:882
 msgid "No file selected"
 msgstr "ファイルが選択されていません"
 
@@ -635,7 +635,7 @@ msgid ""
 "project requirements."
 msgstr "アバターのアップロードにはPillowが必要です。運用担当者にプロジェクトの依存パッケージのインストールを依頼してください。"
 
-#: routes/auth.py:752 routes/games.py:100 routes/museum.py:881
+#: routes/auth.py:752 routes/games.py:100 routes/museum.py:914
 msgid "Invalid image file"
 msgstr "画像ファイルが無効です"
 
@@ -657,7 +657,7 @@ msgstr "ボーナスディスクはメインのゲームにリンクされます
 
 #: routes/bonus_discs.py:327 routes/bonus_discs.py:358
 #: routes/controllers.py:146 routes/controllers.py:214
-#: routes/controllers.py:392 routes/museum.py:546 routes/museum.py:591
+#: routes/controllers.py:392 routes/museum.py:579 routes/museum.py:624
 #: routes/settings.py:222 routes/settings.py:507 routes/settings.py:590
 #: routes/systems.py:178
 msgid "Request body must be a JSON object"
@@ -1442,8 +1442,8 @@ msgid "Controller \"%(name)s\" already exists"
 msgstr "コントローラー「%(name)s」はすでに存在します"
 
 #: routes/controllers.py:203 routes/controllers.py:233
-#: routes/controllers.py:283 routes/controllers.py:395 routes/museum.py:768
-#: routes/museum.py:842 routes/museum.py:919
+#: routes/controllers.py:283 routes/controllers.py:395 routes/museum.py:801
+#: routes/museum.py:875 routes/museum.py:952
 msgid "Controller not found"
 msgstr "コントローラーが見つかりません"
 
@@ -1514,7 +1514,7 @@ msgstr "その値は選択肢にありません。"
 msgid "RetroDB manages per-game settings for DuckStation, PCSX2 and RPCS3 only."
 msgstr "RetroDB がゲームごとの設定を管理するのは DuckStation、PCSX2、RPCS3 のみです。"
 
-#: routes/games.py:98 routes/museum.py:871
+#: routes/games.py:98 routes/museum.py:904
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "ファイルが大きすぎます（%(max)s MB超）。"
@@ -2084,83 +2084,83 @@ msgstr "携帯機"
 msgid "Game engines"
 msgstr "ゲームエンジン"
 
-#: routes/museum.py:482 routes/scraper.py:954
+#: routes/museum.py:515 routes/scraper.py:954
 msgid "No AI provider configured"
 msgstr "AIプロバイダーが設定されていません"
 
-#: routes/museum.py:491
+#: routes/museum.py:524
 #, python-format
 msgid "Unknown provider: %(provider)s"
 msgstr "不明なプロバイダーです: %(provider)s"
 
-#: routes/museum.py:505
+#: routes/museum.py:538
 msgid "Empty AI response"
 msgstr "AIの応答が空です"
 
-#: routes/museum.py:512
+#: routes/museum.py:545
 msgid "No usable content in AI response"
 msgstr "AIの応答に利用可能な内容がありません"
 
-#: routes/museum.py:550
+#: routes/museum.py:583
 #, python-format
 msgid "The year must be between %(low)d and %(high)d."
 msgstr "年は%(low)dから%(high)dの間で入力してください。"
 
-#: routes/museum.py:554
+#: routes/museum.py:587
 msgid "Units sold must be a whole number."
 msgstr "販売台数は整数で入力してください。"
 
-#: routes/museum.py:556
+#: routes/museum.py:589
 msgid "Units sold is too large."
 msgstr "販売台数が大きすぎます。"
 
-#: routes/museum.py:561
+#: routes/museum.py:594
 #, python-format
 msgid "Keep this to %(limit)d characters."
 msgstr "%(limit)d文字以内で入力してください。"
 
-#: routes/museum.py:789
+#: routes/museum.py:822
 msgid "Could not find a suitable image for this controller"
 msgstr "このコントローラーに適した画像が見つかりませんでした"
 
-#: routes/museum.py:806
+#: routes/museum.py:839
 msgid "No controllers found"
 msgstr "コントローラーが見つかりません"
 
-#: routes/museum.py:809
+#: routes/museum.py:842
 msgid "An image fetch is already running"
 msgstr "画像の取得はすでに実行中です"
 
-#: routes/museum.py:845
+#: routes/museum.py:878
 msgid "No image file provided"
 msgstr "画像ファイルが指定されていません"
 
-#: routes/museum.py:861
+#: routes/museum.py:894
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "ファイルが大きすぎます（%(size)s MB）。最大は%(max)s MBです。"
 
-#: routes/museum.py:874
+#: routes/museum.py:907
 msgid "File is too small"
 msgstr "ファイルが小さすぎます"
 
-#: routes/museum.py:891
+#: routes/museum.py:924
 msgid "Uploaded, but the background could not be removed."
 msgstr "アップロードしましたが、背景を削除できませんでした。"
 
-#: routes/museum.py:898
+#: routes/museum.py:931
 msgid "Failed to process image"
 msgstr "画像の処理に失敗しました"
 
-#: routes/museum.py:922
+#: routes/museum.py:955
 msgid "No image to process"
 msgstr "処理する画像がありません"
 
-#: routes/museum.py:926
+#: routes/museum.py:959
 msgid "Image file not found"
 msgstr "画像ファイルが見つかりません"
 
-#: routes/museum.py:936 routes/museum.py:939 routes/museum.py:943
+#: routes/museum.py:969 routes/museum.py:972 routes/museum.py:976
 #: services/js_i18n_strings.py:821
 msgid "Background removal failed"
 msgstr "背景の削除に失敗しました"
@@ -5206,7 +5206,7 @@ msgid ""
 msgstr "別名「{term}」で一致しました。取得元では「{name}」と表示されています。保存する前に確認してください。"
 
 #: services/js_i18n_strings.py:1115
-#: templates/museum/encyclopedia_system.html:55
+#: templates/museum/encyclopedia_system.html:56
 msgid "Memory"
 msgstr "メモリ"
 
@@ -5697,7 +5697,7 @@ msgid "Processing..."
 msgstr "処理しています..."
 
 #: services/js_i18n_strings.py:1228
-#: templates/museum/encyclopedia_system.html:55
+#: templates/museum/encyclopedia_system.html:56
 msgid "Processor speed"
 msgstr "プロセッサ速度"
 
@@ -6403,9 +6403,9 @@ msgstr "同期中: {processed} / {total}"
 #: templates/logs.html:731 templates/multi_disc_organizer.html:176
 #: templates/museum/encyclopedia_system.html:4
 #: templates/museum/gallery_system.html:4 templates/museum/hall_system.html:4
-#: templates/reports.html:427 templates/reports.html:504
-#: templates/reports.html:575 templates/reports.html:626
-#: templates/screenshot_review.html:68
+#: templates/museum/versions.html:62 templates/reports.html:427
+#: templates/reports.html:504 templates/reports.html:575
+#: templates/reports.html:626 templates/screenshot_review.html:68
 #: templates/steam_achievement_game.html:116 templates/versions_review.html:21
 #: templates/wishlist.html:73 templates/xbox_achievement_game.html:109
 msgid "System"
@@ -6655,7 +6655,7 @@ msgid "Unhandled rejection: {error}"
 msgstr "未処理の拒否: {error}"
 
 #: services/js_i18n_strings.py:1432 templates/museum/_parts/facts.html:6
-#: templates/museum/encyclopedia_system.html:55
+#: templates/museum/encyclopedia_system.html:56
 msgid "Units sold"
 msgstr "販売台数"
 
@@ -6857,7 +6857,7 @@ msgid "in queue"
 msgstr "キュー内"
 
 #: services/js_i18n_strings.py:1476
-#: templates/museum/encyclopedia_system.html:64
+#: templates/museum/encyclopedia_system.html:65
 msgid "not known"
 msgstr "不明"
 
@@ -7745,6 +7745,57 @@ msgstr "システム %(system)s には RetroArch が選択されていますが�
 #, python-format
 msgid "RetroArch core not found: %(path)s"
 msgstr "RetroArch のコアが見つかりません: %(path)s"
+
+#: services/museum_versions.py:21 templates/game_detail.html:236
+msgid "Front"
+msgstr "表面"
+
+#: services/museum_versions.py:21 templates/game_detail.html:235
+#: templates/game_detail.html:237 templates/setup.html:131
+#: templates/setup.html:156 templates/setup.html:202 templates/setup.html:290
+#: templates/setup.html:306
+msgid "Back"
+msgstr "裏面"
+
+#: services/museum_versions.py:21 templates/museum/versions.html:111
+#: templates/museum/versions.html:171
+msgid "Inside"
+msgstr "内部"
+
+#: services/museum_versions.py:25
+msgid "Screen"
+msgstr "画面"
+
+#: services/museum_versions.py:26
+msgid "Loading a game"
+msgstr "ゲームの読み込み方式"
+
+#: services/museum_versions.py:27
+msgid "Power supply"
+msgstr "電源ユニット"
+
+#: services/museum_versions.py:28
+msgid "Network socket"
+msgstr "ネットワーク端子"
+
+#: services/museum_versions.py:29
+msgid "Main chips"
+msgstr "主要チップ"
+
+#: services/museum_versions.py:75 templates/analytics.html:661
+#: templates/chd_converter.html:219 templates/chd_verify.html:235
+#: templates/museum/versions.html:149 templates/recycle_bin.html:46
+#: templates/reports.html:632 templates/settings.html:3019
+msgid "Size"
+msgstr "サイズ"
+
+#: services/museum_versions.py:76 templates/museum/versions.html:150
+msgid "Weight"
+msgstr "重量"
+
+#: services/museum_versions.py:77 templates/museum/versions.html:151
+msgid "Power"
+msgstr "消費電力"
 
 #: services/player.py:315
 #, python-format
@@ -8948,12 +8999,6 @@ msgstr "最大のゲーム"
 #: templates/game_imports.html:410 templates/logs.html:789
 msgid "Game"
 msgstr "ゲーム"
-
-#: templates/analytics.html:661 templates/chd_converter.html:219
-#: templates/chd_verify.html:235 templates/recycle_bin.html:46
-#: templates/reports.html:632 templates/settings.html:3019
-msgid "Size"
-msgstr "サイズ"
 
 #: templates/analytics.html:1520
 msgid "1 Player"
@@ -10438,8 +10483,8 @@ msgstr "ゲームの検索中にエラーが発生しました。"
 
 #: templates/_settings_tabs/customization.html:5
 #: templates/_settings_tabs/customization.html:12 templates/controllers.html:5
-#: templates/controllers.html:135 templates/museum/encyclopedia_system.html:87
-#: templates/museum/hall_system.html:44 templates/museum/hall_system.html:55
+#: templates/controllers.html:135 templates/museum/encyclopedia_system.html:88
+#: templates/museum/hall_system.html:45 templates/museum/hall_system.html:56
 msgid "Controllers"
 msgstr "コントローラー"
 
@@ -10530,7 +10575,7 @@ msgstr "例：1992"
 
 #: templates/controllers.html:232 templates/controllers.html:298
 #: templates/museum/_parts/controllers.html:71
-#: templates/museum/gallery_system.html:95
+#: templates/museum/gallery_system.html:96
 msgid "Button Layout"
 msgstr "ボタン配置"
 
@@ -11342,9 +11387,10 @@ msgstr "データベースからゲームを削除"
 #: templates/game_detail.html:190 templates/game_detail.html:206
 #: templates/game_detail.html:227 templates/museum/_parts/controllers.html:30
 #: templates/museum/_parts/hw_picture.html:17
-#: templates/museum/encyclopedia_system.html:98
+#: templates/museum/encyclopedia_system.html:99
 #: templates/museum/gallery_system.html:25
-#: templates/museum/gallery_system.html:84 templates/museum/hall.html:106
+#: templates/museum/gallery_system.html:85 templates/museum/hall.html:106
+#: templates/museum/versions.html:24
 #, python-format
 msgid "Enlarge %(name)s"
 msgstr "%(name)sを拡大"
@@ -11365,16 +11411,6 @@ msgstr "ボックス裏面"
 #: templates/game_detail.html:234 templates/game_detail.html:235
 msgid "Show the back of the box"
 msgstr "ボックスの裏面を表示"
-
-#: templates/game_detail.html:235 templates/game_detail.html:237
-#: templates/setup.html:131 templates/setup.html:156 templates/setup.html:202
-#: templates/setup.html:290 templates/setup.html:306
-msgid "Back"
-msgstr "裏面"
-
-#: templates/game_detail.html:236
-msgid "Front"
-msgstr "表面"
 
 #: templates/game_detail.html:236
 msgid "Show the front of the box"
@@ -19562,6 +19598,7 @@ msgid "Compare %(name)s"
 msgstr "%(name)s を比較"
 
 #: templates/museum/encyclopedia.html:20 templates/museum/encyclopedia.html:79
+#: templates/museum/versions.html:82
 msgid "Compare"
 msgstr "比較"
 
@@ -19573,7 +19610,7 @@ msgstr "文字へジャンプ"
 msgid "Family lines"
 msgstr "系譜"
 
-#: templates/museum/encyclopedia.html:54
+#: templates/museum/encyclopedia.html:54 templates/museum/versions.html:95
 msgid "Side by side"
 msgstr "並べて比較"
 
@@ -19590,42 +19627,42 @@ msgid "Compare tray"
 msgstr "比較トレイ"
 
 #: templates/museum/_parts/specs.html:4
-#: templates/museum/encyclopedia_system.html:36
+#: templates/museum/encyclopedia_system.html:37
 msgid "Technical Specifications"
 msgstr "技術仕様"
 
-#: templates/museum/encyclopedia_system.html:47
+#: templates/museum/encyclopedia_system.html:48
 msgid "Fact box"
 msgstr "データ一覧"
 
-#: templates/museum/encyclopedia_system.html:54
+#: templates/museum/encyclopedia_system.html:55
 msgid "Against its rival"
 msgstr "ライバル機との比較"
 
 #: templates/museum/_parts/top_games.html:3
-#: templates/museum/encyclopedia_system.html:75
-#: templates/museum/hall_system.html:43
+#: templates/museum/encyclopedia_system.html:76
+#: templates/museum/hall_system.html:44
 msgid "Top 10 Games"
 msgstr "トップ10ゲーム"
 
 #: templates/museum/_parts/top_games.html:28
-#: templates/museum/encyclopedia_system.html:79
-#: templates/museum/gallery_system.html:120
+#: templates/museum/encyclopedia_system.html:80
+#: templates/museum/gallery_system.html:121
 msgid "AI suggested"
 msgstr "AI提案"
 
-#: templates/museum/encyclopedia_system.html:88
-#: templates/museum/hall_system.html:45 templates/museum/hall_system.html:60
+#: templates/museum/encyclopedia_system.html:89
+#: templates/museum/hall_system.html:46 templates/museum/hall_system.html:61
 msgid "Peripherals"
 msgstr "周辺機器"
 
-#: templates/museum/encyclopedia_system.html:114
-#: templates/museum/gallery_system.html:126
-#: templates/museum/hall_system.html:46 templates/museum/hall_system.html:66
+#: templates/museum/encyclopedia_system.html:115
+#: templates/museum/gallery_system.html:127
+#: templates/museum/hall_system.html:47 templates/museum/hall_system.html:67
 msgid "In my library"
 msgstr "マイライブラリ"
 
-#: templates/museum/encyclopedia_system.html:119
+#: templates/museum/encyclopedia_system.html:120
 msgid "See also"
 msgstr "関連項目"
 
@@ -19658,33 +19695,33 @@ msgid "Open my games for it"
 msgstr "このシステムのゲームを開く"
 
 #: templates/museum/_parts/hw_picture.html:25
-#: templates/museum/gallery_system.html:46
+#: templates/museum/gallery_system.html:47
 msgid "Turn it with your mouse or finger, or the arrow keys."
 msgstr "マウスや指、または矢印キーで回せます。"
 
 #: templates/museum/_parts/history.html:5
-#: templates/museum/gallery_system.html:53 templates/museum/hall_system.html:41
+#: templates/museum/gallery_system.html:54 templates/museum/hall_system.html:42
 msgid "History"
 msgstr "歴史"
 
-#: templates/museum/gallery_system.html:62
+#: templates/museum/gallery_system.html:63
 msgid "Exhibit label"
 msgstr "展示ラベル"
 
-#: templates/museum/gallery_system.html:72
+#: templates/museum/gallery_system.html:73
 msgid "Display case: controllers"
 msgstr "ディスプレイケース:コントローラー"
 
-#: templates/museum/gallery_system.html:73
+#: templates/museum/gallery_system.html:74
 msgid "Display case: add-ons and peripherals"
 msgstr "ディスプレイケース:アドオンと周辺機器"
 
-#: templates/museum/gallery_system.html:109
+#: templates/museum/gallery_system.html:110
 msgid "On show from my library: the top 10"
 msgstr "ライブラリから展示中：トップ10"
 
-#: templates/museum/gallery_system.html:129
-#: templates/museum/hall_system.html:70
+#: templates/museum/gallery_system.html:130
+#: templates/museum/hall_system.html:71
 msgid "Before and after"
 msgstr "前と後"
 
@@ -19729,13 +19766,139 @@ msgid "View Library (%(count)s)"
 msgstr "ライブラリを表示 (%(count)s)"
 
 #: templates/museum/_parts/not_found.html:5
-#: templates/museum/_parts/related.html:10 templates/museum/hall_system.html:32
+#: templates/museum/_parts/related.html:10 templates/museum/hall_system.html:33
 msgid "Back to Museum"
 msgstr "ミュージアムへ戻る"
 
-#: templates/museum/hall_system.html:42
+#: templates/museum/hall_system.html:43
 msgid "Specifications"
 msgstr "仕様"
+
+#: templates/museum/versions.html:10
+msgid "Not known yet"
+msgstr "まだ不明"
+
+#: templates/museum/versions.html:26
+msgid "No free photo of this version yet"
+msgstr "このバージョンのフリー写真はまだありません"
+
+#: templates/museum/versions.html:40
+msgid "New:"
+msgstr "追加："
+
+#: templates/museum/versions.html:40
+msgid "Gone:"
+msgstr "廃止："
+
+#: templates/museum/versions.html:40
+msgid "Changed:"
+msgstr "変更："
+
+#: templates/museum/versions.html:42
+#, python-format
+msgid "Source: %(name)s"
+msgstr "出典：%(name)s"
+
+#: templates/museum/versions.html:47
+msgid "No change found in our sources"
+msgstr "出典に変更は見つかりませんでした"
+
+#: templates/museum/versions.html:55
+#, python-format
+msgid "Front view of %(name)s"
+msgstr "%(name)s の正面図"
+
+#: templates/museum/versions.html:62
+msgid "Every version"
+msgstr "全バージョン"
+
+#: templates/museum/versions.html:70
+#, python-format
+msgid "%(name)s: every version"
+msgstr "%(name)s：全バージョン"
+
+#: templates/museum/versions.html:73
+msgid "Choose any two. The rows that differ are marked."
+msgstr "どれか 2 つを選んでください。異なる行には印が付きます。"
+
+#: templates/museum/versions.html:75
+msgid "First version"
+msgstr "1 つ目のバージョン"
+
+#: templates/museum/versions.html:75
+msgid "Second version"
+msgstr "2 つ目のバージョン"
+
+#: templates/museum/versions.html:101
+msgid "(changed)"
+msgstr "（変更あり）"
+
+#: templates/museum/versions.html:107
+msgid "Every change between them"
+msgstr "両者の間の全変更点"
+
+#: templates/museum/versions.html:109
+msgid "Choose two different versions."
+msgstr "異なる 2 つのバージョンを選んでください。"
+
+#: templates/museum/versions.html:111 templates/museum/versions.html:171
+msgid "Outside"
+msgstr "外観"
+
+#: templates/museum/versions.html:114
+msgid "Back to every version"
+msgstr "全バージョンに戻る"
+
+#: templates/museum/versions.html:119
+msgid "Pick a version to see it and what changed since the one before."
+msgstr "バージョンを選ぶと、その詳細と前のバージョンからの変更点を表示します。"
+
+#: templates/museum/versions.html:120
+msgid "Versions"
+msgstr "バージョン"
+
+#: templates/museum/versions.html:126
+msgid "No photo yet"
+msgstr "写真はまだありません"
+
+#: templates/museum/versions.html:137
+msgid "Photos"
+msgstr "写真"
+
+#: templates/museum/versions.html:157
+#, python-format
+msgid "Size, weight and power from: %(name)s"
+msgstr "サイズ・重量・消費電力の出典：%(name)s"
+
+#: templates/museum/versions.html:161
+msgid "Filled: this version. Dashed: the first one. Same scale."
+msgstr "塗りつぶし：このバージョン。破線：初代。同じ縮尺です。"
+
+#: templates/museum/versions.html:163
+msgid "Compare two versions"
+msgstr "2 つのバージョンを比較"
+
+#: templates/museum/versions.html:167
+#, python-format
+msgid "What changed since %(year)s (%(model)s)"
+msgstr "%(year)s 年（%(model)s）からの変更点"
+
+#: templates/museum/versions.html:167
+msgid "What it started with"
+msgstr "発売当初の仕様"
+
+#: templates/museum/versions.html:174
+msgid "Older"
+msgstr "前のモデル"
+
+#: templates/museum/versions.html:175
+msgid "Newer"
+msgstr "次のモデル"
+
+#: templates/museum/versions.html:176
+#, python-format
+msgid "Back to %(name)s"
+msgstr "%(name)s に戻る"
 
 #: templates/museum/_parts/browse_foot.html:6
 msgid "Scan your ROM library first to populate the museum."
@@ -20076,6 +20239,11 @@ msgid ""
 "No top games data available. Generate content to get AI-suggested top "
 "games, or add games with critic scores to your library."
 msgstr "トップゲームのデータがありません。コンテンツを生成してAI提案のトップゲームを取得するか、批評家スコアのあるゲームをライブラリに追加してください。"
+
+#: templates/museum/_parts/versions_link.html:3
+#, python-format
+msgid "See all %(count)s versions"
+msgstr "全 %(count)s バージョンを見る"
 
 #: templates/museum/_parts/view_switch.html:2
 msgid "Museum view"

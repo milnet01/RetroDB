@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 23:31+0200\n"
+"POT-Creation-Date: 2026-12-30 02:41+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -278,7 +278,7 @@ msgstr "Não foi possível obter os dados de conquistas"
 
 #: routes/achievements.py:335 routes/controllers.py:169
 #: routes/controllers.py:242 routes/controllers.py:357 routes/museum.py:383
-#: routes/museum.py:478 routes/museum.py:540 routes/ra_sync.py:97
+#: routes/museum.py:511 routes/museum.py:573 routes/ra_sync.py:97
 #: routes/systems.py:104 routes/systems.py:186
 msgid "System not found"
 msgstr "Sistema não encontrado"
@@ -631,7 +631,7 @@ msgstr "Alteração de senha não necessária"
 msgid "No file provided"
 msgstr "Nenhum arquivo fornecido"
 
-#: routes/auth.py:707 routes/museum.py:849
+#: routes/auth.py:707 routes/museum.py:882
 msgid "No file selected"
 msgstr "Nenhum arquivo selecionado"
 
@@ -651,7 +651,7 @@ msgstr ""
 "O envio de avatares requer o Pillow; peça ao operador para instalar os "
 "requisitos do projeto."
 
-#: routes/auth.py:752 routes/games.py:100 routes/museum.py:881
+#: routes/auth.py:752 routes/games.py:100 routes/museum.py:914
 msgid "Invalid image file"
 msgstr "Arquivo de imagem inválido"
 
@@ -673,7 +673,7 @@ msgstr "Um disco bônus se vincula a um jogo principal, apenas um nível"
 
 #: routes/bonus_discs.py:327 routes/bonus_discs.py:358
 #: routes/controllers.py:146 routes/controllers.py:214
-#: routes/controllers.py:392 routes/museum.py:546 routes/museum.py:591
+#: routes/controllers.py:392 routes/museum.py:579 routes/museum.py:624
 #: routes/settings.py:222 routes/settings.py:507 routes/settings.py:590
 #: routes/systems.py:178
 msgid "Request body must be a JSON object"
@@ -1461,8 +1461,8 @@ msgid "Controller \"%(name)s\" already exists"
 msgstr "O controle \"%(name)s\" já existe"
 
 #: routes/controllers.py:203 routes/controllers.py:233
-#: routes/controllers.py:283 routes/controllers.py:395 routes/museum.py:768
-#: routes/museum.py:842 routes/museum.py:919
+#: routes/controllers.py:283 routes/controllers.py:395 routes/museum.py:801
+#: routes/museum.py:875 routes/museum.py:952
 msgid "Controller not found"
 msgstr "Controle não encontrado"
 
@@ -1537,7 +1537,7 @@ msgstr ""
 "O RetroDB gerencia configurações por jogo apenas para DuckStation, PCSX2 "
 "e RPCS3."
 
-#: routes/games.py:98 routes/museum.py:871
+#: routes/games.py:98 routes/museum.py:904
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "Arquivo muito grande (> %(max)s MB)."
@@ -2126,83 +2126,83 @@ msgstr "Portáteis"
 msgid "Game engines"
 msgstr "Motores de jogo"
 
-#: routes/museum.py:482 routes/scraper.py:954
+#: routes/museum.py:515 routes/scraper.py:954
 msgid "No AI provider configured"
 msgstr "Nenhum provedor de IA configurado"
 
-#: routes/museum.py:491
+#: routes/museum.py:524
 #, python-format
 msgid "Unknown provider: %(provider)s"
 msgstr "Provedor desconhecido: %(provider)s"
 
-#: routes/museum.py:505
+#: routes/museum.py:538
 msgid "Empty AI response"
 msgstr "Resposta vazia da IA"
 
-#: routes/museum.py:512
+#: routes/museum.py:545
 msgid "No usable content in AI response"
 msgstr "Nenhum conteúdo utilizável na resposta da IA"
 
-#: routes/museum.py:550
+#: routes/museum.py:583
 #, python-format
 msgid "The year must be between %(low)d and %(high)d."
 msgstr "O ano deve estar entre %(low)d e %(high)d."
 
-#: routes/museum.py:554
+#: routes/museum.py:587
 msgid "Units sold must be a whole number."
 msgstr "As unidades vendidas devem ser um número inteiro."
 
-#: routes/museum.py:556
+#: routes/museum.py:589
 msgid "Units sold is too large."
 msgstr "O número de unidades vendidas é grande demais."
 
-#: routes/museum.py:561
+#: routes/museum.py:594
 #, python-format
 msgid "Keep this to %(limit)d characters."
 msgstr "Use no máximo %(limit)d caracteres."
 
-#: routes/museum.py:789
+#: routes/museum.py:822
 msgid "Could not find a suitable image for this controller"
 msgstr "Não foi possível encontrar uma imagem adequada para este controle"
 
-#: routes/museum.py:806
+#: routes/museum.py:839
 msgid "No controllers found"
 msgstr "Nenhum controle encontrado"
 
-#: routes/museum.py:809
+#: routes/museum.py:842
 msgid "An image fetch is already running"
 msgstr "Uma busca de imagens já está em andamento"
 
-#: routes/museum.py:845
+#: routes/museum.py:878
 msgid "No image file provided"
 msgstr "Nenhum arquivo de imagem fornecido"
 
-#: routes/museum.py:861
+#: routes/museum.py:894
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "Arquivo muito grande (%(size)s MB). O máximo é %(max)s MB."
 
-#: routes/museum.py:874
+#: routes/museum.py:907
 msgid "File is too small"
 msgstr "O arquivo é muito pequeno"
 
-#: routes/museum.py:891
+#: routes/museum.py:924
 msgid "Uploaded, but the background could not be removed."
 msgstr "Enviada, mas não foi possível remover o fundo."
 
-#: routes/museum.py:898
+#: routes/museum.py:931
 msgid "Failed to process image"
 msgstr "Falha ao processar a imagem"
 
-#: routes/museum.py:922
+#: routes/museum.py:955
 msgid "No image to process"
 msgstr "Nenhuma imagem para processar"
 
-#: routes/museum.py:926
+#: routes/museum.py:959
 msgid "Image file not found"
 msgstr "Arquivo de imagem não encontrado"
 
-#: routes/museum.py:936 routes/museum.py:939 routes/museum.py:943
+#: routes/museum.py:969 routes/museum.py:972 routes/museum.py:976
 #: services/js_i18n_strings.py:821
 msgid "Background removal failed"
 msgstr "Falha na remoção do plano de fundo"
@@ -5370,7 +5370,7 @@ msgstr ""
 " lista como \"{name}\". Confirme antes de salvar."
 
 #: services/js_i18n_strings.py:1115
-#: templates/museum/encyclopedia_system.html:55
+#: templates/museum/encyclopedia_system.html:56
 msgid "Memory"
 msgstr "Memória"
 
@@ -5875,7 +5875,7 @@ msgid "Processing..."
 msgstr "Processando..."
 
 #: services/js_i18n_strings.py:1228
-#: templates/museum/encyclopedia_system.html:55
+#: templates/museum/encyclopedia_system.html:56
 msgid "Processor speed"
 msgstr "Velocidade do processador"
 
@@ -6613,9 +6613,9 @@ msgstr "Sincronizando: {processed} / {total}"
 #: templates/logs.html:731 templates/multi_disc_organizer.html:176
 #: templates/museum/encyclopedia_system.html:4
 #: templates/museum/gallery_system.html:4 templates/museum/hall_system.html:4
-#: templates/reports.html:427 templates/reports.html:504
-#: templates/reports.html:575 templates/reports.html:626
-#: templates/screenshot_review.html:68
+#: templates/museum/versions.html:62 templates/reports.html:427
+#: templates/reports.html:504 templates/reports.html:575
+#: templates/reports.html:626 templates/screenshot_review.html:68
 #: templates/steam_achievement_game.html:116 templates/versions_review.html:21
 #: templates/wishlist.html:73 templates/xbox_achievement_game.html:109
 msgid "System"
@@ -6895,7 +6895,7 @@ msgid "Unhandled rejection: {error}"
 msgstr "Rejeição não tratada: {error}"
 
 #: services/js_i18n_strings.py:1432 templates/museum/_parts/facts.html:6
-#: templates/museum/encyclopedia_system.html:55
+#: templates/museum/encyclopedia_system.html:56
 msgid "Units sold"
 msgstr "Unidades vendidas"
 
@@ -7103,7 +7103,7 @@ msgid "in queue"
 msgstr "na fila"
 
 #: services/js_i18n_strings.py:1476
-#: templates/museum/encyclopedia_system.html:64
+#: templates/museum/encyclopedia_system.html:65
 msgid "not known"
 msgstr "desconhecido"
 
@@ -8167,6 +8167,57 @@ msgstr ""
 #, python-format
 msgid "RetroArch core not found: %(path)s"
 msgstr "Core do RetroArch não encontrado: %(path)s"
+
+#: services/museum_versions.py:21 templates/game_detail.html:236
+msgid "Front"
+msgstr "Frente"
+
+#: services/museum_versions.py:21 templates/game_detail.html:235
+#: templates/game_detail.html:237 templates/setup.html:131
+#: templates/setup.html:156 templates/setup.html:202 templates/setup.html:290
+#: templates/setup.html:306
+msgid "Back"
+msgstr "Verso"
+
+#: services/museum_versions.py:21 templates/museum/versions.html:111
+#: templates/museum/versions.html:171
+msgid "Inside"
+msgstr "Por dentro"
+
+#: services/museum_versions.py:25
+msgid "Screen"
+msgstr "Tela"
+
+#: services/museum_versions.py:26
+msgid "Loading a game"
+msgstr "Carregamento de um jogo"
+
+#: services/museum_versions.py:27
+msgid "Power supply"
+msgstr "Fonte de alimentação"
+
+#: services/museum_versions.py:28
+msgid "Network socket"
+msgstr "Entrada de rede"
+
+#: services/museum_versions.py:29
+msgid "Main chips"
+msgstr "Chips principais"
+
+#: services/museum_versions.py:75 templates/analytics.html:661
+#: templates/chd_converter.html:219 templates/chd_verify.html:235
+#: templates/museum/versions.html:149 templates/recycle_bin.html:46
+#: templates/reports.html:632 templates/settings.html:3019
+msgid "Size"
+msgstr "Tamanho"
+
+#: services/museum_versions.py:76 templates/museum/versions.html:150
+msgid "Weight"
+msgstr "Peso"
+
+#: services/museum_versions.py:77 templates/museum/versions.html:151
+msgid "Power"
+msgstr "Consumo"
 
 #: services/player.py:315
 #, python-format
@@ -9438,12 +9489,6 @@ msgstr "Maiores Jogos"
 #: templates/game_imports.html:410 templates/logs.html:789
 msgid "Game"
 msgstr "Jogo"
-
-#: templates/analytics.html:661 templates/chd_converter.html:219
-#: templates/chd_verify.html:235 templates/recycle_bin.html:46
-#: templates/reports.html:632 templates/settings.html:3019
-msgid "Size"
-msgstr "Tamanho"
 
 #: templates/analytics.html:1520
 msgid "1 Player"
@@ -10951,8 +10996,8 @@ msgstr "Erro ao pesquisar jogos."
 
 #: templates/_settings_tabs/customization.html:5
 #: templates/_settings_tabs/customization.html:12 templates/controllers.html:5
-#: templates/controllers.html:135 templates/museum/encyclopedia_system.html:87
-#: templates/museum/hall_system.html:44 templates/museum/hall_system.html:55
+#: templates/controllers.html:135 templates/museum/encyclopedia_system.html:88
+#: templates/museum/hall_system.html:45 templates/museum/hall_system.html:56
 msgid "Controllers"
 msgstr "Controles"
 
@@ -11053,7 +11098,7 @@ msgstr "ex.: 1992"
 
 #: templates/controllers.html:232 templates/controllers.html:298
 #: templates/museum/_parts/controllers.html:71
-#: templates/museum/gallery_system.html:95
+#: templates/museum/gallery_system.html:96
 msgid "Button Layout"
 msgstr "Layout dos Botões"
 
@@ -11891,9 +11936,10 @@ msgstr "Excluir jogo do banco de dados"
 #: templates/game_detail.html:190 templates/game_detail.html:206
 #: templates/game_detail.html:227 templates/museum/_parts/controllers.html:30
 #: templates/museum/_parts/hw_picture.html:17
-#: templates/museum/encyclopedia_system.html:98
+#: templates/museum/encyclopedia_system.html:99
 #: templates/museum/gallery_system.html:25
-#: templates/museum/gallery_system.html:84 templates/museum/hall.html:106
+#: templates/museum/gallery_system.html:85 templates/museum/hall.html:106
+#: templates/museum/versions.html:24
 #, python-format
 msgid "Enlarge %(name)s"
 msgstr "Ampliar %(name)s"
@@ -11914,16 +11960,6 @@ msgstr "Verso da caixa"
 #: templates/game_detail.html:234 templates/game_detail.html:235
 msgid "Show the back of the box"
 msgstr "Mostrar o verso da caixa"
-
-#: templates/game_detail.html:235 templates/game_detail.html:237
-#: templates/setup.html:131 templates/setup.html:156 templates/setup.html:202
-#: templates/setup.html:290 templates/setup.html:306
-msgid "Back"
-msgstr "Verso"
-
-#: templates/game_detail.html:236
-msgid "Front"
-msgstr "Frente"
 
 #: templates/game_detail.html:236
 msgid "Show the front of the box"
@@ -20643,6 +20679,7 @@ msgid "Compare %(name)s"
 msgstr "Comparar %(name)s"
 
 #: templates/museum/encyclopedia.html:20 templates/museum/encyclopedia.html:79
+#: templates/museum/versions.html:82
 msgid "Compare"
 msgstr "Comparar"
 
@@ -20654,7 +20691,7 @@ msgstr "Ir para uma letra"
 msgid "Family lines"
 msgstr "Linhas de famílias"
 
-#: templates/museum/encyclopedia.html:54
+#: templates/museum/encyclopedia.html:54 templates/museum/versions.html:95
 msgid "Side by side"
 msgstr "Lado a lado"
 
@@ -20671,42 +20708,42 @@ msgid "Compare tray"
 msgstr "Bandeja de comparação"
 
 #: templates/museum/_parts/specs.html:4
-#: templates/museum/encyclopedia_system.html:36
+#: templates/museum/encyclopedia_system.html:37
 msgid "Technical Specifications"
 msgstr "Especificações Técnicas"
 
-#: templates/museum/encyclopedia_system.html:47
+#: templates/museum/encyclopedia_system.html:48
 msgid "Fact box"
 msgstr "Ficha técnica"
 
-#: templates/museum/encyclopedia_system.html:54
+#: templates/museum/encyclopedia_system.html:55
 msgid "Against its rival"
 msgstr "Contra o rival"
 
 #: templates/museum/_parts/top_games.html:3
-#: templates/museum/encyclopedia_system.html:75
-#: templates/museum/hall_system.html:43
+#: templates/museum/encyclopedia_system.html:76
+#: templates/museum/hall_system.html:44
 msgid "Top 10 Games"
 msgstr "10 Melhores Jogos"
 
 #: templates/museum/_parts/top_games.html:28
-#: templates/museum/encyclopedia_system.html:79
-#: templates/museum/gallery_system.html:120
+#: templates/museum/encyclopedia_system.html:80
+#: templates/museum/gallery_system.html:121
 msgid "AI suggested"
 msgstr "Sugerido por AI"
 
-#: templates/museum/encyclopedia_system.html:88
-#: templates/museum/hall_system.html:45 templates/museum/hall_system.html:60
+#: templates/museum/encyclopedia_system.html:89
+#: templates/museum/hall_system.html:46 templates/museum/hall_system.html:61
 msgid "Peripherals"
 msgstr "Periféricos"
 
-#: templates/museum/encyclopedia_system.html:114
-#: templates/museum/gallery_system.html:126
-#: templates/museum/hall_system.html:46 templates/museum/hall_system.html:66
+#: templates/museum/encyclopedia_system.html:115
+#: templates/museum/gallery_system.html:127
+#: templates/museum/hall_system.html:47 templates/museum/hall_system.html:67
 msgid "In my library"
 msgstr "Na minha biblioteca"
 
-#: templates/museum/encyclopedia_system.html:119
+#: templates/museum/encyclopedia_system.html:120
 msgid "See also"
 msgstr "Veja também"
 
@@ -20743,33 +20780,33 @@ msgid "Open my games for it"
 msgstr "Abrir meus jogos desse sistema"
 
 #: templates/museum/_parts/hw_picture.html:25
-#: templates/museum/gallery_system.html:46
+#: templates/museum/gallery_system.html:47
 msgid "Turn it with your mouse or finger, or the arrow keys."
 msgstr "Gire com o mouse, o dedo ou as setas do teclado."
 
 #: templates/museum/_parts/history.html:5
-#: templates/museum/gallery_system.html:53 templates/museum/hall_system.html:41
+#: templates/museum/gallery_system.html:54 templates/museum/hall_system.html:42
 msgid "History"
 msgstr "História"
 
-#: templates/museum/gallery_system.html:62
+#: templates/museum/gallery_system.html:63
 msgid "Exhibit label"
 msgstr "Legenda da exposição"
 
-#: templates/museum/gallery_system.html:72
+#: templates/museum/gallery_system.html:73
 msgid "Display case: controllers"
 msgstr "Vitrine: controles"
 
-#: templates/museum/gallery_system.html:73
+#: templates/museum/gallery_system.html:74
 msgid "Display case: add-ons and peripherals"
 msgstr "Vitrine: acessórios e periféricos"
 
-#: templates/museum/gallery_system.html:109
+#: templates/museum/gallery_system.html:110
 msgid "On show from my library: the top 10"
 msgstr "Em exposição da minha biblioteca: os 10 melhores"
 
-#: templates/museum/gallery_system.html:129
-#: templates/museum/hall_system.html:70
+#: templates/museum/gallery_system.html:130
+#: templates/museum/hall_system.html:71
 msgid "Before and after"
 msgstr "Antes e depois"
 
@@ -20823,13 +20860,139 @@ msgid "View Library (%(count)s)"
 msgstr "Ver Biblioteca (%(count)s)"
 
 #: templates/museum/_parts/not_found.html:5
-#: templates/museum/_parts/related.html:10 templates/museum/hall_system.html:32
+#: templates/museum/_parts/related.html:10 templates/museum/hall_system.html:33
 msgid "Back to Museum"
 msgstr "Voltar ao Museu"
 
-#: templates/museum/hall_system.html:42
+#: templates/museum/hall_system.html:43
 msgid "Specifications"
 msgstr "Especificações"
+
+#: templates/museum/versions.html:10
+msgid "Not known yet"
+msgstr "Ainda não se sabe"
+
+#: templates/museum/versions.html:26
+msgid "No free photo of this version yet"
+msgstr "Ainda não há foto livre desta versão"
+
+#: templates/museum/versions.html:40
+msgid "New:"
+msgstr "Novo:"
+
+#: templates/museum/versions.html:40
+msgid "Gone:"
+msgstr "Removido:"
+
+#: templates/museum/versions.html:40
+msgid "Changed:"
+msgstr "Alterado:"
+
+#: templates/museum/versions.html:42
+#, python-format
+msgid "Source: %(name)s"
+msgstr "Fonte: %(name)s"
+
+#: templates/museum/versions.html:47
+msgid "No change found in our sources"
+msgstr "Nenhuma mudança encontrada nas nossas fontes"
+
+#: templates/museum/versions.html:55
+#, python-format
+msgid "Front view of %(name)s"
+msgstr "Vista frontal do %(name)s"
+
+#: templates/museum/versions.html:62
+msgid "Every version"
+msgstr "Todas as versões"
+
+#: templates/museum/versions.html:70
+#, python-format
+msgid "%(name)s: every version"
+msgstr "%(name)s: todas as versões"
+
+#: templates/museum/versions.html:73
+msgid "Choose any two. The rows that differ are marked."
+msgstr "Escolha duas quaisquer. As linhas diferentes são destacadas."
+
+#: templates/museum/versions.html:75
+msgid "First version"
+msgstr "Primeira versão"
+
+#: templates/museum/versions.html:75
+msgid "Second version"
+msgstr "Segunda versão"
+
+#: templates/museum/versions.html:101
+msgid "(changed)"
+msgstr "(alterado)"
+
+#: templates/museum/versions.html:107
+msgid "Every change between them"
+msgstr "Todas as mudanças entre elas"
+
+#: templates/museum/versions.html:109
+msgid "Choose two different versions."
+msgstr "Escolha duas versões diferentes."
+
+#: templates/museum/versions.html:111 templates/museum/versions.html:171
+msgid "Outside"
+msgstr "Por fora"
+
+#: templates/museum/versions.html:114
+msgid "Back to every version"
+msgstr "Voltar para todas as versões"
+
+#: templates/museum/versions.html:119
+msgid "Pick a version to see it and what changed since the one before."
+msgstr "Escolha uma versão para vê-la e saber o que mudou desde a anterior."
+
+#: templates/museum/versions.html:120
+msgid "Versions"
+msgstr "Versões"
+
+#: templates/museum/versions.html:126
+msgid "No photo yet"
+msgstr "Ainda sem foto"
+
+#: templates/museum/versions.html:137
+msgid "Photos"
+msgstr "Fotos"
+
+#: templates/museum/versions.html:157
+#, python-format
+msgid "Size, weight and power from: %(name)s"
+msgstr "Tamanho, peso e consumo de: %(name)s"
+
+#: templates/museum/versions.html:161
+msgid "Filled: this version. Dashed: the first one. Same scale."
+msgstr "Preenchido: esta versão. Tracejado: a primeira. Mesma escala."
+
+#: templates/museum/versions.html:163
+msgid "Compare two versions"
+msgstr "Comparar duas versões"
+
+#: templates/museum/versions.html:167
+#, python-format
+msgid "What changed since %(year)s (%(model)s)"
+msgstr "O que mudou desde %(year)s (%(model)s)"
+
+#: templates/museum/versions.html:167
+msgid "What it started with"
+msgstr "Com o que começou"
+
+#: templates/museum/versions.html:174
+msgid "Older"
+msgstr "Anterior"
+
+#: templates/museum/versions.html:175
+msgid "Newer"
+msgstr "Mais nova"
+
+#: templates/museum/versions.html:176
+#, python-format
+msgid "Back to %(name)s"
+msgstr "Voltar para %(name)s"
 
 #: templates/museum/_parts/browse_foot.html:6
 msgid "Scan your ROM library first to populate the museum."
@@ -21191,6 +21354,11 @@ msgstr ""
 "Nenhum dado de melhores jogos disponível. Gere conteúdo para obter "
 "melhores jogos sugeridos por AI, ou adicione jogos com notas da crítica à"
 " sua biblioteca."
+
+#: templates/museum/_parts/versions_link.html:3
+#, python-format
+msgid "See all %(count)s versions"
+msgstr "Ver todas as %(count)s versões"
 
 #: templates/museum/_parts/view_switch.html:2
 msgid "Museum view"

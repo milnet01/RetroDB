@@ -1001,6 +1001,10 @@ document.addEventListener('DOMContentLoaded', function () {
     // openHardwareLightbox. The standalone document-level keydown handler
     // that used to live here has been removed.
 
+    // --- A console's versions: bring the one shown into the row's view (PASS-59-876) ---
+    var shownVersion = document.querySelector('.museum-version-rail .active');
+    if (shownVersion) shownVersion.scrollIntoView({ block: 'nearest', inline: 'center' });
+
     // --- Landing page: restore filters, scroll, and check generation status ---
     if (document.getElementById('museumTimeline')) {
         _restoreMuseumFilters();

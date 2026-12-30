@@ -1,0 +1,4 @@
+{# PASS-59-876 — to the page that shows how the console evolved, where its versions are known. #}
+{% if version_count %}
+<a href="{{ url_for('museum.museum_system_versions', system_id=system.id) }}" class="btn btn-secondary">{% trans count=version_count %}See all {{ count }} versions{% endtrans %}</a>
+{% endif %}
