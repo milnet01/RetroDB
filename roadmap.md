@@ -330,7 +330,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Turn cheats on for a game before you play it.
   Kind: implement.
 
-- 🚧 [PASS-59-161] **Screenshots must come from the game's own system, never another platform's version (FEATURE, M).**
+- ✅ [PASS-59-161] **Screenshots must come from the game's own system, never another platform's version (FEATURE, M).**
   - **Status**: in-progress
   - **Request** (user, 2026-10-23): screenshots shown for a system must be
     true to that system. Seen: screenshots from a more colourful system
@@ -398,6 +398,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Review (/tools/screenshot-review). Their judgement is still to come.
   2026-12-30 (user): will look through Screenshot Review first; stays
   open.
+  Closed 2026-12-30 (user): looked through Screenshot Review, "Done, good
+  work". A refusal on a real download has still not been seen.
   **Layman:** A game's screenshots come from its own console, not from a version on another console.
   Kind: implement.
 
@@ -3850,7 +3852,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: feature.
   Source: split from PASS-59-325, 2026-11-21.
 
-- 🚧 [PASS-59-329] **Every 3D case type checked against photos of the real case: lips, seams, tabs, finger holes.**
+- ✅ [PASS-59-329] **Every 3D case type checked against photos of the real case: lips, seams, tabs, finger holes.**
   - **Ask**: for each case in `services/box3d/cases.py`, compare with
     photos of the real case (blank and with a game), found through
     Google Images in Chrome, and set its `CaseShape` and features:
@@ -4059,6 +4061,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   User decisions 2026-12-30: the guessed sizes of the rarer cases stay as
   they are for 4.0.0. The user will look at the PS3 case and say whether it
   is right; that is all this item waits on before 4.0.0.
+  Closed 2026-12-30 (user): the PS3 cases look right. Guessed sizes of the
+  rarer cases stay as they are.
   **Layman:** Make each kind of 3D game box look like the real case, with its edges, finger holes and hanging tabs.
   Kind: research.
   Source: user-request-2026-11-21.
@@ -5125,6 +5129,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   2026-12-30: the user photographed their own Xbox One pad (Model 1537,
   121 photos) and DualSense (red, 79 photos; model it in the white pack-in
   colours). A Dreamcast pad follows. Xbox Series pad in build.
+  2026-12-30: the user photographed their Dreamcast pad, its VMU and the VMU
+  fitted in the pad (249 photos, every side and the plug). Build both, after
+  the Xbox One pad.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
