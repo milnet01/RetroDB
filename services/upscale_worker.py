@@ -329,9 +329,10 @@ def still_working():
         beat.join()
 
 
-def serve(handle, log_name=_LOG_NAME):
+def serve(handle, log_name=_LOG_NAME, idle_seconds=None):
     """Answer each request with handle(array) -> (kind, array or None, text)
-    until stdin closes or IDLE_SECONDS pass without one, then exit."""
+    until stdin closes or idle_seconds (IDLE_SECONDS unless given) pass
+    without one, then exit."""
     global _replies
     replies = _replies = os.fdopen(os.dup(1), 'wb')   # the pipe, before fd 1 moves
     requests = os.fdopen(os.dup(0), 'rb')
@@ -352,7 +353,7 @@ def serve(handle, log_name=_LOG_NAME):
 
     while True:
         try:
-            item = inbox.get(timeout=IDLE_SECONDS)
+            item = inbox.get(timeout=idle_seconds or IDLE_SECONDS)
         except queue.Empty:
             break
         if item is None:

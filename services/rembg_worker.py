@@ -32,6 +32,9 @@ logger = logging.getLogger(__name__)
 
 FLAG = '--rembg-worker'
 MODEL = 'birefnet-general'
+# Shorter than the upscaler's wait: the loaded model holds about 4.5 GB of an
+# 8 GB card (measured 2026-12-30) and loads again in seconds.
+IDLE_SECONDS = 30
 _LOG_NAME = 'rembg_worker.log'
 
 
@@ -137,4 +140,4 @@ def child_main(argv):
             out = remove(data, session=state['session'], post_process_mask=True)
         return 'ok', np.frombuffer(out, dtype=np.uint8), ''
 
-    upscale_worker.serve(_remove, _LOG_NAME)
+    upscale_worker.serve(_remove, _LOG_NAME, IDLE_SECONDS)

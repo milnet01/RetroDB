@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 02:41+0200\n"
+"POT-Creation-Date: 2026-12-30 12:50+0200\n"
 "PO-Revision-Date: 2026-07-01 09:16+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hans\n"
@@ -30,7 +30,7 @@ msgstr "未找到"
 #: routes/settings.py:352 routes/settings.py:462 routes/settings.py:547
 #: routes/settings.py:580 routes/settings.py:623 routes/settings.py:642
 #: routes/settings.py:671 routes/steam_achievements.py:148
-#: routes/systems.py:157 routes/systems.py:363 routes/trophies.py:344
+#: routes/systems.py:160 routes/systems.py:366 routes/trophies.py:344
 #: routes/trophies.py:535 routes/trophies.py:565 routes/trophies.py:1074
 #: routes/trophies.py:1104 routes/trophies.py:1148 routes/trophies.py:1190
 #: routes/trophies.py:1246 routes/xbox_achievements.py:155
@@ -267,9 +267,9 @@ msgid "Could not fetch achievement data"
 msgstr "无法获取成就数据"
 
 #: routes/achievements.py:335 routes/controllers.py:169
-#: routes/controllers.py:242 routes/controllers.py:357 routes/museum.py:383
-#: routes/museum.py:511 routes/museum.py:573 routes/ra_sync.py:97
-#: routes/systems.py:104 routes/systems.py:186
+#: routes/controllers.py:242 routes/controllers.py:357 routes/museum.py:384
+#: routes/museum.py:519 routes/museum.py:581 routes/ra_sync.py:97
+#: routes/systems.py:107 routes/systems.py:189
 msgid "System not found"
 msgstr "未找到系统"
 
@@ -617,7 +617,7 @@ msgstr "无需更改密码"
 msgid "No file provided"
 msgstr "未提供文件"
 
-#: routes/auth.py:707 routes/museum.py:882
+#: routes/auth.py:707 routes/museum.py:890
 msgid "No file selected"
 msgstr "未选择文件"
 
@@ -635,7 +635,7 @@ msgid ""
 "project requirements."
 msgstr "上传头像需要 Pillow；请联系操作员安装项目依赖。"
 
-#: routes/auth.py:752 routes/games.py:100 routes/museum.py:914
+#: routes/auth.py:752 routes/games.py:100 routes/museum.py:922
 msgid "Invalid image file"
 msgstr "无效的图片文件"
 
@@ -657,9 +657,9 @@ msgstr "额外光盘只能关联到一个主游戏，仅限一级"
 
 #: routes/bonus_discs.py:327 routes/bonus_discs.py:358
 #: routes/controllers.py:146 routes/controllers.py:214
-#: routes/controllers.py:392 routes/museum.py:579 routes/museum.py:624
+#: routes/controllers.py:392 routes/museum.py:587 routes/museum.py:632
 #: routes/settings.py:222 routes/settings.py:507 routes/settings.py:590
-#: routes/systems.py:178
+#: routes/systems.py:181
 msgid "Request body must be a JSON object"
 msgstr "请求正文必须是 JSON 对象"
 
@@ -1440,8 +1440,8 @@ msgid "Controller \"%(name)s\" already exists"
 msgstr "手柄“%(name)s”已存在"
 
 #: routes/controllers.py:203 routes/controllers.py:233
-#: routes/controllers.py:283 routes/controllers.py:395 routes/museum.py:801
-#: routes/museum.py:875 routes/museum.py:952
+#: routes/controllers.py:283 routes/controllers.py:395 routes/museum.py:809
+#: routes/museum.py:883 routes/museum.py:960
 msgid "Controller not found"
 msgstr "未找到手柄"
 
@@ -1512,7 +1512,7 @@ msgstr "该值不在可选项中。"
 msgid "RetroDB manages per-game settings for DuckStation, PCSX2 and RPCS3 only."
 msgstr "RetroDB 仅为 DuckStation、PCSX2 和 RPCS3 管理单个游戏的设置。"
 
-#: routes/games.py:98 routes/museum.py:904
+#: routes/games.py:98 routes/museum.py:912
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "文件过大（> %(max)s MB）。"
@@ -2080,83 +2080,83 @@ msgstr "掌机"
 msgid "Game engines"
 msgstr "游戏引擎"
 
-#: routes/museum.py:515 routes/scraper.py:954
+#: routes/museum.py:523 routes/scraper.py:954
 msgid "No AI provider configured"
 msgstr "未配置 AI 提供方"
 
-#: routes/museum.py:524
+#: routes/museum.py:532
 #, python-format
 msgid "Unknown provider: %(provider)s"
 msgstr "未知来源：%(provider)s"
 
-#: routes/museum.py:538
+#: routes/museum.py:546
 msgid "Empty AI response"
 msgstr "AI 响应为空"
 
-#: routes/museum.py:545
+#: routes/museum.py:553
 msgid "No usable content in AI response"
 msgstr "AI 响应中没有可用内容"
 
-#: routes/museum.py:583
+#: routes/museum.py:591
 #, python-format
 msgid "The year must be between %(low)d and %(high)d."
 msgstr "年份必须在 %(low)d 到 %(high)d 之间。"
 
-#: routes/museum.py:587
+#: routes/museum.py:595
 msgid "Units sold must be a whole number."
 msgstr "销量必须是整数。"
 
-#: routes/museum.py:589
+#: routes/museum.py:597
 msgid "Units sold is too large."
 msgstr "售出数量过大。"
 
-#: routes/museum.py:594
+#: routes/museum.py:602
 #, python-format
 msgid "Keep this to %(limit)d characters."
 msgstr "请控制在 %(limit)d 个字符以内。"
 
-#: routes/museum.py:822
+#: routes/museum.py:830
 msgid "Could not find a suitable image for this controller"
 msgstr "未能为此手柄找到合适的图片"
 
-#: routes/museum.py:839
+#: routes/museum.py:847
 msgid "No controllers found"
 msgstr "未找到任何手柄"
 
-#: routes/museum.py:842
+#: routes/museum.py:850
 msgid "An image fetch is already running"
 msgstr "图片获取已在运行"
 
-#: routes/museum.py:878
+#: routes/museum.py:886
 msgid "No image file provided"
 msgstr "未提供图片文件"
 
-#: routes/museum.py:894
+#: routes/museum.py:902
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "文件过大（%(size)s MB）。上限为 %(max)s MB。"
 
-#: routes/museum.py:907
+#: routes/museum.py:915
 msgid "File is too small"
 msgstr "文件太小"
 
-#: routes/museum.py:924
+#: routes/museum.py:932
 msgid "Uploaded, but the background could not be removed."
 msgstr "已上传，但无法去除背景。"
 
-#: routes/museum.py:931
+#: routes/museum.py:939
 msgid "Failed to process image"
 msgstr "处理图片失败"
 
-#: routes/museum.py:955
+#: routes/museum.py:963
 msgid "No image to process"
 msgstr "没有可处理的图片"
 
-#: routes/museum.py:959
+#: routes/museum.py:967
 msgid "Image file not found"
 msgstr "未找到图片文件"
 
-#: routes/museum.py:969 routes/museum.py:972 routes/museum.py:976
+#: routes/museum.py:977 routes/museum.py:980 routes/museum.py:984
 #: services/js_i18n_strings.py:821
 msgid "Background removal failed"
 msgstr "背景移除失败"
@@ -2602,11 +2602,11 @@ msgstr "无法从 Steam 获取成就。请稍后重试，并检查你的游戏�
 msgid "Game has no achievements"
 msgstr "该游戏没有成就"
 
-#: routes/systems.py:183
+#: routes/systems.py:186
 msgid "System ID required"
 msgstr "需要系统 ID"
 
-#: routes/systems.py:188
+#: routes/systems.py:191
 #, python-format
 msgid "System type updated to %(type)s"
 msgstr "系统类型已更新为 %(type)s"
@@ -16758,7 +16758,7 @@ msgid "Times from IGDB (%(num)s report)"
 msgid_plural "Times from IGDB (%(num)s reports)"
 msgstr[0] "来自 IGDB 的时长（%(num)s 份报告）"
 
-#: templates/_macros/legal_disclaimer.html:15
+#: templates/_macros/legal_disclaimer.html:17
 msgid ""
 "We do not condone piracy. RetroDB does not distribute or host ROM files. "
 "Only use games you own, copied from your own discs and cartridges; the "
@@ -16771,11 +16771,16 @@ msgstr ""
 "文件。请只使用您拥有的游戏，并从您自己的光盘和卡带中复制；关于制作此类副本的法律因国家而异，请查阅您所在国家的法律。游戏名称、封面图、截图和视频归其各自所有者所有。RetroDB"
 " 与任何游戏机制造商、游戏发行商或其所使用的游戏数据库和服务均无关联，也未获得其认可。"
 
-#: templates/_macros/legal_disclaimer.html:19
+#: templates/_macros/legal_disclaimer.html:26
+#, python-format
 msgid ""
-"Console and controller pictures, logos and trademarks belong to the "
-"companies that own them."
-msgstr "主机和手柄的图片、标志及商标均归其所属公司所有。"
+"Console and controller pictures, logos and trademarks belong to their "
+"owners, including %(owners)s."
+msgstr "主机和手柄的图片、标志及商标归其所有者所有，包括 %(owners)s。"
+
+#: templates/_macros/legal_disclaimer.html:28
+msgid "Show all companies"
+msgstr "显示所有公司"
 
 #: templates/_macros/library_controls.html:14
 msgid "Game filters"

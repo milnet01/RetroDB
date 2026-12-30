@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 02:41+0200\n"
+"POT-Creation-Date: 2026-12-30 12:50+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -30,7 +30,7 @@ msgstr "Nicht gefunden"
 #: routes/settings.py:352 routes/settings.py:462 routes/settings.py:547
 #: routes/settings.py:580 routes/settings.py:623 routes/settings.py:642
 #: routes/settings.py:671 routes/steam_achievements.py:148
-#: routes/systems.py:157 routes/systems.py:363 routes/trophies.py:344
+#: routes/systems.py:160 routes/systems.py:366 routes/trophies.py:344
 #: routes/trophies.py:535 routes/trophies.py:565 routes/trophies.py:1074
 #: routes/trophies.py:1104 routes/trophies.py:1148 routes/trophies.py:1190
 #: routes/trophies.py:1246 routes/xbox_achievements.py:155
@@ -278,9 +278,9 @@ msgid "Could not fetch achievement data"
 msgstr "Achievement-Daten konnten nicht abgerufen werden"
 
 #: routes/achievements.py:335 routes/controllers.py:169
-#: routes/controllers.py:242 routes/controllers.py:357 routes/museum.py:383
-#: routes/museum.py:511 routes/museum.py:573 routes/ra_sync.py:97
-#: routes/systems.py:104 routes/systems.py:186
+#: routes/controllers.py:242 routes/controllers.py:357 routes/museum.py:384
+#: routes/museum.py:519 routes/museum.py:581 routes/ra_sync.py:97
+#: routes/systems.py:107 routes/systems.py:189
 msgid "System not found"
 msgstr "System nicht gefunden"
 
@@ -630,7 +630,7 @@ msgstr "Passwortänderung nicht erforderlich"
 msgid "No file provided"
 msgstr "Keine Datei angegeben"
 
-#: routes/auth.py:707 routes/museum.py:882
+#: routes/auth.py:707 routes/museum.py:890
 msgid "No file selected"
 msgstr "Keine Datei ausgewählt"
 
@@ -650,7 +650,7 @@ msgstr ""
 "Avatar-Uploads erfordern Pillow; bitten Sie den Betreiber, die "
 "Projektabhängigkeiten zu installieren."
 
-#: routes/auth.py:752 routes/games.py:100 routes/museum.py:914
+#: routes/auth.py:752 routes/games.py:100 routes/museum.py:922
 msgid "Invalid image file"
 msgstr "Ungültige Bilddatei"
 
@@ -672,9 +672,9 @@ msgstr "Eine Bonus-Disc ist mit einem Hauptspiel verknüpft, nur eine Ebene"
 
 #: routes/bonus_discs.py:327 routes/bonus_discs.py:358
 #: routes/controllers.py:146 routes/controllers.py:214
-#: routes/controllers.py:392 routes/museum.py:579 routes/museum.py:624
+#: routes/controllers.py:392 routes/museum.py:587 routes/museum.py:632
 #: routes/settings.py:222 routes/settings.py:507 routes/settings.py:590
-#: routes/systems.py:178
+#: routes/systems.py:181
 msgid "Request body must be a JSON object"
 msgstr "Der Anfragetext muss ein JSON-Objekt sein"
 
@@ -1460,8 +1460,8 @@ msgid "Controller \"%(name)s\" already exists"
 msgstr "Controller \"%(name)s\" existiert bereits"
 
 #: routes/controllers.py:203 routes/controllers.py:233
-#: routes/controllers.py:283 routes/controllers.py:395 routes/museum.py:801
-#: routes/museum.py:875 routes/museum.py:952
+#: routes/controllers.py:283 routes/controllers.py:395 routes/museum.py:809
+#: routes/museum.py:883 routes/museum.py:960
 msgid "Controller not found"
 msgstr "Controller nicht gefunden"
 
@@ -1536,7 +1536,7 @@ msgstr ""
 "RetroDB verwaltet spielbezogene Einstellungen nur für DuckStation, PCSX2 "
 "und RPCS3."
 
-#: routes/games.py:98 routes/museum.py:904
+#: routes/games.py:98 routes/museum.py:912
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "Datei zu groß (> %(max)s MB)."
@@ -2130,83 +2130,83 @@ msgstr "Handhelds"
 msgid "Game engines"
 msgstr "Spiel-Engines"
 
-#: routes/museum.py:515 routes/scraper.py:954
+#: routes/museum.py:523 routes/scraper.py:954
 msgid "No AI provider configured"
 msgstr "Kein AI-Anbieter konfiguriert"
 
-#: routes/museum.py:524
+#: routes/museum.py:532
 #, python-format
 msgid "Unknown provider: %(provider)s"
 msgstr "Unbekannter Anbieter: %(provider)s"
 
-#: routes/museum.py:538
+#: routes/museum.py:546
 msgid "Empty AI response"
 msgstr "Leere AI-Antwort"
 
-#: routes/museum.py:545
+#: routes/museum.py:553
 msgid "No usable content in AI response"
 msgstr "Kein verwertbarer Inhalt in der AI-Antwort"
 
-#: routes/museum.py:583
+#: routes/museum.py:591
 #, python-format
 msgid "The year must be between %(low)d and %(high)d."
 msgstr "Das Jahr muss zwischen %(low)d und %(high)d liegen."
 
-#: routes/museum.py:587
+#: routes/museum.py:595
 msgid "Units sold must be a whole number."
 msgstr "Die Anzahl verkaufter Geräte muss eine ganze Zahl sein."
 
-#: routes/museum.py:589
+#: routes/museum.py:597
 msgid "Units sold is too large."
 msgstr "Die verkauften Einheiten sind zu groß."
 
-#: routes/museum.py:594
+#: routes/museum.py:602
 #, python-format
 msgid "Keep this to %(limit)d characters."
 msgstr "Bitte höchstens %(limit)d Zeichen."
 
-#: routes/museum.py:822
+#: routes/museum.py:830
 msgid "Could not find a suitable image for this controller"
 msgstr "Es konnte kein passendes Bild für diesen Controller gefunden werden"
 
-#: routes/museum.py:839
+#: routes/museum.py:847
 msgid "No controllers found"
 msgstr "Keine Controller gefunden"
 
-#: routes/museum.py:842
+#: routes/museum.py:850
 msgid "An image fetch is already running"
 msgstr "Ein Bildabruf läuft bereits"
 
-#: routes/museum.py:878
+#: routes/museum.py:886
 msgid "No image file provided"
 msgstr "Keine Bilddatei angegeben"
 
-#: routes/museum.py:894
+#: routes/museum.py:902
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "Datei zu groß (%(size)s MB). Maximum ist %(max)s MB."
 
-#: routes/museum.py:907
+#: routes/museum.py:915
 msgid "File is too small"
 msgstr "Datei ist zu klein"
 
-#: routes/museum.py:924
+#: routes/museum.py:932
 msgid "Uploaded, but the background could not be removed."
 msgstr "Hochgeladen, aber der Hintergrund konnte nicht entfernt werden."
 
-#: routes/museum.py:931
+#: routes/museum.py:939
 msgid "Failed to process image"
 msgstr "Bild konnte nicht verarbeitet werden"
 
-#: routes/museum.py:955
+#: routes/museum.py:963
 msgid "No image to process"
 msgstr "Kein Bild zum Verarbeiten"
 
-#: routes/museum.py:959
+#: routes/museum.py:967
 msgid "Image file not found"
 msgstr "Bilddatei nicht gefunden"
 
-#: routes/museum.py:969 routes/museum.py:972 routes/museum.py:976
+#: routes/museum.py:977 routes/museum.py:980 routes/museum.py:984
 #: services/js_i18n_strings.py:821
 msgid "Background removal failed"
 msgstr "Entfernen des Hintergrunds fehlgeschlagen"
@@ -2709,11 +2709,11 @@ msgstr ""
 msgid "Game has no achievements"
 msgstr "Spiel hat keine Achievements"
 
-#: routes/systems.py:183
+#: routes/systems.py:186
 msgid "System ID required"
 msgstr "System-ID erforderlich"
 
-#: routes/systems.py:188
+#: routes/systems.py:191
 #, python-format
 msgid "System type updated to %(type)s"
 msgstr "Systemtyp auf %(type)s geändert"
@@ -17763,7 +17763,7 @@ msgid_plural "Times from IGDB (%(num)s reports)"
 msgstr[0] "Zeiten von IGDB (%(num)s Meldung)"
 msgstr[1] "Zeiten von IGDB (%(num)s Meldungen)"
 
-#: templates/_macros/legal_disclaimer.html:15
+#: templates/_macros/legal_disclaimer.html:17
 msgid ""
 "We do not condone piracy. RetroDB does not distribute or host ROM files. "
 "Only use games you own, copied from your own discs and cartridges; the "
@@ -17781,13 +17781,18 @@ msgstr ""
 "Spielepublishern noch den Spieledatenbanken und Diensten, mit denen es "
 "arbeitet, verbunden, noch wird es von ihnen unterstützt."
 
-#: templates/_macros/legal_disclaimer.html:19
+#: templates/_macros/legal_disclaimer.html:26
+#, python-format
 msgid ""
-"Console and controller pictures, logos and trademarks belong to the "
-"companies that own them."
+"Console and controller pictures, logos and trademarks belong to their "
+"owners, including %(owners)s."
 msgstr ""
-"Bilder, Logos und Marken von Konsolen und Controllern gehören den "
-"jeweiligen Unternehmen."
+"Bilder, Logos und Marken von Konsolen und Controllern gehören ihren "
+"Inhabern, darunter %(owners)s."
+
+#: templates/_macros/legal_disclaimer.html:28
+msgid "Show all companies"
+msgstr "Alle Unternehmen anzeigen"
 
 #: templates/_macros/library_controls.html:14
 msgid "Game filters"

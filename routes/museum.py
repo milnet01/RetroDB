@@ -23,7 +23,7 @@ from services.image_utils import ALLOWED_IMAGE_FORMATS
 from services.auth import login_required, editor_required
 from services.jobs.base import _commit_with_retry
 from services.system_catalog import SYSTEM_SPECS
-from services import hardware_models, museum_versions, museum_views
+from services import hardware_models, museum_versions, museum_views, trademark_owners
 
 logger = logging.getLogger(__name__)
 
@@ -323,6 +323,7 @@ def museum():
                            chart=museum_views.lifespan_chart(entries),
                            letters=museum_views.letter_groups(entries),
                            families=museum_views.family_lines(entries),
+                           trademark_owners=trademark_owners.owners(e['manufacturer'] for e in entries),
                            spotlight=_spotlight(entries),
                            total_systems=len(entries),
                            content_count=sum(1 for e in entries if e['has_content']))
@@ -414,7 +415,9 @@ def museum_system(system_id):
         ctrl = dict(ctrl)
         if ctrl.get('image') and not _controller_image_file(ctrl['image']):
             ctrl['image'] = None
-        ctrl['model'] = hardware_models.for_controller(ctrl['name'])
+        ctrl['model'] = trademark_owners.with_owner(
+            hardware_models.for_controller(ctrl['name']),
+            ctrl.get('manufacturer') or specs.get('manufacturer'))
         ctrl['credit'] = _photo_credit(ctrl.get('photo_credit')) if ctrl['image'] else None
         controllers.append(ctrl)
     # PASS-59-350 — light guns sit with the controllers; everything else that
@@ -423,7 +426,7 @@ def museum_system(system_id):
     controllers = [c for c in controllers if c.get('kind') != 'peripheral']
 
     # Turnable 3D models (PASS-59-345); each one's credit is written once.
-    hw_model = hardware_models.for_system(folder)
+    hw_model = trademark_owners.with_owner(hardware_models.for_system(folder), specs.get('manufacturer'))
     page_models = [m for m in [hw_model] + [c['model'] for c in controllers + peripherals] if m]
 
     # PASS-59-181 — what the views add: the console's life, its place in its
@@ -455,6 +458,9 @@ def museum_system(system_id):
                            controllers=controllers,
                            peripherals=peripherals,
                            version_count=len(museum_versions.for_system(folder)),
+                           trademark_owners=trademark_owners.owners(
+                               [specs.get('manufacturer')]
+                               + [c.get('manufacturer') for c in controllers + peripherals]),
                            game_count=game_count)
 
 
@@ -473,6 +479,8 @@ def museum_system_versions(system_id):
     sizes = [v['size'] for v in versions if v.get('size')]
     page = {'system': system, 'versions': versions, 'photos': museum_versions.PHOTOS,
             'photo_dir': museum_versions.PHOTO_DIR,
+            'trademark_owners': trademark_owners.owners(
+                [SYSTEM_SPECS.get(system['folder'], {}).get('manufacturer')]),
             'widest': max((s[0] for s in sizes), default=0),
             'tallest': max((s[1] for s in sizes), default=0)}
     if 'a' in request.args or 'b' in request.args:

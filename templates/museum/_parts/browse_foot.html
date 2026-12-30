@@ -8,6 +8,6 @@
 {% endif %}
 <p class="museum-no-match text-muted" id="museumNoMatch" hidden>{{ _('No system matches that search. Clear the search box to see them all.') }}</p>
 
-{{ trademark_notice('text-muted text-sm mt-lg') }}
+{{ trademark_notice('text-muted text-sm mt-lg', trademark_owners) }}
 
 {% include 'museum/_parts/hw_lightbox.html' %}

@@ -1,6 +1,12 @@
 - version: 4.0.0
   date: '2026-12-09'
   tags:
+  - type: enhancement
+    label: "有关徽标和商标的说明现在会列出公司名称。博物馆中的主机页面会列出该主机及其手柄和配件的制造商。包含许多主机的页面会列出最知名的公司，点击“显示所有公司”可打开完整列表"
+    en: "The note about logos and trademarks now names the companies. A console's page in the museum names the makers of the console and of its controllers and accessories. A page with many consoles names the best known, and Show all companies opens the full list"
+  - type: performance
+    label: "页面只是开着时，RetroDB 不再让显卡一直工作。有关正在运行或已完成任务的通知会让浏览器一遍又一遍地重绘整个页面，鼠标下游戏卡片周围的光晕也是如此。博物馆的背景移除功能现在也会在处理完最后一张照片 30 秒后释放显卡内存，而不是两分钟后"
+    en: "RetroDB no longer keeps the graphics card working while a page just stands open. A message about a running or finished job made the browser draw the whole page again and again, and so did the glow around a game card under the mouse. The museum's background remover also frees the graphics card's memory 30 seconds after its last picture, instead of two minutes"
   - type: feature
     label: "博物馆现在可以展示主机的演变历程。目前有六款主机带有“查看全部版本”按钮：PlayStation、PlayStation 2、Game Boy、Nintendo DS、NES 和 Mega Drive（Genesis）。选择一个版本，即可查看它的尺寸、重量，以及相对上一版本在外部和内部的变化，也可以任选两个版本并排对比。每项变化都链接到其来源"
     en: "The museum shows how a console evolved. Six consoles have a See all versions button so far: PlayStation, PlayStation 2, Game Boy, Nintendo DS, NES and Mega Drive (Genesis). Pick a version to see its size, its weight and what changed outside and inside since the one before, or compare any two side by side. Every change links to its source"

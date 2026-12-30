@@ -161,7 +161,7 @@ def test_museum_page_offers_each_model_with_its_credit(museum_rows, admin_test_c
     assert 'data-model-url="/static/models/hardware/pad-ps1.glb"' in html
     assert html.count('class="museum-model-credit"') == 2
     assert 'by Ceki' in html and 'by valdes1302' in html
-    assert 'All logos and trademarks belong to the companies that own them.' in html
+    assert 'Logos and trademarks on this model belong to their owners: Sony.' in html
     assert 'js/hardware-model.js' in html
 
 

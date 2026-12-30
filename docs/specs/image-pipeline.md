@@ -260,7 +260,7 @@ below in this section happens inside the helper.
 
 **Museum background removal (PASS-59-273)** uses the same machinery in a
 second, separate helper: `services/rembg_worker.py` starts
-`app.py --rembg-worker`, which loads rembg's `birefnet-general` model and
+`app.py --rembg-worker`, which exits after 30 idle seconds and loads rembg's `birefnet-general` model and
 takes one photo at a time, with the same idle exit and the same
 crash-to-CPU-to-off steps and the same download `wait`. Inside it, a GPU
 session that fails at run time is replaced by a CPU one; a file that is

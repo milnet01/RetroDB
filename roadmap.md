@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=877 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=879 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -13530,6 +13530,27 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** The same Genesis pad, mouse and light gun appear twice in the museum under slightly different names.
   Kind: fix.
   Source: PASS-59-353 photo work, 2026-12-30.
+
+- ✅ [PASS-59-878] **An open page keeps the graphics card working.**
+  User, 2026-12-30: the card jumped to 99 % when the mouse moved. Measured
+  on a copy with the card's own per-program counters at 1920 px: a job
+  message's pulsing icon cost 22 % on the museum front page with the mouse
+  still and 40 % moving; without it 0 % and 11 %. The glow round a game card
+  under the mouse cost 49 %. Both stand still now. The background remover
+  did not keep the card busy while it waited, but held about 4.5 GB of its
+  memory; it now closes after 30 seconds instead of 120.
+  **Layman:** A page left open no longer keeps the graphics card working.
+  Kind: perf.
+  Source: user-request-2026-12-30.
+
+- ✅ [PASS-59-879] **The trademark line names the companies.**
+  A console page names the makers of the console and its accessories; a page
+  with many consoles names the best known, with the full list behind a
+  button (user's choice, 2026-12-30). A 3D model with no owner listed names
+  the maker. Names come from services/trademark_owners.py.
+  **Layman:** The note about logos names the companies, such as Nintendo and Sony.
+  Kind: enhancement.
+  Source: user-request-2026-12-30.
 
 ## Desktop milestone 1 — browse and play
 

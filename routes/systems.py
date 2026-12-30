@@ -17,6 +17,7 @@ from services.game_utils import (find_image_file, is_ra_supported, get_ra_suppor
                                  detect_system_type)
 from services.game_query import card_count_sql, listed_letters
 from services.system_catalog import SYSTEM_NAME_MAP, SYSTEM_SPECS
+from services.trademark_owners import owners
 
 logger = logging.getLogger(__name__)
 
@@ -88,7 +89,9 @@ def systems():
             }
 
         return render_template('systems.html', systems=systems_list, system_specs=SYSTEM_SPECS,
-                             system_features=system_features)
+                             system_features=system_features,
+                             trademark_owners=owners(
+                                 SYSTEM_SPECS.get(s['folder'], {}).get('manufacturer') for s in systems_list))
     except Exception as e:
         logger.error(f"Systems error: {e}", exc_info=True)
         abort(500)

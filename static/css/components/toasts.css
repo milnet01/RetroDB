@@ -83,7 +83,6 @@ body:has(.sidebar.collapsed) .unified-toast-container {
     border-radius: var(--radius-lg);
     box-shadow: 0 0 20px color-mix(in srgb, var(--toast-color, var(--primary-cyan)) 30%, transparent),
                 0 4px 20px rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(10px);
 }
 
 /* Active Toast Styles */
@@ -131,12 +130,9 @@ body:has(.sidebar.collapsed) .unified-toast-container {
     flex-shrink: 0;
 }
 
-.toast-icon:not(.paused) {
-    animation: pulse 1.5s ease-in-out infinite;
-}
-
+/* No endless animation here: a message can stand for hours, and each frame
+   makes the browser draw the page again (PASS-59-878). */
 .toast-icon.paused {
-    animation: none;
     opacity: 0.7;
 }
 

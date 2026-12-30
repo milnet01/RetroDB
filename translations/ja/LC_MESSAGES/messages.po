@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 02:41+0200\n"
+"POT-Creation-Date: 2026-12-30 12:50+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -30,7 +30,7 @@ msgstr "見つかりません"
 #: routes/settings.py:352 routes/settings.py:462 routes/settings.py:547
 #: routes/settings.py:580 routes/settings.py:623 routes/settings.py:642
 #: routes/settings.py:671 routes/steam_achievements.py:148
-#: routes/systems.py:157 routes/systems.py:363 routes/trophies.py:344
+#: routes/systems.py:160 routes/systems.py:366 routes/trophies.py:344
 #: routes/trophies.py:535 routes/trophies.py:565 routes/trophies.py:1074
 #: routes/trophies.py:1104 routes/trophies.py:1148 routes/trophies.py:1190
 #: routes/trophies.py:1246 routes/xbox_achievements.py:155
@@ -267,9 +267,9 @@ msgid "Could not fetch achievement data"
 msgstr "実績データを取得できませんでした"
 
 #: routes/achievements.py:335 routes/controllers.py:169
-#: routes/controllers.py:242 routes/controllers.py:357 routes/museum.py:383
-#: routes/museum.py:511 routes/museum.py:573 routes/ra_sync.py:97
-#: routes/systems.py:104 routes/systems.py:186
+#: routes/controllers.py:242 routes/controllers.py:357 routes/museum.py:384
+#: routes/museum.py:519 routes/museum.py:581 routes/ra_sync.py:97
+#: routes/systems.py:107 routes/systems.py:189
 msgid "System not found"
 msgstr "システムが見つかりません"
 
@@ -617,7 +617,7 @@ msgstr "パスワードの変更は不要です"
 msgid "No file provided"
 msgstr "ファイルが指定されていません"
 
-#: routes/auth.py:707 routes/museum.py:882
+#: routes/auth.py:707 routes/museum.py:890
 msgid "No file selected"
 msgstr "ファイルが選択されていません"
 
@@ -635,7 +635,7 @@ msgid ""
 "project requirements."
 msgstr "アバターのアップロードにはPillowが必要です。運用担当者にプロジェクトの依存パッケージのインストールを依頼してください。"
 
-#: routes/auth.py:752 routes/games.py:100 routes/museum.py:914
+#: routes/auth.py:752 routes/games.py:100 routes/museum.py:922
 msgid "Invalid image file"
 msgstr "画像ファイルが無効です"
 
@@ -657,9 +657,9 @@ msgstr "ボーナスディスクはメインのゲームにリンクされます
 
 #: routes/bonus_discs.py:327 routes/bonus_discs.py:358
 #: routes/controllers.py:146 routes/controllers.py:214
-#: routes/controllers.py:392 routes/museum.py:579 routes/museum.py:624
+#: routes/controllers.py:392 routes/museum.py:587 routes/museum.py:632
 #: routes/settings.py:222 routes/settings.py:507 routes/settings.py:590
-#: routes/systems.py:178
+#: routes/systems.py:181
 msgid "Request body must be a JSON object"
 msgstr "リクエスト本文はJSONオブジェクトである必要があります"
 
@@ -1442,8 +1442,8 @@ msgid "Controller \"%(name)s\" already exists"
 msgstr "コントローラー「%(name)s」はすでに存在します"
 
 #: routes/controllers.py:203 routes/controllers.py:233
-#: routes/controllers.py:283 routes/controllers.py:395 routes/museum.py:801
-#: routes/museum.py:875 routes/museum.py:952
+#: routes/controllers.py:283 routes/controllers.py:395 routes/museum.py:809
+#: routes/museum.py:883 routes/museum.py:960
 msgid "Controller not found"
 msgstr "コントローラーが見つかりません"
 
@@ -1514,7 +1514,7 @@ msgstr "その値は選択肢にありません。"
 msgid "RetroDB manages per-game settings for DuckStation, PCSX2 and RPCS3 only."
 msgstr "RetroDB がゲームごとの設定を管理するのは DuckStation、PCSX2、RPCS3 のみです。"
 
-#: routes/games.py:98 routes/museum.py:904
+#: routes/games.py:98 routes/museum.py:912
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "ファイルが大きすぎます（%(max)s MB超）。"
@@ -2084,83 +2084,83 @@ msgstr "携帯機"
 msgid "Game engines"
 msgstr "ゲームエンジン"
 
-#: routes/museum.py:515 routes/scraper.py:954
+#: routes/museum.py:523 routes/scraper.py:954
 msgid "No AI provider configured"
 msgstr "AIプロバイダーが設定されていません"
 
-#: routes/museum.py:524
+#: routes/museum.py:532
 #, python-format
 msgid "Unknown provider: %(provider)s"
 msgstr "不明なプロバイダーです: %(provider)s"
 
-#: routes/museum.py:538
+#: routes/museum.py:546
 msgid "Empty AI response"
 msgstr "AIの応答が空です"
 
-#: routes/museum.py:545
+#: routes/museum.py:553
 msgid "No usable content in AI response"
 msgstr "AIの応答に利用可能な内容がありません"
 
-#: routes/museum.py:583
+#: routes/museum.py:591
 #, python-format
 msgid "The year must be between %(low)d and %(high)d."
 msgstr "年は%(low)dから%(high)dの間で入力してください。"
 
-#: routes/museum.py:587
+#: routes/museum.py:595
 msgid "Units sold must be a whole number."
 msgstr "販売台数は整数で入力してください。"
 
-#: routes/museum.py:589
+#: routes/museum.py:597
 msgid "Units sold is too large."
 msgstr "販売台数が大きすぎます。"
 
-#: routes/museum.py:594
+#: routes/museum.py:602
 #, python-format
 msgid "Keep this to %(limit)d characters."
 msgstr "%(limit)d文字以内で入力してください。"
 
-#: routes/museum.py:822
+#: routes/museum.py:830
 msgid "Could not find a suitable image for this controller"
 msgstr "このコントローラーに適した画像が見つかりませんでした"
 
-#: routes/museum.py:839
+#: routes/museum.py:847
 msgid "No controllers found"
 msgstr "コントローラーが見つかりません"
 
-#: routes/museum.py:842
+#: routes/museum.py:850
 msgid "An image fetch is already running"
 msgstr "画像の取得はすでに実行中です"
 
-#: routes/museum.py:878
+#: routes/museum.py:886
 msgid "No image file provided"
 msgstr "画像ファイルが指定されていません"
 
-#: routes/museum.py:894
+#: routes/museum.py:902
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "ファイルが大きすぎます（%(size)s MB）。最大は%(max)s MBです。"
 
-#: routes/museum.py:907
+#: routes/museum.py:915
 msgid "File is too small"
 msgstr "ファイルが小さすぎます"
 
-#: routes/museum.py:924
+#: routes/museum.py:932
 msgid "Uploaded, but the background could not be removed."
 msgstr "アップロードしましたが、背景を削除できませんでした。"
 
-#: routes/museum.py:931
+#: routes/museum.py:939
 msgid "Failed to process image"
 msgstr "画像の処理に失敗しました"
 
-#: routes/museum.py:955
+#: routes/museum.py:963
 msgid "No image to process"
 msgstr "処理する画像がありません"
 
-#: routes/museum.py:959
+#: routes/museum.py:967
 msgid "Image file not found"
 msgstr "画像ファイルが見つかりません"
 
-#: routes/museum.py:969 routes/museum.py:972 routes/museum.py:976
+#: routes/museum.py:977 routes/museum.py:980 routes/museum.py:984
 #: services/js_i18n_strings.py:821
 msgid "Background removal failed"
 msgstr "背景の削除に失敗しました"
@@ -2608,11 +2608,11 @@ msgstr "Steamから実績を取得できませんでした。しばらくして�
 msgid "Game has no achievements"
 msgstr "このゲームには実績がありません"
 
-#: routes/systems.py:183
+#: routes/systems.py:186
 msgid "System ID required"
 msgstr "システムIDが必要です"
 
-#: routes/systems.py:188
+#: routes/systems.py:191
 #, python-format
 msgid "System type updated to %(type)s"
 msgstr "システムの種類を %(type)s に更新しました"
@@ -16789,7 +16789,7 @@ msgid "Times from IGDB (%(num)s report)"
 msgid_plural "Times from IGDB (%(num)s reports)"
 msgstr[0] "IGDBの時間（%(num)s件のレポート）"
 
-#: templates/_macros/legal_disclaimer.html:15
+#: templates/_macros/legal_disclaimer.html:17
 msgid ""
 "We do not condone piracy. RetroDB does not distribute or host ROM files. "
 "Only use games you own, copied from your own discs and cartridges; the "
@@ -16799,11 +16799,16 @@ msgid ""
 "game publisher, or the game databases and services it works with."
 msgstr "私たちは海賊行為を容認しません。RetroDBはROMファイルを配布またはホストしていません。ご自身が所有するゲームを、ご自身のディスクやカートリッジからコピーしたものだけを使用してください。このようなコピーの作成に関する法律は国によって異なるため、お住まいの国の法律をご確認ください。ゲーム名、カバーアート、スクリーンショット、動画はそれぞれの所有者に帰属します。RetroDBは、いかなるゲーム機メーカー、ゲームパブリッシャー、または連携するゲームデータベースやサービスとも提携しておらず、それらから承認を受けてもいません。"
 
-#: templates/_macros/legal_disclaimer.html:19
+#: templates/_macros/legal_disclaimer.html:26
+#, python-format
 msgid ""
-"Console and controller pictures, logos and trademarks belong to the "
-"companies that own them."
-msgstr "コンソールやコントローラーの画像、ロゴ、商標は、それぞれの権利を持つ企業に帰属します。"
+"Console and controller pictures, logos and trademarks belong to their "
+"owners, including %(owners)s."
+msgstr "コンソールやコントローラーの画像、ロゴ、商標は、%(owners)s などの各権利者に帰属します。"
+
+#: templates/_macros/legal_disclaimer.html:28
+msgid "Show all companies"
+msgstr "すべての会社を表示"
 
 #: templates/_macros/library_controls.html:14
 msgid "Game filters"

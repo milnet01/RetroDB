@@ -1,6 +1,12 @@
 - version: 4.0.0
   date: '2026-12-09'
   tags:
+  - type: enhancement
+    label: "ロゴと商標の注記に会社名が表示されるようになりました。ミュージアムのコンソールのページには、コンソールと、そのコントローラーやアクセサリーのメーカー名が表示されます。コンソールの多いページではよく知られた会社名を表示し、「すべての会社を表示」で全一覧が開きます"
+    en: "The note about logos and trademarks now names the companies. A console's page in the museum names the makers of the console and of its controllers and accessories. A page with many consoles names the best known, and Show all companies opens the full list"
+  - type: performance
+    label: "ページを開いたままにしているだけでは、RetroDB はグラフィックカードを働かせ続けなくなりました。実行中や完了した作業の通知があると、ブラウザーはページ全体を何度も描き直していました。マウスの下のゲームカードを囲む光も同じでした。また、ミュージアムの背景除去は、最後の写真の 2 分後ではなく 30 秒後にグラフィックカードのメモリを解放するようになりました"
+    en: "RetroDB no longer keeps the graphics card working while a page just stands open. A message about a running or finished job made the browser draw the whole page again and again, and so did the glow around a game card under the mouse. The museum's background remover also frees the graphics card's memory 30 seconds after its last picture, instead of two minutes"
   - type: feature
     label: "ミュージアムで、ゲーム機がどう進化したかを見られるようになりました。現在、PlayStation、PlayStation 2、Game Boy、Nintendo DS、NES、Mega Drive（Genesis）の 6 機種に「全バージョンを見る」ボタンがあります。バージョンを選ぶと、サイズ、重量、前のバージョンから外観と内部で変わった点を確認でき、どれか 2 つを並べて比較することもできます。変更点にはそれぞれ出典へのリンクがあります"
     en: "The museum shows how a console evolved. Six consoles have a See all versions button so far: PlayStation, PlayStation 2, Game Boy, Nintendo DS, NES and Mega Drive (Genesis). Pick a version to see its size, its weight and what changed outside and inside since the one before, or compare any two side by side. Every change links to its source"
