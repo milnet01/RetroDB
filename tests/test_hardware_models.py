@@ -7,6 +7,7 @@ with its credit, loading the viewer only where there is one.
 """
 import json
 import os
+import re
 import shutil
 import sqlite3
 import struct
@@ -21,6 +22,8 @@ from services import hardware_models
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL_DIR = os.path.join(REPO_ROOT, 'static', 'models', 'hardware')
 LISTED = json.load(open(os.path.join(MODEL_DIR, 'models.json'), encoding='utf-8'))
+with open(os.path.join(REPO_ROOT, 'static', 'js', 'hardware-model.js'), encoding='utf-8') as _f:
+    VIEWER_ATTRIBUTES = set(re.findall(r"\['([A-Z]+(?:_\d)?)', 'a_\w+'\]", _f.read()))
 SYSTEM_ID = 926501
 CTRL_IDS = (926502, 926503)
 
@@ -41,6 +44,9 @@ def test_every_listed_model_ships_and_every_file_is_listed():
 @pytest.mark.parametrize('key', sorted(LISTED))
 def test_model_is_in_the_form_the_viewer_reads(key):
     g = _glb_json(os.path.join(MODEL_DIR, f'{key}.glb'))
+    # A colour the viewer cannot read would draw the part white.
+    colours = {n for m in g['meshes'] for p in m['primitives'] for n in p['attributes'] if n.startswith('COLOR_')}
+    assert colours <= VIEWER_ATTRIBUTES
     assert set(g.get('extensionsRequired', [])) <= {'EXT_texture_webp'}
     assert not any(b.get('uri') for b in g.get('buffers', []))
     assert not any('sparse' in a or a.get('normalized') for a in g['accessors'])

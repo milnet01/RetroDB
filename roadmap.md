@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=879 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=880 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -5135,6 +5135,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   2026-12-31: Xbox Series pad built (six rounds) and compared with all five
   photos. Body, buttons, sticks and ports match; trigger and bumper need one
   repair pass before the cold reviews. DualSense next.
+  2026-12-31: eight more in the app (59 consoles and computers, 31
+  controllers and peripherals): Game Gear, PS Vita, Nintendo DS, Switch,
+  Sega CD (alone, without a Genesis), Wii U Pro Controller, Switch Pro
+  Controller and Xbox Series controller. ChatGPT workers now build and
+  review, and the main session briefs, judges the pictures and merges
+  (user, 2026-12-31). Lessons: open every model in the museum itself, not
+  only in Blender; a repeated picture needs power-of-two sides, or the
+  viewer shows false ribs. Next: DualSense (white), Xbox One pad (1537),
+  Dreamcast pad with VMU; state in models351/STATUS.md.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
@@ -13572,6 +13581,15 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** The note about logos names the companies, such as Nintendo and Sony.
   Kind: enhancement.
   Source: user-request-2026-12-30.
+
+- 📋 [PASS-59-880] **The Xbox Series X|S page in the museum has no history, facts or accessories.**
+  data/museum_seed.json has no xboxseriesx entry under systems, and until
+  2026-12-31 it had no controllers for it either. The pack-in pad (1914)
+  now ships with its photo and 3D model. Add the console's text and
+  facts, and its accessories, through the catalogue rules of PASS-59-350.
+  **Layman:** Give the Xbox Series X|S museum page a history, key facts and its other controllers, as every other console has.
+  Kind: feature.
+  Source: session-2026-12-31 museum models.
 
 ## Desktop milestone 1 — browse and play
 

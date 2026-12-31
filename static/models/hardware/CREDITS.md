@@ -92,3 +92,11 @@ Logos and trademarks on the models belong to the companies that own them.
 | `xbox360.glb` | Made for RetroDB from photos (Wikimedia Commons) | RetroDB | Real Xbox 360 logo, owned by Microsoft; made-up serial number |
 | `pcengine.glb` | Made for RetroDB from photos (Wikimedia Commons) | RetroDB | Real PC Engine and NEC logos, owned by NEC and Hudson Soft (now Konami); made-up serial number |
 | `gba.glb` | Made for RetroDB from photos (Wikimedia Commons) | RetroDB | Real Nintendo and Game Boy Advance logos, owned by Nintendo; made-up serial number |
+| `gamegear.glb` | Made for RetroDB from photos (Wikimedia Commons) | RetroDB | Real Sega and Game Gear logos, owned by Sega; made-up serial number |
+| `psvita.glb` | Made for RetroDB from photos (Wikimedia Commons) | RetroDB | Real Sony, PlayStation and PS Vita logos, owned by Sony; made-up serial number |
+| `nds.glb` | Made for RetroDB from photos (Wikimedia Commons) | RetroDB | Real Nintendo DS logo, owned by Nintendo; made-up serial number |
+| `switch.glb` | Made for RetroDB from photos (Wikimedia Commons) | RetroDB | Real Nintendo Switch logo, owned by Nintendo; made-up serial number |
+| `segacd.glb` | Made for RetroDB from photos (Wikimedia Commons) | RetroDB | Real Sega CD and Compact Disc logos, owned by Sega and Philips; made-up serial number |
+| `pad-wiiupro.glb` | Made for RetroDB from photos (Wikimedia Commons) | RetroDB | Real Wii U logo, owned by Nintendo; made-up serial number |
+| `pad-switchpro.glb` | Made for RetroDB from photos (Wikimedia Commons) | RetroDB | Real Nintendo Switch logo, owned by Nintendo; made-up serial number |
+| `pad-xboxseries.glb` | Made for RetroDB from photos (Wikimedia Commons: Serhio Magpie, CC BY 4.0; uKER and Oleg Kuznetsov, CC BY-SA 4.0) | RetroDB | Real Xbox logo, owned by Microsoft; made-up serial number |

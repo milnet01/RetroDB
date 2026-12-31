@@ -8,7 +8,7 @@
  * whose decoders need 'wasm-unsafe-eval', which the CSP does not grant. A
  * file needing anything else is refused, and the museum says so.
  *
- * Materials: base colour (picture × factor), normal map, metal and
+ * Materials: base colour (picture × factor × corner colour), normal map, metal and
  * roughness, emission, alpha cut-out; each picture may use any of the first
  * three UV sets. Occlusion maps and optional extensions are ignored. The
  * normal map's tangent frame comes from screen derivatives, so the files
@@ -44,23 +44,23 @@
     const ARRAYS = {5121: Uint8Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array};
     const GETTERS = {5121: 'getUint8', 5123: 'getUint16', 5125: 'getUint32', 5126: 'getFloat32'};
     const ATTRIBUTES = [['POSITION', 'a_pos'], ['NORMAL', 'a_normal'],
-        ['TEXCOORD_0', 'a_uv0'], ['TEXCOORD_1', 'a_uv1'], ['TEXCOORD_2', 'a_uv2']];
+        ['TEXCOORD_0', 'a_uv0'], ['TEXCOORD_1', 'a_uv1'], ['TEXCOORD_2', 'a_uv2'], ['COLOR_0', 'a_colour']];
 
     const VERTEX = `#version 300 es
-        in vec3 a_pos; in vec3 a_normal; in vec2 a_uv0, a_uv1, a_uv2;
+        in vec3 a_pos; in vec3 a_normal; in vec2 a_uv0, a_uv1, a_uv2; in vec4 a_colour;
         uniform mat4 u_model_view, u_proj; uniform mat3 u_normal;
-        out vec3 v_pos, v_normal; out vec2 v_uv0, v_uv1, v_uv2;
+        out vec3 v_pos, v_normal; out vec2 v_uv0, v_uv1, v_uv2; out vec4 v_colour;
         void main() {
             vec4 p = u_model_view * vec4(a_pos, 1.0);
             v_pos = p.xyz;
             v_normal = u_normal * a_normal;
-            v_uv0 = a_uv0; v_uv1 = a_uv1; v_uv2 = a_uv2;
+            v_uv0 = a_uv0; v_uv1 = a_uv1; v_uv2 = a_uv2; v_colour = a_colour;
             gl_Position = u_proj * p;
         }`;
     // View space throughout: the eye at the origin looking down -z.
     const FRAGMENT = `#version 300 es
         precision highp float;
-        in vec3 v_pos, v_normal; in vec2 v_uv0, v_uv1, v_uv2;
+        in vec3 v_pos, v_normal; in vec2 v_uv0, v_uv1, v_uv2; in vec4 v_colour;
         uniform sampler2D u_base, u_bump, u_mr, u_glow;
         uniform ivec4 u_set;            // UV set of base, normal, metal-rough, emission; -1 none
         uniform vec4 u_base_factor; uniform vec3 u_glow_factor;
@@ -92,7 +92,7 @@
             return ((1.0 - f) * diffuse / PI + spec) * nl;
         }
         void main() {
-            vec4 base = u_base_factor;
+            vec4 base = u_base_factor * v_colour;
             if (u_set.x >= 0) base *= texture(u_base, uvOf(u_set.x));
             if (base.a < u_cutoff) discard;
             vec3 n;
@@ -399,6 +399,8 @@
         }
         gl.useProgram(prog);
         ['u_base', 'u_bump', 'u_mr', 'u_glow'].forEach((name, unit) => gl.uniform1i(loc[name], unit));
+        // A model without corner colours reads white, which changes nothing.
+        gl.vertexAttrib4f(gl.getAttribLocation(prog, 'a_colour'), 1, 1, 1, 1);
         gl.enable(gl.DEPTH_TEST);
         return true;
     }
